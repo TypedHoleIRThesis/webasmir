@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KB = ROOT.parents[1] / "kb" / "30 Rules"
+KB = next(p / "kb" for p in ROOT.parents if (p / "kb" / "30 Rules").is_dir()) / "30 Rules"
 sys.path.insert(0, str(ROOT / "src"))
 
 

@@ -1,0 +1,406 @@
+# 11_intrusive_list.stripped re-typed by 11_intrusive_list.stripped-20261122-200411.sqlite
+
+## claims
+a1: declare struct ListHead { 0: next: ptr ListHead; 8: prev: ptr ListHead } size 16
+a2: declare struct Job { 0: id: i32; 4: name: i8[16]; 20: status: i32; 24: ready: ListHead; 40: all: ListHead; 56: priority: i32; 64: time: i64 } size 72
+a3: declare struct Timer { 0: when: i64; 8: node: ListHead; 24: callback: ptr void; 32: name: i8[12] } size 48
+a4: declare struct Record { 0: name: i8[32]; 32: length: i32; 36: id: i32; 40: node: ListHead } size 56
+a5: declare struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+a6: ?T18 = Job
+a7: ?T29 = Timer
+a8: ?T35 = Record
+a9: ?T32 = Job
+a10: ?T135 = Job
+a11 (retracted): ?T8 = ListHead
+a12 (retracted): ?T10 = ListHead
+a13 (retracted): ?T12 = ListHead
+a14 (retracted): ?T3 = ListHead
+a15: ?T6 = i32
+a16 (retracted): type(a0 of c5) = ptr Table
+a17: ?T1 = Table
+a18: ?T25 = i64
+a19: ?T15 = ptr i8
+a20: ?T2 = ptr void
+a21: ?T4 = ptr void
+a22: ?T5 = ptr void
+a23: ?T7 = ptr void
+a24: ?T17 = ptr void
+a25: ?T38 = i32
+a26: ?T43 = i32
+a27: ?T77 = i32
+a28: ?T118 = i32
+a29: ?T119 = i32
+a30: ?T133 = u8
+a31: type(ret of c10) = i32
+a32 (retracted): ?T41 = ptr Timer
+a33: ?T41 = ptr void
+a34: ?T52 = ptr void
+a35: ?T55 = ptr void
+a36: ?T60 = ptr void
+a37: ?T67 = ptr void
+a38: ?T82 = ptr void
+a39: ?T87 = ptr void
+a40: ?T101 = ptr void
+a41: ?T108 = ptr void
+a42: ?T134 = i32
+a43: name c1 "list_insert_before"
+a44: name c2 "list_unlink"
+a45: name c3 "list_empty"
+a46: name c4 "list_count"
+a47: name c5 "table_init"
+a48: name c6 "job_create"
+a49: name c7 "pick_highest_priority"
+a50: name c8 "process_step"
+a51: name c9 "dump_lists"
+a52: name c10 "main"
+a53: name(param 1 of c1) = "pos"
+a54: name(param 2 of c1) = "node"
+a55: name(param 1 of c2) = "node"
+a56: name(param 1 of c3) = "head"
+a57: name(param 1 of c4) = "head"
+a58: name(param 1 of c5) = "table"
+a59: name(param 1 of c6) = "table"
+a60: name(param 2 of c6) = "id"
+a61: name(param 3 of c6) = "name"
+a62: name(param 4 of c6) = "priority"
+a63: name(param 1 of c7) = "ready"
+a64: name(param 1 of c8) = "table"
+a65: name(param 2 of c8) = "delta"
+a66: name(param 1 of c9) = "table"
+a67: ?T3 = ListHead
+
+## nogoods
+none
+
+fn#c1 list_insert_before(pos#w1: ptr#d1 Table, node#w2: ptr#d1 Table) -> ptr#d1 Table
+{
+  local stack_0: ptr#d32 void;                               @stack[0]
+  let v22#w3: ptr#d2 ptr#d32 void = &stack_0;                @401186
+  a1->ready.prev = a0->ready.prev;                           @40119e
+  a1->ready.next = a0;                                       @4011aa
+  store[8](a0->ready.prev + 0) = a1;                         @4011b9
+  a0->ready.prev = a1;                                       @4011c4
+  return a0;                                                 @4011ca
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c2 list_unlink(node#w6: ptr#d3 ptr#d1 Table) -> void
+{
+  local stack_0: ptr#d32 void;                               @stack[0]
+  let v23#w7: ptr#d4 ptr#d32 void = &stack_0;                @4011cb
+  let v24#w6: ptr#d3 ptr#d1 Table = a0;                      @4011cf
+  store[8](load[8,ptr](a0 + 8) + 0) = *a0;                   @4011e2
+  store[8](*a0 + 8) = load[8,ptr](a0 + 8);                   @4011f4
+  *a0 = a0;                                                  @401200
+  store[8](a0 + 8) = a0;                                     @40120b
+  return;                                                    @401211
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c3 list_empty(head#w11: ptr#d1 Table) -> u8
+{
+  local stack_0: ptr#d32 void;                               @stack[0]
+  let v19#w12: ptr#d5 ptr#d32 void = &stack_0;               @401212
+  return (u8)(a0 == a0->ready.next);                         @40122c
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c4 list_count(head#w14: ptr#d1 Table) -> i32
+{
+ L_40122d:
+  let v31#w15: i32 = 0;                                      @401235
+  let v32#w16: ptr#d1 Table = a0->ready.next;                @401244
+  goto L_40125a;                                             @401248
+ L_40124a:
+  let v33#w15: i32 = (v27 + 1);                              @40124a
+  let v34#w16: ptr#d1 Table = v28->ready.next;               @401256
+  goto L_40125a;                                             @401256
+ L_40125a:
+  let v27#w15: i32 = φ(L_40122d: v31, L_40124a: v33);        @40125a
+  let v28#w16: ptr#d1 Table = φ(L_40122d: v32, L_40124a: v34); @40125a
+  if ((v28 == a0)) goto L_401264 else goto L_40124a;         @401262
+ L_401264:
+  return v27;                                                @401269
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c5 table_init(table#w17: ptr#d1 Table) -> void
+{
+  local stack_0: ptr#d32 void;                               @stack[0]
+  let v35#w18: ptr#d6 ptr#d32 void = &stack_0;               @4012b4
+  let v36#w17: ptr#d1 Table = a0;                            @4012b8
+  a0->ready.next = a0;                                       @4012c4
+  a0->ready.prev = a0;                                       @4012cf
+  a0->all.next = &a0->all;                                   @4012df
+  a0->all.prev = &a0->all;                                   @4012ef
+  a0->timers.next = &a0->timers;                             @4012ff
+  a0->timers.prev = &a0->timers;                             @40130f
+  a0->records.next = &a0->records;                           @40131f
+  a0->records.prev = &a0->records;                           @40132f
+  a0->total_time = 1000;                                     @401337
+  a0->count = 0;                                             @401343
+  return;                                                    @40134c
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c6 job_create(table#w26: ptr#d1 Table, id#w27: i32, name#w28: ptr#d32 i8, priority#w29: i32) -> void
+{
+  local stack_0: ptr#d33 void;                               @stack[0]
+ L_40134d:
+  let v73#w30: ptr#d10 ptr#d33 void = &stack_0;              @40134d
+ L_401372:
+  let v79#w32: ptr#d11 Job = calloc(1, 72);                  @401372
+  if (v79 == null) goto L_40137d else goto L_401387;         @40137b
+ L_40137d:
+  exit(1);                                                   @401382
+ L_401387:
+  v79->id = a1;                                              @40138e
+  strncpy(&v79->name, a2, 15);                               @4013a7
+ L_4013ac:
+  v79->priority = a3;                                        @4013b3
+  v79->status = 1;                                           @4013ba
+  v79->ready.next = &v79->ready;                             @4013cd
+  v79->ready.prev = &v79->ready;                             @4013dd
+  v79->all.next = &v79->all;                                 @4013ed
+  v79->all.prev = &v79->all;                                 @4013fd
+  list_insert_before(&a0->all, &v79->all, &v79->all);        @401417
+ L_40141c:
+  list_insert_before(a0, &v79->ready, &v79->ready);          @40142e
+ L_401433:
+  return;                                                    @401438
+}
+types: struct Job { 0: id: i32; 4: name: i8[16]; 20: status: i32; 24: ready: ListHead; 40: all: ListHead; 56: priority: i32; 64: time: i64 } size 72
+       struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c7 pick_highest_priority(ready#w44: ptr#d1 Table) -> ptr#d1 Table
+{
+ L_401439:
+  let v54#w45: ptr#d1 Table = 0;                             @401441
+  let v55#w46: ptr#d1 Table = a0->ready.next;                @401450
+  goto L_40148e;                                             @401454
+ L_401456:
+  let v56#w45: ptr#d1 Table = (v49 - 24);                    @40145e
+  if (v48 == null) goto L_40147b else goto L_401469;         @401467
+ L_401469:
+  if ((load[4,⊤](v56 + 56) <= load[4,⊤](v48 + 56))) goto L_401483 else goto L_40147b; @401479
+ L_40147b:
+  let v57#w45: ptr#d1 Table = v56;                           @40147f
+  goto L_401483;                                             @40147f
+ L_401483:
+  let v51#w45: ptr#d1 Table = φ(L_40147b: v57, L_401469: v48); @401483
+  let v58#w46: ptr#d1 Table = v49->ready.next;               @40148a
+  goto L_40148e;                                             @40148a
+ L_40148e:
+  let v48#w45: ptr#d1 Table = φ(L_401439: v54, L_401483: v51); @40148e
+  let v49#w46: ptr#d1 Table = φ(L_401439: v55, L_401483: v58); @40148e
+  if ((v49 == a0)) goto L_401498 else goto L_401456;         @401496
+ L_401498:
+  return v48;                                                @40149d
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c8 process_step(table#w48: ptr#d1 Table, delta#w49: i64) -> void
+{
+ L_40149e:
+  let v46#w50: ptr#d1 Table = pick_highest_priority(a0);     @4014b5
+ L_4014ba:
+  let v201#w50: ptr#d1 Table = v46;                          @4014ba
+  if (v201 == null) goto L_40168c else goto L_4014c9;        @4014c3
+ L_4014c9:
+  store[4](v201 + 20) = 2;                                   @4014cd
+  v201->total_time = (v201->total_time + a1);                @4014e7
+  a0->total_time = (a0->total_time + a1);                    @4014fe
+  a0->count = (a0->count + 1);                               @401510
+  printf(0x402038, load[4,ptr](v201 + 0), (v201 + 4), load[4,⊤](v201 + 56), v201->total_time, a0->total_time); @40154f
+ L_401554:
+  let v203#w55: ptr#d1 Table = a0->timers.next;              @40155c
+  goto L_4015f4;                                             @401560
+ L_401565:
+  let v204#w56: ptr#d12 Timer = (v193 - 8);                  @40156d
+  let v205#w55: ptr#d1 Table = v193->ready.next;             @401578
+  if ((v204->when <= a0->total_time)) goto L_401590 else goto L_4015ec; @40158e
+ L_401590:
+  list_unlink(&v204->node);                                  @40159b
+ L_4015a0:
+  if (v204->callback == null) goto L_4015be else goto L_4015ad; @4015ab
+ L_4015ad:
+  call#c? *v204->callback(v204);                             @4015bc
+ L_4015be:
+  v204->when = (a0->total_time + 40);                        @4015ce
+  list_insert_before(&a0->timers, &v204->node, &v204->node); @4015e7
+ L_4015ec:
+  let v209#w55: ptr#d1 Table = v205;                         @4015f0
+  goto L_4015f4;                                             @4015f0
+ L_4015f4:
+  let v193#w55: ptr#d1 Table = φ(L_4015ec: v209, L_401554: v203); @4015f4
+  if ((v193 == &a0->timers)) goto L_401606 else goto L_401565; @401600
+ L_401606:
+  if ((v201->total_time <= 59)) goto L_401657 else goto L_401614; @401612
+ L_401614:
+  store[4](v201 + 20) = 4;                                   @401618
+  list_unlink(&v201->all.prev);                              @40162a
+ L_40162f:
+  let v166#w65: i32 = list_count(a0);                        @401636
+ L_40163b:
+  let v181#w50: ptr#d1 Table = printf(0x402068, load[4,ptr](v201 + 0), v166); @401650
+ L_401655:
+  goto L_40168c;                                             @401655
+ L_401657:
+  store[4](v201 + 20) = 1;                                   @40165b
+  list_unlink(&v201->all.prev);                              @40166d
+ L_401672:
+  let v173#w50: ptr#d1 Table = list_insert_before(a0, &v201->all.prev, &v201->all.prev); @401684
+ L_401689:
+  goto L_40168c;                                             @401689
+ L_40168c:
+  let v27#w50: ptr#d1 Table = φ(L_401689: v173, L_401655: v181, L_4014ba: v46); @40168c
+  return;                                                    @40168d
+}
+types: struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+       struct Timer { 0: when: i64; 8: node: ListHead; 24: callback: ptr void; 32: name: i8[12] } size 48
+
+fn#c9 dump_lists(table#w69: ptr#d1 Table) -> void
+{
+ L_40168e:
+  let v35#w71: i32 = list_count(&a0->all);                   @4016a5
+ L_4016aa:
+  printf(0x40208b, v35);                                     @4016b7
+ L_4016bc:
+  let v128#w72: ptr#d1 Table = a0->all.next;                 @4016c4
+  goto L_401720;                                             @4016c8
+ L_4016ca:
+  let v129#w73: ptr#d13 Job = (v119 - 40);                   @4016d2
+  printf(0x4020a0, v129->id, &v129->name, v129->status);     @401710
+ L_401715:
+  let v131#w72: ptr#d1 Table = v119->ready.next;             @40171c
+  goto L_401720;                                             @40171c
+ L_401720:
+  let v119#w72: ptr#d1 Table = φ(L_4016bc: v128, L_401715: v131); @401720
+  if ((v119 == &a0->all)) goto L_40172e else goto L_4016ca;  @40172c
+ L_40172e:
+  let v81#w78: i32 = list_count(&a0->records);               @401739
+ L_40173e:
+  printf(0x4020cc, v81);                                     @40174b
+ L_401750:
+  let v134#w79: ptr#d1 Table = a0->records.next;             @401758
+  goto L_40179e;                                             @40175c
+ L_40175e:
+  let v135#w80: ptr#d14 Record = (v122 - 40);                @401766
+  printf(0x4020e1, v135->id, v135->length, (u64)v135->name[0]); @40178e
+ L_401793:
+  let v137#w79: ptr#d1 Table = v122->ready.next;             @40179a
+  goto L_40179e;                                             @40179a
+ L_40179e:
+  let v122#w79: ptr#d1 Table = φ(L_401750: v134, L_401793: v137); @40179e
+  if ((v122 == &a0->records)) goto L_4017ac else goto L_40175e; @4017aa
+ L_4017ac:
+  return;                                                    @4017af
+}
+types: struct Job { 0: id: i32; 4: name: i8[16]; 20: status: i32; 24: ready: ListHead; 40: all: ListHead; 56: priority: i32; 64: time: i64 } size 72
+       struct Record { 0: name: i8[32]; 32: length: i32; 36: id: i32; 40: node: ListHead } size 56
+       struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80
+
+fn#c10 main() -> i32
+{
+  local local_408: ptr#d32 void;                             @stack[-408]
+  local local_360: ptr#d32 void;                             @stack[-360]
+  local local_232: ptr#d32 void;                             @stack[-232]
+  local local_224: ptr#d32 void;                             @stack[-224]
+  local local_216: ptr#d32 void;                             @stack[-216]
+  local local_208: ptr#d32 void;                             @stack[-208]
+  local local_200: ptr#d32 void;                             @stack[-200]
+ L_4017b0:
+  table_init(&stack[-136]);                                  @4017c3
+ L_4017c8:
+  job_create(&stack[-136], 1, 0x4020fe, 1);                  @4017de
+ L_4017e3:
+  job_create(&stack[-136], 7, 0x402103, 5);                  @4017f9
+ L_4017fe:
+  job_create(&stack[-136], 9, 0x40210a, 3);                  @401814
+ L_401819:
+  job_create(&stack[-136], 12, 0x402111, 9);                 @40182f
+ L_401834:
+  let v452#w85: i32 = 0;                                     @401834
+  goto L_4019b3;                                             @40183b
+ L_401840:
+  memset(((v435 * 48) + &local_232), 0, 48);                 @401867
+ L_40186c:
+  let v111#w90: i32 = ((((v435 * 4) & 0xffffffff) + v435) & 0xffffffff); @401874
+  store[8]((&local_232 + (v435 * 48)) + 0) = ((u32)(v111 + ((v111 * 4) & 0xffffffff)) + 1030); @4018a3
+  store[8]((&local_208 + (v435 * 48)) + 0) = 0x40126a;       @4018c3
+  snprintf((&local_200 + (v435 * 48)), 12, 0x402114, v435);  @4018fd
+ L_401902:
+  store[8]((&local_224 + (v435 * 48)) + 0) = (&local_224 + (v435 * 48)); @40193d
+  store[8]((&local_216 + (v435 * 48)) + 0) = (&local_224 + (v435 * 48)); @40197b
+  list_insert_before(&stack[-104], (&local_224 + (v435 * 48)), (&local_224 + (v435 * 48)), &local_232); @4019aa
+ L_4019af:
+  let v456#w85: i32 = (v435 + 1);                            @4019af
+  goto L_4019b3;                                             @4019af
+ L_4019b3:
+  let v435#w85: i32 = φ(L_401834: v452, L_4019af: v456);     @4019b3
+  if ((v435 <= 1)) goto L_401840 else goto L_4019bd;         @4019b7
+ L_4019bd:
+  let v457#w133: i32 = 0;                                    @4019bd
+  goto L_401b5d;                                             @4019c4
+ L_4019c9:
+  memset(((v437 * 56) + &local_408), 0, 56);                 @4019f1
+ L_4019f6:
+  store[4]((&stack[-372] + (v437 * 56)) + 0) = (v437 + 1);   @401a1a
+  store[4]((&stack[-376] + (v437 * 56)) + 0) = (u32)((v437 + 1) * 8); @401a47
+  memset(((v437 * 56) + &local_408), (v437 + 64), load[4,?]((&stack[-376] + (v437 * 56)) + 0)); @401a96
+ L_401a9b:
+  store[8]((&stack[-368] + (v437 * 56)) + 0) = (&stack[-368] + (v437 * 56)); @401adc
+  store[8]((&local_360 + (v437 * 56)) + 0) = (&stack[-368] + (v437 * 56)); @401b20
+  list_insert_before(&stack[-88], (&stack[-368] + (v437 * 56)), (&stack[-368] + (v437 * 56)), &local_408); @401b54
+ L_401b59:
+  let v461#w133: i32 = (v437 + 1);                           @401b59
+  goto L_401b5d;                                             @401b59
+ L_401b5d:
+  let v437#w133: i32 = φ(L_4019bd: v457, L_401b59: v461);    @401b5d
+  if ((v437 <= 2)) goto L_4019c9 else goto L_401b67;         @401b61
+ L_401b67:
+  let v462#w184: i32 = 0;                                    @401b67
+  goto L_401bad;                                             @401b6e
+ L_401b70:
+  let v334#w184: i32 = v439;                                 @401b70
+  let v344#w185: i32 = (v334 - ((u32)(((((v334 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)); @401b8c
+  process_step(&stack[-136], ((u32)(v344 + ((v344 * 4) & 0xffffffff)) + 15), ((u32)(v344 + ((v344 * 4) & 0xffffffff)) + 15), v334); @401ba4
+ L_401ba9:
+  let v465#w184: i32 = (v439 + 1);                           @401ba9
+  goto L_401bad;                                             @401ba9
+ L_401bad:
+  let v439#w184: i32 = φ(L_401b67: v462, L_401ba9: v465);    @401bad
+  if ((v439 <= 7)) goto L_401bb3 else goto L_401bc3;         @401bb1
+ L_401bb3:
+  let v330#w202: u8 = list_empty(&stack[-136]);              @401bba
+ L_401bbf:
+  if ((v330 == 0)) goto L_401b70 else goto L_401bc3;         @401bc1
+ L_401bc3:
+  dump_lists(&stack[-136]);                                  @401bca
+ L_401bcf:
+  let v372#w203: i32 = list_count(&stack[-104]);             @401bda
+ L_401bdf:
+  let v377#w204: i32 = list_count(&stack[-136]);             @401be9
+ L_401bee:
+  printf(0x402120, load[4,?](&stack[-64] + 0), v377, v372);  @401c03
+ L_401c08:
+  goto L_401c5f;                                             @401c08
+ L_401c0a:
+  let v471#w206: ptr#d1 Table = load[8,?](&stack[-120] + 0); @401c0e
+  let v472#w208: ptr#d34 Job = (v471 - 40);                  @401c1a
+  list_unlink(&v472->all);                                   @401c29
+ L_401c2e:
+  if ((v472->ready.next == &v472->ready)) goto L_401c53 else goto L_401c43; @401c41
+ L_401c43:
+  list_unlink(&v472->ready);                                 @401c4e
+ L_401c53:
+  free(v472);                                                @401c5a
+ L_401c5f:
+  let v393#w213: u8 = list_empty(&stack[-120]);              @401c6a
+ L_401c6f:
+  if ((v393 == 0)) goto L_401c0a else goto L_401c73;         @401c71
+ L_401c73:
+  return 0;                                                  @401c7d
+}
+types: struct Job { 0: id: i32; 4: name: i8[16]; 20: status: i32; 24: ready: ListHead; 40: all: ListHead; 56: priority: i32; 64: time: i64 } size 72
+       struct Table { 0: ready: ListHead; 16: all: ListHead; 32: timers: ListHead; 48: records: ListHead; 64: total_time: i64; 72: count: i32 } size 80

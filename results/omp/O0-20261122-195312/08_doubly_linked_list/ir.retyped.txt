@@ -1,0 +1,402 @@
+# 08_doubly_linked_list.stripped re-typed by 08_doubly_linked_list.stripped-20261122-200101.sqlite
+
+## claims
+a1 (retracted): declare struct DList { 0: next: ptr DList; 8: prev: ptr DList; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: u64; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a2 (retracted): ?T1 = DList
+a3 (retracted): declare struct DListA { 0: next: ptr DListA; 8: prev: ptr DListA; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: u32; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a4 (retracted): ?T1 = DListA
+a5 (retracted): type(param 2 of c8) = u64
+a6 (retracted): declare struct DList { 0: next: ptr DList; 8: prev: ptr DList; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a7 (retracted): ?T1 = DList
+a8 (retracted): type(v57 of c8) = u64
+a9 (retracted): declare struct DListC { 0: next: ptr DListC; 8: prev: ptr DListC; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: lo: i32; 52: hi: i32; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a10 (retracted): ?T1 = DListC
+a11: type(param 2 of c1) = u64
+a12: ?T2 = u64
+a13: ?T7 = i32
+a14 (retracted): ?T17 = i32
+a15: ?T12 = ptr i8
+a16: ?T20 = ptr i8
+a17: ?T26 = i32
+a18: ?T27 = i32
+a19: ?T28 = i32
+a20: ?T29 = i32
+a21: ?T30 = i32
+a22: ?T31 = i32
+a23: ?T32 = i32
+a24: ?T33 = i32
+a25: ?T34 = i32
+a26: ?T35 = i32
+a27: ?T36 = i32
+a28: ?T37 = i32
+a29: ?T38 = i32
+a30: ?T52 = ptr i8
+a31: ?T53 = ptr i8
+a32: ?T25 = ptr DList
+a33: type(ret of c10) = i32
+a34: ?T54 = i64
+a35: ?T55 = i64
+a36: ?T57 = i64
+a37: ?T40 = i32
+a38 (retracted): declare struct DListB { 0: next: ptr DListB; 8: prev: ptr DListB; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: i32[2]; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a39 (retracted): ?T1 = DListB
+a40: ?T3 = ptr DList
+a41: ?T4 = ptr DList
+a42: ?T5 = ptr DList
+a43: ?T6 = ptr DList
+a44: ?T8 = ptr DList
+a45: ?T13 = ptr DList
+a46: ?T21 = ptr DList
+a47: ?T22 = i32
+a48: ?T23 = i32
+a49: declare struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: ?T17; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a50: ?T1 = DListY
+a51 (retracted): ?T17 = u32
+a52: name c1 "list_init"
+a53: name c2 "list_unlink"
+a54: name c3 "list_link_before"
+a55: name c4 "list_push_front"
+a56: name c5 "list_find"
+a57: name c6 "list_put"
+a58: name c7 "list_dump"
+a59: name c8 "list_trim"
+a60: name c9 "list_clear"
+a61: name c10 "main"
+a62: name(param 1 of c1) = "list"
+a63: name(param 2 of c1) = "capacity"
+a64: name(param 1 of c2) = "node"
+a65: name(param 1 of c3) = "at"
+a66: name(param 2 of c3) = "node"
+a67: name(param 1 of c4) = "list"
+a68: name(param 2 of c4) = "node"
+a69: name(param 1 of c5) = "list"
+a70: name(param 2 of c5) = "key"
+a71: name(param 1 of c6) = "list"
+a72: name(param 2 of c6) = "key"
+a73: name(param 3 of c6) = "name"
+a74: name(param 1 of c7) = "list"
+a75: name(param 2 of c7) = "title"
+a76: name(param 1 of c8) = "list"
+a77: name(param 2 of c8) = "count"
+a78: name(param 1 of c9) = "list"
+
+## nogoods
+n1 {a1, a2} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 401592: push rbp; 4015d4: mov dword ptr [rbp - 0x1c], edx
+n2 {a3, a4} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 40138f: mov rdx, qword ptr [rax + 0x30]; 4013f3: mov rax, qword ptr [rax + 0x30]; 4013ff: mov qword ptr [rax + 0x30], rdx; 401478: mov rax, qword ptr [rax + 0x30]
+n3 {a5} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 401592: push rbp; 4015d4: mov dword ptr [rbp - 0x1c], edx
+n4 {a6, a7} [S-Clash] struct DList: the binary accesses +48, which is padding (no field) — witness 40138f: mov rdx, qword ptr [rax + 0x30]; 4013f3: mov rax, qword ptr [rax + 0x30]; 4013ff: mov qword ptr [rax + 0x30], rdx; 401478: mov rax, qword ptr [rax + 0x30]
+n5 {a8} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 401592: push rbp; 4015d4: mov dword ptr [rbp - 0x1c], edx
+n6 {a10, a9} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40138f: mov rdx, qword ptr [rax + 0x30]; 4013f3: mov rax, qword ptr [rax + 0x30]; 4013ff: mov qword ptr [rax + 0x30], rdx; 401478: mov rax, qword ptr [rax + 0x30]
+n7 {a14} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40138f: mov rdx, qword ptr [rax + 0x30]; 4013f3: mov rax, qword ptr [rax + 0x30]; 4013ff: mov qword ptr [rax + 0x30], rdx; 401478: mov rax, qword ptr [rax + 0x30]
+n8 {a38, a39} [S-Clash] i32[2] is class agg but the binary uses it as int — witness 4015d4: mov dword ptr [rbp - 0x1c], edx
+n9 {a51} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 40138f: mov rdx, qword ptr [rax + 0x30]; 4013f3: mov rax, qword ptr [rax + 0x30]; 4013ff: mov qword ptr [rax + 0x30], rdx; 401478: mov rax, qword ptr [rax + 0x30]
+
+fn#c1 list_init(list#w1: ptr#d1 DListY, capacity#w2: u64) -> void
+{
+  local stack_0: ptr#d19 DList;                              @stack[0]
+  let v29#w3: ptr#d2 ptr#d19 DList = &stack_0;               @401196
+  let v30#w1: ptr#d1 DListY = a0;                            @40119e
+  memset(a0, 0, 88);                                         @4011b7
+ L_4011bc:
+  a0->next = a0;                                             @4011c4
+  a0->prev = a0;                                             @4011cf
+  a0->capacity = a1;                                         @4011db
+  return;                                                    @4011e1
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c2 list_unlink(node#w5: ptr#d1 DListY) -> void
+{
+  local stack_0: ptr#d19 DList;                              @stack[0]
+  let v21#w6: ptr#d3 ptr#d19 DList = &stack_0;               @4011e2
+  store[8](a0->next + 8) = a0->prev;                         @4011f9
+  store[8](a0->prev + 0) = a0->next;                         @40120c
+  a0->next = 0;                                              @401213
+  a0->prev = 0;                                              @40121e
+  return;                                                    @401228
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c3 list_link_before(at#w10: ptr#d1 DListY, node#w11: ptr#d1 DListY) -> void
+{
+  local stack_0: ptr#d19 DList;                              @stack[0]
+  let v22#w12: ptr#d4 ptr#d19 DList = &stack_0;              @401229
+  a1->next = a0;                                             @40123d
+  a1->prev = a0->prev;                                       @40124c
+  store[8](a0->prev + 0) = a1;                               @40125c
+  a0->prev = a1;                                             @401267
+  return;                                                    @40126d
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c4 list_push_front(list#w15: ptr#d1 DListY, node#w16: ptr#d1 DListY) -> void
+{
+  local stack_0: ptr#d19 DList;                              @stack[0]
+  let v24#w17: ptr#d5 ptr#d19 DList = &stack_0;              @40126e
+  list_link_before(a0->next, a1, a1);                        @40128f
+ L_401294:
+  return;                                                    @401296
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c5 list_find(list#w19: ptr#d1 DListY, key#w20: i32) -> ptr#d1 DListY
+{
+  local stack_0: ptr#d19 DList;                              @stack[0]
+ L_401297:
+  let v68#w21: ptr#d6 ptr#d19 DList = &stack_0;              @401297
+  a0->lookups = (a0->lookups + 1);                           @4012b6
+  let v71#w24: ptr#d1 DListY = a0->prev;                     @4012c2
+  goto L_401316;                                             @4012c6
+ L_4012c8:
+  if ((a1 == v67->key)) goto L_4012d4 else goto L_40130a;    @4012d2
+ L_4012d4:
+  v67->hits = (v67->hits + 1);                               @4012e2
+  list_unlink(v67);                                          @4012ec
+ L_4012f1:
+  list_link_before(a0, v67, v67);                            @4012ff
+ L_401304:
+  let v60#w24: ptr#d1 DListY = v67;                          @401304
+  goto L_401339;                                             @401308
+ L_40130a:
+  let v72#w24: ptr#d1 DListY = v67->prev;                    @401312
+  goto L_401316;                                             @401312
+ L_401316:
+  let v67#w24: ptr#d1 DListY = φ(L_40130a: v72, L_401297: v71); @401316
+  if ((v67 == a0)) goto L_401320 else goto L_4012c8;         @40131e
+ L_401320:
+  a0->misses = (a0->misses + 1);                             @401330
+  let v53#w24: ptr#d1 DListY = 0;                            @401334
+  goto L_401339;                                             @401334
+ L_401339:
+  let v11#w24: ptr#d1 DListY = φ(L_401320: v53, L_401304: v60); @401339
+  return v11;                                                @40133a
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c6 list_put(list#w27: ptr#d1 DListY, key#w28: i32, name#w29: ptr#d7 ptr#d19 i8) -> void
+{
+  local stack_0: ptr#d20 DList;                              @stack[0]
+ L_40133b:
+  let v123#w30: ptr#d8 ptr#d20 DList = &stack_0;             @40133b
+ L_40135f:
+  let v128#w32: ptr#d1 DListY = list_find(a0, a1, a1);       @40135f
+  if (v128 == null) goto L_40138b else goto L_40136a;        @401368
+ L_40136a:
+  let v44#w27: ptr#d1 DListY = strncpy(&v128->name, a2, 23); @401381
+ L_401386:
+  goto L_401488;                                             @401386
+ L_40138b:
+  if ((load[8,int](a0 + 48) == a0->capacity)) goto L_4013a0 else goto L_401417; @40139e
+ L_4013a0:
+  let v130#w35: ptr#d1 DListY = a0->next;                    @4013a7
+  printf(0x402008, v130->key, &v130->name, v130->hits);      @4013d2
+ L_4013d7:
+  list_unlink(v130);                                         @4013de
+ L_4013e3:
+  free(v130);                                                @4013ea
+ L_4013ef:
+  store[8](a0 + 48) = (load[8,int](a0 + 48) - 1);            @4013ff
+  a0->evictions = (a0->evictions + 1);                       @401413
+  goto L_401417;                                             @401413
+ L_401417:
+ L_401426:
+  let v135#w39: ptr#d1 DListY = calloc(1, 48);               @401426
+  if (v135 == null) goto L_401431 else goto L_40143b;        @40142f
+ L_401431:
+  exit(1);                                                   @401436
+ L_40143b:
+  v135->key = a1;                                            @401442
+  strncpy(&v135->name, a2, 23);                              @40145c
+ L_401461:
+  list_link_before(a0, v135, v135);                          @40146f
+ L_401474:
+  let v112#w27: ptr#d1 DListY = a0;                          @401480
+  store[8](a0 + 48) = (load[8,int](a0 + 48) + 1);            @401484
+  goto L_401488;                                             @401484
+ L_401488:
+  let v15#w27: ptr#d1 DListY = φ(L_401386: v44, L_401474: v112); @401488
+  return;                                                    @401489
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c7 list_dump(list#w43: ptr#d1 DListY, title#w44: ptr#d19 i8) -> void
+{
+  local stack_0: ptr#d20 DList;                              @stack[0]
+ L_40148a:
+  let v103#w45: ptr#d9 ptr#d20 DList = &stack_0;             @40148a
+  let v106#w47: i32 = 0;                                     @40149a
+  let v107#w48: i32 = 0;                                     @4014a2
+  printf(0x402028, a1);                                      @4014bb
+ L_4014c0:
+  let v109#w49: ptr#d1 DListY = a0->prev;                    @4014c8
+  goto L_40150b;                                             @4014cc
+ L_4014ce:
+  printf(0x402034, v99->key, &v99->name, v99->hits);         @4014f5
+ L_4014fa:
+  let v111#w49: ptr#d1 DListY = v99->prev;                   @401502
+  let v112#w47: i32 = (v97 + 1);                             @401506
+  goto L_40150b;                                             @401506
+ L_40150b:
+  let v97#w47: i32 = φ(L_4014c0: v106, L_4014fa: v112);      @40150b
+  let v99#w49: ptr#d1 DListY = φ(L_4014c0: v109, L_4014fa: v111); @40150b
+  if ((v99 == a0)) goto L_401515 else goto L_4014ce;         @401513
+ L_401515:
+  puts(0x402040);                                            @40151a
+ L_40151f:
+  printf(0x402047);                                          @401529
+ L_40152e:
+  let v115#w51: ptr#d1 DListY = a0->next;                    @401535
+  goto L_401563;                                             @401539
+ L_40153b:
+  printf(0x402058, v102->key);                               @40154e
+ L_401553:
+  let v117#w51: ptr#d1 DListY = v102->next;                  @40155a
+  let v118#w48: i32 = (v100 + 1);                            @40155e
+  goto L_401563;                                             @40155e
+ L_401563:
+  let v100#w48: i32 = φ(L_40152e: v107, L_401553: v118);     @401563
+  let v102#w51: ptr#d1 DListY = φ(L_40152e: v115, L_401553: v117); @401563
+  if ((v102 == a0)) goto L_40156d else goto L_40153b;        @40156b
+ L_40156d:
+ L_40158f:
+  return;                                                    @401591
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c8 list_trim(list#w52: ptr#d1 DListY, count#w53: ?T17) -> void
+{
+ L_401592:
+  let v56#w53: ?T17 = a1;                                    @40159e
+  goto L_4015ce;                                             @4015a1
+ L_4015a3:
+  let v58#w54: ptr#d1 DListY = a0->prev;                     @4015ab
+  list_unlink(v58);                                          @4015b6
+ L_4015bb:
+  list_push_front(a0, v58, v58);                             @4015c9
+ L_4015ce:
+  let v51#w53: ?T17 = φ(L_4015bb: v57, L_401592: v56);       @4015ce
+  let v24#w55: ?T17 = v51;                                   @4015ce
+  let v57#w53: ?T17 = (u32)(v24 - 1);                        @4015d4
+  if ((v24 <= 0)) goto L_4015e9 else goto L_4015db;          @4015d9
+ L_4015db:
+  let v30#w55: ?T17 = load[8,int](a0 + 48);                  @4015df
+  if ((load[8,int](a0 + 48) <= 1)) goto L_4015e9 else goto L_4015a3; @4015e7
+ L_4015e9:
+  let v14#w55: ?T17 = φ(L_4015ce: v24, L_4015db: v30);       @4015e9
+  return;                                                    @4015eb
+}
+holes: ?T17 :: [4/8,4/8,int]
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c9 list_clear(list#w57: ptr#d1 DListY) -> void
+{
+ L_4015ec:
+  let v44#w57: ptr#d1 DListY = a0;                           @4015f4
+  let v45#w58: ptr#d1 DListY = a0->prev;                     @401600
+  goto L_401626;                                             @401604
+ L_401606:
+  let v46#w58: ptr#d1 DListY = v40->prev;                    @40160e
+  free(v40);                                                 @401619
+ L_40161e:
+  let v48#w58: ptr#d1 DListY = v46;                          @401622
+  goto L_401626;                                             @401622
+ L_401626:
+  let v40#w58: ptr#d1 DListY = φ(L_40161e: v48, L_4015ec: v45); @401626
+  if ((v40 == a0)) goto L_401630 else goto L_401606;         @40162e
+ L_401630:
+  a0->prev = a0;                                             @401638
+  a0->next = a0;                                             @401644
+  store[8](a0 + 48) = 0;                                     @40164b
+  return;                                                    @401655
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c10 main() -> i32
+{
+  local local_184: ptr#d20 i8;                               @stack[-184]
+  local local_152: i32;                                      @stack[-152]
+  local stack_0: ptr#d19 DList;                              @stack[0]
+ L_401656:
+  let v205#w59: ptr#d10 ptr#d19 DList = &stack_0;            @401656
+  let v206#w61: i32 = 1;                                     @401661
+  let v207#w62: i32 = 2;                                     @40166b
+  let v208#w63: i32 = 3;                                     @401675
+  let v209#w64: i32 = 2;                                     @40167f
+  let v210#w65: i32 = 4;                                     @401689
+  let v211#w66: i32 = 1;                                     @401690
+  let v212#w67: i32 = 5;                                     @401697
+  let v213#w68: i32 = 3;                                     @40169e
+  let v214#w69: i32 = 6;                                     @4016a5
+  let v215#w70: i32 = 2;                                     @4016ac
+  let v216#w71: i32 = 2;                                     @4016b3
+  let v217#w72: i32 = 7;                                     @4016ba
+  list_init(&stack[-104], 4);                                @4016cd
+ L_4016d2:
+  let v219#w74: i32 = 0;                                     @4016d2
+  goto L_401743;                                             @4016d9
+ L_4016db:
+  snprintf(&local_184, 24, 0x402078, load[4,?]((&local_152 + (v204 * 4)) + 0)); @401700
+ L_401705:
+  printf(0x402082, load[4,?]((&local_152 + (v204 * 4)) + 0)); @40171b
+ L_401720:
+  list_put(&stack[-104], load[4,?]((&local_152 + (v204 * 4)) + 0), &local_184, load[4,?]((&local_152 + (v204 * 4)) + 0)); @40173a
+ L_40173f:
+  let v223#w74: i32 = (v204 + 1);                            @40173f
+  goto L_401743;                                             @40173f
+ L_401743:
+  let v204#w74: i32 = φ(L_4016d2: v219, L_40173f: v223);     @401743
+  if ((v204 <= 11)) goto L_4016db else goto L_401749;        @401747
+ L_401749:
+  list_dump(&stack[-104], 0x40208e);                         @401755
+ L_40175a:
+  let v83#w94: ptr#d1 DListY = list_find(&stack[-104], 2);   @401766
+ L_40176b:
+  if (v83 == null) goto L_401777 else goto L_401770;         @40176e
+ L_401770:
+  let v87#w95: ptr#d20 i8 = 0x40209d;                        @401770
+  goto L_40177c;                                             @401775
+ L_401777:
+  let v88#w95: ptr#d20 i8 = 0x4020a1;                        @401777
+  goto L_40177c;                                             @401777
+ L_40177c:
+  let v10#w95: ptr#d20 i8 = φ(L_401770: v87, L_401777: v88); @40177c
+  printf(0x4020a6, v10);                                     @401789
+ L_40178e:
+  let v98#w96: ptr#d1 DListY = list_find(&stack[-104], 99);  @40179a
+ L_40179f:
+  if (v98 == null) goto L_4017ab else goto L_4017a4;         @4017a2
+ L_4017a4:
+  let v102#w97: ptr#d20 i8 = 0x40209d;                       @4017a4
+  goto L_4017b0;                                             @4017a9
+ L_4017ab:
+  let v103#w97: ptr#d20 i8 = 0x4020a1;                       @4017ab
+  goto L_4017b0;                                             @4017ab
+ L_4017b0:
+  let v11#w97: ptr#d20 i8 = φ(L_4017a4: v102, L_4017ab: v103); @4017b0
+  printf(0x4020b6, v11);                                     @4017bd
+ L_4017c2:
+  list_dump(&stack[-104], 0x4020c7);                         @4017ce
+ L_4017d3:
+  list_trim(&stack[-104], 2);                                @4017df
+ L_4017e4:
+  list_dump(&stack[-104], 0x4020d5);                         @4017f0
+ L_4017f5:
+  if (((load[8,?](&stack[-40] + 0) - load[8,?](&stack[-32] + 0)) < 0)) goto L_401810 else goto L_401805; @401803
+ L_401805:
+  goto L_401829;                                             @40180e
+ L_401810:
+  goto L_401829;                                             @401825
+ L_401829:
+  if ((load[8,?](&stack[-40] + 0) < 0)) goto L_401849 else goto L_40183e; @40183c
+ L_40183e:
+  goto L_401862;                                             @401847
+ L_401849:
+  goto L_401862;                                             @40185e
+ L_401862:
+  printf(0x4020e8, load[8,?](&stack[-40] + 0), load[8,?](&stack[-32] + 0), load[8,?](&stack[-24] + 0), ⟨r8<8>⟩); @401889
+ L_40188e:
+  list_clear(&stack[-104]);                                  @401895
+ L_40189a:
+  return 0;                                                  @4018a0
+}
+types: struct DListY { 0: next: ptr DListY; 8: prev: ptr DListY; 16: key: i32; 20: name: i8[24]; 44: hits: i32; 48: size: e4@4013ff of sub_40133b; 56: capacity: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88

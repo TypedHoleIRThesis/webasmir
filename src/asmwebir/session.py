@@ -33,6 +33,15 @@ class Session:
         self.checker = checker  # ablation: with checker=False nogoods are recorded but not reported
         self.metrics = Metrics()
         self._disasm: dict[int, str] | None = None
+        self.drafts: dict[str, "Draft"] = {}  # open drafts (§25), by id
+        self._draft_ids = 0
+        self._structured: dict[str, object] = {}  # function -> Structured | reason it stays flat
+        # function -> a body equal to its view that an agent's draft derived (E-Derived): the view
+        # shows that member of the class from then on (V-Extract: close to the agent's choice)
+        self.presented: dict[str, list] = {}
+        from .checker import obligation
+
+        self.ks.oracle = lambda fact: obligation(self, fact)  # E-Dead evidence, E-Raise checks
 
     # -- helpers
     def printer(self) -> ViewPrinter:
@@ -62,9 +71,91 @@ class Session:
         raise KeyError(f"no function {ref!r}; call list_functions")
 
     def asm(self, addr: int) -> str:
+        return self.disassembly().get(addr, "?")
+
+    def disassembly(self) -> dict[int, str]:
         if self._disasm is None:
             self._disasm = _disassemble(self.path)
-        return self._disasm.get(addr, "?")
+        return self._disasm
+
+    def structured(self, f):
+        """f's structured body (S-Rewrite), or None when a rewrite does not apply (flat view)."""
+        from .view.structurize import Unstructured, structure
+
+        if f.name not in self._structured:
+            try:
+                self._structured[f.name] = structure(f)
+            except Unstructured as exc:
+                self._structured[f.name] = str(exc)
+        st = self._structured[f.name]
+        return None if isinstance(st, str) else st
+
+    def base_body(self, f) -> list:
+        """The body a draft of f starts from: the view's statements and contexts."""
+        from .view.structure import flat_body
+
+        st = self.structured(f)
+        if f.name in self.presented:
+            return self.presented[f.name]
+        return st.items if st is not None else flat_body(f)
+
+    # -- drafts (§25): private scratch copies of a view
+    def draft_open(self, ref: str) -> str:
+        from .drafts.draft import HELP, Draft
+
+        self.metrics.hit("draft_open")
+        f = self.fn(ref)
+        self._draft_ids += 1
+        did = f"D{self._draft_ids}"
+        self.drafts[did] = self.new_draft(f, did)
+        return self.drafts[did].render() + "\n\n" + HELP
+
+    def new_draft(self, f, did: str):
+        from .drafts.draft import Draft
+        from .ir.syntax import Branch
+        from .view.structure import Ctx
+
+        body = self.base_body(f)
+        st = self.structured(f)
+        branches = {s.at: s for s in f.stmts if isinstance(s, Branch)}
+
+        def ctx_branches(items):
+            for it in items:
+                if isinstance(it, Ctx):
+                    branches[it.cond.branch.at] = it.cond.branch
+                    ctx_branches(it.body)
+                    ctx_branches(it.orelse)
+
+        ctx_branches(body)
+        return Draft(self, f, did, body=_copy_items(body), base=list(body), epoch=self.ks.beliefs(),
+                     stmts=list(st.stmts) if st else list(f.stmts), origin=dict(st.origin) if st else {},
+                     branches=branches)
+
+    def draft_view(self, did: str) -> str:
+        self.metrics.hit("draft_view")
+        d = self.drafts.get(did)
+        return d.render() if d else f"error: no open draft {did}"
+
+    def draft_edit(self, did: str, op: str) -> str:
+        self.metrics.hit("draft_edit")
+        d = self.drafts.get(did)
+        return d.edit(op) if d else f"error: no open draft {did}"
+
+    def draft_close(self, did: str) -> str:
+        return "closed" if self.drafts.pop(did, None) else f"error: no open draft {did}"
+
+    def draft_submit(self, did: str, rationale: str = "") -> str:
+        from .drafts.submit import submit
+
+        self.metrics.hit("draft_submit")
+        d = self.drafts.get(did)
+        return submit(d, rationale) if d else f"error: no open draft {did}"
+
+    @rule("V-Update")
+    def _rebase_drafts(self) -> None:
+        """Open drafts see store changes as ↑ boundaries (accepted with `accept`)."""
+        for d in self.drafts.values():
+            d.rebase()
 
     def witness(self, ng: Nogood) -> str:
         return "; ".join(f"{w:x}: {self.asm(w)}" for w in ng.witness[:4])
@@ -83,7 +174,7 @@ class Session:
     def view(self, ref: str) -> str:
         self.metrics.hit("view")
         f = self.fn(ref)
-        text = self.printer().function(f)
+        text = self.view_tree(f).text()
         marks = [n for n in self.ks.active_nogoods() if any(f.addr <= w < f.addr + f.size for w in n.witness)]
         if marks and self.checker:
             out = []
@@ -94,6 +185,27 @@ class Session:
                 f"{n.id} {{{', '.join(sorted(n.label))}}}: {n.message} — witness {self.witness(n)}" for n in marks)
         return text
 
+    def view_tree(self, f):
+        """The view of f (V-Extract): structured when the rewrite library applies, else flat."""
+        from .view.structure import render_items
+
+        pr = self.printer()
+        tree = pr.tree(f)
+        st = self.structured(f)
+        if st is not None:
+            def hidden(s):
+                o = st.origin.get(id(s))
+                if o is None:
+                    return False
+                from .ir.syntax import stmt_addr, stmt_nth
+
+                at, nth = stmt_addr(o), stmt_nth(f, o)
+                return (f.name, at, nth) in pr.dead
+
+            body = self.presented.get(f.name, st.items)
+            tree.items = render_items(pr, body, {p.id for p in f.params}, hidden if pr.dead else None)
+        return tree
+
     def claim(self, text: str, rationale: str = "", agent: str = "agent") -> str:
         self.metrics.hit("claim")
         before = self._views()
@@ -103,6 +215,7 @@ class Session:
             self.metrics.syntax_errors += 1
             return f"error: {exc}"
         self.metrics.claims += 1
+        self._rebase_drafts()
         self.metrics.nogoods += len(r.nogoods)
         lines = [f"{r.claim.id} recorded: {text}"]
         if self.checker:
@@ -126,6 +239,7 @@ class Session:
         except KeyError:
             return f"error: no claim {cid}"
         self.metrics.retractions += 1
+        self._rebase_drafts()
         changed = self._changed(before)
         return f"{cid} retracted ({reason}). views changed: " + (", ".join(changed) if changed else "none")
 
@@ -153,7 +267,8 @@ class Session:
         if term not in P.value_webs and not any(p.id == term for p in f.params):
             return f"error: no value {var} in {f.name}"
         k = S.key(("tv", term))
-        lines = [f"{var}: {self.printer().ty(('tv', term))}  kind {S.kind_of(k)}"]
+        pr = self.printer()
+        lines = [f"{var}: {pr.ty(('tv', term))}  kind {pr.kind(k)}"]
         from .lift.premises import Kind
 
         for p in P.items:
@@ -273,3 +388,11 @@ def _disassemble(path: str) -> dict[int, str]:
         for ins in md.disasm(text.data(), text["sh_addr"]):
             out[ins.address] = f"{ins.mnemonic} {ins.op_str}".strip()
     return out
+
+
+def _copy_items(items: list) -> list:
+    """A draft's own copy of a body: contexts are copied, statements are shared (immutable)."""
+    from .view.structure import Ctx
+
+    return [Ctx(it.kind, it.cond, _copy_items(it.body), _copy_items(it.orelse), it.at) if isinstance(it, Ctx) else it
+            for it in items]

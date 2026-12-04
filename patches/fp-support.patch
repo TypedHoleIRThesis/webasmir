@@ -1,0 +1,788 @@
+--- a/src/asmwebir/lift/angr_frontend.py
++++ b/src/asmwebir/lift/angr_frontend.py
+@@ -8,6 +8,7 @@
+ """
+ from __future__ import annotations
+ 
++import itertools
+ import logging
+ from functools import lru_cache
+ 
+@@ -47,6 +48,7 @@
+ def lift_binary(path: str, only: list[int] | None = None) -> Program:
+     angr = _angr()
+     proj = angr.Project(path, auto_load_libs=False)
++    _patch_xmm_base_register(proj.arch)
+     cfg = proj.analyses.CFGFast(normalize=True, data_references=True)
+ 
+     externals: dict[int, str] = {}
+@@ -64,15 +66,16 @@
+ 
+     names = {f.addr: sub_name(f.addr) for f in candidates}
+     names.update(externals)
++    protos = {a: s.prototype(proj) for a, s in fp_signatures(proj, candidates).items()}
+     functions: dict[str, Function] = {}
+     call_tables: dict[int, tuple[str, ...]] = {}
+     for f in candidates:
+-        fn = _lift_function(proj, cfg, f, names, call_tables)
++        fn = _lift_function(proj, cfg, f, names, call_tables, protos)
+         functions[fn.name] = fn
+     for f, stores in block_copy_stores(candidates).items():
+         functions[sub_name(f)].copy_chunks = frozenset(stores)
+     prog = Program(path=path, functions=functions, externals=externals, call_tables=call_tables)
+-    drop_unobserved_returns(prog, rax_read_after_calls(proj, candidates))
++    drop_unobserved_returns(prog, rax_read_after_calls(proj, candidates, {a for a, p in protos.items() if p.fp_ret}))
+     return prog
+ 
+ 
+@@ -165,13 +168,15 @@
+         pending.pop(r, None)
+ 
+ 
+-def rax_read_after_calls(proj, funcs) -> tuple[dict[int, bool], dict[int, set[int]]]:
++def rax_read_after_calls(proj, funcs, fp_ret: set[int] = frozenset()) -> tuple[dict[int, bool], dict[int, set[int]]]:
+     """Read from the machine code which call results are used.
+ 
+     Returns (read, passthrough): read[callee] is True if some direct call site
+-    reads rax/eax/ax/al/ah before overwriting it; passthrough[callee] holds the
+-    callers that return with rax untouched right after the call (a call in tail
+-    position), whose result is read only if that caller itself returns a value.
++    reads the result register before overwriting it: rax/eax/ax/al/ah, or xmm0
++    for callees in `fp_ret` (they return a float, see `fp_signatures`);
++    passthrough[callee] holds the callers that return with rax untouched right
++    after the call (a call in tail position), whose result is read only if that
++    caller itself returns a value.
+     The lifted IR alone is not enough: Clinic may delete the store of a call
+     result (e.g. into a local array read through computed addresses).
+     """
+@@ -182,25 +187,271 @@
+             tgt, ret = f.get_call_target(site), f.get_call_return(site)
+             if tgt is None:
+                 continue
++            result = {"xmm0"} if tgt in fp_ret else _RAX
+             seen = False
+             try:
+                 insns = proj.factory.block(ret).capstone.insns if ret is not None else []
+             except Exception:  # pragma: no cover - unreadable return site: assume read
+                 insns, seen = [], True
+             for ins in insns:
+-                regs_r, regs_w = ins.insn.regs_access()
+-                if {ins.insn.reg_name(r) for r in regs_r} & _RAX:
++                regs_r, regs_w = _rw(ins)
++                if regs_r & result:
+                     seen = True
+                     break
+                 if ins.mnemonic == "ret":
+                     passthrough.setdefault(tgt, set()).add(f.addr)
+                     break
+-                if {ins.insn.reg_name(r) for r in regs_w} & _RAX or ins.mnemonic in ("call", "jmp"):
++                if regs_w & result or ins.mnemonic in ("call", "jmp"):
+                     break
+             read[tgt] = read.get(tgt, False) or seen
+     return read, passthrough
+ 
+ 
++# ---- SSE: float / double ----------------------------------------------------
++# Scalar SSE code keeps one float in the low lane of an xmm register. VEX and AIL
++# model the whole 256-bit ymm register: every scalar instruction becomes a mask /
++# insert of the low lane, the arithmetic becomes a 128-bit vector op (`MulV`)
++# with `floating_point` unset, and int<->float conversions are dropped (cvtsi2ss
++# is lifted as a bit copy of the integer). The lifter therefore reads the low
++# lane back out of those expressions and takes the float semantics from the
++# instruction each AIL node is tagged with (`ins_addr`).
++
++_XMM0 = 224  # VEX offset of ymm0; the ymm registers are 32 bytes apart
++_INT_ARGS = ("rdi", "rsi", "rdx", "rcx", "r8", "r9")
++_SUBREGS = {
++    "rax": ("eax", "ax", "al", "ah"), "rdi": ("edi", "di", "dil"), "rsi": ("esi", "si", "sil"),
++    "rdx": ("edx", "dx", "dl", "dh"), "rcx": ("ecx", "cx", "cl", "ch"),
++    "r8": ("r8d", "r8w", "r8b"), "r9": ("r9d", "r9w", "r9b"),
++}
++_CANON = {s: full for full, subs in _SUBREGS.items() for s in subs}
++_ARITH = {f"{op}{sfx}": (OP, w) for op, OP in (("add", "Add"), ("sub", "Sub"), ("mul", "Mul"), ("div", "Div"))
++          for sfx, w in (("ss", 32), ("sd", 64))}
++_VEC_OPS = {"AddV", "SubV", "MulV", "DivV", "Add", "Sub", "Mul", "Div"}
++
++
++def _patch_xmm_base_register(arch) -> None:
++    """angr 9.2.147: `get_base_register(xmm_offset, 4)` returns None, so Clinic crashes on a
++    function whose prototype has a 4-byte (float) register argument. The base of any
++    part of ymmN is ymmN itself. Patched on this project's arch object only."""
++    orig = arch.get_base_register
++
++    def get_base_register(offset, size=None):
++        r = orig(offset, size)
++        if r is None and _XMM0 <= offset < _XMM0 + 32 * 16:
++            return offset - (offset - _XMM0) % 32, 32
++        return r
++
++    arch.get_base_register = get_base_register
++
++
++def _canon(name: str) -> str:
++    if name[:3] in ("xmm", "ymm", "zmm"):
++        return "xmm" + name[3:]
++    return _CANON.get(name, name)
++
++
++def _rw(ins) -> tuple[set[str], set[str]]:
++    """Registers an instruction reads and writes, canonical (edi -> rdi, ymm0 -> xmm0).
++
++    Zeroing idioms (`pxor x, x`, `xor eax, eax`) read nothing. Scalar SSE moves and
++    conversions into an xmm register define its low lane without reading it: they
++    only merge the upper lanes, which scalar code never reads.
++    """
++    from capstone import x86
++
++    ci = ins.insn
++    r, w = ci.regs_access()
++    reads = {_canon(ci.reg_name(x)) for x in r}
++    writes = {_canon(ci.reg_name(x)) for x in w}
++    ops = ci.operands
++    if (len(ops) == 2 and all(o.type == x86.X86_OP_REG for o in ops) and ops[0].reg == ops[1].reg
++            and ins.mnemonic in ("xor", "pxor", "xorps", "xorpd", "sub", "subps", "subpd")):
++        reads -= writes
++    elif ops and ops[0].type == x86.X86_OP_REG and ins.mnemonic.startswith(
++            ("cvt", "movs", "movd", "movq", "movap", "movup", "movdq", "sqrt")):
++        dst = _canon(ci.reg_name(ops[0].reg))
++        if dst.startswith("xmm") and not any(
++                o.type == x86.X86_OP_REG and _canon(ci.reg_name(o.reg)) == dst for o in ops[1:]):
++            reads.discard(dst)
++    return reads, writes
++
++
++def _xmm_read_bits(insns, i: int, reg: str, depth: int = 0) -> int:
++    """Width of the float in `reg` as read by insns[i] (32 for ...ss, 64 for ...sd);
++    a whole-register copy is followed to the first read of its destination."""
++    m = insns[i].mnemonic
++    if m in ("cvtss2sd", "cvttss2si", "cvtss2si", "ucomiss", "comiss", "movd"):
++        return 32
++    if m in ("cvtsd2ss", "cvttsd2si", "cvtsd2si", "ucomisd", "comisd", "movq") or m.endswith("sd"):
++        return 64
++    if m.endswith("ss"):
++        return 32
++    if m.startswith(("movap", "movup", "movdq")) and depth < 3:
++        dst = _canon(insns[i].insn.reg_name(insns[i].insn.operands[0].reg))
++        for j in range(i + 1, len(insns)):
++            rd, wr = _rw(insns[j])
++            if dst in rd:
++                return _xmm_read_bits(insns, j, dst, depth + 1)
++            if dst in wr:
++                break
++    return 64
++
++
++def _xmm_write_bits(m: str) -> int:
++    """Width of the float an instruction leaves in its xmm destination."""
++    if m in ("cvtsd2ss", "movd") or m.startswith(("cvtsi2ss", "cvtsd2ss")) or m.endswith("ss"):
++        return 32
++    return 64
++
++
++def _int_bits(name: str) -> int:
++    return 64 if name.startswith("r") and not name.endswith(("d", "w", "b")) else (
++        32 if name.startswith("e") or name.endswith("d") else 16 if name.endswith(("x", "i", "w")) else 8)
++
++
++class _Sig:
++    """A function's SysV signature as the machine code shows it: integer parameters
++    (bits), xmm parameters (bits of their float) and whether xmm0 returns a float."""
++
++    def __init__(self, ints: tuple[int, ...], fps: tuple[int, ...], ret: int | None):
++        self.ints, self.fps, self.ret = ints, fps, ret
++
++    def prototype(self, proj):
++        from angr.sim_type import (SimTypeChar, SimTypeDouble, SimTypeFloat, SimTypeFunction, SimTypeInt,
++                                   SimTypeLongLong, SimTypeShort)
++
++        ints = {64: SimTypeLongLong, 32: SimTypeInt, 16: SimTypeShort, 8: SimTypeChar}
++        flts = {32: SimTypeFloat, 64: SimTypeDouble}
++        args = [ints[b]() for b in self.ints] + [flts[b]() for b in self.fps]
++        ret = flts[self.ret]() if self.ret else SimTypeLongLong()  # rax: certified by callers later
++        proto = SimTypeFunction(args, ret).with_arch(proj.arch)
++        proto.fp_ret = bool(self.ret)
++        return proto
++
++
++@rule("S-ABI", "K-Flt")
++def fp_signatures(proj, funcs) -> dict[int, _Sig]:
++    """Signatures of the functions that pass or return floats (SysV: xmm0-xmm7, xmm0).
++
++    Functions are lifted without prototypes (see `_lift_function`), and angr then
++    only finds integer register arguments: float arguments vanish, and a float
++    result left in xmm0 looks dead, so Clinic deletes the code computing it. Here
++    the machine code is read directly:
++    - parameters: the argument registers live into the entry (backward liveness
++      over the function's blocks; a call defines every argument register). SysV
++      numbers integer and xmm registers separately, so xmmK live means K+1 float
++      parameters; the width of each comes from the first instruction reading it;
++    - float return: on the path to `ret`, xmm0 is written after rax, and, as for
++      integer results ([[D - Return values are certified by callers]]), some
++      direct call site reads xmm0 before overwriting it, unless the function has
++      no direct call site (address taken).
++    Only these functions get a prototype; every other one is still lifted alone.
++    """
++    xmm = tuple(f"xmm{i}" for i in range(8))
++    track = set(_INT_ARGS) | set(xmm)
++    direct: dict[int, list[bool]] = {}
++    for f in funcs:
++        for site in f.get_call_sites():
++            tgt, ret = f.get_call_target(site), f.get_call_return(site)
++            if tgt is None:
++                continue
++            seen = False
++            try:
++                insns = proj.factory.block(ret).capstone.insns if ret is not None else []
++            except Exception:  # pragma: no cover
++                insns = []
++            for ins in insns:
++                rd, wr = _rw(ins)
++                if "xmm0" in rd:
++                    seen = True
++                    break
++                if "xmm0" in wr or ins.mnemonic in ("call", "jmp", "ret"):
++                    break
++            direct.setdefault(tgt, []).append(seen)
++    out: dict[int, _Sig] = {}
++    for f in funcs:
++        insns = {}
++        for node in f.graph.nodes():
++            try:
++                insns[node] = proj.factory.block(node.addr, node.size).capstone.insns
++            except Exception:  # pragma: no cover
++                insns[node] = []
++        use, defs = {}, {}
++        for node, ins in insns.items():
++            u, d = set(), set()
++            for i in ins:
++                rd, wr = _rw(i)
++                u |= (rd & track) - d
++                d |= (track if i.mnemonic == "call" else wr) & track
++            use[node], defs[node] = u, d
++        live = {n: set() for n in insns}
++        changed = True
++        while changed:
++            changed = False
++            for n in insns:
++                out_ = set().union(*(live.get(s, set()) for s in f.graph.successors(n)))
++                new = use[n] | (out_ - defs[n])
++                if new != live[n]:
++                    live[n], changed = new, True
++        entry = next((n for n in insns if n.addr == f.addr), None)
++        if entry is None:
++            continue
++        live_in = live[entry]
++        n_fp = max((i + 1 for i, r in enumerate(xmm) if r in live_in), default=0)
++        ret = _fp_return(insns, f)
++        if ret and direct.get(f.addr) and not any(direct[f.addr]):
++            ret = None  # callers exist and none reads xmm0
++        if not n_fp and not ret:
++            continue
++        first = insns[entry]
++        n_int = max((i + 1 for i, r in enumerate(_INT_ARGS) if r in live_in), default=0)
++        ints = tuple(_first_int_read(first, r) for r in _INT_ARGS[:n_int])
++        fps = tuple(next((_xmm_read_bits(first, j, r) for j, ins in enumerate(first) if r in _rw(ins)[0]), 64)
++                    for r in xmm[:n_fp])
++        out[f.addr] = _Sig(ints, fps, ret)
++    return out
++
++
++def _first_int_read(insns, reg: str) -> int:
++    for ins in insns:
++        for o in ins.insn.operands:
++            from capstone import x86
++
++            if o.type == x86.X86_OP_REG and _canon(ins.insn.reg_name(o.reg)) == reg:
++                return _int_bits(ins.insn.reg_name(o.reg))
++    return 64
++
++
++def _fp_return(insns: dict, f) -> int | None:
++    """Width of the float a function leaves in xmm0 at `ret`, if on every path the last
++    write before `ret` among {rax, xmm0} is to xmm0 (walking back through single
++    predecessors)."""
++    width = None
++    for node, ins in insns.items():
++        if not ins or ins[-1].mnemonic != "ret":
++            continue
++        n, found = node, None
++        for _ in range(4):
++            for i in reversed(insns.get(n, [])):
++                wr = _rw(i)[1]
++                if "xmm0" in wr:
++                    found = _xmm_write_bits(i.mnemonic)
++                    break
++                if "rax" in wr or i.mnemonic == "call":
++                    found = 0
++                    break
++            if found is not None:
++                break
++            preds = list(f.graph.predecessors(n))
++            if len(preds) != 1:
++                break
++            n = preds[0]
++        if not found:
++            return None
++        width = found if width in (None, found) else 64
++    return width
++
++
+ @rule("S-ABI")
+ def drop_unobserved_returns(prog: Program, asm: tuple[dict[int, bool], dict[int, set[int]]] | None = None) -> None:
+     """A function returns a value only if some caller reads it.
+@@ -328,34 +579,43 @@
+     return seen
+ 
+ 
+-def _lift_function(proj, cfg, f, names: dict[int, str], call_tables) -> Function:
++def _lift_function(proj, cfg, f, names: dict[int, str], call_tables, protos: dict | None = None) -> Function:
+     angr = _angr()
+     name = names[f.addr]
+     # Clinic consults callee prototypes recovered by earlier Clinic runs, which
+     # makes call-site arguments depend on lifting order. Reset them so every
+     # function is lifted as if alone: call arguments then come from the
+     # registers defined at the call site (the S-Arg reading of the binary).
++    # Functions that pass or return floats get the prototype read from their
++    # machine code (`fp_signatures`), the same for every lifting order.
++    protos = protos or {}
+     for g in proj.kb.functions.values():
+         if not g.is_plt and not g.is_simprocedure:
+-            g.prototype = None
+-            g.calling_convention = None
+-            g.is_prototype_guessed = True
++            p = protos.get(g.addr)
++            g.prototype = p
++            g.calling_convention = angr.calling_conventions.SimCCSystemVAMD64(proj.arch) if p else None
++            g.is_prototype_guessed = p is None
+     try:
+-        clinic = proj.analyses.Clinic(f)
++        clinic = proj.analyses.Clinic(f, optimization_passes=[_xmm0_call_result_pass()])
+     except Exception as exc:  # pragma: no cover - lifter fragility is reported, not hidden
+         log.warning("Clinic failed on %s: %s", name, exc)
+         return Function(name, f.addr, f.size, [], [Block(f.addr, [Residual(f.addr, f.addr + f.size, f"clinic: {exc}")])])
+ 
+     lifter = _AilLifter(proj, name, names, call_tables)
+     params: list[Var] = []
++    regs: list[str] = []
+     for idx, arg in enumerate(clinic.arg_list):
+         bits = arg.size * 8 if getattr(arg, "size", None) else 64
+         params.append(Var(name, f"a{idx}", bits))
++        reg = getattr(arg, "reg", None)
++        regs.append(_reg_name(proj, reg) if reg is not None else f"stack{idx}")
+     lifter.param_by_reg = {arg.reg: params[i] for i, arg in enumerate(clinic.arg_list) if hasattr(arg, "reg")}
++    lifter.mnemonics = _mnemonics(f)
+ 
+     nodes = sorted(clinic.graph.nodes(), key=lambda n: (n.addr, n.idx or 0))
+     defined = _defined_vvars(nodes)
+     lifter.defined = defined
++    lifter.lane_widths(nodes)
+     blocks = []
+     for n in nodes:
+         stmts = []
+@@ -368,11 +628,46 @@
+             if out is not None:
+                 stmts.append(out)
+         blocks.append(Block(n.addr, stmts))
++    _drop_dead_lanes(blocks, lifter.lane_vars)
+     returns_value = any(isinstance(s, Return) and s.value is not None for b in blocks for s in b.stmts)
+     return Function(name, f.addr, f.size, params, blocks, returns_value,
+-                    symbol=None if f.name.startswith("sub_") else f.name)
++                    symbol=None if f.name.startswith("sub_") else f.name, param_regs=tuple(regs))
+ 
+ 
++def _reg_name(proj, offset: int) -> str:
++    if _XMM0 <= offset < _XMM0 + 32 * 16:
++        return f"xmm{(offset - _XMM0) // 32}"
++    return _canon(proj.arch.translate_register_name(offset, 8))
++
++
++def _mnemonics(f) -> dict[int, tuple[str, int]]:
++    """Instruction address -> (mnemonic, size in bits of its last operand), for the
++    SSE semantics the AIL nodes tagged with that address lost."""
++    out: dict[int, tuple[str, int]] = {}
++    for b in f.blocks:
++        try:
++            insns = b.capstone.insns
++        except Exception:  # pragma: no cover - unreadable block
++            continue
++        for ins in insns:
++            ops = ins.insn.operands
++            out[ins.address] = (ins.mnemonic, ops[-1].size * 8 if ops else 0)
++    return out
++
++
++def _drop_dead_lanes(blocks: list[Block], lane_vars: set[str]) -> None:
++    """Remove definitions of xmm registers that nothing reads once the lane masking is
++    gone (`pxor xmm0, xmm0` before a cvtsi2ss, the merged upper lanes)."""
++    while True:
++        used = set().union(*(var_refs(s) for b in blocks for s in b.stmts))
++        dead = [(b, s) for b in blocks for s in b.stmts
++                if isinstance(s, Let) and s.var.id in lane_vars and s.var.id not in used]
++        if not dead:
++            return
++        for b, s in dead:
++            b.stmts.remove(s)
++
++
+ def _defined_vvars(nodes) -> set[int]:
+     import ailment
+ 
+@@ -381,8 +676,10 @@
+         for s in n.statements:
+             if isinstance(s, ailment.Stmt.Assignment) and isinstance(s.dst, ailment.Expr.VirtualVariable):
+                 out.add(s.dst.varid)
+-            if isinstance(s, ailment.Stmt.Call) and isinstance(getattr(s, "ret_expr", None), ailment.Expr.VirtualVariable):
+-                out.add(s.ret_expr.varid)
++            if isinstance(s, ailment.Stmt.Call):
++                for r in (s.ret_expr, s.fp_ret_expr):
++                    if isinstance(r, ailment.Expr.VirtualVariable):
++                        out.add(r.varid)
+     return out
+ 
+ 
+@@ -394,6 +691,11 @@
+         self.call_tables = call_tables
+         self.param_by_reg: dict[int, Var] = {}
+         self.defined: set[int] = set()
++        self.mnemonics: dict[int, tuple[str, int]] = {}
++        self.lanes: dict[int, int] = {}  # vvar id of an xmm register -> bits of the float in its low lane
++        self.lane_vars: set[str] = set()
++        self.call_results: dict[int, object] = {}  # id(AIL call) -> the xmm0 vvar holding its float result
++        self.aliases: dict[int, object] = {}  # second xmm0 vvar read after the same call -> the first
+ 
+     # -- variables
+     def var(self, vv) -> Var | None:
+@@ -401,11 +703,153 @@
+             p = self.param_by_reg.get(vv.parameter_reg_offset)
+             if p is not None:
+                 return p
++        if vv.bits >= 128:  # an xmm register: the variable is the float in its low lane
++            vv = self.aliases.get(vv.varid, vv)
++            v = Var(self.fn, f"v{vv.varid}", self.lanes.get(vv.varid, 32))
++            self.lane_vars.add(v.id)
++            return v
+         return Var(self.fn, f"v{vv.varid}", vv.bits)
+ 
+     def _undefined(self, vv) -> bool:
+         return not vv.was_parameter and vv.varid not in self.defined
+ 
++    # -- SSE lanes
++    def _mn(self, e) -> tuple[str, int]:
++        tags = getattr(e, "tags", None) or {}
++        return self.mnemonics.get(tags.get("ins_addr"), ("", 0))
++
++    def lane_widths(self, nodes) -> None:
++        """Bits of the float each xmm variable holds (32 or 64), to a fixpoint through φs."""
++        import ailment
++
++        defs = [(s.dst.varid, s.src) for n in nodes for s in n.statements
++                if isinstance(s, ailment.Stmt.Assignment) and isinstance(s.dst, ailment.Expr.VirtualVariable)
++                and s.dst.bits >= 128]
++        last_call = None  # nodes are in address order: the float call executed last before a read
++        for n in nodes:  # a call to a function returning a float defines xmm0 with it
++            for s in n.statements:
++                if isinstance(s, ailment.Stmt.Call) and (w := _fp_ret_bits(s, self.proj)):
++                    if isinstance(s.fp_ret_expr, ailment.Expr.VirtualVariable):
++                        self.lanes[s.fp_ret_expr.varid] = w
++                    else:
++                        last_call = (s, w)
++                    continue
++                # Clinic may drop the call's xmm0 result as dead while a read of it survives:
++                # an xmm0 value read but defined nowhere is the result of the last float call
++                for vv in _vvars(s):
++                    if (last_call and vv.bits >= 128 and vv.varid not in self.defined and not vv.was_parameter
++                            and getattr(vv, "reg_offset", None) == _XMM0):
++                        call, w = last_call
++                        self.call_results.setdefault(id(call), vv)
++                        self.lanes[vv.varid] = w
++                        self.defined.add(vv.varid)
++        for _ in range(8):
++            changed = False
++            for vid, src in defs:
++                w = self._width(src)
++                if w and self.lanes.get(vid) != w:
++                    self.lanes[vid], changed = w, True
++            if not changed:
++                return
++
++    def _width(self, e) -> int | None:
++        """Natural width of the scalar in the low lane of a >=128-bit AIL expression."""
++        import ailment
++
++        E = ailment.Expr
++        if isinstance(e, E.VirtualVariable):
++            return self.lanes.get(e.varid) if e.bits >= 128 else e.bits
++        if isinstance(e, E.Phi):
++            return next((w for _, v in e.src_and_vvars if v is not None and (w := self._width(v))), None)
++        if isinstance(e, E.Convert):
++            m = self._mn(e)[0]
++            if e.from_bits < 128 <= e.to_bits:
++                if m.startswith(("cvtsi2ss", "cvtsd2ss")):
++                    return 32
++                if m.startswith(("cvtsi2sd", "cvtss2sd")):
++                    return 64
++                return e.from_bits
++            return self._width(e.operand) if e.from_bits >= 128 else None
++        if isinstance(e, E.BinaryOp):
++            arith = _ARITH.get(self._mn(e)[0])
++            if arith and e.op in _VEC_OPS:
++                return arith[1]
++            if e.op == "Or":
++                side = self._low_side(e)
++                return self._width(side) if side is not None else None
++            if e.op == "And":
++                return self._width(e.operands[0])
++        return None
++
++    def _clears_low(self, e) -> bool:
++        """e is masked so that its low 32 bits are zero (the lanes an insert replaces)."""
++        import ailment
++
++        E = ailment.Expr
++        if isinstance(e, E.Const):
++            return e.value & 0xFFFFFFFF == 0
++        if isinstance(e, E.BinaryOp) and e.op == "And":
++            return any(self._clears_low(o) for o in e.operands)
++        return False
++
++    def _low_side(self, e):
++        """The operand of `hi | lo` that supplies the low lane."""
++        a, b = e.operands
++        if self._clears_low(a):
++            return b
++        if self._clears_low(b):
++            return a
++        return None
++
++    def low(self, e, n: int, at) -> Expr:
++        """The low n bits (n <= 64) of an AIL expression, read as the scalar it holds."""
++        import ailment
++
++        E = ailment.Expr
++        if e.bits <= 64:
++            return _fit(self.expr(e, at), e.bits, n)
++        if isinstance(e, E.VirtualVariable):
++            v = self.var(e)
++            return _fit(VarRef(v), v.bits, n)
++        if isinstance(e, E.Phi):
++            return Phi(tuple((src[0] if src else 0, self.low(v, n, at)) for src, v in e.src_and_vvars if v is not None))
++        if isinstance(e, E.Const):
++            return Const(e.value & ((1 << n) - 1), n)
++        if isinstance(e, ailment.Stmt.Call):  # a call nested in an expression: its float result
++            return _fit(self.call(e, at), _fp_ret_bits(e, self.proj) or n, n)
++        if isinstance(e, E.Convert):
++            if e.from_bits >= 128:
++                return self.low(e.operand, n, at)
++            m, src_bits = self._mn(e)
++            x = e.operand
++            if m.startswith(("cvtsi2ss", "cvtsi2sd")):  # int -> float: AIL kept only the integer bits
++                w = 32 if m.startswith("cvtsi2ss") else 64
++                inner = self.expr(x, at)
++                if src_bits and x.bits > src_bits:
++                    inner, xb = _narrow(inner, x.bits, src_bits), src_bits
++                else:
++                    xb = x.bits
++                return _fit(Conv(inner, xb, w, True, to_fp=True), w, n)
++            if m.startswith(("cvtss2sd", "cvtsd2ss")):  # float <-> double
++                fw, w = (32, 64) if m.startswith("cvtss2sd") else (64, 32)
++                return _fit(Conv(self.low(x, fw, at), fw, w, False, from_fp=True, to_fp=True), w, n)
++            return _fit(self.low(x, e.from_bits, at) if x.bits > 64 else self.expr(x, at), e.from_bits, n)
++        if isinstance(e, E.BinaryOp):
++            arith = _ARITH.get(self._mn(e)[0])
++            if arith and e.op in _VEC_OPS:
++                op, w = arith
++                a, b = e.operands
++                return _fit(BinOp(op, self.low(a, w, at), self.low(b, w, at), w, fp=True), w, n)
++            if e.op == "Or" and (side := self._low_side(e)) is not None:
++                return self.low(side, n, at)
++            if e.op == "And" and isinstance(e.operands[1], E.Const):
++                mask = e.operands[1].value & ((1 << n) - 1)
++                if mask == (1 << n) - 1:
++                    return self.low(e.operands[0], n, at)
++                if mask == 0:
++                    return Const(0, n)
++        return Opaque(str(e), n)
++
+     # -- statements
+     def stmt(self, s):
+         import ailment
+@@ -419,12 +863,18 @@
+             # spills of callee-saved registers (initial values never defined here)
+             if isinstance(src, ailment.Expr.VirtualVariable) and self._undefined(src):
+                 return None
++            if s.dst.bits >= 128:
++                v = self.var(s.dst)
++                return Let(v, self.low(src, v.bits, at), at)
+             return Let(self.var(s.dst), self.expr(src, at), at)
+         if isinstance(s, S.Store):
+             return Store(self.expr(s.addr, at), self.expr(s.data, at), s.size, at)
+         if isinstance(s, S.Call):
+             call = self.call(s, at)
+             ret = s.ret_expr if isinstance(getattr(s, "ret_expr", None), ailment.Expr.VirtualVariable) else None
++            if ret is None and _fp_ret_bits(s, self.proj):  # the callee returns a float in xmm0
++                fp = s.fp_ret_expr
++                ret = fp if isinstance(fp, ailment.Expr.VirtualVariable) else self.call_results.get(id(s))
+             return CallStmt(call, self.var(ret) if ret is not None else None, at)
+         if isinstance(s, S.ConditionalJump):
+             return Branch(self.expr(s.condition, at), _target(s.true_target), _target(s.false_target), at)
+@@ -490,12 +940,24 @@
+             return Load(self.expr(e.addr, at), e.size, getattr(e, "ins_addr", None) or at)
+         if isinstance(e, E.BinaryOp):
+             op = e.op
++            if op == "CmpF":  # comiss / ucomisd: compares two floats, result is the flag word
++                a, b = e.operands
++                w = 32 if self._mn(e)[0].endswith("ss") else 64
++                return BinOp("CmpF", self.low(a, w, at), self.low(b, w, at), e.bits, fp=True)
+             if op not in _BINOPS:
+                 return Opaque(str(e), e.bits)
+             a, b = e.operands
+             return BinOp(op, self.expr(a, at), self.expr(b, at), e.bits, bool(getattr(e, "signed", False)))
+         if isinstance(e, E.Convert):  # Convert subclasses UnaryOp: test it first
+-            return Conv(self.expr(e.operand, at), e.from_bits, e.to_bits, bool(e.is_signed))
++            if e.from_bits >= 128 and e.to_bits <= 64:  # the low lane of an xmm register
++                m = self._mn(e)[0]
++                if m.startswith(("cvttss2si", "cvtss2si", "cvttsd2si", "cvtsd2si")):
++                    w = 32 if "ss2si" in m else 64
++                    return Conv(self.low(e.operand, w, at), w, e.to_bits, True, from_fp=True)
++                return self.low(e.operand, e.to_bits, at)
++            fp = ailment.Expr.Convert.TYPE_FP
++            return Conv(self.expr(e.operand, at), e.from_bits, e.to_bits, bool(e.is_signed),
++                        from_fp=e.from_type == fp, to_fp=e.to_type == fp)
+         if isinstance(e, E.UnaryOp):
+             return UnOp(e.op, self.expr(e.operand, at), e.bits)
+         if isinstance(e, E.StackBaseOffset):
+@@ -513,3 +975,101 @@
+     if isinstance(t, ailment.Expr.Const):
+         return t.value
+     return -1
++
++
++def _fit(e: Expr, bits: int, n: int) -> Expr:
++    """The low n bits of a value of `bits` bits (zero-extended when n > bits)."""
++    return e if bits == n else Conv(e, bits, n)
++
++
++def _narrow(e: Expr, bits: int, n: int) -> Expr:
++    """The low n bits of an integer, peeling a zero-extension or a mask when present."""
++    if isinstance(e, Conv) and e.to_bits == bits and e.from_bits == n:
++        return e.a
++    if isinstance(e, BinOp) and e.op == "And" and isinstance(e.b, Const) and e.b.value == (1 << n) - 1:
++        return _narrow(e.a, bits, n)
++    return Conv(e, bits, n)
++
++
++def _fp_ret_bits(call, proj) -> int | None:
++    """Bits of the float a call returns in xmm0 (from the callee's prototype), if any."""
++    from angr.sim_type import SimTypeFloat
++
++    proto = getattr(call, "prototype", None)
++    rt = getattr(proto, "returnty", None)
++    return rt.with_arch(proj.arch).size if isinstance(rt, SimTypeFloat) else None
++
++
++@lru_cache(maxsize=1)
++def _xmm0_call_result_pass():
++    """A Clinic pass (before SSA) making every call define the whole of ymm0.
++
++    AIL gives an amd64 call no xmm0 result at all (`arch.fp_ret_offset` is unset), so
++    SSA keeps the value xmm0 held *before* the call alive across it, and the float a
++    callee returns is lost (`return vec3_dot(s, s) * k` became `return s.x * k`).
++    SysV: xmm0 holds a float result and every vector register is caller-saved, so
++    the call defines all of ymm0. Clinic keeps it only for callees whose prototype
++    returns a float (`fp_signatures`) and drops it as dead everywhere else.
++    """
++    import ailment
++    from angr.analyses.decompiler.optimization_passes.optimization_pass import (
++        OptimizationPass, OptimizationPassStage,
++    )
++
++    class Xmm0CallResult(OptimizationPass):
++        ARCHES = None
++        PLATFORMS = None
++        STAGE = OptimizationPassStage.AFTER_AIL_GRAPH_CREATION
++        NAME = "asmwebir: a call defines all of ymm0"
++        DESCRIPTION = "A call defines all of ymm0 (SysV: float result, caller-saved)."
++
++        def __init__(self, func, **kwargs):
++            super().__init__(func, **kwargs)
++            self.analyze()
++
++        def _check(self):
++            return True, None
++
++        def _analyze(self, cache=None):
++            atoms = itertools.count(self._scratch.get("asmwebir_atom", 1 << 40))
++            for block in self._graph.nodes():
++                for s in block.statements:
++                    if isinstance(s, ailment.Stmt.Call) and s.fp_ret_expr is None:
++                        s.fp_ret_expr = ailment.Expr.Register(next(atoms), None, _XMM0, 256, reg_name="ymm0", **s.tags)
++            self._scratch["asmwebir_atom"] = next(atoms)
++            self.out_graph = self._graph
++
++    return Xmm0CallResult
++
++
++def _vvars(node) -> list:
++    """The virtual variables an AIL statement or expression reads."""
++    import ailment
++
++    E, S = ailment.Expr, ailment.Stmt
++    out, todo = [], [node]
++    while todo:
++        n = todo.pop()
++        if isinstance(n, E.VirtualVariable):
++            out.append(n)
++        elif isinstance(n, E.BinaryOp):
++            todo.extend(n.operands)
++        elif isinstance(n, (E.Convert, E.UnaryOp)):
++            todo.append(n.operand)
++        elif isinstance(n, E.Load):
++            todo.append(n.addr)
++        elif isinstance(n, E.Phi):
++            todo.extend(v for _, v in n.src_and_vvars if v is not None)
++        elif isinstance(n, S.Call):
++            todo.extend(n.args or [])
++            if not isinstance(n.target, str):
++                todo.append(n.target)
++        elif isinstance(n, S.Assignment):
++            todo.append(n.src)
++        elif isinstance(n, S.Store):
++            todo += [n.addr, n.data]
++        elif isinstance(n, S.ConditionalJump):
++            todo.append(n.condition)
++        elif isinstance(n, S.Return):
++            todo.extend(n.ret_exprs or [])
++    return out
+--- a/src/asmwebir/ir/syntax.py
++++ b/src/asmwebir/ir/syntax.py
+@@ -35,11 +35,12 @@
+ 
+ @dataclass(frozen=True)
+ class BinOp:
+-    op: str  # Add Sub Mul And Or Xor Shl Shr Sar CmpEQ CmpNE CmpLT CmpLE CmpGT CmpGE
++    op: str  # Add Sub Mul Div And Or Xor Shl Shr Sar CmpEQ CmpNE CmpLT CmpLE CmpGT CmpGE CmpF
+     a: "Expr"
+     b: "Expr"
+     bits: int
+     signed: bool = False
++    fp: bool = False  # SSE scalar arithmetic (addss, mulsd, ...): operands and result are fN
+ 
+ 
+ @dataclass(frozen=True)
+@@ -55,6 +56,8 @@
+     from_bits: int
+     to_bits: int
+     signed: bool = False
++    from_fp: bool = False  # cvtss2sd, cvttss2si, ... read a float
++    to_fp: bool = False  # cvtsi2ss, cvtss2sd, ... produce a float
+ 
+ 
+ @dataclass(frozen=True)
+@@ -163,6 +166,7 @@
+     returns_value: bool = True
+     symbol: str | None = None  # symbol name if the binary has one (never shown as a claim)
+     copy_chunks: frozenset[int] = frozenset()  # addresses of block-copy chunk loads/stores (lift.angr_frontend.block_copy_stores)
++    param_regs: tuple[str, ...] = ()  # register of each parameter ("rdi", "xmm0"); empty: SysV integer order
+ 
+     @property
+     def stmts(self):

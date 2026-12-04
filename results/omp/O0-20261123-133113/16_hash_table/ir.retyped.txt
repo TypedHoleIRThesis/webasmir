@@ -1,0 +1,532 @@
+# 16_hash_table.stripped re-typed by 16_hash_table.stripped-20261123-135256.sqlite
+
+## claims
+a1 (retracted): declare struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+a2: declare struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+a3 (retracted): ?T16 = hash_entry
+a4: ?T10 = hash_table
+a5 (retracted): declare struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u32 } size 40
+a6 (retracted): ?T16 = hash_entry
+a7 (retracted): declare struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64 } size 40
+a8 (retracted): ?T16 = hash_entry
+a9 (retracted): type(param 3 of c6) = u8
+a10 (retracted): declare struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8[4] } size 40
+a11 (retracted): ?T16 = hash_entry
+a12: declare struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+a13 (retracted): type(param 3 of c6) = u32
+a14: ?T113 = hash_entry
+a15: ?T24 = hash_entry
+a16: ?T67 = hash_entry
+a17: ?T84 = hash_entry
+a18: ?T122 = hash_entry
+a19: ?T14 = ptr hash_entry
+a20: ?T1 = ptr u8
+a21: ?T2 = u64
+a22: ?T8 = u32
+a23: ?T3 = u32
+a24: ?T4 = u64
+a25: ?T5 = u32
+a26: ?T15 = u64
+a27: ?T11 = u32
+a28: ?T23 = u32
+a29: ?T28 = u32
+a30: ?T42 = u32
+a31: ?T44 = i32
+a32: ?T54 = u32
+a33: ?T73 = i32
+a34: ?T74 = i32
+a35: ?T78 = u32
+a36: ?T79 = u32
+a37: ?T80 = u32
+a38: ?T105 = u32
+a39: ?T112 = u32
+a40: ?T121 = u32
+a41: ?T126 = u32
+a42: ?T127 = i32
+a43: ?T131 = i32
+a44: arity c6 = 4
+a45: arity c1 = 2
+a46: arity c3 = 2
+a47: ?T21 = u64
+a48: ?T12 = u64
+a49: ?T48 = u64
+a50: ?T120 = u64
+a51: declare struct bucket_stat { 0: count: u32; 4: index: u32 } size 8
+a52: ?T76 = bucket_stat
+a53: ?T75 = u64
+a54: ?T104 = u64
+a55: type(ret of c11) = i32
+a56 (retracted): type(param 4 of c6) = f64
+a57: ?T137 = f64
+a58: ?T134 = f64
+a59: ?T135 = f64
+a60: ?T136 = f64
+a61: ?T138 = f64
+a62: ?T139 = f64
+a63: ?T50 = f64
+a64 (retracted): ?T16 = hash_entry
+a65: name c1 "hash"
+a66: name c2 "hash_table_init"
+a67: name c3 "hash_entry_create"
+a68: name c4 "hash_table_resize"
+a69: name c5 "hash_table_find"
+a70: name c6 "hash_table_insert"
+a71: name c7 "hash_table_delete"
+a72: name c8 "hash_table_report"
+a73: name c9 "hash_table_print"
+a74: name c10 "hash_table_free"
+a75: name c11 "main"
+
+## nogoods
+n1 {a1, a3} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 401bf1: call 0x4014bf
+n2 {a5, a6} [S-Clash] u32 is [4,4,int] but the binary accesses 1 bytes — witness 4014bf: push rbp; 4015ba: mov byte ptr [rax + 0x20], dl; 401c3c: movzx eax, byte ptr [rax + 0x20]
+n3 {a7, a8} [S-Clash] struct hash_entry: the binary accesses +32, which is padding (no field) — witness 4015ba: mov byte ptr [rax + 0x20], dl; 401c3c: movzx eax, byte ptr [rax + 0x20]
+n4 {a9} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 401bf1: call 0x4014bf
+n5 {a10, a11} [S-Clash] u8[4] is class agg but the binary uses it as int — witness 401bf1: call 0x4014bf
+n6 {a13} [S-Clash] u32 is [4,4,int] but the binary accesses 1 bytes — witness 4014bf: push rbp; 4015ba: mov byte ptr [rax + 0x20], dl; 401c3c: movzx eax, byte ptr [rax + 0x20]
+n7 {a56} [S-Clash] flt is class flt but the binary uses it as ptr — witness 40128d: mov qword ptr [rbp - 8], rax; 4012d5: call 0x4010b0; 40141c: call 0x401060; 40155a: call 0x401060
+n8 {a12, a64} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 401bf1: call 0x4014bf
+
+fn#c1 hash(a0#w1: ptr#d32 u8, a1#w2: u64) -> u32
+{
+ L_4011b6:
+  let v42#w3: u32 = 0x811c9dc5;                              @4011c2
+  let v43#w4: u64 = 0;                                       @4011c9
+  goto L_4011f8;                                             @4011d1
+ L_4011d3:
+  let v44#w5: u32 = (v37 ^ (u32)a0[v38]);                    @4011e4
+  let v45#w3: u32 = (v44 * 0x1000193);                       @4011f0
+  let v46#w4: u64 = (v38 + 1);                               @4011f3
+  goto L_4011f8;                                             @4011f3
+ L_4011f8:
+  let v37#w3: u32 = φ(L_4011b6: v42, L_4011d3: v45);         @4011f8
+  let v38#w4: u64 = φ(L_4011b6: v43, L_4011d3: v46);         @4011f8
+  if ((v38 < a1)) goto L_4011d3 else goto L_401202;          @401200
+ L_401202:
+  let v47#w11: u32 = (v37 ^ (v37 >> 15));                    @401208
+  return v47;                                                @40120f
+}
+
+fn#c2 hash_table_init(a0#w14: ptr#d2 hash_table, a1#w15: u32) -> void
+{
+  local stack_0: u64;                                        @stack[0]
+ L_401210:
+  let v40#w16: ptr#d3 u64 = &stack_0;                        @401210
+  memset(a0, 0, 32);                                         @401230
+ L_401235:
+ L_401245:
+  a0->buckets = calloc(a1, 8);                               @40124c
+  if (a0->buckets == null) goto L_40125b else goto L_401265; @401259
+ L_40125b:
+  exit(1);                                                   @401260
+ L_401265:
+  a0->size = a1;                                             @40126c
+  return;                                                    @401271
+}
+types: struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c3 hash_entry_create(a0#w20: ptr#d32 u8, a1#w21: u32) -> ptr#d5 ?T16
+{
+ L_401272:
+ L_40128d:
+  let v55#w22: u64 = strlen(a0);                             @40128d
+ L_4012a6:
+  let v57#w24: ptr#d5 ?T16 = calloc(1, (v55 + 41));          @4012a6
+  if (v57 == null) goto L_4012b1 else goto L_4012bb;         @4012af
+ L_4012b1:
+  exit(1);                                                   @4012b6
+ L_4012bb:
+  memcpy((v57 + 40), a0, (v55 + 1));                         @4012d5
+ L_4012da:
+  store[2](v57 + 12) = (u16)((v55 & 0xffffffff) & 0xffffffff); @4012e4
+  store[4](v57 + 8) = a1;                                    @4012ef
+  return v57;                                                @4012f7
+}
+holes: ?T16 :: [>=33, 8, agg]  :> { 0: ptr#d5 ?T16, 8: u32, 12: [2,2,⊤], 16: [4,4,int], 24: [8,8,⊤], 32: [1/4,1/4,int] }
+
+fn#c4 hash_table_resize(a0#w30: ptr#d2 hash_table) -> void
+{
+  local stack_0: u64;                                        @stack[0]
+ L_4012f8:
+  let v102#w31: ptr#d6 u64 = &stack_0;                       @4012f8
+  let v104#w33: u32 = (a0->size * 2);                        @40130d
+ L_401320:
+  let v106#w35: ptr#d4 ptr#d7 hash_entry = calloc(v104, 8);  @401320
+  if (v106 == null) goto L_40132b else goto L_401335;        @401329
+ L_40132b:
+  exit(1);                                                   @401330
+ L_401335:
+  let v108#w38: u32 = 0;                                     @401335
+  goto L_4013bd;                                             @40133c
+ L_40133e:
+  let v109#w39: ptr#d7 hash_entry = load[8,?](((v98 * 8) + a0->buckets) + 0); @401352
+  goto L_4013b2;                                             @401356
+ L_401358:
+  let v110#w39: ptr#d7 hash_entry = v95->next;               @40135f
+  let v111#w44: u32 = ((v104 - 1) & v95->hash);              @401372
+  v95->next = v106[v111];                                    @40138e
+  v106[v111] = v95;                                          @4013a7
+  let v112#w39: ptr#d7 hash_entry = v110;                    @4013ae
+  goto L_4013b2;                                             @4013ae
+ L_4013b2:
+  let v95#w39: ptr#d7 hash_entry = φ(L_40133e: v109, L_401358: v112); @4013b2
+  if (v95 == null) goto L_4013b9 else goto L_401358;         @4013b7
+ L_4013b9:
+  let v113#w38: u32 = (v98 + 1);                             @4013b9
+  goto L_4013bd;                                             @4013b9
+ L_4013bd:
+  let v98#w38: u32 = φ(L_401335: v108, L_4013b9: v113);      @4013bd
+  if ((v98 < a0->size)) goto L_40133e else goto L_4013cd;    @4013c7
+ L_4013cd:
+  free(a0->buckets);                                         @4013d7
+ L_4013dc:
+  a0->buckets = v106;                                        @4013e4
+  a0->size = v104;                                           @4013ee
+  a0->n_resizes = (a0->n_resizes + 1);                       @4013ff
+  return;                                                    @401404
+}
+types: struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+       struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c5 hash_table_find(a0#w57: ptr#d2 hash_table, a1#w58: ptr#d32 u8) -> ptr#d5 ?T16
+{
+ L_401405:
+  let v39#w60: u64 = strlen(a1);                             @40141c
+ L_401421:
+ L_401433:
+  let v104#w61: u32 = hash(a1, v39, v39);                    @401433
+  let v105#w62: ptr#d5 ?T16 = load[8,?](((((a0->size - 1) & v104) * 8) + a0->buckets) + 0); @401456
+  let v106#w69: u32 = 0;                                     @40145a
+  goto L_401499;                                             @401461
+ L_401463:
+  let v107#w69: u32 = (v95 + 1);                             @401463
+  if ((v104 == load[4,int](v94 + 8))) goto L_401473 else goto L_40148e; @401471
+ L_401473:
+  let v73#w72: i32 = strcmp((v94 + 40), a1);                 @401485
+ L_40148a:
+  if ((v73 == 0)) goto L_4014a3 else goto L_40148e;          @40148c
+ L_40148e:
+  let v109#w62: ptr#d5 ?T16 = load[8,ptr](v94 + 0);          @401495
+  goto L_401499;                                             @401495
+ L_401499:
+  let v94#w62: ptr#d5 ?T16 = φ(L_40148e: v109, L_401433: v105); @401499
+  let v95#w69: u32 = φ(L_40148e: v107, L_401433: v106);      @401499
+  if (v94 == null) goto L_4014a3 else goto L_401463;         @40149e
+ L_4014a3:
+  let v98#w69: u32 = φ(L_40148a: v107, L_401499: v95);       @4014a3
+  a0->n_searches = (a0->n_searches + v98);                   @4014b5
+  return v94;                                                @4014be
+}
+holes: ?T16 :: [>=33, 8, agg]  :> { 0: ptr#d5 ?T16, 8: u32, 12: [2,2,⊤], 16: [4,4,int], 24: [8,8,⊤], 32: [1/4,1/4,int] }
+types: struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c6 hash_table_insert(a0#w75: ptr#d2 hash_table, a1#w76: ptr#d32 u8, a2#w77: ?T47) -> void
+{
+  local stack_0: u64;                                        @stack[0]
+ L_4014bf:
+  let v144#w78: ptr#d12 u64 = &stack_0;                      @4014bf
+ L_4014ec:
+  let v150#w80: ptr#d5 ?T16 = hash_table_find(a0, a1, a1);   @4014ec
+  if (v150 == null) goto L_401528 else goto L_4014f7;        @4014f5
+ L_4014f7:
+  store[4](v150 + 16) = (load[4,int](v150 + 16) + 1);        @401505
+  let v49#w82: f64 = (((v30 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)load[8,⊤](v150 + 24)); @40150c
+  store[8](v150 + 24) = (u64)((v49 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_49{reg 224}) + Conv(256->128, vvar_30{reg 224}))⟩); @40151a
+  let v53#w80: ptr#d5 ?T16 = v150;                           @40151f
+  goto L_40162f;                                             @401523
+ L_401528:
+  if (((u32)(a0->n_entries * 4) < (a0->size * 3))) goto L_401553 else goto L_401547; @401545
+ L_401547:
+  hash_table_resize(a0);                                     @40154e
+ L_401553:
+  let v72#w88: u64 = strlen(a1);                             @40155a
+ L_40155f:
+ L_401571:
+  let v154#w89: u32 = hash(a1, v72, v72);                    @401571
+  let v155#w90: u32 = ((a0->size - 1) & v154);               @401581
+ L_401595:
+  let v157#w80: ptr#d5 ?T16 = hash_entry_create(a1, v154, v154); @401595
+  store[4](v157 + 16) = 1;                                   @40159d
+  store[8](v157 + 24) = (u64)v30;                            @4015ad
+  store[1](v157 + 32) = a2;                                  @4015ba
+  if ((load[8,?](((v155 * 8) + a0->buckets) + 0) == 0)) goto L_4015e7 else goto L_4015d6; @4015d4
+ L_4015d6:
+  a0->n_collisions = (a0->n_collisions + 1);                 @4015e4
+  goto L_4015e7;                                             @4015e4
+ L_4015e7:
+  store[8](v157 + 0) = load[8,?](((v155 * 8) + a0->buckets) + 0); @4015ff
+  store[8]((a0->buckets + (v155 * 8)) + 0) = v157;           @401617
+  a0->n_entries = (a0->n_entries + 1);                       @401628
+  let v133#w80: ptr#d5 ?T16 = v157;                          @40162b
+  goto L_40162f;                                             @40162b
+ L_40162f:
+  let v15#w80: ptr#d5 ?T16 = φ(L_4014f7: v53, L_4015e7: v133); @40162f
+  return;                                                    @401630
+}
+holes: ?T16 :: [>=33, 8, agg]  :> { 0: ptr#d5 ?T16, 8: u32, 12: [2,2,⊤], 16: [4,4,int], 24: [8,8,⊤], 32: [1/4,1/4,int] }
+       ?T47 :: [1/4,1/4,int]
+types: struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c7 hash_table_delete(a0#w108: ptr#d2 hash_table, a1#w109: ptr#d32 u8) -> i32
+{
+ L_401631:
+  let v39#w111: u64 = strlen(a1);                            @401648
+ L_40164d:
+ L_40165f:
+  let v110#w112: u32 = hash(a1, v39, v39);                   @40165f
+  let v111#w113: ptr#d7 hash_entry = ((((a0->size - 1) & v110) * 8) + a0->buckets); @40167f
+  goto L_4016f1;                                             @401683
+ L_401685:
+  let v112#w113: ptr#d7 hash_entry = v103->next;             @40168c
+  if ((v110 == v112->hash)) goto L_40169c else goto L_4016e9; @40169a
+ L_40169c:
+  let v76#w120: i32 = strcmp((v112 + 40), a1);               @4016ae
+ L_4016b3:
+  if ((v76 == 0)) goto L_4016b7 else goto L_4016e9;          @4016b5
+ L_4016b7:
+  v103->next = v112->next;                                   @4016c2
+  free(v112);                                                @4016cc
+ L_4016d1:
+  a0->n_entries = (a0->n_entries - 1);                       @4016df
+  let v93#w122: i32 = 1;                                     @4016e2
+  goto L_401702;                                             @4016e7
+ L_4016e9:
+  let v114#w113: ptr#d7 hash_entry = v112;                   @4016ed
+  goto L_4016f1;                                             @4016ed
+ L_4016f1:
+  let v103#w113: ptr#d7 hash_entry = φ(L_4016e9: v114, L_40165f: v111); @4016f1
+  if (v103->next == null) goto L_4016fd else goto L_401685;  @4016fb
+ L_4016fd:
+  let v88#w122: i32 = 0;                                     @4016fd
+  goto L_401702;                                             @4016fd
+ L_401702:
+  let v23#w122: i32 = φ(L_4016fd: v88, L_4016d1: v93);       @401702
+  return v23;                                                @401703
+}
+types: struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+       struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c8 hash_table_report(a0#w123: ptr#d2 hash_table) -> void
+{
+  local local_56: u64;                                       @stack[-56]
+  local stack_0: u64;                                        @stack[0]
+ L_40175e:
+  let v274#w124: ptr#d17 u64 = &stack_0;                     @40175e
+ L_401780:
+  let v277#w126: ptr#d18 bucket_stat = calloc(a0->size, 8);  @401780
+  let v278#w129: u32 = 0;                                    @401784
+  let v279#w130: u32 = 0;                                    @40178b
+  if (v277 == null) goto L_401799 else goto L_4017a3;        @401797
+ L_401799:
+  exit(1);                                                   @40179e
+ L_4017a3:
+  let v281#w131: u32 = 0;                                    @4017a3
+  goto L_40185c;                                             @4017aa
+ L_4017af:
+  v277[v272].index = v272;                                   @4017c4
+  let v282#w136: ptr#d7 hash_entry = load[8,?](((v272 * 8) + a0->buckets) + 0); @4017db
+  goto L_401805;                                             @4017df
+ L_4017e1:
+  v277[v272].count = (v277[v272].count + 1);                 @4017f8
+  let v283#w136: ptr#d7 hash_entry = v265->next;             @401801
+  goto L_401805;                                             @401801
+ L_401805:
+  let v265#w136: ptr#d7 hash_entry = φ(L_4017e1: v283, L_4017af: v282); @401805
+  if (v265 == null) goto L_40180c else goto L_4017e1;        @40180a
+ L_40180c:
+  if ((v277[v272].count == 0)) goto L_401858 else goto L_401824; @401822
+ L_401824:
+  let v284#w129: u32 = (v270 + 1);                           @401824
+  if ((v271 < v277[v272].count)) goto L_401841 else goto L_401858; @40183f
+ L_401841:
+  let v285#w130: u32 = v277[v272].count;                     @401855
+  goto L_401858;                                             @401855
+ L_401858:
+  let v266#w129: u32 = φ(L_40180c: v270, L_401824: v284, L_401841: v284); @401858
+  let v267#w130: u32 = φ(L_40180c: v271, L_401824: v271, L_401841: v285); @401858
+  let v286#w131: u32 = (v272 + 1);                           @401858
+  goto L_40185c;                                             @401858
+ L_40185c:
+  let v270#w129: u32 = φ(L_4017a3: v278, L_401858: v266);    @40185c
+  let v271#w130: u32 = φ(L_4017a3: v279, L_401858: v267);    @40185c
+  let v272#w131: u32 = φ(L_4017a3: v281, L_401858: v286);    @40185c
+  if ((v272 < a0->size)) goto L_4017af else goto L_40186c;   @401866
+ L_40186c:
+  qsort(v277, a0->size, 8, 0x401704);                        @401886
+ L_40188b:
+  if ((a0->n_entries < 0)) goto L_4018bb else goto L_4018b0; @4018ae
+ L_4018b0:
+  goto L_4018d4;                                             @4018b9
+ L_4018bb:
+  goto L_4018d4;                                             @4018d0
+ L_4018d4:
+  if ((a0->size < 0)) goto L_4018ed else goto L_4018e2;      @4018e0
+ L_4018e2:
+  goto L_401906;                                             @4018eb
+ L_4018ed:
+  goto L_401906;                                             @401902
+ L_401906:
+  printf(0x402008, a0->n_entries, a0->size, v270, v271, a0->n_resizes, a0->n_collisions, a0->n_searches, local_56); @40193b
+ L_401940:
+  printf(0x402068);                                          @40194e
+ L_401953:
+  let v292#w165: u32 = 0;                                    @401953
+  goto L_40199a;                                             @40195a
+ L_40195c:
+  printf(0x402075, v277[v269].index, v277[v269].count);      @401991
+ L_401996:
+  let v294#w165: u32 = (v269 + 1);                           @401996
+  goto L_40199a;                                             @401996
+ L_40199a:
+  let v269#w165: u32 = φ(L_401953: v292, L_401996: v294);    @40199a
+  if ((v269 <= 4)) goto L_4019a0 else goto L_4019ac;         @40199e
+ L_4019a0:
+  if ((v269 < a0->size)) goto L_40195c else goto L_4019ac;   @4019aa
+ L_4019ac:
+  putchar(10);                                               @4019b1
+ L_4019b6:
+  free(v277);                                                @4019bd
+ L_4019c2:
+  return;                                                    @4019c4
+}
+types: struct bucket_stat { 0: count: u32; 4: index: u32 } size 8
+       struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+       struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c9 hash_table_print(a0#w175: ptr#d2 hash_table) -> void
+{
+  local local_40: u64;                                       @stack[-40]
+ L_4019c5:
+  let v122#w176: u32 = 0;                                    @4019d1
+  goto L_401a8c;                                             @4019d8
+ L_4019dd:
+  let v123#w177: ptr#d7 hash_entry = load[8,?](((v117 * 8) + a0->buckets) + 0); @4019f1
+  if (v123 == null) goto L_401a88 else goto L_401a00;        @4019fa
+ L_401a00:
+  printf(0x40207e, v117);                                    @401a0f
+ L_401a14:
+  goto L_401a74;                                             @401a14
+ L_401a16:
+  printf(0x402090, (v115 + 40), (u64)v115->key_len, v115->count, (u64)v115->flag, v115->hash, local_40); @401a64
+ L_401a69:
+  let v126#w177: ptr#d7 hash_entry = v115->next;             @401a70
+  goto L_401a74;                                             @401a70
+ L_401a74:
+  let v115#w177: ptr#d7 hash_entry = φ(L_401a14: v123, L_401a69: v126); @401a74
+  if (v115 == null) goto L_401a7b else goto L_401a16;        @401a79
+ L_401a7b:
+  putchar(10);                                               @401a80
+ L_401a85:
+  goto L_401a88;                                             @401a85
+ L_401a88:
+  let v128#w176: u32 = (v117 + 1);                           @401a88
+  goto L_401a8c;                                             @401a88
+ L_401a8c:
+  let v117#w176: u32 = φ(L_401a88: v128, L_4019c5: v122);    @401a8c
+  let v51#w187: u32 = a0->size;                              @401a90
+  if ((v117 < v51)) goto L_4019dd else goto L_401a9c;        @401a96
+ L_401a9c:
+  return;                                                    @401a9f
+}
+types: struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+       struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c10 hash_table_free(a0#w188: ptr#d2 hash_table) -> void
+{
+ L_401aa0:
+  let v76#w189: u32 = 0;                                     @401aac
+  goto L_401af9;                                             @401ab3
+ L_401ab5:
+  let v77#w190: ptr#d7 hash_entry = load[8,?](((v70 * 8) + a0->buckets) + 0); @401ac9
+  goto L_401aee;                                             @401acd
+ L_401acf:
+  let v78#w190: ptr#d7 hash_entry = v67->next;               @401ad6
+  free(v67);                                                 @401ae1
+ L_401ae6:
+  let v80#w190: ptr#d7 hash_entry = v78;                     @401aea
+  goto L_401aee;                                             @401aea
+ L_401aee:
+  let v67#w190: ptr#d7 hash_entry = φ(L_401ae6: v80, L_401ab5: v77); @401aee
+  if (v67 == null) goto L_401af5 else goto L_401acf;         @401af3
+ L_401af5:
+  let v81#w189: u32 = (v70 + 1);                             @401af5
+  goto L_401af9;                                             @401af5
+ L_401af9:
+  let v70#w189: u32 = φ(L_401af5: v81, L_401aa0: v76);       @401af9
+  if ((v70 < a0->size)) goto L_401ab5 else goto L_401b05;    @401b03
+ L_401b05:
+  free(a0->buckets);                                         @401b0f
+ L_401b14:
+ L_401b2a:
+  return;                                                    @401b2c
+}
+types: struct hash_entry { 0: next: ptr hash_entry; 8: hash: u32; 12: key_len: u16; 16: count: u32; 24: value: f64; 32: flag: u8 } size 40
+       struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32
+
+fn#c11 main() -> i32
+{
+  local local_72: hash_table;                                @stack[-72]
+ L_401b2d:
+  hash_table_init(&local_72, 8);                             @401b41
+ L_401b46:
+  let v196#w197: u32 = 0;                                    @401b46
+  goto L_401bfa;                                             @401b4d
+ L_401b52:
+  let v66#w197: u32 = v192;                                  @401b77
+  let v72#w198: i32 = (u32)(((((v66 * 0xcccccccd) >> 32) & 0xffffffff) & 0xffffffff) >> 2); @401b8b
+  let v78#w203: i32 = (((v66 - ((((v72 * 4) & 0xffffffff) + v72) & 0xffffffff)) & 0xffffffff) & 0xffffffff); @401b99
+  if ((v78 < 0)) goto L_401bab else goto L_401ba0;           @401b9e
+ L_401ba0:
+  let v85#w207: f64 = (((v11 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)v78); @401ba4
+  goto L_401bc4;                                             @401ba9
+ L_401bab:
+  let v96#w209: f64 = (((v11 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)((v78 >> 1) | ((u32)v78 & 1))); @401bbb
+  let v97#w211: f64 = ⟨(Conv(256->128, vvar_96{reg 224}) + Conv(256->128, vvar_96{reg 224}))⟩; @401bc0
+  let v98#w207: f64 = ((v96 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)v97); @401bc0
+  goto L_401bc4;                                             @401bc0
+ L_401bc4:
+  let v23#w207: f64 = φ(L_401ba0: v85, L_401bab: v98);       @401bc4
+  let v24#w211: f64 = φ(L_401ba0: v12, L_401bab: v97);       @401bc4
+  let v102#w213: f64 = (((v15 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | 0x3ff8000000000000); @401bc4
+  let v104#w215: f64 = ((v23 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(vvar_24{reg 224} + Conv(256->128, vvar_102{reg 256}))⟩); @401bcc
+  let v110#w211: f64 = (u128)v104;                           @401be6
+  let v111#w218: f64 = ((v104 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)v110); @401be6
+  hash_table_insert(&local_72, load[8,?]((v192 * 8) + 4210848), (v192 - ((u32)(((((v192 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)), load[8,?]((v192 * 8) + 4210848)); @401bf1
+ L_401bf6:
+  let v198#w197: u32 = (v192 + 1);                           @401bf6
+  goto L_401bfa;                                             @401bf6
+ L_401bfa:
+  let v192#w197: u32 = φ(L_401b46: v196, L_401bf6: v198);    @401bfa
+  let v11#w218: f64 = φ(L_401bf6: v111);                     @401bfa
+  let v12#w211: f64 = φ(L_401bf6: v110);                     @401bfa
+  let v15#w213: f64 = φ(L_401bf6: v102);                     @401bfa
+  if ((v192 <= 19)) goto L_401b52 else goto L_401c04;        @401bfe
+ L_401c04:
+  hash_table_print(&local_72);                               @401c0b
+ L_401c10:
+  hash_table_report(&local_72);                              @401c17
+ L_401c1c:
+ L_401c2d:
+  let v202#w228: ptr#d5 ?T16 = hash_table_find(&local_72, 0x4020b5); @401c2d
+  if (v202 == null) goto L_401c68 else goto L_401c38;        @401c36
+ L_401c38:
+  printf(0x4020c0, load[4,int](v202 + 16), (u64)load[1,int](v202 + 32), load[8,⊤](v202 + 24)); @401c63
+ L_401c68:
+ L_401c79:
+  let v205#w230: ptr#d5 ?T16 = hash_table_find(&local_72, 0x4020ee); @401c79
+  printf(0x4020f7, v205);                                    @401c8e
+ L_401c93:
+ L_401ca4:
+  let v208#w231: i32 = hash_table_delete(&local_72, 0x40210d); @401ca4
+ L_401cb8:
+  let v210#w232: i32 = hash_table_delete(&local_72, 0x4020ee); @401cb8
+  printf(0x402118, v208, v210);                              @401ccd
+ L_401cd2:
+  hash_table_report(&local_72);                              @401cd9
+ L_401cde:
+  hash_table_free(&local_72);                                @401ce5
+ L_401cea:
+  return 0;                                                  @401cf0
+}
+holes: ?T16 :: [>=33, 8, agg]  :> { 0: ptr#d5 ?T16, 8: u32, 12: [2,2,⊤], 16: [4,4,int], 24: [8,8,⊤], 32: [1/4,1/4,int] }
+types: struct hash_table { 0: buckets: ptr ptr hash_entry; 8: size: u32; 12: n_entries: u32; 16: n_resizes: u32; 20: n_collisions: u32; 24: n_searches: u64 } size 32

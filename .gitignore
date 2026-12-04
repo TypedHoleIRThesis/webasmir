@@ -35,6 +35,10 @@ Thumbs.db
 
 # Custom
 personal/
+
+# Locally built report PDFs (not the design doc asmwebir-full.pdf)
+/report_patching.pdf
+/Thesis.docx.pdf
 benchmark/*.local.json
 results/benchmark/
 

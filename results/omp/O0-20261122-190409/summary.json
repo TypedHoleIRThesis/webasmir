@@ -1,0 +1,50 @@
+[
+ {
+  "name": "07_singly_linked_list",
+  "exit_code": 0,
+  "seconds": 95.90478829084896,
+  "cost_usd": 0.011474130000000004,
+  "tool_calls": 93,
+  "tool_errors": 0,
+  "claims": 43,
+  "retractions": 3,
+  "nogoods": 3,
+  "functions": 13,
+  "holes_before": 44,
+  "holes_after": 0,
+  "replay_mismatches": [],
+  "error": ""
+ },
+ {
+  "name": "08_doubly_linked_list",
+  "exit_code": 0,
+  "seconds": 261.8260099578183,
+  "cost_usd": 0.03569885999999999,
+  "tool_calls": 120,
+  "tool_errors": 0,
+  "claims": 66,
+  "retractions": 5,
+  "nogoods": 3,
+  "functions": 10,
+  "holes_before": 47,
+  "holes_after": 1,
+  "replay_mismatches": [],
+  "error": ""
+ },
+ {
+  "name": "10_avl_tree",
+  "exit_code": 0,
+  "seconds": 309.0745304590091,
+  "cost_usd": 0.03409608599999999,
+  "tool_calls": 157,
+  "tool_errors": 1,
+  "claims": 94,
+  "retractions": 7,
+  "nogoods": 12,
+  "functions": 17,
+  "holes_before": 72,
+  "holes_after": 4,
+  "replay_mismatches": [],
+  "error": ""
+ }
+]

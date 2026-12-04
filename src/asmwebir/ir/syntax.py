@@ -162,6 +162,7 @@ class Function:
     blocks: list[Block]
     returns_value: bool = True
     symbol: str | None = None  # symbol name if the binary has one (never shown as a claim)
+    copy_chunks: frozenset[int] = frozenset()  # addresses of block-copy chunk loads/stores (lift.angr_frontend.block_copy_stores)
 
     @property
     def stmts(self):
@@ -201,3 +202,59 @@ def split_addr(e: Expr) -> tuple[Expr, int]:
 def _signed(v: int, bits: int) -> int:
     v &= (1 << bits) - 1
     return v - (1 << bits) if v >> (bits - 1) else v
+
+
+def stmt_addr(s) -> int:
+    """The instruction address a statement carries (its provenance)."""
+    return getattr(s, "at", 0) or getattr(s, "lo", 0)
+
+
+def addressable(s) -> bool:
+    """A statement `@addr#k` can name: anything but a φ (views never show φs once structured)."""
+    return not (isinstance(s, Let) and isinstance(s.expr, Phi))
+
+
+def stmt_at(fn: "Function", at: int, nth: int = 1):
+    """The nth addressable statement of fn at instruction `at` (1-based), or None."""
+    hits = [s for s in fn.stmts if stmt_addr(s) == at and addressable(s)]
+    return hits[nth - 1] if 0 < nth <= len(hits) else None
+
+
+def stmt_nth(fn: "Function", s) -> int:
+    """k such that s is stmt_at(fn, its address, k)."""
+    at = stmt_addr(s)
+    hits = [x for x in fn.stmts if stmt_addr(x) == at and addressable(x)]
+    return next((i + 1 for i, x in enumerate(hits) if x is s), 1)
+
+
+def var_refs(node) -> set[str]:
+    """Ids of every variable read by a statement or expression (not the ones it defines)."""
+    out: set[str] = set()
+    todo = [node]
+    while todo:
+        n = todo.pop()
+        if isinstance(n, VarRef):
+            out.add(n.var.id)
+        elif isinstance(n, Let):
+            todo.append(n.expr)
+        elif isinstance(n, CallStmt):
+            todo.append(n.call)
+        elif isinstance(n, Phi):
+            todo.extend(v for _, v in n.srcs)
+        elif isinstance(n, Call):
+            todo.extend(n.args)
+            if not isinstance(n.target, str):
+                todo.append(n.target)
+        elif isinstance(n, (BinOp,)):
+            todo += [n.a, n.b]
+        elif isinstance(n, (UnOp, Conv)):
+            todo.append(n.a)
+        elif isinstance(n, Load):
+            todo.append(n.addr)
+        elif isinstance(n, Store):
+            todo += [n.addr, n.data]
+        elif isinstance(n, Branch):
+            todo.append(n.cond)
+        elif isinstance(n, Return) and n.value is not None:
+            todo.append(n.value)
+    return out

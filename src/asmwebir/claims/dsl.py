@@ -9,6 +9,15 @@
     name w2 "total"
     name(param 3 of c4) = "len"
     arity c4 = 3                     exact parameter count of a code web
+    dead param 3 of c4               something the view may hide (E-Dead): an unused
+    dead @401167 of sub_401152         parameter, a statement (@addr#k: the k-th one
+    dead v12 of sub_401136             at that address) or a value; needs evidence
+    raise @4011bd of sub_4011b6 = (x < 0) ? -x : x
+                                     a raise (E-Raise): this C expression replaces the
+                                     value of the statement at @addr; checked by z3
+    raise body of sub_401136 = draft [op; op; ...]
+                                     a draft's restructured body (the draft operations,
+                                     replayed on the view); checked by testing
 
 Display names (?T6, #c2, #d1, #w10) are resolved against the view the agent
 saw, and stored as stable symbolic references so later renumbering cannot
@@ -47,7 +56,20 @@ class ArityEq:
     n: int
 
 
-Fact = TypeEq | StructDecl | Name | ArityEq
+@dataclass(frozen=True)
+class Dead:
+    target: tuple  # ("param", code, i) | ("stmt", fn, at, nth) | ("value", term)
+
+
+@dataclass(frozen=True)
+class Raise:
+    fn: str
+    at: int  # address of the statement whose value is replaced; 0 for a body raise
+    nth: int  # which statement at that address (1-based)
+    text: str  # the C expression, or the draft operations of a body raise
+
+
+Fact = TypeEq | StructDecl | Name | ArityEq | Dead | Raise
 
 
 class ClaimSyntaxError(ValueError):
@@ -161,6 +183,21 @@ def parse_claim(text: str, R: Resolver | None, structs: set[str] = frozenset()) 
     m = re.fullmatch(r"arity\s+(#?c\d+|sub_[0-9a-f]+)\s*=\s*(\d+)", s)
     if m:
         return ArityEq(R.code(m.group(1)) if R else m.group(1), int(m.group(2)))
+    m = re.fullmatch(r"dead\s+param\s+(\d+)\s+of\s+(#?\w+)", s)
+    if m:
+        return Dead(("param", R.code(m.group(2)) if R else m.group(2), int(m.group(1)) - 1))
+    m = re.fullmatch(r"dead\s+@([0-9a-fA-F]+)(?:#(\d+))?\s+of\s+(#?\w+)", s)
+    if m:
+        return Dead(("stmt", R.fn(m.group(3)) if R else m.group(3), int(m.group(1), 16), int(m.group(2) or 1)))
+    m = re.fullmatch(r"dead\s+([av]\d+)\s+of\s+(#?\w+)", s)
+    if m:
+        return Dead(("value", f"{R.fn(m.group(2)) if R else m.group(2)}.{m.group(1)}"))
+    m = re.fullmatch(r"raise\s+@([0-9a-fA-F]+)(?:#(\d+))?\s+of\s+(#?\w+)\s*=\s*(.+)", s, re.S)
+    if m:
+        return Raise(R.fn(m.group(3)) if R else m.group(3), int(m.group(1), 16), int(m.group(2) or 1), m.group(4).strip())
+    m = re.fullmatch(r"raise\s+body\s+of\s+(#?\w+)\s*=\s*draft\s*\[(.*)\]", s, re.S)
+    if m:
+        return Raise(R.fn(m.group(1)) if R else m.group(1), 0, 0, m.group(2).strip())
     m = re.fullmatch(r"(.+?)\s*=\s*(.+)", s)
     if m:
         return TypeEq(parse_type(m.group(1), R, structs), parse_type(m.group(2), R, structs))
@@ -195,6 +232,17 @@ def render_fact(f: Fact) -> str:
         return f"name {f.target} \"{f.name}\""
     if isinstance(f, ArityEq):
         return f"arity {f.code} = {f.n}"
+    if isinstance(f, Dead):
+        t = f.target
+        if t[0] == "param":
+            return f"dead param {t[2] + 1} of {t[1]}"
+        if t[0] == "stmt":
+            return f"dead @{t[2]:x}#{t[3]} of {t[1]}"
+        return f"dead {t[1].split('.', 1)[1]} of {t[1].split('.', 1)[0]}"
+    if isinstance(f, Raise):
+        if f.at == 0:
+            return f"raise body of {f.fn} = draft [{f.text}]"
+        return f"raise @{f.at:x}#{f.nth} of {f.fn} = {f.text}"
     return str(f)
 
 

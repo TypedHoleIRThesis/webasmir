@@ -1,0 +1,522 @@
+# 09_binary_tree.stripped re-typed by 09_binary_tree.stripped-20261123-134115.sqlite
+
+## claims
+a1: declare struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+a2: ?T2 = Node
+a3: ?T7 = Node
+a4: ?T18 = Node
+a5: declare struct NodeStack { 0: buf: ptr Node[64]; 512: top: i32 } size 516
+a6: declare struct NodeQueue { 0: buf: ptr Node[64]; 512: head: i32; 516: tail: i32 } size 520
+a7: ?T1 = NodeStack
+a8: ?T12 = NodeQueue
+a9: ?T3 = i32
+a10: ?T13 = i32
+a11: ?T17 = i32
+a12: ?T23 = ptr u8
+a13: ?T24 = i32
+a14: ?T27 = i32
+a15: ?T32 = ptr u8
+a16: ?T33 = i32
+a17: ?T31 = i32
+a18: ?T35 = i32
+a19: ?T34 = i32
+a20: ?T39 = u8
+a21: ?T42 = u8
+a22: type(ret of c17) = i32
+a23: ?T44 = u64
+a24: ?T45 = u64
+a25: name c1 "stack_push"
+a26: name c2 "stack_pop"
+a27: name c3 "stack_empty"
+a28: name c4 "queue_enqueue"
+a29: name c5 "queue_dequeue"
+a30: name c6 "queue_empty"
+a31: name c7 "node_create"
+a32: name c8 "tree_insert"
+a33: name c9 "tree_find"
+a34: name c10 "tree_min"
+a35: name c11 "tree_successor"
+a36: name c12 "tree_height"
+a37: name c13 "tree_print_indented"
+a38: name c14 "tree_dfs_stack"
+a39: name c15 "tree_bfs_queue"
+a40: name c16 "tree_free"
+a41: name c17 "main"
+
+## nogoods
+none
+
+fn#c1 stack_push(a0#w1: ptr#d1 NodeStack, a1#w2: ptr#d2 Node) -> void
+{
+ L_4011a6:
+  let v12#w3: i32 = a0->top;                                 @4011b6
+  if ((v12 <= 63)) goto L_4011c1 else goto L_4011e6;         @4011bf
+ L_4011c1:
+  let v17#w4: i32 = a0->top;                                 @4011c5
+  a0->top = (v17 + 1);                                       @4011d2
+  let v21#w3: i32 = v17;                                     @4011dc
+  a0->buf[v21] = a1;                                         @4011e2
+  goto L_4011e6;                                             @4011e2
+ L_4011e6:
+  let v3#w3: i32 = φ(L_4011a6: v12, L_4011c1: v21);          @4011e6
+  return;                                                    @4011e8
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+       struct NodeStack { 0: buf: ptr Node[64]; 512: top: i32 } size 516
+
+fn#c2 stack_pop(a0#w10: ptr#d1 NodeStack) -> ptr#d4 Node
+{
+ L_4011e9:
+  if ((a0->top <= 0)) goto L_40122d else goto L_4011ff;      @4011fd
+ L_4011ff:
+  a0->top = (a0->top - 1);                                   @401210
+  let v22#w12: ptr#d4 Node = a0->buf[a0->top];               @401227
+  goto L_401232;                                             @40122b
+ L_40122d:
+  let v23#w12: ptr#d4 Node = 0;                              @40122d
+  goto L_401232;                                             @40122d
+ L_401232:
+  let v2#w12: ptr#d4 Node = φ(L_4011ff: v22, L_40122d: v23); @401232
+  return v2;                                                 @401233
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+       struct NodeStack { 0: buf: ptr Node[64]; 512: top: i32 } size 516
+
+fn#c3 stack_empty(a0#w17: ptr#d1 NodeStack) -> u8
+{
+  let v19#w18: ptr#d6 ?T11 = &stack[0];                      @401234
+  return (u8)(a0->top == 0);                                 @40124f
+}
+holes: ?T11 :: [?,?,⊤]
+types: struct NodeStack { 0: buf: ptr Node[64]; 512: top: i32 } size 516
+
+fn#c4 queue_enqueue(a0#w20: ptr#d7 NodeQueue, a1#w21: ptr#d2 Node) -> void
+{
+ L_401250:
+  let v12#w22: i32 = a0->tail;                               @401260
+  if ((v12 <= 63)) goto L_40126b else goto L_401290;         @401269
+ L_40126b:
+  let v17#w23: i32 = a0->tail;                               @40126f
+  a0->tail = (v17 + 1);                                      @40127c
+  let v21#w22: i32 = v17;                                    @401286
+  a0->buf[v21] = a1;                                         @40128c
+  goto L_401290;                                             @40128c
+ L_401290:
+  let v3#w22: i32 = φ(L_401250: v12, L_40126b: v21);         @401290
+  return;                                                    @401292
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+       struct NodeQueue { 0: buf: ptr Node[64]; 512: head: i32; 516: tail: i32 } size 520
+
+fn#c5 queue_dequeue(a0#w29: ptr#d7 NodeQueue) -> ptr#d9 Node
+{
+ L_401293:
+  if ((a0->head < a0->tail)) goto L_4012b3 else goto L_4012d6; @4012b1
+ L_4012b3:
+  let v18#w30: i32 = a0->head;                               @4012b7
+  a0->head = (v18 + 1);                                      @4012c4
+  let v23#w32: ptr#d9 Node = a0->buf[v18];                   @4012d0
+  goto L_4012db;                                             @4012d4
+ L_4012d6:
+  let v24#w32: ptr#d9 Node = 0;                              @4012d6
+  goto L_4012db;                                             @4012d6
+ L_4012db:
+  let v2#w32: ptr#d9 Node = φ(L_4012b3: v23, L_4012d6: v24); @4012db
+  return v2;                                                 @4012dc
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+       struct NodeQueue { 0: buf: ptr Node[64]; 512: head: i32; 516: tail: i32 } size 520
+
+fn#c6 queue_empty(a0#w37: ptr#d7 NodeQueue) -> u8
+{
+  let v21#w38: ptr#d11 ?T22 = &stack[0];                     @4012dd
+  return (u8)(a0->tail <= a0->head);                         @401302
+}
+holes: ?T22 :: [?,?,⊤]
+types: struct NodeQueue { 0: buf: ptr Node[64]; 512: head: i32; 516: tail: i32 } size 520
+
+fn#c7 node_create(a0#w40: ptr#d18 u8, a1#w41: i32) -> ptr#d2 Node
+{
+ L_401303:
+ L_401321:
+  let v43#w42: ptr#d2 Node = calloc(1, 64);                  @401321
+  if (v43 == null) goto L_40132c else goto L_401336;         @40132a
+ L_40132c:
+  exit(1);                                                   @401331
+ L_401336:
+  strncpy(v43, a0, 23);                                      @401349
+ L_40134e:
+  v43->count = 1;                                            @401352
+  v43->value = a1;                                           @401360
+  v43->height = 1;                                           @401367
+  return v43;                                                @401373
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c8 tree_insert(a0#w44: ptr#d2 ptr#d2 Node, a1#w45: ptr#d18 u8, a2#w46: i32) -> void
+{
+ L_401374:
+  let v115#w47: ptr#d12 ?T25 = &stack[0];                    @401374
+  let v119#w44: ptr#d2 ptr#d2 Node = a0;                     @40138b
+  let v120#w49: ptr#d2 Node = 0;                             @40138f
+  goto L_401406;                                             @401397
+ L_401399:
+  let v121#w49: ptr#d2 Node = *v111;                         @4013a0
+  store[8](a0 + 16) = (load[8,⊤](a0 + 16) + 1);              @4013b4
+ L_4013cb:
+  let v123#w51: i32 = strcmp(a1, v121);                      @4013cb
+  if ((v123 == 0)) goto L_4013d4 else goto L_4013ea;         @4013d2
+ L_4013d4:
+  let v75#w49: ptr#d2 Node = v121;                           @4013de
+  v75->count = (v121->count + 1);                            @4013e2
+  goto L_401480;                                             @4013e5
+ L_4013ea:
+  if ((v123 < 0)) goto L_4013f0 else goto L_4013fa;          @4013ee
+ L_4013f0:
+  let v66#w44: ptr#d2 ptr#d2 Node = &v121->left;             @4013f4
+  goto L_401402;                                             @4013f8
+ L_4013fa:
+  let v71#w44: ptr#d2 ptr#d2 Node = &v121->right;            @4013fe
+  goto L_401402;                                             @4013fe
+ L_401402:
+  let v20#w44: ptr#d2 ptr#d2 Node = φ(L_4013f0: v66, L_4013fa: v71); @401402
+  let v124#w44: ptr#d2 ptr#d2 Node = v20;                    @401402
+  goto L_401406;                                             @401402
+ L_401406:
+  let v111#w44: ptr#d2 ptr#d2 Node = φ(L_401402: v124, L_401374: v119); @401406
+  let v112#w49: ptr#d2 Node = φ(L_401402: v121, L_401374: v120); @401406
+  if (*v111 == null) goto L_401412 else goto L_401399;       @401410
+ L_401412:
+ L_401423:
+  let v126#w53: ptr#d2 Node = node_create(a1, a2, a2);       @401423
+  v126->parent = v112;                                       @40142f
+  *v111 = v126;                                              @40143b
+  store[8](a0 + 8) = (load[8,⊤](a0 + 8) + 1);                @40144e
+  let v90#w49: ptr#d2 Node = v112;                           @401452
+  let v127#w49: ptr#d2 Node = v90;                           @401456
+  goto L_401479;                                             @40145a
+ L_40145c:
+  v105->height = (v105->height + 1);                         @40146a
+  let v99#w49: ptr#d2 Node = v105->parent;                   @401471
+  let v128#w49: ptr#d2 Node = v99;                           @401475
+  goto L_401479;                                             @401475
+ L_401479:
+  let v105#w49: ptr#d2 Node = φ(L_401423: v127, L_40145c: v128); @401479
+  let v15#w49: ptr#d2 Node = φ(L_401423: v90, L_40145c: v99); @401479
+  if (v105 == null) goto L_401480 else goto L_40145c;        @40147e
+ L_401480:
+  let v25#w49: ptr#d2 Node = φ(L_401479: v15, L_4013d4: v75); @401480
+  return;                                                    @401481
+}
+holes: ?T25 :: [?,?,⊤]
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c9 tree_find(a0#w57: ptr#d2 ptr#d2 Node, a1#w58: ptr#d18 u8) -> ptr#d2 Node
+{
+ L_401482:
+  let v69#w59: ptr#d2 Node = *a0;                            @401499
+  goto L_4014f1;                                             @40149d
+ L_40149f:
+ L_4014b2:
+  let v71#w60: i32 = strcmp(a1, v63);                        @4014b2
+  store[8](a0 + 16) = (load[8,⊤](a0 + 16) + 1);              @4014c5
+  if ((v71 == 0)) goto L_4014cf else goto L_4014d5;          @4014cd
+ L_4014cf:
+  let v54#w59: ptr#d2 Node = v63;                            @4014cf
+  goto L_4014fd;                                             @4014d3
+ L_4014d5:
+  if ((v71 < 0)) goto L_4014db else goto L_4014e5;           @4014d9
+ L_4014db:
+  let v51#w59: ptr#d2 Node = v63->left;                      @4014df
+  goto L_4014ed;                                             @4014e3
+ L_4014e5:
+  let v53#w59: ptr#d2 Node = v63->right;                     @4014e9
+  goto L_4014ed;                                             @4014e9
+ L_4014ed:
+  let v11#w59: ptr#d2 Node = φ(L_4014db: v51, L_4014e5: v53); @4014ed
+  let v72#w59: ptr#d2 Node = v11;                            @4014ed
+  goto L_4014f1;                                             @4014ed
+ L_4014f1:
+  let v63#w59: ptr#d2 Node = φ(L_4014ed: v72, L_401482: v69); @4014f1
+  if (v63 == null) goto L_4014f8 else goto L_40149f;         @4014f6
+ L_4014f8:
+  let v55#w59: ptr#d2 Node = 0;                              @4014f8
+  goto L_4014fd;                                             @4014f8
+ L_4014fd:
+  let v16#w59: ptr#d2 Node = φ(L_4014f8: v55, L_4014cf: v54); @4014fd
+  return v16;                                                @4014fe
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c10 tree_min(a0#w62: ptr#d2 Node) -> ptr#d2 Node
+{
+ L_4014ff:
+  let v32#w62: ptr#d2 Node = a0;                             @401503
+  goto L_401515;                                             @401507
+ L_401509:
+  let v33#w62: ptr#d2 Node = v30->left;                      @401511
+  goto L_401515;                                             @401511
+ L_401515:
+  let v30#w62: ptr#d2 Node = φ(L_4014ff: v32, L_401509: v33); @401515
+  if (v30 == null) goto L_401529 else goto L_40151c;         @40151a
+ L_40151c:
+  if (v30->left == null) goto L_401529 else goto L_401509;   @401527
+ L_401529:
+  return v30;                                                @40152e
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c11 tree_successor(a0#w63: ptr#d2 Node) -> ptr#d2 Node
+{
+ L_40152f:
+  let v57#w63: ptr#d2 Node = a0;                             @401537
+  if (v57->right == null) goto L_40155a else goto L_401548;  @401546
+ L_401548:
+  let v31#w63: ptr#d2 Node = tree_min(v57->right);           @401553
+ L_401558:
+  goto L_401595;                                             @401558
+ L_40155a:
+  let v59#w63: ptr#d2 Node = v57->parent;                    @401562
+  goto L_40157c;                                             @401566
+ L_401568:
+  let v60#w63: ptr#d2 Node = v55;                            @40156c
+  let v61#w63: ptr#d2 Node = v55->parent;                    @401578
+  goto L_40157c;                                             @401578
+ L_40157c:
+  let v54#w63: ptr#d2 Node = φ(L_40155a: v57, L_401568: v60); @40157c
+  let v55#w63: ptr#d2 Node = φ(L_40155a: v59, L_401568: v61); @40157c
+  if (v55 == null) goto L_401591 else goto L_401583;         @401581
+ L_401583:
+  if ((v54 == v55->right)) goto L_401568 else goto L_401591; @40158f
+ L_401591:
+  goto L_401595;                                             @401591
+ L_401595:
+  let v11#w63: ptr#d2 Node = φ(L_401558: v31, L_401591: v55); @401595
+  return v11;                                                @401596
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c12 tree_height(a0#w64: ptr#d2 Node) -> i32
+{
+ L_401597:
+  if (a0 == null) goto L_4015aa else goto L_4015b1;          @4015a8
+ L_4015aa:
+  let v22#w65: i32 = 0;                                      @4015aa
+  goto L_4015e5;                                             @4015af
+ L_4015b1:
+ L_4015c1:
+  let v61#w66: i32 = tree_height(a0->left);                  @4015c1
+ L_4015d4:
+  let v63#w66: i32 = tree_height(a0->right);                 @4015d4
+  let v34#w66: i32 = v63;                                    @4015d7
+  let v36#w66: i32 = v61;                                    @4015da
+  if ((v36 <= v34)) goto L_4015e0 else goto L_4015e1;        @4015df
+ L_4015e0:
+  let v64#w66: i32 = v34;                                    @4015e2
+  goto L_4015e2;                                             @4015df
+ L_4015e1:
+  let v65#w66: i32 = v36;                                    @4015e3
+  goto L_4015e2;                                             @4015df
+ L_4015e2:
+  let v2#w66: i32 = φ(L_4015e0: v64, L_4015e1: v65);         @4015e2
+  let v49#w65: i32 = (v2 + 1);                               @4015e2
+  goto L_4015e5;                                             @4015e2
+ L_4015e5:
+  let v8#w65: i32 = φ(L_4015aa: v22, L_4015e2: v49);         @4015e5
+  return v8;                                                 @4015e6
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c13 tree_print_indented(a0#w68: ptr#d2 Node, a1#w69: i32) -> void
+{
+ L_4015e7:
+  if (a0 == null) goto L_401676 else goto L_4015fd;          @4015fb
+ L_4015fd:
+  tree_print_indented(a0->left, (a1 + 1));                   @401610
+ L_401615:
+  let v77#w71: i32 = a0->height;                             @401639
+  printf(0x402010, ((a1 * 2) & 0xffffffff));                 @401652
+ L_401657:
+  tree_print_indented(a0->right, (a1 + 1));                  @40166e
+ L_401673:
+  goto L_401676;                                             @401673
+ L_401676:
+  return;                                                    @401677
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c14 tree_dfs_stack(a0#w74: ptr#d2 ptr#d2 Node) -> void
+{
+  local local_536: NodeStack;                                @stack[-536]
+ L_401678:
+  let v78#w75: ptr#d13 ?T37 = &stack[0];                     @401678
+  let v80#w77: ptr#d2 Node = *a0;                            @401694
+  let v81#w78: ?T38 = 0;                                     @401698
+  printf(0x402033);                                          @4016a9
+ L_4016ae:
+  goto L_40170e;                                             @4016ae
+ L_4016b0:
+  stack_push(&local_536, v76, v76);                          @4016c1
+ L_4016c6:
+  let v85#w77: ptr#d2 Node = v76->left;                      @4016ce
+  goto L_4016d2;                                             @4016ce
+ L_4016d2:
+  let v76#w77: ptr#d2 Node = φ(L_40170e: v74, L_401724: v74, L_4016c6: v85); @4016d2
+  if (v76 == null) goto L_4016d9 else goto L_4016b0;         @4016d7
+ L_4016d9:
+ L_4016e8:
+  let v87#w80: ptr#d4 Node = stack_pop(&local_536);          @4016e8
+  printf(0x402040, v87);                                     @4016fd
+ L_401702:
+  let v89#w77: ptr#d2 Node = v87->right;                     @40170a
+  goto L_40170e;                                             @40170a
+ L_40170e:
+  let v74#w77: ptr#d2 Node = φ(L_4016ae: v80, L_401702: v89); @40170e
+  if (v74 == null) goto L_401715 else goto L_4016d2;         @401713
+ L_401715:
+  let v39#w81: u8 = stack_empty(&local_536);                 @40171f
+ L_401724:
+  if ((v39 == 0)) goto L_4016d2 else goto L_401728;          @401726
+ L_401728:
+ L_401732:
+  return;                                                    @401734
+}
+holes: ?T37 :: [?,?,⊤]
+       ?T38 :: [?,?,⊤]
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+       struct NodeStack { 0: buf: ptr Node[64]; 512: top: i32 } size 516
+
+fn#c15 tree_bfs_queue(a0#w82: ptr#d2 ptr#d2 Node) -> void
+{
+  local local_536: NodeQueue;                                @stack[-536]
+ L_401735:
+  let v98#w83: ptr#d14 ?T40 = &stack[0];                     @401735
+  let v100#w85: ?T41 = 0;                                    @401747
+  let v101#w85: ?T41 = v100;                                 @401751
+  if (*a0 == null) goto L_40177f else goto L_401763;         @401761
+ L_401763:
+  queue_enqueue(&local_536, *a0, *a0);                       @40177a
+ L_40177f:
+  printf(0x402044);                                          @401789
+ L_40178e:
+  goto L_40180e;                                             @40178e
+ L_401790:
+ L_40179f:
+  let v106#w87: ptr#d9 Node = queue_dequeue(&local_536);     @40179f
+  printf(0x40204e, v106, v106->height);                      @4017bb
+ L_4017c0:
+  if (v106->left == null) goto L_4017e7 else goto L_4017cd;  @4017cb
+ L_4017cd:
+  queue_enqueue(&local_536, v106->left, v106->left);         @4017e2
+ L_4017e7:
+  if (v106->right == null) goto L_40180e else goto L_4017f4; @4017f2
+ L_4017f4:
+  queue_enqueue(&local_536, v106->right, v106->right);       @401809
+ L_40180e:
+  let v46#w88: u8 = queue_empty(&local_536);                 @401818
+ L_40181d:
+  if ((v46 == 0)) goto L_401790 else goto L_401825;          @40181f
+ L_401825:
+ L_40182f:
+  return;                                                    @401831
+}
+holes: ?T40 :: [?,?,⊤]
+       ?T41 :: [?,?,⊤]
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+       struct NodeQueue { 0: buf: ptr Node[64]; 512: head: i32; 516: tail: i32 } size 520
+
+fn#c16 tree_free(a0#w89: ptr#d2 Node) -> void
+{
+ L_401832:
+  if (a0 == null) goto L_401874 else goto L_401845;          @401843
+ L_401845:
+  tree_free(a0->left);                                       @401850
+ L_401855:
+  tree_free(a0->right);                                      @401860
+ L_401865:
+  free(a0);                                                  @40186c
+ L_401871:
+  goto L_401874;                                             @401871
+ L_401874:
+  return;                                                    @401875
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64
+
+fn#c17 main() -> i32
+{
+  local local_72: ptr#d2 Node;                               @stack[-72]
+  local local_64: u64;                                       @stack[-64]
+  local local_56: u64;                                       @stack[-56]
+ L_401876:
+  memset(&local_72, 0, 24);                                  @401890
+ L_401895:
+  let v170#w91: i32 = 0;                                     @401895
+  goto L_4018bf;                                             @40189c
+ L_40189e:
+  tree_insert(&local_72, load[8,?]((v164 * 8) + 4210816), v164, load[8,?]((v164 * 8) + 4210816)); @4018b6
+ L_4018bb:
+  let v172#w91: i32 = (v164 + 1);                            @4018bb
+  goto L_4018bf;                                             @4018bb
+ L_4018bf:
+  let v164#w91: i32 = φ(L_401895: v170, L_4018bb: v172);     @4018bf
+  if ((v164 <= 14)) goto L_40189e else goto L_4018c5;        @4018c3
+ L_4018c5:
+  puts(0x402056);                                            @4018ca
+ L_4018cf:
+  tree_print_indented(local_72, 0);                          @4018db
+ L_4018e0:
+  tree_dfs_stack(&local_72);                                 @4018e7
+ L_4018ec:
+  tree_bfs_queue(&local_72);                                 @4018f3
+ L_4018f8:
+  let v80#w94: i32 = tree_height(local_72);                  @401903
+ L_401908:
+  printf(0x402070, local_72, local_64, v80, local_56);       @401927
+ L_40192c:
+ L_40193d:
+  let v180#w97: ptr#d2 Node = tree_find(&local_72, 0x40209f); @40193d
+  if (v180 == null) goto L_4019a5 else goto L_401948;        @401946
+ L_401948:
+ L_401954:
+  let v182#w98: ptr#d2 Node = tree_successor(v180);          @401954
+  if (v182 == null) goto L_401965 else goto L_40195f;        @40195d
+ L_40195f:
+  goto L_40196a;                                             @401963
+ L_401965:
+  let v108#w98: ptr#d2 Node = 0x4020a3;                      @401965
+  goto L_40196a;                                             @401965
+ L_40196a:
+  let v26#w98: ptr#d2 Node = φ(L_40195f: v182, L_401965: v108); @40196a
+  if (v180->parent == null) goto L_401984 else goto L_401977; @401975
+ L_401977:
+  let v116#w99: ptr#d2 Node = v180->parent;                  @40197f
+  goto L_401989;                                             @401982
+ L_401984:
+  let v117#w99: ptr#d2 Node = 0x4020aa;                      @401984
+  goto L_401989;                                             @401984
+ L_401989:
+  let v28#w99: ptr#d2 Node = φ(L_401977: v116, L_401984: v117); @401989
+  printf(0x4020b8, v180->count, v28, v26);                   @4019a0
+ L_4019a5:
+  printf(0x4020e5);                                          @4019af
+ L_4019b4:
+ L_4019c0:
+  let v186#w100: ptr#d2 Node = tree_min(local_72);           @4019c0
+  goto L_4019ec;                                             @4019c4
+ L_4019c6:
+  printf(0x402040, v166);                                    @4019d7
+ L_4019dc:
+ L_4019e8:
+  let v189#w100: ptr#d2 Node = tree_successor(v166);         @4019e8
+  goto L_4019ec;                                             @4019e8
+ L_4019ec:
+  let v166#w100: ptr#d2 Node = φ(L_4019c0: v186, L_4019e8: v189); @4019ec
+  if (v166 == null) goto L_4019f3 else goto L_4019c6;        @4019f1
+ L_4019f3:
+  putchar(10);                                               @4019f8
+ L_4019fd:
+  tree_free(local_72);                                       @401a04
+ L_401a09:
+  return 0;                                                  @401a13
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: value: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: height: i32 } size 64

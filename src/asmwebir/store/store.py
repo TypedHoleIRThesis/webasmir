@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 from egglog import union
 
-from ..claims.dsl import ArityEq, Fact, Name, Resolver, StructDecl, TypeEq, parse_claim, render_fact
+from ..claims.dsl import ArityEq, Dead, Fact, Name, Raise, Resolver, StructDecl, TypeEq, parse_claim, render_fact
 from ..ir.syntax import Program
 from ..lift.angr_frontend import lift_binary
 from ..lift.premises import Premises, extract_premises
@@ -53,6 +53,16 @@ class NameConflict:
     names: tuple[tuple[str, str], ...]  # (claim id, name)
 
 
+@dataclass(frozen=True)
+class Obligation:
+    """Evidence for a `dead` claim, or the check result of a raise (E-Dead, E-Raise).
+
+    status: premise | proved | tested(n) | refuted | unknown | none | unchecked."""
+    status: str
+    detail: str = ""
+    witness: tuple[int, ...] = ()
+
+
 @dataclass
 class ClaimResult:
     claim: Claim
@@ -81,6 +91,10 @@ class KnowledgeStore:
         self.log = Log(log_path)
         self._snaps: dict[frozenset[str], Snapshot] = {}
         self._clashes: dict[frozenset[str], list[Clash]] = {}
+        # evidence for `dead` claims (E-Dead) and check results of raises (E-Raise): claim id ->
+        # Obligation. `oracle(fact)` computes them; the session installs one with the checker.
+        self.obligations: dict[str, Obligation] = {}
+        self.oracle = None
         self.premise_clashes = {c.ident for c in self.clashes(frozenset())}
 
     @classmethod
@@ -143,9 +157,24 @@ class KnowledgeStore:
     def clashes(self, b: frozenset[str]) -> list[Clash]:
         c = self._clashes.get(b)
         if c is None:
-            c = all_checks(self.snapshot(b), self.facts(b), self.premises)
+            c = all_checks(self.snapshot(b), self.facts(b), self.premises) + self._obligation_clashes(b)
             self._clashes[b] = c
         return c
+
+    @rule("E-Dead", "S-Refute")
+    def _obligation_clashes(self, b: frozenset[str]) -> list[Clash]:
+        """A `dead` claim without premise-level or proved evidence, and a raise the checker
+        refuted, are contradictions whose label is the claim itself."""
+        out = []
+        for a in sorted(b, key=_num):
+            f, ob = self.claims[a].fact, self.obligations.get(a)
+            if ob is None:
+                continue
+            if isinstance(f, Dead) and ob.status not in ("premise", "proved"):
+                out.append(Clash("E-Dead", ("dead", a), f"{render_fact(f)}: {ob.detail}", ob.witness))
+            if isinstance(f, Raise) and ob.status == "refuted":
+                out.append(Clash("S-Refute", ("refuted", a), f"raise refuted: {ob.detail}", ob.witness))
+        return out
 
     # -- edits
     @rule("E-Claim", "S-Nogood")
@@ -156,6 +185,10 @@ class KnowledgeStore:
         c = Claim(cid, fact, text, agent, rationale)
         self.claims[cid] = c
         self.log.append("claim", {"id": cid, "text": text, "fact": render_fact(fact), "agent": agent, "rationale": rationale})
+        if isinstance(fact, (Dead, Raise)):
+            ob = self.oracle(fact) if self.oracle else Obligation("unchecked", "no checker installed")
+            self.obligations[cid] = ob
+            self.log.append("obligation", {"id": cid, "status": ob.status, "detail": ob.detail})
         res = ClaimResult(c)
         res.known = self._known_nogoods(c)
         b = self.beliefs()

@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from ..ir.syntax import (
     BinOp, Branch, Call, CallStmt, Const, Conv, Expr, Function, Jump, Let, Load,
     Opaque, Phi, Program, Residual, Return, StackAddr, Store, UnOp, Var, VarRef, split_addr,
+    var_refs,
 )
 from ..trace import rule
 
@@ -214,6 +215,7 @@ class _Fn:
             if isinstance(s, Let):
                 self.defs[s.var.id] = s.expr
         self._effective_widths()
+        self.copy_lets, self.copy_stores = self._block_copies(fn)
         self.params(fn)
         # for item in self.out.items:
         #     print(item)
@@ -229,8 +231,12 @@ class _Fn:
 
     @rule("S-Index")
     def strides(self) -> None:
-        """An induction variable that is also used as an address walks an array."""
+        """An induction variable that is also used as an address walks an array.
+        Not the pointers of a `rep movs` / `rep stos` (fn.copy_chunks): they walk a
+        block in copy units, not the elements of an array."""
         for p, step, at in self.stride_cands:
+            if at in self.fn.copy_chunks:
+                continue
             h = next((h for b, h in self.out.pointers.items()
                       if b.startswith(self.fn.name + ".") and self.find(b) == self.find(p)), None)
             if h is not None:
@@ -278,13 +284,99 @@ class _Fn:
         print(fn.params, file=sys.stderr)
         for i, p in enumerate(fn.params):
             t = self.term(p)
+            # witness: the first instruction that uses the incoming register (the entry address
+            # is often a `push`, which says nothing about the parameter)
+            first = next((a for s in fn.stmts if p.id in var_refs(s) and (a := getattr(s, "at", 0) or getattr(s, "lo", 0))),
+                         fn.addr)
             self.out.add(Eq("T-Fn", fn.addr, fn.name, tv(t), ("param", code(fn.name), i), "parameter binding"))
-            self.out.add(Kind("S-ABI", fn.addr, fn.name, tv(t), p.bits // 8, None, f"live-in {arg_loc(i)} ({p.bits // 8}B)"))
+            self.out.add(Kind("S-ABI", first, fn.name, tv(t), p.bits // 8, None, f"live-in {arg_loc(i)} ({p.bits // 8}B)"))
         self.out.add(Arity("S-ABI", fn.addr, fn.name, code(fn.name), len(fn.params),
                            tuple(arg_loc(i) for i in range(len(fn.params)))))
 
+    @rule("S-Access")
+    def _block_copies(self, fn: Function) -> tuple[set[str], set[int]]:
+        """Find chunked block copies: `*dst = *src` for a struct, or a struct passed or
+        returned by value, compiled as `store[n](dst + k) = load[n](src + k - δ)`
+        (directly or through a temporary read once) over contiguous chunks.
+
+        A chunk is not a field access: an 8-byte chunk may cover a `char[]` or two
+        `float`s. So the chunks of a run of at least two contiguous copies with the
+        same bases, size and δ produce no layout premise (S-Access); the bases are
+        still pointers. The source and destination types are NOT unified: field-wise
+        copies between two different structs look the same in the binary.
+        Returns the temporaries (Let ids) and the stores (id()) that are chunks.
+        """
+        uses: dict[str, int] = {}
+        for st in fn.stmts:
+            for v in var_refs(st):
+                uses[v] = uses.get(v, 0) + 1
+
+        def key(e: Expr):
+            base, off = split_addr(e)
+            if isinstance(base, VarRef):
+                return ("v", self._root(base.var.id)), off
+            if isinstance(base, StackAddr):
+                return ("s", 0), base.offset + off
+            return None, off
+
+        runs: dict[tuple, list[tuple[int, Store, str | None]]] = {}
+        for st in fn.stmts:
+            if not isinstance(st, Store):
+                continue
+            ld, tmp = st.data, None
+            if isinstance(ld, VarRef) and uses.get(ld.var.id) == 1:
+                tmp, ld = ld.var.id, self.defs.get(ld.var.id)
+            if not (isinstance(ld, Load) and ld.size == st.size):
+                continue
+            (db, doff), (sb, soff) = key(st.addr), key(ld.addr)
+            if db is None or sb is None:
+                continue
+            runs.setdefault((db, sb, doff - soff, st.size), []).append((soff, st, tmp))
+        lets: set[str] = {st.var.id for st in fn.stmts if isinstance(st, Let) and isinstance(st.expr, Load)
+                          and st.at in fn.copy_chunks}
+        # chunks found in the machine code (Clinic may have promoted the source to SSA values)
+        stores: set[int] = {id(st) for st in fn.stmts if isinstance(st, Store) and st.at in fn.copy_chunks}
+        for (_, _, _, n), chunks in runs.items():
+            chunks.sort(key=lambda c: c[0])
+            group = [chunks[0]]
+            for c in chunks[1:] + [None]:
+                if c is not None and c[0] == group[-1][0] + n:
+                    group.append(c)
+                    continue
+                if len(group) >= 2:
+                    for _, st, tmp in group:
+                        stores.add(id(st))
+                        if tmp is not None:
+                            lets.add(tmp)
+                group = [c] if c is not None else []
+        return lets, stores
+
+    def _root(self, vid: str) -> str:
+        """Follow plain copies `v = u` back to the first variable."""
+        seen = set()
+        while vid not in seen and isinstance(self.defs.get(vid), VarRef):
+            seen.add(vid)
+            vid = self.defs[vid].var.id
+        return vid
+
+    def _copy_bases(self, addr: Expr, at: int) -> None:
+        base, _ = split_addr(addr)
+        b = self.base_term(base, at) if isinstance(base, (VarRef, StackAddr)) else None
+        if b is not None and not isinstance(base, StackAddr):
+            self.pointee(b, at)
+
     def stmt(self, s) -> None:
         print("stmt:", s, file=sys.stderr)
+        if isinstance(s, Let) and s.var.id in self.copy_lets:  # a block-copy chunk in a register
+            t = self.term(s.var)
+            self._copy_bases(s.expr.addr, s.at)
+            self.out.add(Kind("S-Access", s.at, self.fn.name, tv(t), s.expr.size, None, "block-copy chunk"))
+            return
+        if isinstance(s, Store) and id(s) in self.copy_stores:
+            self._copy_bases(s.addr, s.at)
+            if isinstance(s.data, Load):
+                self._copy_bases(s.data.addr, s.at)
+            return
         if isinstance(s, Let):
             t = self.term(s.var)
             self.flow_into(t, s.expr, s.at)
@@ -335,7 +427,16 @@ class _Fn:
     def flow_into(self, t: str, e: Expr, at: int) -> None:
         """`let t = e`: copies, phis and zero-extensions carry one value (one type)."""
         if isinstance(e, Phi):
+            # `pp = &l->head; … pp = &cur->next;` compiles to φ(l, cur + 48): the
+            # address of a field at offset 0 is the struct pointer itself. When a φ
+            # also receives a derived (field) pointer, a plain pointer source enters
+            # as a pointer to its offset-0 field (L-Nest, offset 0), not as the same
+            # type; otherwise the struct collapses into the type of that field.
+            nested = any(self._field_pointer(v, t) for _, v in e.srcs)
             for _, v in e.srcs:
+                if nested and isinstance(v, VarRef) and not self._field_pointer(v, t):
+                    self.out.add(Derived("L-Nest", at, self.fn.name, tv(t), tv(self.term(v.var)), 0))
+                    continue
                 src = self.expr(v, at)
                 if src is not None:
                     self.out.add(Eq("S-Unify", at, self.fn.name, tv(t), src, "phi"))
@@ -356,6 +457,16 @@ class _Fn:
         src = self.expr(e, at)
         if src is not None:
             self.out.add(Eq("S-Unify", at, self.fn.name, tv(t), src, "assignment"))
+
+    def _field_pointer(self, v: Expr, t: str) -> bool:
+        """Is `v` a variable defined as `q + c` (c ≠ 0, 64-bit) that is not an induction
+        step of the φ `t`, i.e. a pointer into a field of *q (an L-Nest premise)?"""
+        if not isinstance(v, VarRef):
+            return False
+        d = self.defs.get(v.var.id)
+        return (isinstance(d, BinOp) and d.op == "Add" and isinstance(d.a, VarRef)
+                and isinstance(d.b, Const) and d.b.value != 0 and d.bits == 64
+                and not self._same_flow(v.var.id, self.term(d.a.var)))
 
     def _same_flow(self, t: str, p: str) -> bool:
         # does t flow (through copies/phis) back into p?

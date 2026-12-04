@@ -1,0 +1,559 @@
+# 03_flexible_array.stripped re-typed by 03_flexible_array.stripped-20261123-133118.sqlite
+
+## claims
+a1 (retracted): declare struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data: u8[0] } size 12
+a2 (retracted): ?T17 = Header
+a3 (retracted): declare struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data: u8[48] } size 60
+a4 (retracted): ?T17 = Header
+a5 (retracted): declare struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data: u8 } size 60
+a6 (retracted): ?T17 = Header
+a7 (retracted): declare struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data: u8[0] } size 60
+a8 (retracted): ?T17 = Header
+a9: declare struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data_first: u8; 59: data_last: u8 } size 60
+a10: ?T17 = Header
+a11: declare struct Matrix { 0: rows: u32; 4: cols: u32; 8: data: i64[0] } size 8
+a12: ?T27 = Matrix
+a13: declare struct Entry { 0: hash: u32; 4: keylen: u32; 8: key: i8[0] } size 8
+a14: ?T63 = Entry
+a15: declare struct Table { 0: count: u32; 4: cap: u32; 8: slots: ptr Entry[0] } size 8
+a16: ?T75 = Table
+a17: ?T61 = ptr i8
+a18: ?T14 = ptr u8
+a19: ?T13 = u8
+a20: ?T15 = u32
+a21: ?T23 = i32
+a22: ?T1 = ptr u8
+a23: ?T2 = u64
+a24: ?T3 = u32
+a25: ?T4 = u64
+a26: ?T7 = i32
+a27: ?T12 = u32
+a28: ?T24 = u32
+a29: ?T25 = u32
+a30: ?T33 = i32
+a31: ?T34 = i32
+a32: ?T43 = ptr i64
+a33: ?T45 = i32
+a34: ?T46 = i32
+a35: ?T49 = i32
+a36: ?T47 = i64
+a37: ?T48 = i64
+a38: ?T50 = i64
+a39: ?T51 = i64
+a40: ?T52 = i64
+a41: ?T53 = i64
+a42: ?T62 = u64
+a43: ?T65 = u32
+a44: ?T69 = u64
+a45: ?T70 = u32
+a46: ?T73 = u32
+a47: ?T79 = i32
+a48: ?T84 = i32
+a49: ?T88 = u32
+a50: ?T99 = i32
+a51: ?T109 = i32
+a52: ?T110 = i64
+a53: ?T111 = i32
+a54: ?T114 = i32
+a55: ?T115 = i32
+a56: ?T123 = i32
+a57: ?T136 = i32
+a58: type(ret of c10) = i32
+a59: ?T117 = ptr i8
+a60: ?T93 = ptr i8
+a61: ?T94 = ptr i8
+a62: ?T95 = ptr i8
+a63: ?T96 = ptr i8
+a64: ?T97 = ptr i8
+a65: ?T98 = ptr i8
+a66: ?T92 = ptr u8
+a67: ?T16 = ptr u8
+a68: ?T26 = ptr u8
+a69: ?T35 = ptr u8
+a70: ?T44 = ptr u8
+a71: ?T74 = ptr u8
+a72: name c1 "crc32"
+a73: name c2 "packet_new"
+a74: name c3 "packet_valid"
+a75: name c4 "matrix_new"
+a76: name c5 "matrix_at"
+a77: name c6 "matrix_mul"
+a78: name c7 "entry_new"
+a79: name c8 "table_new"
+a80: name c9 "table_add"
+a81: name c10 "main"
+a82: name(param 1 of c1) = "data"
+a83: name(param 2 of c1) = "len"
+a84: name(param 1 of c2) = "kind"
+a85: name(param 2 of c2) = "data"
+a86: name(param 3 of c2) = "len"
+a87: name(param 1 of c3) = "pkt"
+a88: name(param 1 of c4) = "rows"
+a89: name(param 2 of c4) = "cols"
+a90: name(param 1 of c5) = "m"
+a91: name(param 2 of c5) = "row"
+a92: name(param 3 of c5) = "col"
+a93: name(param 1 of c6) = "a"
+a94: name(param 2 of c6) = "b"
+a95: name(param 1 of c7) = "key"
+a96: name(param 1 of c8) = "cap"
+a97: name(param 1 of c9) = "t"
+a98: name(param 2 of c9) = "key"
+
+## nogoods
+n1 {a1, a2} [S-Clash] struct Header has size 12 but the binary accesses +59..+60 — witness 4016d7: movzx eax, byte ptr [rax + 0x3b]
+n2 {a3, a4} [S-Clash] struct Header: the binary accesses +59, which is inside field data — witness 4016d7: movzx eax, byte ptr [rax + 0x3b]
+n3 {a5, a6} [S-Clash] struct Header: the binary accesses +59, which is padding (no field) — witness 4016d7: movzx eax, byte ptr [rax + 0x3b]
+n4 {a7, a8} [S-Clash] struct Header: the binary accesses +59, which is padding (no field) — witness 4016d7: movzx eax, byte ptr [rax + 0x3b]
+
+fn#c1 crc32(data#w1: ptr#d29 u8, len#w2: u64) -> u32
+{
+ L_4011a6:
+  let v61#w3: u32 = 0xffffffff;                              @4011b2
+  let v62#w4: u64 = 0;                                       @4011b9
+  goto L_401208;                                             @4011c1
+ L_4011c3:
+  let v63#w3: u32 = (v55 ^ (u32)data[v56]);                  @4011d4
+  let v64#w9: i32 = 0;                                       @4011d7
+  goto L_4011fd;                                             @4011de
+ L_4011e0:
+  let v65#w3: u32 = ((-(v53 & 1) & 0xedb88320) ^ (v53 >> 1)); @4011f6
+  let v66#w9: i32 = (v54 + 1);                               @4011f9
+  goto L_4011fd;                                             @4011f9
+ L_4011fd:
+  let v53#w3: u32 = φ(L_4011c3: v63, L_4011e0: v65);         @4011fd
+  let v54#w9: i32 = φ(L_4011c3: v64, L_4011e0: v66);         @4011fd
+  if ((v54 <= 7)) goto L_4011e0 else goto L_401203;          @401201
+ L_401203:
+  let v67#w4: u64 = (v56 + 1);                               @401203
+  goto L_401208;                                             @401203
+ L_401208:
+  let v55#w3: u32 = φ(L_401203: v53, L_4011a6: v61);         @401208
+  let v56#w4: u64 = φ(L_401203: v67, L_4011a6: v62);         @401208
+  if ((v56 < len)) goto L_4011c3 else goto L_401212;         @401210
+ L_401212:
+  return ~v55;                                               @401218
+}
+
+fn#c2 packet_new(kind#w17: u8, data#w18: ptr#d2 ptr#d29 u8, len#w19: u32) -> ptr#d4 Header
+{
+  local stack_0: ptr#d29 u8;                                 @stack[0]
+ L_401219:
+  let v56#w20: ptr#d3 ptr#d29 u8 = &stack_0;                 @401219
+ L_40123c:
+  let v61#w22: ptr#d4 Header = malloc((len + 12));           @40123c
+  if (v61 == null) goto L_401247 else goto L_401251;         @401245
+ L_401247:
+  exit(1);                                                   @40124c
+ L_401251:
+  v61->magic = 0xc0de;                                       @401255
+  v61->version = 3;                                          @40125e
+  v61->kind = kind;                                          @40126a
+  v61->len = len;                                            @401274
+  memcpy(&v61->data_first, data, len);                       @40128c
+ L_401291:
+ L_4012a7:
+  v61->crc = crc32(&v61->data_first, len, &v61->data_first); @4012ab
+  return v61;                                                @4012b3
+}
+types: struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data_first: u8; 59: data_last: u8 } size 60
+
+fn#c3 packet_valid(pkt#w31: ptr#d4 Header) -> i32
+{
+ L_4012b4:
+  if ((pkt->magic == 0xc0de)) goto L_4012ce else goto L_4012fc; @4012cc
+ L_4012ce:
+  let v46#w35: u32 = crc32(&pkt->data_first, pkt->len, pkt->len); @4012ec
+ L_4012f1:
+  if ((pkt->crc == v46)) goto L_4012f5 else goto L_4012fc;   @4012f3
+ L_4012f5:
+  let v50#w36: i32 = 1;                                      @4012f5
+  goto L_401301;                                             @4012fa
+ L_4012fc:
+  let v51#w36: i32 = 0;                                      @4012fc
+  goto L_401301;                                             @4012fc
+ L_401301:
+  let v13#w36: i32 = φ(L_4012fc: v51, L_4012f5: v50);        @401301
+  return v13;                                                @401306
+}
+types: struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data_first: u8; 59: data_last: u8 } size 60
+
+fn#c4 matrix_new(rows#w37: u32, cols#w38: u32) -> ptr#d6 Matrix
+{
+  local stack_0: ptr#d29 u8;                                 @stack[0]
+ L_401307:
+  let v37#w39: ptr#d5 ptr#d29 u8 = &stack_0;                 @401307
+ L_401334:
+  let v41#w41: ptr#d6 Matrix = calloc(1, (((rows * cols) + 1) * 8)); @401334
+  if (v41 == null) goto L_40133f else goto L_401349;         @40133d
+ L_40133f:
+  exit(1);                                                   @401344
+ L_401349:
+  v41->rows = rows;                                          @401350
+  v41->cols = cols;                                          @401359
+  return v41;                                                @401361
+}
+types: struct Matrix { 0: rows: u32; 4: cols: u32; 8: data: i64[0] } size 8
+
+fn#c5 matrix_at(m#w48: ptr#d6 Matrix, row#w49: i32, col#w50: i32) -> ptr#d8 ptr#d29 i64
+{
+  local stack_0: ptr#d30 u8;                                 @stack[0]
+  let v27#w51: ptr#d7 ptr#d30 u8 = &stack_0;                 @401362
+  return &m[(col + (m->cols * row)) + 1];                    @40139a
+}
+types: struct Matrix { 0: rows: u32; 4: cols: u32; 8: data: i64[0] } size 8
+
+fn#c6 matrix_mul(a#w61: ptr#d6 Matrix, b#w62: ptr#d6 Matrix) -> ptr#d6 Matrix
+{
+  local stack_0: ptr#d29 u8;                                 @stack[0]
+ L_40139b:
+  let v138#w63: ptr#d9 ptr#d29 u8 = &stack_0;                @40139b
+ L_4013c1:
+  let v142#w65: ptr#d6 Matrix = matrix_new(a->rows, b->cols, b->cols); @4013c1
+  let v143#w66: i32 = 0;                                     @4013c5
+  goto L_40148e;                                             @4013cc
+ L_4013d1:
+  let v144#w67: i32 = 0;                                     @4013d1
+  goto L_40147a;                                             @4013d8
+ L_4013dd:
+  let v64#w68: i64 = (v19 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000); @4013dd
+  let v145#w70: i64 = (u64)v64;                              @4013e1
+  let v146#w72: i32 = 0;                                     @4013e6
+  goto L_401445;                                             @4013ed
+ L_4013ef:
+  let v81#w73: i64 = (((v32 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)load[8,?](&a[((a->cols * v129) + v137)] + 8)); @401409
+  let v93#w75: i64 = (((v30 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)load[8,?](&b[((b->cols * v137) + v133)] + 8)); @401429
+  let v99#w77: i64 = (((v81 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)v136); @401433
+  let v101#w68: i64 = ((((v93 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_93{reg 224}) * Conv(256->128, vvar_81{reg 256}))⟩) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨((Conv(256->128, vvar_93{reg 224}) * Conv(256->128, vvar_81{reg 256})) + Conv(256->128, vvar_99{reg 256}))⟩); @401438
+  let v147#w70: i64 = (u64)v101;                             @40143c
+  let v148#w72: i32 = (v137 + 1);                            @401441
+  goto L_401445;                                             @401441
+ L_401445:
+  let v136#w70: i64 = φ(L_4013dd: v145, L_4013ef: v147);     @401445
+  let v137#w72: i32 = φ(L_4013dd: v146, L_4013ef: v148);     @401445
+  let v30#w68: i64 = φ(L_4013dd: v64, L_4013ef: v101);       @401445
+  let v32#w77: i64 = φ(L_4013dd: v21, L_4013ef: v99);        @401445
+  if ((v137 < a->cols)) goto L_4013ef else goto L_401451;    @40144f
+ L_401451:
+  let v116#w82: i64 = (((v30 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)v136); @40146b
+  store[8](&v142[((v142->cols * v129) + v133)] + 8) = v136;  @401470
+  let v149#w67: i32 = (v133 + 1);                            @401476
+  goto L_40147a;                                             @401476
+ L_40147a:
+  let v133#w67: i32 = φ(L_4013d1: v144, L_401451: v149);     @40147a
+  let v19#w82: i64 = φ(L_4013d1: v8, L_401451: v116);        @40147a
+  let v21#w77: i64 = φ(L_4013d1: v10, L_401451: v32);        @40147a
+  if ((v133 < b->cols)) goto L_4013dd else goto L_40148a;    @401484
+ L_40148a:
+  let v150#w66: i32 = (v129 + 1);                            @40148a
+  goto L_40148e;                                             @40148a
+ L_40148e:
+  let v129#w66: i32 = φ(L_4013c1: v143, L_40148a: v150);     @40148e
+  let v8#w82: i64 = φ(L_40148a: v19);                        @40148e
+  let v10#w77: i64 = φ(L_40148a: v21);                       @40148e
+  if ((v129 < a->rows)) goto L_4013d1 else goto L_40149d;    @401497
+ L_40149d:
+  return v142;                                               @4014a2
+}
+types: struct Matrix { 0: rows: u32; 4: cols: u32; 8: data: i64[0] } size 8
+
+fn#c7 entry_new(key#w94: ptr#d29 i8) -> ptr#d11 Entry
+{
+ L_4014a3:
+ L_4014bb:
+  let v73#w95: u64 = strlen(key);                            @4014bb
+ L_4014cf:
+  let v75#w97: ptr#d11 Entry = malloc((v73 + 9));            @4014cf
+  let v76#w100: u32 = 0x811c9dc5;                            @4014d3
+  if (v75 == null) goto L_4014e1 else goto L_4014eb;         @4014df
+ L_4014e1:
+  exit(1);                                                   @4014e6
+ L_4014eb:
+  memcpy(&v75->key, key, (v73 + 1));                         @401505
+ L_40150a:
+  v75->keylen = (u32)v73;                                    @401514
+  let v79#w104: u64 = 0;                                     @401517
+  goto L_401546;                                             @40151f
+ L_401521:
+  let v80#w105: u32 = (v68 ^ (u32)key[v69]);                 @401532
+  let v81#w100: u32 = (v80 * 0x1000193);                     @40153e
+  let v82#w104: u64 = (v69 + 1);                             @401541
+  goto L_401546;                                             @401541
+ L_401546:
+  let v68#w100: u32 = φ(L_40150a: v76, L_401521: v81);       @401546
+  let v69#w104: u64 = φ(L_40150a: v79, L_401521: v82);       @401546
+  if ((v69 < v73)) goto L_401521 else goto L_401550;         @40154e
+ L_401550:
+  v75->hash = v68;                                           @401557
+  return v75;                                                @40155e
+}
+types: struct Entry { 0: hash: u32; 4: keylen: u32; 8: key: i8[0] } size 8
+
+fn#c8 table_new(cap#w111: u32) -> ptr#d14 Table
+{
+  local stack_0: ptr#d29 u8;                                 @stack[0]
+ L_40155f:
+  let v32#w112: ptr#d13 ptr#d29 u8 = &stack_0;               @40155f
+ L_401582:
+  let v35#w114: ptr#d14 Table = calloc(1, ((cap + 1) * 8));  @401582
+  if (v35 == null) goto L_40158d else goto L_401597;         @40158b
+ L_40158d:
+  exit(1);                                                   @401592
+ L_401597:
+  v35->cap = cap;                                            @40159e
+  return v35;                                                @4015a6
+}
+types: struct Table { 0: count: u32; 4: cap: u32; 8: slots: ptr Entry[0] } size 8
+
+fn#c9 table_add(t#w119: ptr#d14 Table, key#w120: ptr#d29 i8) -> void
+{
+ L_4015a7:
+  let v84#w121: i32 = 0;                                     @4015b7
+  goto L_4015f5;                                             @4015be
+ L_4015c0:
+  let v42#w127: i32 = strcmp((load[8,?](&t[v79] + 8) + 8), key); @4015da
+ L_4015df:
+  if ((v42 == 0)) goto L_4015e3 else goto L_4015f1;          @4015e1
+ L_4015e3:
+  let v51#w128: ptr#d11 Entry = load[8,?](&t[v79] + 8);      @4015ea
+  goto L_40164a;                                             @4015ef
+ L_4015f1:
+  let v86#w121: i32 = (v79 + 1);                             @4015f1
+  goto L_4015f5;                                             @4015f1
+ L_4015f5:
+  let v79#w121: i32 = φ(L_4015f1: v86, L_4015a7: v84);       @4015f5
+  if ((v79 < t->count)) goto L_4015c0 else goto L_401600;    @4015fe
+ L_401600:
+  if ((t->count == t->cap)) goto L_401611 else goto L_401618; @40160f
+ L_401611:
+  let v59#w128: ptr#d11 Entry = 0;                           @401611
+  goto L_40164a;                                             @401616
+ L_401618:
+ L_401624:
+  let v88#w128: ptr#d11 Entry = entry_new(key);              @401624
+  let v65#w134: u32 = t->count;                              @40162c
+  t->count = (v65 + 1);                                      @401635
+  store[8](&t[v65] + 8) = v88;                               @401641
+  goto L_40164a;                                             @401646
+ L_40164a:
+  let v15#w128: ptr#d11 Entry = φ(L_401611: v59, L_4015e3: v51, L_401624: v88); @40164a
+  return;                                                    @40164b
+}
+types: struct Entry { 0: hash: u32; 4: keylen: u32; 8: key: i8[0] } size 8
+       struct Table { 0: count: u32; 4: cap: u32; 8: slots: ptr Entry[0] } size 8
+
+fn#c10 main() -> i32
+{
+  local local_168: ptr#d29 u8;                               @stack[-168]
+  local local_120: ptr#d30 i8;                               @stack[-120]
+  local stack_0: ptr#d29 u8;                                 @stack[0]
+ L_40164c:
+  let v579#w140: ptr#d18 ptr#d29 u8 = &stack_0;              @40164c
+  let v582#w142: ptr#d30 i8 = 0x402008;                      @40165a
+  let v583#w143: ptr#d30 i8 = 0x40200e;                      @401662
+  let v584#w144: ptr#d30 i8 = 0x402013;                      @40166a
+  let v585#w145: ptr#d30 i8 = 0x40200e;                      @401672
+  let v586#w146: ptr#d30 i8 = 0x402019;                      @40167a
+  let v587#w147: ptr#d30 i8 = 0x402008;                      @401682
+  let v588#w148: i32 = 0;                                    @40168a
+  goto L_4016b0;                                             @401691
+ L_401693:
+  store[1]((&local_168 + v545) + 0) = (u8)((((((v545 * 8) & 0xffffffff) - v545) & 0xffffffff) + 3) & 0xffffffff); @4016a5
+  let v589#w148: i32 = (v545 + 1);                           @4016ac
+  goto L_4016b0;                                             @4016ac
+ L_4016b0:
+  let v545#w148: i32 = φ(L_40164c: v588, L_401693: v589);    @4016b0
+  if ((v545 <= 47)) goto L_401693 else goto L_4016b6;        @4016b4
+ L_4016b6:
+ L_4016cf:
+  let v591#w158: ptr#d4 Header = packet_new(17, &local_168, 48); @4016cf
+  let v220#w159: i32 = packet_valid(v591);                   @4016f1
+ L_4016f6:
+  printf(0x402020, (u64)v591->kind, v591->len, v591->crc, v220, (u64)v591->data_first, (u64)v591->data_last); @401728
+ L_40172d:
+ L_401740:
+  let v596#w163: ptr#d6 Matrix = matrix_new(3, 4);           @401740
+ L_401753:
+  let v598#w164: ptr#d6 Matrix = matrix_new(4, 2);           @401753
+  let v599#w165: i32 = 0;                                    @401757
+  goto L_401831;                                             @40175e
+ L_401763:
+  let v600#w166: i32 = 0;                                    @401763
+  goto L_40181d;                                             @40176a
+ L_40176f:
+  if ((v601 < 0)) goto L_40178f else goto L_40177c;          @40177a
+ L_40177c:
+  let v601#w167: i32 = (v570 + 1);                           @401785
+  let v653#w167: i32 = v601;                                 @40178e
+  goto L_4017b0;                                             @40178d
+ L_40178f:
+  let v285#w169: i64 = (((((v40 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)((v601 >> 1) | (v601 & 1))) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, (((vvar_40{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_601{stack -176} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_601{stack -176}) & 0x1<32>)))))) + Conv(256->128, (((vvar_40{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_601{stack -176} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_601{stack -176}) & 0x1<32>)))))))⟩); @4017a4
+  let v602#w167: i32 = (u64)v285;                            @4017a8
+  let v655#w167: i32 = v602;                                 @4017af
+  goto L_4017b0;                                             @4017a8
+ L_4017b0:
+  let v654#w167: i32 = φ(L_40177c: v653, L_40178f: v655);    @4017b0
+  let v95#w169: i64 = φ(L_40177c: v40, L_40178f: v285);      @4017b0
+  let v569#w167: i32 = v654;                                 @4017b0
+  if ((v603 < 0)) goto L_4017d0 else goto L_4017bd;          @4017bb
+ L_4017bd:
+  let v603#w172: i32 = (v576 + 2);                           @4017c6
+  let v647#w172: i32 = v603;                                 @4017cf
+  goto L_4017f1;                                             @4017ce
+ L_4017d0:
+  let v308#w169: i64 = (((((v95 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)((v603 >> 1) | (v603 & 1))) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, (((vvar_95{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_603{stack -184} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_603{stack -184}) & 0x1<32>)))))) + Conv(256->128, (((vvar_95{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_603{stack -184} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_603{stack -184}) & 0x1<32>)))))))⟩); @4017e5
+  let v604#w172: i32 = (u64)v308;                            @4017e9
+  let v648#w172: i32 = v604;                                 @4017f0
+  goto L_4017f1;                                             @4017e9
+ L_4017f1:
+  let v649#w172: i32 = φ(L_4017bd: v647, L_4017d0: v648);    @4017f1
+  let v114#w169: i64 = φ(L_4017bd: v95, L_4017d0: v308);     @4017f1
+  let v550#w172: i32 = v649;                                 @4017f1
+ L_401805:
+  let v321#w169: i64 = (((((v114 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)v569) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, (((vvar_114{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, vvar_569{stack -176}))) * Conv(64->128, vvar_550{stack -184}))⟩); @40180d
+  store[8](matrix_at(v596, v570, v576, v570) + 0) = (u64)v321; @401815
+  let v606#w166: i32 = (v576 + 1);                           @401819
+  goto L_40181d;                                             @401819
+ L_40181d:
+  let v576#w166: i32 = φ(L_401763: v600, L_401805: v606);    @40181d
+  let v40#w169: i64 = φ(L_401763: v20, L_401805: v321);      @40181d
+  if ((v576 < v596->cols)) goto L_40176f else goto L_40182d; @401827
+ L_40182d:
+  let v607#w165: i32 = (v570 + 1);                           @40182d
+  goto L_401831;                                             @40182d
+ L_401831:
+  let v570#w165: i32 = φ(L_401753: v599, L_40182d: v607);    @401831
+  let v20#w169: i64 = φ(L_40182d: v40);                      @401831
+  if ((v570 < v596->rows)) goto L_401763 else goto L_401840; @40183a
+ L_401840:
+  let v608#w182: i32 = 0;                                    @401840
+  goto L_401914;                                             @401847
+ L_40184c:
+  let v609#w183: i32 = 0;                                    @40184c
+  goto L_401900;                                             @401853
+ L_401858:
+  if ((v610 < 0)) goto L_401877 else goto L_401864;          @401862
+ L_401864:
+  let v610#w184: i32 = (v551 * 2);                           @40186d
+  let v652#w184: i32 = v610;                                 @401876
+  goto L_401898;                                             @401875
+ L_401877:
+  let v360#w169: i64 = (((((v77 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)((v610 >> 1) | (v610 & 1))) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, (((vvar_77{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_610{stack -176} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_610{stack -176}) & 0x1<32>)))))) + Conv(256->128, (((vvar_77{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_610{stack -176} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_610{stack -176}) & 0x1<32>)))))))⟩); @40188c
+  let v611#w184: i32 = (u64)v360;                            @401890
+  let v651#w184: i32 = v611;                                 @401897
+  goto L_401898;                                             @401890
+ L_401898:
+  let v650#w184: i32 = φ(L_401864: v652, L_401877: v651);    @401898
+  let v126#w169: i64 = φ(L_401864: v77, L_401877: v360);     @401898
+  let v546#w184: i32 = v650;                                 @401898
+  if ((v612 < 0)) goto L_4018b3 else goto L_4018a0;          @40189e
+ L_4018a0:
+  let v612#w188: i32 = v557;                                 @4018a9
+  let v645#w188: i32 = v612;                                 @4018b2
+  goto L_4018d4;                                             @4018b1
+ L_4018b3:
+  let v381#w169: i64 = (((((v126 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)((v612 >> 1) | (v612 & 1))) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, (((vvar_126{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_612{stack -184} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_612{stack -184}) & 0x1<32>)))))) + Conv(256->128, (((vvar_126{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, ((vvar_612{stack -184} >> 0x1<8>) | Conv(32->64, (Conv(64->32, vvar_612{stack -184}) & 0x1<32>)))))))⟩); @4018c8
+  let v613#w188: i32 = (u64)v381;                            @4018cc
+  let v644#w188: i32 = v613;                                 @4018d3
+  goto L_4018d4;                                             @4018cc
+ L_4018d4:
+  let v646#w188: i32 = φ(L_4018a0: v645, L_4018b3: v644);    @4018d4
+  let v148#w169: i64 = φ(L_4018a0: v126, L_4018b3: v381);    @4018d4
+  let v549#w188: i32 = v646;                                 @4018d4
+ L_4018e8:
+  let v394#w169: i64 = (((((v148 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000) | (u256)v546) & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, (((vvar_148{reg 224} & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000<256>) & 0xffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000<256>) | Conv(64->256, vvar_546{stack -176}))) SubV Conv(64->128, vvar_549{stack -184}))⟩); @4018f0
+  store[8](matrix_at(v598, v551, v557, v551) + 0) = (u64)v394; @4018f8
+  let v615#w183: i32 = (v557 + 1);                           @4018fc
+  goto L_401900;                                             @4018fc
+ L_401900:
+  let v557#w183: i32 = φ(L_40184c: v609, L_4018e8: v615);    @401900
+  let v77#w169: i64 = φ(L_40184c: v57, L_4018e8: v394);      @401900
+  if ((v557 < v598->cols)) goto L_401858 else goto L_401910; @40190a
+ L_401910:
+  let v616#w182: i32 = (v551 + 1);                           @401910
+  goto L_401914;                                             @401910
+ L_401914:
+  let v551#w182: i32 = φ(L_401840: v608, L_401910: v616);    @401914
+  let v57#w169: i64 = φ(L_401840: v20, L_401910: v77);       @401914
+  if ((v551 < v598->rows)) goto L_40184c else goto L_401923; @40191d
+ L_401923:
+ L_401936:
+  let v618#w197: ptr#d6 Matrix = matrix_mul(v596, v598, v598); @401936
+  printf(0x40205e, v618->rows, v618->cols);                  @401953
+ L_401958:
+  let v620#w198: i32 = 0;                                    @401958
+  goto L_4019b3;                                             @40195f
+ L_401961:
+  let v621#w199: i32 = 0;                                    @401961
+  goto L_401999;                                             @401968
+ L_40196a:
+  matrix_at(v618, v560, v564, v560);                         @401979
+ L_40197e:
+  printf(0x40206d);                                          @401990
+ L_401995:
+  let v624#w199: i32 = (v564 + 1);                           @401995
+  goto L_401999;                                             @401995
+ L_401999:
+  let v564#w199: i32 = φ(L_401961: v621, L_401995: v624);    @401999
+  if ((v564 < v618->cols)) goto L_40196a else goto L_4019a5; @4019a3
+ L_4019a5:
+  putchar(10);                                               @4019aa
+ L_4019af:
+  let v626#w198: i32 = (v560 + 1);                           @4019af
+  goto L_4019b3;                                             @4019af
+ L_4019b3:
+  let v560#w198: i32 = φ(L_401958: v620, L_4019af: v626);    @4019b3
+  if ((v560 < v618->rows)) goto L_401961 else goto L_4019be; @4019bc
+ L_4019be:
+ L_4019c8:
+  let v628#w203: ptr#d14 Table = table_new(8);               @4019c8
+  let v629#w204: i32 = 0;                                    @4019cc
+  goto L_4019f0;                                             @4019d3
+ L_4019d5:
+  table_add(v628, load[8,?]((&local_120 + (v547 * 8)) + 0), load[8,?]((&local_120 + (v547 * 8)) + 0)); @4019e7
+ L_4019ec:
+  let v631#w204: i32 = (v547 + 1);                           @4019ec
+  goto L_4019f0;                                             @4019ec
+ L_4019f0:
+  let v547#w204: i32 = φ(L_4019c8: v629, L_4019ec: v631);    @4019f0
+  if ((v547 <= 5)) goto L_4019d5 else goto L_4019f6;         @4019f4
+ L_4019f6:
+  printf(0x402074, v628->count, v628->cap);                  @401a0f
+ L_401a14:
+  let v633#w215: i32 = 0;                                    @401a14
+  goto L_401a65;                                             @401a1b
+ L_401a1d:
+  printf(0x402086, v565, load[4,?](load[8,?](&v628[v565] + 8) + 0), load[4,?](load[8,?](&v628[v565] + 8) + 4), (load[8,?](&v628[v565] + 8) + 8)); @401a5c
+ L_401a61:
+  let v635#w215: i32 = (v565 + 1);                           @401a61
+  goto L_401a65;                                             @401a61
+ L_401a65:
+  let v565#w215: i32 = φ(L_401a14: v633, L_401a61: v635);    @401a65
+  if ((v565 < v628->count)) goto L_401a1d else goto L_401a70; @401a6e
+ L_401a70:
+  let v636#w232: i32 = 0;                                    @401a70
+  goto L_401a91;                                             @401a77
+ L_401a79:
+  free(load[8,?](&v628[v567] + 8));                          @401a88
+ L_401a8d:
+  let v638#w232: i32 = (v567 + 1);                           @401a8d
+  goto L_401a91;                                             @401a8d
+ L_401a91:
+  let v567#w232: i32 = φ(L_401a70: v636, L_401a8d: v638);    @401a91
+  if ((v567 < v628->count)) goto L_401a79 else goto L_401a9c; @401a9a
+ L_401a9c:
+  free(v628);                                                @401aa3
+ L_401aa8:
+  free(v618);                                                @401aaf
+ L_401ab4:
+  free(v598);                                                @401abb
+ L_401ac0:
+  free(v596);                                                @401ac7
+ L_401acc:
+  free(v591);                                                @401ad3
+ L_401ad8:
+  return 0;                                                  @401ae5
+}
+types: struct Header { 0: magic: u16; 2: version: u8; 3: kind: u8; 4: len: u32; 8: crc: u32; 12: data_first: u8; 59: data_last: u8 } size 60
+       struct Matrix { 0: rows: u32; 4: cols: u32; 8: data: i64[0] } size 8
+       struct Table { 0: count: u32; 4: cap: u32; 8: slots: ptr Entry[0] } size 8

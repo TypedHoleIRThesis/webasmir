@@ -1,0 +1,14 @@
+{
+	"$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+	"mcpServers": {
+		"asmwebir": {
+			"type": "stdio",
+			"command": "${PWD}/.venv/bin/asmwebir-mcp",
+			"cwd": "${PWD}",
+			"env": {
+				"ASMWEBIR_LOG_DIR": "${ASMWEBIR_LOG_DIR:-results/omp}"
+			},
+			"timeout": 600000
+		}
+	}
+}

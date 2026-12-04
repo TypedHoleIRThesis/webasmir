@@ -1,0 +1,581 @@
+# 10_avl_tree.stripped re-typed by 10_avl_tree.stripped-20261122-200237.sqlite
+
+## claims
+a1: declare struct Item { 0: key: i32; 4: name: u8[44] } size 48
+a2: declare struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+a3: declare struct Tree { 0: root: ptr Node; 8: count: u64; 16: ll_rot: i32; 20: rr_rot: i32; 24: lr_rot: i32; 28: rl_rot: i32 } size 32
+a4: ?T1 = Node
+a5: ?T28 = Tree
+a6: ?T37 = Item
+a7 (retracted): ?T2 = i32
+a8 (retracted): ?T4 = i32
+a9 (retracted): ?T2 = u8
+a10: ?T7 = i32
+a11: ?T8 = i32
+a12: ?T29 = i32
+a13: ?T33 = i32
+a14: ?T38 = u64
+a15: ?T39 = u64
+a16: ?T40 = u64
+a17: ?T42 = u64
+a18: ?T43 = u64
+a19: ?T44 = u64
+a20: ?T45 = i32
+a21: ?T57 = i32
+a22: ?T67 = u64
+a23: ?T68 = u64
+a24: ?T69 = u64
+a25: ?T71 = i32
+a26: ?T72 = i32
+a27: ?T73 = u64
+a28: ?T74 = u64
+a29: ?T77 = i32
+a30: ?T78 = i32
+a31: ?T91 = ptr u8
+a32: ?T92 = ptr u8
+a33: ?T36 = i32
+a34: type(ret of c17) = i32
+a35: ?T87 = i32
+a36: ?T88 = i32
+a37: ?T89 = i32
+a38: ?T90 = i32
+a39: ?T84 = u64
+a40: ?T3 = u8
+a41: ?T9 = u8
+a42: ?T56 = u8
+a43: ?T70 = u8
+a44: name c1 "get_height"
+a45: name c2 "max_height"
+a46: name c3 "update_height"
+a47: name c4 "balance_factor"
+a48: name c5 "rotate"
+a49: name c6 "rebalance"
+a50: name c7 "create_node"
+a51: name c8 "insert_node"
+a52: name c9 "tree_insert"
+a53: name c10 "find_min"
+a54: name c11 "delete_node"
+a55: name c12 "tree_delete"
+a56: name c13 "tree_search"
+a57: name c14 "print_tree"
+a58: name c15 "check_balanced"
+a59: name c16 "free_tree"
+a60: name c17 "main"
+a61: name(param 0 of c1) = "node"
+a62: name(param 0 of c3) = "node"
+a63: name(param 0 of c4) = "node"
+a64: name(param 0 of c5) = "node"
+a65 (retracted): name(param 1 of c5) = "dir"
+a66: name(param 0 of c6) = "tree"
+a67 (retracted): name(param 1 of c6) = "node"
+a68: name(param 0 of c7) = "key"
+a69 (retracted): name(param 1 of c7) = "item"
+a70: name(param 0 of c8) = "tree"
+a71 (retracted): name(param 1 of c8) = "node"
+a72 (retracted): name(param 2 of c8) = "key"
+a73 (retracted): name(param 3 of c8) = "item"
+a74: name(param 0 of c9) = "tree"
+a75 (retracted): name(param 1 of c9) = "item"
+a76: name(param 0 of c10) = "node"
+a77: name(param 0 of c11) = "tree"
+a78 (retracted): name(param 1 of c11) = "node"
+a79 (retracted): name(param 2 of c11) = "key"
+a80: name(param 0 of c12) = "tree"
+a81 (retracted): name(param 1 of c12) = "key"
+a82: name(param 0 of c13) = "node"
+a83 (retracted): name(param 1 of c13) = "key"
+a84: name(param 0 of c14) = "node"
+a85 (retracted): name(param 1 of c14) = "depth"
+a86: name(param 0 of c15) = "node"
+a87: name(param 0 of c16) = "node"
+a88: name(param 1 of c1) = "node"
+a89: name(param 1 of c3) = "node"
+a90: name(param 1 of c4) = "node"
+a91: name(param 1 of c5) = "node"
+a92: name(param 1 of c5) = "node"
+a93: name(param 2 of c5) = "dir"
+a94: name(param 1 of c6) = "tree"
+a95: name(param 2 of c6) = "node"
+a96: name(param 1 of c7) = "key"
+a97: name(param 2 of c7) = "item"
+a98: name(param 1 of c8) = "tree"
+a99: name(param 2 of c8) = "node"
+a100: name(param 3 of c8) = "key"
+a101: name(param 4 of c8) = "item"
+a102: name(param 1 of c9) = "tree"
+a103: name(param 2 of c9) = "item"
+a104: name(param 1 of c10) = "node"
+a105: name(param 1 of c11) = "tree"
+a106: name(param 2 of c11) = "node"
+a107: name(param 3 of c11) = "key"
+a108: name(param 1 of c12) = "tree"
+a109: name(param 2 of c12) = "key"
+a110: name(param 1 of c13) = "node"
+a111: name(param 2 of c13) = "key"
+a112: name(param 1 of c14) = "node"
+a113: name(param 2 of c14) = "depth"
+a114: name(param 1 of c15) = "node"
+a115: name(param 1 of c16) = "node"
+a116 (retracted): ?T4 = u64
+a117: name(param 1 of c2) = "a"
+a118: name(param 2 of c2) = "b"
+
+## nogoods
+n1 {a7} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401196: push rbp
+n2 {a7} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 401189: movzx eax, byte ptr [rax + 0x38]
+n3 {a7, a8} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401196: push rbp; 4011f8: mov byte ptr [rax + 0x38], dl
+n4 {a7, a8} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 401189: movzx eax, byte ptr [rax + 0x38]; 4011a4: movzx edx, byte ptr [rbp - 8]; 4011a8: movzx eax, byte ptr [rbp - 4]
+n5 {a9} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 40123e: ret
+n6 {a9} [S-Clash] u8 is [1,1,int] but the binary accesses 8 bytes — witness 401189: movzx eax, byte ptr [rax + 0x38]
+n7 {a116} [S-Clash] u64 is [8,8,int] but the binary accesses 1 bytes — witness 4011f8: mov byte ptr [rax + 0x38], dl
+
+fn#c1 get_height(node#w1: ptr#d1 Node) -> ?T2
+{
+ L_401176:
+  if (a0 == null) goto L_40118f else goto L_401185;          @401183
+ L_401185:
+  let v12#w2: ?T2 = (u64)a0->height;                         @401189
+  goto L_401194;                                             @40118d
+ L_40118f:
+  let v13#w2: ?T2 = 0;                                       @40118f
+  goto L_401194;                                             @40118f
+ L_401194:
+  let v2#w2: ?T2 = φ(L_401185: v12, L_40118f: v13);          @401194
+  return v2;                                                 @401195
+}
+holes: ?T2 :: [1/4/8,1/4/8,int]
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c2 max_height(a#w4: ?T2, b#w5: ?T2) -> ?T4
+{
+  local stack_0: u8;                                         @stack[0]
+ L_401196:
+  let v32#w6: ptr#d2 u8 = &stack_0;                          @401196
+  let v16#w8: ?T4 = (u64)a1;                                 @4011a4
+  let v18#w10: ?T4 = (u64)a0;                                @4011a8
+  if ((u1)⟨amd64g_calculate_condition(0xd<64>, 0x5<64>, And(vvar_16{reg 32}, 0xff<64>), And(vvar_18{reg 16}, 0xff<64>), vvar_24{reg 168})⟩) goto L_4011af else goto L_4011b0; @4011ae
+ L_4011af:
+  let v25#w13: ?T4 = (v16 & 0xffffffff);                     @4011ae
+  goto L_4011b1;                                             @4011ae
+ L_4011b0:
+  let v26#w13: ?T4 = (v18 & 0xffffffff);                     @4011ae
+  goto L_4011b1;                                             @4011ae
+ L_4011b1:
+  let v3#w13: ?T4 = φ(L_4011af: v25, L_4011b0: v26);         @4011b1
+  return v3;                                                 @4011b2
+}
+holes: ?T2 :: [1/4/8,1/4/8,int]
+       ?T4 :: [1/8,1/8,int]
+
+fn#c3 update_height(node#w14: ptr#d1 Node) -> void
+{
+  let v17#w15: ?T2 = get_height(a0->right);                  @4011cb
+ L_4011d0:
+ L_4011e3:
+ L_4011ef:
+  a0->height = (max_height(get_height(a0->left), v17) + 1);  @4011f8
+  return;                                                    @401201
+}
+holes: ?T2 :: [1/4/8,1/4/8,int]
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c4 balance_factor(node#w17: ptr#d1 Node) -> i32
+{
+  let v17#w18: ?T2 = get_height(a0->left);                   @40121a
+ L_40121f:
+ L_401232:
+  return (v17 - get_height(a0->right));                      @40123e
+}
+holes: ?T2 :: [1/4/8,1/4/8,int]
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c5 rotate(node#w20: ptr#d1 Node, dir#w21: i32) -> ptr#d1 Node
+{
+  local stack_0: u8;                                         @stack[0]
+  let v49#w22: ptr#d3 u8 = &stack_0;                         @40123f
+  let v52#w24: ptr#d1 Node = load[8,?]((a0 + (((1 - a1) + 8) * 8)) + 0); @401267
+  store[8]((a0 + (((1 - a1) + 8) * 8)) + 0) = load[8,?]((v52 + ((a1 + 8) * 8)) + 0); @401292
+  store[8]((v52 + ((a1 + 8) * 8)) + 0) = a0;                 @4012a8
+  update_height(a0);                                         @4012b3
+ L_4012b8:
+  update_height(v52);                                        @4012bf
+ L_4012c4:
+  return v52;                                                @4012c9
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c6 rebalance(tree#w47: ptr#d8 Tree, node#w48: ptr#d1 Node) -> ptr#d1 Node
+{
+ L_4012ca:
+  update_height(a1);                                         @4012e1
+ L_4012e6:
+ L_4012f2:
+  let v114#w49: i32 = balance_factor(a1);                    @4012f2
+  if ((v114 <= 1)) goto L_401363 else goto L_4012fb;         @4012f9
+ L_4012fb:
+  let v45#w50: i32 = balance_factor(a1->left);               @401306
+ L_40130b:
+  if ((v45 < 0)) goto L_40130f else goto L_40133f;           @40130d
+ L_40130f:
+  let v60#w51: i32 = (a0->lr_rot + 1);                       @401316
+  a0->lr_rot = (a0->lr_rot + 1);                             @40131d
+ L_401335:
+  a1->left = rotate(a1->left, 1, v60);                       @401339
+  goto L_401350;                                             @40133d
+ L_40133f:
+  a0->ll_rot = (a0->ll_rot + 1);                             @40134d
+  goto L_401350;                                             @40134d
+ L_401350:
+  let v94#w48: ptr#d1 Node = rotate(a1, 0);                  @40135c
+ L_401361:
+  goto L_4013d5;                                             @401361
+ L_401363:
+  if ((v114 < 0xffffffff)) goto L_401369 else goto L_4013d1; @401367
+ L_401369:
+  let v56#w56: i32 = balance_factor(a1->right);              @401374
+ L_401379:
+  if ((v56 <= 0)) goto L_4013ad else goto L_40137d;          @40137b
+ L_40137d:
+  let v78#w57: i32 = (a0->rl_rot + 1);                       @401384
+  a0->rl_rot = (a0->rl_rot + 1);                             @40138b
+ L_4013a3:
+  a1->right = rotate(a1->right, 0, v78);                     @4013a7
+  goto L_4013be;                                             @4013ab
+ L_4013ad:
+  a0->rr_rot = (a0->rr_rot + 1);                             @4013bb
+  goto L_4013be;                                             @4013bb
+ L_4013be:
+  let v100#w48: ptr#d1 Node = rotate(a1, 1);                 @4013ca
+ L_4013cf:
+  goto L_4013d5;                                             @4013cf
+ L_4013d1:
+  let v57#w48: ptr#d1 Node = a1;                             @4013d1
+  goto L_4013d5;                                             @4013d1
+ L_4013d5:
+  let v17#w48: ptr#d1 Node = φ(L_4013d1: v57, L_401361: v94, L_4013cf: v100); @4013d5
+  return v17;                                                @4013d6
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Tree { 0: root: ptr Node; 8: count: u64; 16: ll_rot: i32; 20: rr_rot: i32; 24: lr_rot: i32; 28: rl_rot: i32 } size 32
+
+fn#c7 create_node(key#w62: i32, item#w63: ptr#d9 Item) -> ptr#d1 Node
+{
+ L_4013d7:
+ L_4013f6:
+  let v47#w64: ptr#d1 Node = calloc(1, 80);                  @4013f6
+  if (v47 == null) goto L_401401 else goto L_40140b;         @4013ff
+ L_401401:
+  exit(1);                                                   @401406
+ L_40140b:
+  v47->key = a0;                                             @401412
+  let v26#w64: ptr#d1 Node = v47;                            @401414
+  let v29#w66: u64 = load[8,?](a1 + 8);                      @40141f
+  store[8](v26 + 8) = load[8,?](a1 + 0);                     @401423
+  store[8](v26 + 16) = v29;                                  @401427
+  let v31#w67: u64 = load[8,?](a1 + 24);                     @40142f
+  store[8](v26 + 24) = load[8,?](a1 + 16);                   @401433
+  store[8](v26 + 32) = v31;                                  @401437
+  let v33#w68: u64 = load[8,?](a1 + 40);                     @40143f
+  store[8](v26 + 40) = load[8,?](a1 + 32);                   @401443
+  store[8](v26 + 48) = v33;                                  @401447
+  v47->height = 1;                                           @40144f
+  return v47;                                                @40145c
+}
+types: struct Item { 0: key: i32; 4: name: u8[44] } size 48
+       struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c8 insert_node(tree#w69: ptr#d8 Tree, node#w70: ptr#d1 Node, key#w71: i32, item#w72: ptr#d9 Item) -> ptr#d1 Node
+{
+ L_40145d:
+  if (a1 == null) goto L_40147c else goto L_4014a6;          @40147a
+ L_40147c:
+  a0->count = (a0->count + 1);                               @40148c
+  let v36#w70: ptr#d1 Node = create_node(a2, a3, a3);        @40149c
+ L_4014a1:
+  goto L_40154a;                                             @4014a1
+ L_4014a6:
+  if ((a2 == a1->key)) goto L_4014b1 else goto L_4014ee;     @4014af
+ L_4014b1:
+  let v42#w70: ptr#d1 Node = a1;                             @4014b1
+  let v45#w74: u64 = load[8,?](a3 + 8);                      @4014bc
+  store[8](v42 + 8) = load[8,?](a3 + 0);                     @4014c0
+  store[8](v42 + 16) = v45;                                  @4014c4
+  let v47#w75: u64 = load[8,?](a3 + 24);                     @4014cc
+  store[8](v42 + 24) = load[8,?](a3 + 16);                   @4014d0
+  store[8](v42 + 32) = v47;                                  @4014d4
+  let v49#w76: u64 = load[8,?](a3 + 40);                     @4014dc
+  store[8](v42 + 40) = load[8,?](a3 + 32);                   @4014e0
+  store[8](v42 + 48) = v49;                                  @4014e4
+  let v50#w70: ptr#d1 Node = a1;                             @4014e8
+  goto L_40154a;                                             @4014ec
+ L_4014ee:
+  let v98#w77: i32 = (u32)(a1->key < a2);                    @4014fd
+ L_401525:
+  store[8]((a1 + ((v98 + 8) * 8)) + 0) = insert_node(a0, load[8,?]((a1 + ((v98 + 8) * 8)) + 0), a2, a3); @401533
+  let v82#w70: ptr#d1 Node = rebalance(a0, a1, a1, (v98 + 8)); @401545
+ L_40154a:
+  let v10#w70: ptr#d1 Node = φ(L_4014a1: v36, L_4014b1: v50, L_401525: v82); @40154a
+  return v10;                                                @40154f
+}
+types: struct Item { 0: key: i32; 4: name: u8[44] } size 48
+       struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Tree { 0: root: ptr Node; 8: count: u64; 16: ll_rot: i32; 20: rr_rot: i32; 24: lr_rot: i32; 28: rl_rot: i32 } size 32
+
+fn#c9 tree_insert(tree#w91: ptr#d8 Tree, item#w92: ptr#d9 Item) -> void
+{
+  local stack_0: u8;                                         @stack[0]
+  let v27#w93: ptr#d12 u8 = &stack_0;                        @401550
+ L_40157d:
+  a0->root = insert_node(a0, a0->root, a1->key, a1);         @401581
+  return;                                                    @401586
+}
+types: struct Item { 0: key: i32; 4: name: u8[44] } size 48
+       struct Tree { 0: root: ptr Node; 8: count: u64; 16: ll_rot: i32; 20: rr_rot: i32; 24: lr_rot: i32; 28: rl_rot: i32 } size 32
+
+fn#c10 find_min(node#w95: ptr#d1 Node) -> ptr#d1 Node
+{
+ L_401587:
+  let v25#w95: ptr#d1 Node = a0;                             @40158b
+  goto L_40159d;                                             @40158f
+ L_401591:
+  let v26#w95: ptr#d1 Node = v23->left;                      @401599
+  goto L_40159d;                                             @401599
+ L_40159d:
+  let v23#w95: ptr#d1 Node = φ(L_401587: v25, L_401591: v26); @40159d
+  if (v23->left == null) goto L_4015aa else goto L_401591;   @4015a8
+ L_4015aa:
+  return v23;                                                @4015af
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c11 delete_node(tree#w96: ptr#d8 Tree, node#w97: ptr#d1 Node, key#w98: i32) -> ptr#d1 Node
+{
+ L_4015b0:
+  if (a1 == null) goto L_4015cb else goto L_4015d5;          @4015c9
+ L_4015cb:
+  let v31#w99: ptr#d1 Node = 0;                              @4015cb
+  goto L_401736;                                             @4015d0
+ L_4015d5:
+  if ((a2 == a1->key)) goto L_401640 else goto L_4015e0;     @4015de
+ L_4015e0:
+  let v144#w100: i32 = (u32)(a1->key < a2);                  @4015ef
+ L_401616:
+  store[8]((a1 + ((v144 + 8) * 8)) + 0) = delete_node(a0, load[8,?]((a1 + ((v144 + 8) * 8)) + 0), a2); @401624
+  let v73#w99: ptr#d1 Node = rebalance(a0, a1, a1, (v144 + 8)); @401636
+ L_40163b:
+  goto L_401736;                                             @40163b
+ L_401640:
+  if (a1->left == null) goto L_40165a else goto L_40164d;    @40164b
+ L_40164d:
+  if (a1->right == null) goto L_40165a else goto L_4016a6;   @401658
+ L_40165a:
+  if (a1->left == null) goto L_401671 else goto L_401667;    @401665
+ L_401667:
+  let v90#w99: ptr#d1 Node = a1->left;                       @40166b
+  goto L_401679;                                             @40166f
+ L_401671:
+  let v92#w99: ptr#d1 Node = a1->right;                      @401675
+  goto L_401679;                                             @401675
+ L_401679:
+  let v8#w99: ptr#d1 Node = φ(L_401667: v90, L_401671: v92); @401679
+  let v150#w99: ptr#d1 Node = v8;                            @401679
+  free(a1);                                                  @401684
+ L_401689:
+  a0->count = (a0->count - 1);                               @401699
+  let v128#w99: ptr#d1 Node = v150;                          @40169d
+  goto L_401736;                                             @4016a1
+ L_4016a6:
+ L_4016b6:
+  let v148#w115: ptr#d1 Node = find_min(a1->right);          @4016b6
+  a1->key = v148->key;                                       @4016c4
+  let v97#w115: ptr#d1 Node = v148;                          @4016ca
+  let v99#w116: u64 = load[8,?](v97 + 16);                   @4016d2
+  store[8](a1 + 8) = load[8,?](v97 + 8);                     @4016d6
+  store[8](a1 + 16) = v99;                                   @4016da
+  let v101#w117: u64 = load[8,?](v97 + 32);                  @4016e2
+  store[8](a1 + 24) = load[8,?](v97 + 24);                   @4016e6
+  store[8](a1 + 32) = v101;                                  @4016ea
+  let v103#w118: u64 = load[8,?](v97 + 48);                  @4016f2
+  store[8](a1 + 40) = load[8,?](v97 + 40);                   @4016f6
+  store[8](a1 + 48) = v103;                                  @4016fa
+ L_40171b:
+  a1->right = delete_node(a0, a1->right, v148->key);         @40171f
+  let v123#w99: ptr#d1 Node = rebalance(a0, a1, a1);         @401731
+ L_401736:
+  let v14#w99: ptr#d1 Node = φ(L_4015cb: v31, L_40163b: v73, L_401689: v128, L_40171b: v123); @401736
+  return v14;                                                @40173b
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Tree { 0: root: ptr Node; 8: count: u64; 16: ll_rot: i32; 20: rr_rot: i32; 24: lr_rot: i32; 28: rl_rot: i32 } size 32
+
+fn#c12 tree_delete(tree#w119: ptr#d8 Tree, key#w120: i32) -> void
+{
+  local stack_0: u8;                                         @stack[0]
+  let v26#w121: ptr#d15 u8 = &stack_0;                       @40173c
+ L_401764:
+  a0->root = delete_node(a0, a0->root, a1, a0->root);        @401768
+  return;                                                    @40176d
+}
+types: struct Tree { 0: root: ptr Node; 8: count: u64; 16: ll_rot: i32; 20: rr_rot: i32; 24: lr_rot: i32; 28: rl_rot: i32 } size 32
+
+fn#c13 tree_search(node#w123: ptr#d1 Node, key#w124: i32) -> ptr#d1 Node
+{
+ L_40176e:
+  let v33#w123: ptr#d1 Node = a0;                            @401772
+  let v35#w123: ptr#d1 Node = 0;                             @401779
+  goto L_4017b0;                                             @401781
+ L_401783:
+  if ((a1 <= v30->key)) goto L_40178e else goto L_4017a4;    @40178c
+ L_40178e:
+  let v36#w123: ptr#d1 Node = v30;                           @401792
+  let v37#w123: ptr#d1 Node = v30->left;                     @40179e
+  goto L_4017b0;                                             @4017a2
+ L_4017a4:
+  let v38#w123: ptr#d1 Node = v30->right;                    @4017ac
+  goto L_4017b0;                                             @4017ac
+ L_4017b0:
+  let v30#w123: ptr#d1 Node = φ(L_40176e: v33, L_40178e: v37, L_4017a4: v38); @4017b0
+  let v31#w123: ptr#d1 Node = φ(L_40176e: v35, L_40178e: v36, L_4017a4: v31); @4017b0
+  if (v30 == null) goto L_4017b7 else goto L_401783;         @4017b5
+ L_4017b7:
+  return v31;                                                @4017bc
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c14 print_tree(node#w125: ptr#d1 Node, depth#w126: i32) -> void
+{
+ L_4017bd:
+  if (a0 == null) goto L_40187d else goto L_4017d8;          @4017d2
+ L_4017d8:
+  print_tree(a0->left, (a1 + 1));                            @4017eb
+ L_4017f0:
+  let v112#w128: u64 = load[8,int](a0 + 48);                 @4017f9
+ L_401812:
+  let v114#w129: i32 = balance_factor(a0);                   @401838
+  let v115#w130: u64 = (u64)a0->height;                      @401839
+  printf(0x402028, (a1 * 2), 0x402020, &a0->data.name);      @401859
+ L_40185e:
+  print_tree(a0->right, (a1 + 1));                           @401875
+ L_40187a:
+  goto L_40187d;                                             @40187a
+ L_40187d:
+  return;                                                    @401882
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c15 check_balanced(node#w135: ptr#d1 Node) -> i32
+{
+ L_401883:
+  if (a0 == null) goto L_401896 else goto L_40189d;          @401894
+ L_401896:
+  let v26#w136: i32 = 1;                                     @401896
+  goto L_4018f3;                                             @40189b
+ L_40189d:
+ L_4018a9:
+  let v67#w137: i32 = balance_factor(a0);                    @4018a9
+  if ((v67 < 0xffffffff)) goto L_4018b8 else goto L_4018b2;  @4018b0
+ L_4018b2:
+  if ((v67 <= 1)) goto L_4018bf else goto L_4018b8;          @4018b6
+ L_4018b8:
+  let v37#w136: i32 = 0;                                     @4018b8
+  goto L_4018f3;                                             @4018bd
+ L_4018bf:
+  let v42#w138: i32 = check_balanced(a0->left);              @4018ca
+ L_4018cf:
+  if ((v42 == 0)) goto L_4018ee else goto L_4018d3;          @4018d1
+ L_4018d3:
+  let v50#w139: i32 = check_balanced(a0->right);             @4018de
+ L_4018e3:
+  if ((v50 == 0)) goto L_4018ee else goto L_4018e7;          @4018e5
+ L_4018e7:
+  let v54#w136: i32 = 1;                                     @4018e7
+  goto L_4018f3;                                             @4018ec
+ L_4018ee:
+  let v55#w136: i32 = 0;                                     @4018ee
+  goto L_4018f3;                                             @4018ee
+ L_4018f3:
+  let v15#w136: i32 = φ(L_401896: v26, L_4018b8: v37, L_4018ee: v55, L_4018e7: v54); @4018f3
+  return v15;                                                @4018f4
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c16 free_tree(node#w140: ptr#d1 Node) -> void
+{
+ L_4018f5:
+  if (a0 == null) goto L_401937 else goto L_401908;          @401906
+ L_401908:
+  free_tree(a0->left);                                       @401913
+ L_401918:
+  free_tree(a0->right);                                      @401923
+ L_401928:
+  free(a0);                                                  @40192f
+ L_401934:
+  goto L_401937;                                             @401934
+ L_401937:
+  return;                                                    @401938
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c17 main() -> i32
+{
+ L_401939:
+  memset(&stack[-56], 0, 32);                                @401952
+ L_401957:
+  let v149#w142: i32 = 0;                                    @401957
+  goto L_40198a;                                             @40195e
+ L_401960:
+  tree_insert(&stack[-56], ((v146 * 48) + 0x402140), ((v146 * 48) + 0x402140)); @401981
+ L_401986:
+  let v151#w142: i32 = (v146 + 1);                           @401986
+  goto L_40198a;                                             @401986
+ L_40198a:
+  let v146#w142: i32 = φ(L_401957: v149, L_401986: v151);    @40198a
+  if ((v146 <= 10)) goto L_401960 else goto L_401990;        @40198e
+ L_401990:
+  puts(0x40205a);                                            @401995
+ L_40199a:
+  print_tree(load[8,?](&stack[-56] + 0), 0);                 @4019a6
+ L_4019ab:
+  let v58#w150: i32 = check_balanced(load[8,?](&stack[-56] + 0)); @4019b2
+ L_4019b7:
+  printf(0x402078, load[8,?](&stack[-48] + 0), (load[8,?](&stack[-56] + 0) + 12), (u64)load[1,?](load[8,?](&stack[-56] + 0) + 56), v58); @4019e5
+ L_4019ea:
+  printf(0x4020a8, load[4,?](&stack[-40] + 0), load[4,?](&stack[-36] + 0), load[4,?](&stack[-32] + 0), load[4,?](&stack[-28] + 0)); @401a05
+ L_401a0a:
+ L_401a1b:
+  let v158#w159: ptr#d1 Node = tree_search(load[8,?](&stack[-56] + 0), 0x5b8d80); @401a1b
+  if (v158 == null) goto L_401a2e else goto L_401a26;        @401a24
+ L_401a26:
+  let v93#w160: i32 = v158->key;                             @401a2a
+  goto L_401a33;                                             @401a2c
+ L_401a2e:
+  let v94#w160: i32 = 0;                                     @401a2e
+  goto L_401a33;                                             @401a2e
+ L_401a33:
+  let v9#w160: i32 = φ(L_401a26: v93, L_401a2e: v94);        @401a33
+  if (v158 == null) goto L_401a44 else goto L_401a3a;        @401a38
+ L_401a3a:
+  let v99#w161: ptr#d1 u8 = &v158->data.name;                @401a3e
+  goto L_401a49;                                             @401a42
+ L_401a44:
+  let v100#w162: ptr#d1 u8 = 0x4020cb;                       @401a44
+  goto L_401a49;                                             @401a44
+ L_401a49:
+  let v11#w161: ptr#d1 u8 = φ(L_401a3a: v99, L_401a44: v100); @401a49
+  printf(0x4020d8, v11, v9);                                 @401a58
+ L_401a5d:
+  tree_delete(&stack[-56], 0x890df0);                        @401a69
+ L_401a6e:
+  tree_delete(&stack[-56], 0x20f968);                        @401a7a
+ L_401a7f:
+  let v120#w163: i32 = check_balanced(load[8,?](&stack[-56] + 0)); @401a86
+ L_401a8b:
+  printf(0x402100, load[8,?](&stack[-48] + 0), (load[8,?](&stack[-56] + 0) + 12), v120); @401aa6
+ L_401aab:
+  print_tree(load[8,?](&stack[-56] + 0), 0);                 @401ab7
+ L_401abc:
+  free_tree(load[8,?](&stack[-56] + 0));                     @401ac3
+ L_401ac8:
+  return 0;                                                  @401ace
+}
+types: struct Node { 0: key: i32; 8: data: Item; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80

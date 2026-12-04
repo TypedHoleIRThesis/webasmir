@@ -1,0 +1,40 @@
+{
+ "mcpServers": {
+  "asmwebir": {
+   "type": "stdio",
+   "command": "/Users/albuscorleone/Documents/BKISC/Thesis/webasmir/.venv/bin/asmwebir-mcp",
+   "cwd": "/Users/albuscorleone/Documents/BKISC/Thesis/webasmir",
+   "env": {
+    "ASMWEBIR_LOG_DIR": "/Users/albuscorleone/Documents/BKISC/Thesis/webasmir/results/omp/O0-20261122-195312/01_basic_struct/log"
+   },
+   "timeout": 600000
+  },
+  "aldine": {
+   "enabled": false
+  },
+  "autorev": {
+   "enabled": false
+  },
+  "jadx": {
+   "enabled": false
+  },
+  "burp": {
+   "enabled": false
+  },
+  "ida-pro-mcp": {
+   "enabled": false
+  },
+  "excalidraw": {
+   "enabled": false
+  },
+  "atlassian": {
+   "enabled": false
+  },
+  "notion": {
+   "enabled": false
+  },
+  "hermes-decompiler": {
+   "enabled": false
+  }
+ }
+}
