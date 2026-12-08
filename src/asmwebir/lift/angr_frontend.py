@@ -14,7 +14,9 @@ from functools import lru_cache
 from ..ir.syntax import (
     BinOp, Block, Branch, Call, CallStmt, Const, Conv, Expr, Function, Jump, Let,
     Load, Opaque, Phi, StackAddr, Program, Residual, Return, Store, UnOp, Var, VarRef,
+    var_refs,
 )
+from ..trace import rule
 
 log = logging.getLogger(__name__)
 
@@ -67,7 +69,237 @@ def lift_binary(path: str, only: list[int] | None = None) -> Program:
     for f in candidates:
         fn = _lift_function(proj, cfg, f, names, call_tables)
         functions[fn.name] = fn
-    return Program(path=path, functions=functions, externals=externals, call_tables=call_tables)
+    for f, stores in block_copy_stores(candidates).items():
+        functions[sub_name(f)].copy_chunks = frozenset(stores)
+    prog = Program(path=path, functions=functions, externals=externals, call_tables=call_tables)
+    drop_unobserved_returns(prog, rax_read_after_calls(proj, candidates))
+    return prog
+
+
+_RAX = {"rax", "eax", "ax", "al", "ah"}
+
+_MOVES = {"mov", "movq", "movdqu", "movdqa", "movups", "movaps", "movupd", "movapd"}
+
+
+@rule("S-Access")
+def block_copy_stores(funcs) -> dict[int, set[int]]:
+    """Read block copies from the machine code: per function, the addresses of the
+    loads and stores that are chunks of a copy `mov r, [s + j]; ...; mov [d + j + δ], r`.
+
+    The lifted IR alone is not enough: Clinic promotes a stack struct to SSA
+    variables, so a copy out of it (e.g. a struct returned by value through the
+    hidden pointer) is lifted as `store[8](a0 + k) = v` with no load to match.
+    GCC interleaves registers (`mov rcx, [rbp-0xc0]; mov rbx, [rbp-0xb8];
+    mov [rax], rcx; mov [rax+8], rbx`), so a load is paired with the next store
+    of the same register. Within a basic block, pairs with the same bases (not
+    redefined in between), size and δ, whose source chunks are contiguous, form a
+    run; runs of at least 2 chunks whose source and destination do not overlap
+    are block copies. `rep movs` / `rep stos`
+    (lifted as a loop of n-byte stores) are block copies or fills of n-byte units.
+    """
+    from capstone import x86
+
+    out: dict[int, set[int]] = {}
+    for f in funcs:
+        for blk in f.blocks:
+            try:
+                insns = blk.capstone.insns
+            except Exception:  # pragma: no cover - unreadable block
+                continue
+            gen: dict[str, int] = {}  # register -> number of writes so far (bases must not change)
+            pending: dict[str, tuple] = {}  # register -> (src base, gen, disp, size) of its load
+            runs: dict[tuple, list[tuple[int, int]]] = {}
+            for ins in insns:
+                ci = ins.insn
+                if ins.mnemonic.startswith(("rep movs", "rep stos")):  # memcpy / memset of n units
+                    out.setdefault(f.addr, set()).add(ins.address)
+                    _bump(ci, gen, pending)
+                    continue
+                ops = ci.operands if ins.mnemonic in _MOVES else ()
+                if len(ops) == 2:
+                    dst, src = ops
+                    if (dst.type == x86.X86_OP_REG and src.type == x86.X86_OP_MEM
+                            and src.mem.index == 0 and src.mem.base != 0):
+                        sb = ci.reg_name(src.mem.base)
+                        r = ci.reg_name(dst.reg)
+                        _bump(ci, gen, pending)
+                        if sb not in (r, "rip"):
+                            pending[r] = (sb, gen.get(sb, 0), src.mem.disp, src.size, ins.address)
+                        continue
+                    if (dst.type == x86.X86_OP_MEM and src.type == x86.X86_OP_REG
+                            and dst.mem.index == 0 and dst.mem.base != 0):
+                        r = ci.reg_name(src.reg)
+                        if r in pending and pending[r][3] == dst.size:
+                            sb, sg, sd, n, la = pending.pop(r)
+                            db = ci.reg_name(dst.mem.base)
+                            if db == "rip":
+                                continue
+                            k = (db, gen.get(db, 0), sb, sg, dst.mem.disp - sd, n)
+                            runs.setdefault(k, []).append((sd, ins.address, la))
+                        continue
+                _bump(ci, gen, pending)
+            for k, chunks in runs.items():
+                db, dg, sb, sg, delta, n = k
+                chunks.sort()
+                group = [chunks[0]]
+                for c in chunks[1:] + [None]:
+                    if c is not None and c[0] == group[-1][0] + n:
+                        group.append(c)
+                        continue
+                    # source and destination of a copy do not overlap; shifted scalar moves
+                    # between locals (07 `prev = cur; cur = next`) do
+                    overlap = (db, dg) == (sb, sg) and abs(delta) < len(group) * n
+                    if len(group) >= 2 and not overlap:
+                        out.setdefault(f.addr, set()).update(a for c in group for a in c[1:])
+                    group = [c] if c is not None else []
+    return out
+
+
+def _bump(ci, gen: dict[str, int], pending: dict[str, tuple]) -> None:
+    """Record the registers an instruction writes: a written register no longer holds its
+    load, and a written base starts a new generation (chunks across it are not one copy)."""
+    _, written = ci.regs_access()
+    for w in written:
+        r = ci.reg_name(w)
+        gen[r] = gen.get(r, 0) + 1
+        pending.pop(r, None)
+
+
+def rax_read_after_calls(proj, funcs) -> tuple[dict[int, bool], dict[int, set[int]]]:
+    """Read from the machine code which call results are used.
+
+    Returns (read, passthrough): read[callee] is True if some direct call site
+    reads rax/eax/ax/al/ah before overwriting it; passthrough[callee] holds the
+    callers that return with rax untouched right after the call (a call in tail
+    position), whose result is read only if that caller itself returns a value.
+    The lifted IR alone is not enough: Clinic may delete the store of a call
+    result (e.g. into a local array read through computed addresses).
+    """
+    read: dict[int, bool] = {}
+    passthrough: dict[int, set[int]] = {}
+    for f in funcs:
+        for site in f.get_call_sites():
+            tgt, ret = f.get_call_target(site), f.get_call_return(site)
+            if tgt is None:
+                continue
+            seen = False
+            try:
+                insns = proj.factory.block(ret).capstone.insns if ret is not None else []
+            except Exception:  # pragma: no cover - unreadable return site: assume read
+                insns, seen = [], True
+            for ins in insns:
+                regs_r, regs_w = ins.insn.regs_access()
+                if {ins.insn.reg_name(r) for r in regs_r} & _RAX:
+                    seen = True
+                    break
+                if ins.mnemonic == "ret":
+                    passthrough.setdefault(tgt, set()).add(f.addr)
+                    break
+                if {ins.insn.reg_name(r) for r in regs_w} & _RAX or ins.mnemonic in ("call", "jmp"):
+                    break
+            read[tgt] = read.get(tgt, False) or seen
+    return read, passthrough
+
+
+@rule("S-ABI")
+def drop_unobserved_returns(prog: Program, asm: tuple[dict[int, bool], dict[int, set[int]]] | None = None) -> None:
+    """A function returns a value only if some caller reads it.
+
+    Lifted without a prototype, every function whose rax is defined at `ret`
+    seems to return it, including `void` functions, where rax holds whatever was
+    computed last (at -O0 often a parameter reloaded from its slot, or one arm of
+    `&&`). Such a fake return unifies unrelated values (e.g. an `int` parameter
+    with an 8-byte field). The binary certifies a return value only through its
+    callers: if no direct call site reads rax, the function is `void`.
+
+    A call site reads the result if the lifted IR reads the call's result
+    variable, if the call is nested in an expression, or if the machine code
+    after the call reads rax (`asm`, from rax_read_after_calls). A call in tail
+    position reads it only if its caller returns a value (least fixpoint).
+    Functions with no direct call site, or whose address is taken (call tables,
+    code pointers passed as constants), keep their return: their callers are not
+    all visible.
+    """
+    by_addr = {f.addr: f.name for f in prog.functions.values()}
+    asm_read, passthrough = asm if asm is not None else ({}, {})
+    called: dict[str, bool] = {}  # callee -> some direct call site reads the result
+    taken: set[str] = {n for names in prog.call_tables.values() for n in names}
+    for f in prog.functions.values():
+        reads = set().union(*(var_refs(s) for s in f.stmts)) if f.blocks else set()
+        for s in f.stmts:
+            top = s.call if isinstance(s, CallStmt) else None
+            for c in _calls(s):
+                if not (isinstance(c.target, str) and c.target in prog.functions):
+                    continue
+                # a call nested in an expression (`a[i] = f(x)`, `g(f(x))`) reads its result
+                used = c is not top or (s.ret is not None and s.ret.id in reads)
+                called[c.target] = called.get(c.target, False) or used
+            taken |= {by_addr[c.value] for c in _consts(s) if c.value in by_addr}
+    for name in called:
+        called[name] = called[name] or asm_read.get(prog.functions[name].addr, False)
+    # callers not all visible (no direct call site, or address taken): whoever calls them may read rax
+    unseen = {n for n in prog.functions if n not in called or n in taken}
+    returning = {n for n, f in prog.functions.items() if f.returns_value and (called.get(n, True) or n in taken)}
+    changed = True
+    while changed:  # a tail call's result is read when its caller returns it to a reader
+        changed = False
+        for n, f in prog.functions.items():
+            if n in returning or not f.returns_value:
+                continue
+            # main is never called by lifted code, and Clinic may give it no return value when rax
+            # passes through unchanged (`call get_val; add rsp, 8; ret`); libc still reads it
+            if any((g := by_addr.get(c)) in returning or g in unseen for c in passthrough.get(f.addr, ())):
+                returning.add(n)
+                changed = True
+    for n, f in prog.functions.items():
+        if f.returns_value and n not in returning:
+            f.returns_value = False
+            for b in f.blocks:
+                b.stmts = [Return(None, s.at) if isinstance(s, Return) else s for s in b.stmts]
+    void = {n for n, f in prog.functions.items() if not f.returns_value}
+    for f in prog.functions.values():  # call sites of a void function define no result
+        for b in f.blocks:
+            b.stmts = [CallStmt(s.call, None, s.at)
+                       if isinstance(s, CallStmt) and s.call.target in void and s.ret is not None else s
+                       for s in b.stmts]
+
+
+def _consts(node) -> list[Const]:
+    return [n for n in _subterms(node) if isinstance(n, Const)]
+
+
+def _calls(node) -> list[Call]:
+    return [n for n in _subterms(node) if isinstance(n, Call)]
+
+
+def _subterms(node) -> list:
+    out, todo = [], [node]
+    while todo:
+        n = todo.pop()
+        out.append(n)
+        if isinstance(n, Let):
+            todo.append(n.expr)
+        elif isinstance(n, CallStmt):
+            todo.append(n.call)
+        elif isinstance(n, Call):
+            todo.extend(n.args)
+            if not isinstance(n.target, str):
+                todo.append(n.target)
+        elif isinstance(n, BinOp):
+            todo += [n.a, n.b]
+        elif isinstance(n, (UnOp, Conv)):
+            todo.append(n.a)
+        elif isinstance(n, Load):
+            todo.append(n.addr)
+        elif isinstance(n, Store):
+            todo += [n.addr, n.data]
+        elif isinstance(n, Phi):
+            todo.extend(v for _, v in n.srcs)
+        elif isinstance(n, Branch):
+            todo.append(n.cond)
+        elif isinstance(n, Return) and n.value is not None:
+            todo.append(n.value)
+    return out
 
 
 def user_code(proj, code: dict[int, object]) -> set[int]:

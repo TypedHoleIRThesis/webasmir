@@ -36,5 +36,11 @@ Thumbs.db
 # Custom
 personal/
 
+# Locally built report PDFs (not the design doc asmwebir-full.pdf)
+/report_patching.pdf
+/Thesis.docx.pdf
+benchmark/*.local.json
+results/benchmark/
+
 # Keep built program binaries, including .elf, .dbg, .stripped, .o, and .so.
 # Build directories, analysis databases, and experiment results remain visible.

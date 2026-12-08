@@ -1,0 +1,377 @@
+# 18_opaque_generic.stripped re-typed by 18_opaque_generic.stripped-20261122-201615.sqlite
+
+## claims
+a1: declare struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+a2: ?T3 = Queue
+a3: declare struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: offset: u64; 24: high_water: u64; 32: allocations: u32 } size 40
+a4: ?T26 = Arena
+a5: type(ret of c2) = ptr u8
+a6: type(ret of c4) = i32
+a7: type(ret of c11) = i32
+a8: type(v441 of c11) = i32
+a9: type(v452 of c11) = i32
+a10: type(v34 of c2) = u64
+a11: type(param 2 of c9) = u64
+a12: type(param 3 of c9) = u64
+a13: type(v65 of c9) = u64
+a14: type(v478 of c11) = i32
+a15: type(v119 of c11) = i32
+a16: type(v482 of c11) = u16
+a17: type(v483 of c11) = u8
+a18: type(v484 of c11) = u8
+a19: type(v487 of c11) = i32
+a20: type(v489 of c11) = i32
+a21: type(v490 of c11) = u8
+a22: type(v480 of c11) = u16
+a23: type(v494 of c11) = u64
+a24: type(v438 of c11) = i32
+a25: type(v503 of c11) = i32
+a26: ?T54 = i32
+a27: ?T73 = i16
+a28: name c1 "queue_new"
+a29: name c2 "queue_at"
+a30: name c3 "queue_push"
+a31: name c4 "queue_pop"
+a32: name c5 "queue_count"
+a33: name c6 "queue_free"
+a34: name c7 "queue_foreach"
+a35: name c8 "arena_new"
+a36: name c9 "arena_alloc"
+a37: name c10 "arena_free"
+a38: name c11 "main"
+
+## nogoods
+none
+
+fn#c1 queue_new(a0#w1: u64, a1#w2: u64) -> ptr#d1 Queue
+{
+ L_4011b6:
+ L_4011d5:
+  let v52#w3: ptr#d1 Queue = calloc(1, 72);                  @4011d5
+  if (v52 == null) goto L_4011e0 else goto L_4011ea;         @4011de
+ L_4011e0:
+  exit(1);                                                   @4011e5
+ L_4011ea:
+ L_4011fd:
+  v52->buf = calloc(a1, a0);                                 @401204
+  if (v52->buf == null) goto L_401213 else goto L_40121d;    @401211
+ L_401213:
+  exit(1);                                                   @401218
+ L_40121d:
+  v52->elem_size = a0;                                       @401225
+  v52->capacity = a1;                                        @401231
+  return v52;                                                @40123a
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c2 queue_at(a0#w6: ptr#d1 Queue, a1#w7: u64) -> ptr#d2 u8
+{
+  let v31#w8: ptr#d3 ?T6 = &stack[0];                        @40123b
+  let v34#w10: u64 = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_1)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_1)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @401269
+  return ((v34 * a0->elem_size) + a0->buf);                  @401285
+}
+holes: ?T6 :: [?,?,⊤]
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c3 queue_push(a0#w14: ptr#d1 Queue, a1#w15: ptr#d4 ?T10) -> void
+{
+ L_401286:
+  let v106#w16: ptr#d5 ?T11 = &stack[0];                     @401286
+  a0->pushes = (a0->pushes + 1);                             @4012a6
+  if ((a0->count == a0->capacity)) goto L_4012c3 else goto L_401355; @4012bd
+ L_4012c3:
+  if ((a0->callback == 0)) goto L_401306 else goto L_4012d0; @4012ce
+ L_4012d0:
+  call#c? *a0->callback(((a0->head * a0->elem_size) + a0->buf), a0->context, a0->callback, ((a0->head * a0->elem_size) + a0->buf)); @401304
+ L_401306:
+  a0->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @401329
+  a0->count = (a0->count - 1);                               @40133d
+  a0->drops = (a0->drops + 1);                               @401351
+  goto L_401355;                                             @401351
+ L_401355:
+ L_40136c:
+  let v111#w26: ptr#d2 u8 = queue_at(a0, a0->count, a0->count); @40136c
+  memcpy(v111, a1, a0->elem_size);                           @401386
+ L_40138b:
+  a0->count = (a0->count + 1);                               @40139b
+  return;                                                    @4013a1
+}
+holes: ?T10 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T11 :: [?,?,⊤]
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c4 queue_pop(a0#w28: ptr#d1 Queue, a1#w29: ptr#d4 ?T10) -> i32
+{
+ L_4013a2:
+  if ((a0->count == 0)) goto L_4013bf else goto L_4013c6;    @4013bd
+ L_4013bf:
+  let v23#w30: i32 = 0;                                      @4013bf
+  goto L_40143c;                                             @4013c4
+ L_4013c6:
+  memcpy(a1, (a0->buf + (a0->head * a0->elem_size)), a0->elem_size); @4013f7
+ L_4013fc:
+  a0->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @40141f
+  a0->count = (a0->count - 1);                               @401433
+  let v56#w30: i32 = 1;                                      @401437
+  goto L_40143c;                                             @401437
+ L_40143c:
+  let v4#w30: i32 = φ(L_4013bf: v23, L_4013fc: v56);         @40143c
+  return v4;                                                 @40143d
+}
+holes: ?T10 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c5 queue_count(a0#w35: ptr#d1 Queue) -> u64
+{
+  let v13#w36: ptr#d6 ?T22 = &stack[0];                      @40143e
+  return a0->count;                                          @40144f
+}
+holes: ?T22 :: [?,?,⊤]
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c6 queue_free(a0#w38: ptr#d1 Queue) -> void
+{
+  free(a0->buf);                                             @401466
+ L_40146b:
+  free(a0);                                                  @401472
+ L_401477:
+  return;                                                    @401479
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c7 queue_foreach(a0#w39: ptr#d1 Queue, a1#w40: ?T23, a2#w41: ptr#d7 ?T24) -> void
+{
+ L_40147a:
+  let v54#w42: u64 = 0;                                      @40148e
+  goto L_4014c4;                                             @401496
+ L_401498:
+  let v32#w43: ptr#d2 u8 = queue_at(a0, v48, v48);           @4014a6
+ L_4014ab:
+  call#c? *a1(v32, v48, a2, a1);                             @4014bd
+ L_4014bf:
+  let v57#w42: u64 = (v48 + 1);                              @4014bf
+  goto L_4014c4;                                             @4014bf
+ L_4014c4:
+  let v48#w42: u64 = φ(L_4014bf: v57, L_40147a: v54);        @4014c4
+  if ((v48 < a0->count)) goto L_401498 else goto L_4014d2;   @4014d0
+ L_4014d2:
+  return;                                                    @4014d5
+}
+holes: ?T23 :: [8,8,⊤]
+       ?T24 :: [?,?,⊤]
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72
+
+fn#c8 arena_new(a0#w44: u64) -> ptr#d8 Arena
+{
+ L_4014d6:
+ L_4014f1:
+  let v47#w45: ptr#d8 Arena = calloc(1, 40);                 @4014f1
+  if (v47 == null) goto L_4014fc else goto L_401506;         @4014fa
+ L_4014fc:
+  exit(1);                                                   @401501
+ L_401506:
+ L_401517:
+  v47->buf = calloc(1, a0);                                  @40151e
+  if (v47->buf == null) goto L_40152d else goto L_401537;    @40152b
+ L_40152d:
+  exit(1);                                                   @401532
+ L_401537:
+  v47->capacity = a0;                                        @40153f
+  return v47;                                                @401548
+}
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: offset: u64; 24: high_water: u64; 32: allocations: u32 } size 40
+
+fn#c9 arena_alloc(a0#w48: ptr#d8 Arena, a1#w49: u64, a2#w50: u64) -> ptr#d11 ?T36
+{
+ L_401549:
+  let v61#w51: ptr#d10 ?T30 = &stack[0];                     @401549
+  let v65#w53: u64 = (-a2 & ((a2 + a0->offset) - 1));        @401576
+  if (((v65 + a1) <= a0->capacity)) goto L_401599 else goto L_401592; @401590
+ L_401592:
+  let v32#w59: ptr#d11 ?T36 = 0;                             @401592
+  goto L_4015f8;                                             @401597
+ L_401599:
+  let v66#w59: ptr#d11 ?T36 = (v65 + a0->buf);               @4015a7
+  a0->offset = (v65 + a1);                                   @4015ba
+  if ((a0->offset <= a0->high_water)) goto L_4015e3 else goto L_4015d3; @4015d1
+ L_4015d3:
+  a0->high_water = a0->offset;                               @4015df
+  goto L_4015e3;                                             @4015df
+ L_4015e3:
+  a0->allocations = (a0->allocations + 1);                   @4015f1
+  goto L_4015f8;                                             @4015f4
+ L_4015f8:
+  let v6#w59: ptr#d11 ?T36 = φ(L_401592: v32, L_4015e3: v66); @4015f8
+  return v6;                                                 @4015f9
+}
+holes: ?T30 :: [?,?,⊤]
+       ?T36 :: [>=17, 4, agg]  :> { 0: [2/4,2/4,int], 2: [2,2,int], 3: [1,1,int], 4: [4,4,int], 16: [1,1,int] }
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: offset: u64; 24: high_water: u64; 32: allocations: u32 } size 40
+
+fn#c10 arena_free(a0#w63: ptr#d8 Arena) -> void
+{
+  free(a0->buf);                                             @401610
+ L_401615:
+  free(a0);                                                  @40161c
+ L_401621:
+  return;                                                    @401623
+}
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: offset: u64; 24: high_water: u64; 32: allocations: u32 } size 40
+
+fn#c11 main() -> i32
+{
+  local local_108: u8;                                       @stack[-108]
+ L_401811:
+ L_401830:
+  let v469#w64: ptr#d1 Queue = queue_new(48, 5);             @401830
+ L_401843:
+  let v471#w65: ptr#d1 Queue = queue_new(4, 8);              @401843
+ L_401851:
+  let v473#w66: ptr#d8 Arena = arena_new(1024);              @401851
+  let v474#w67: ?T39 = 0;                                    @401855
+  let v475#w68: ?T40 = 10;                                   @40185c
+  v469->callback = 0x401624;                                 @40186a
+  v469->context = &local_108;                                @40187a
+  let v476#w70: i32 = 0;                                     @40187e
+  goto L_401a8c;                                             @401885
+ L_40188a:
+  memset(&stack[-168], 0, 48);                               @40189e
+ L_4018a3:
+  let v478#w72: i32 = ((u32)(v441 + ((v441 * 16) & 0xffffffff)) + 0x1388); @4018b4
+  let v119#w76: i32 = (v441 & 3);                            @4018be
+  if ((v119 == 2)) goto L_40198b else goto L_4018ca;         @4018c4
+ L_4018ca:
+  if ((v119 <= 2)) goto L_4018d3 else goto L_401a29;         @4018cd
+ L_4018d3:
+  if ((v119 == 0)) goto L_4018e1 else goto L_4018d7;         @4018d5
+ L_4018d7:
+  if ((v119 == 1)) goto L_401915 else goto L_401a29;         @4018da
+ L_4018e1:
+  let v481#w78: i32 = 1;                                     @4018e1
+  let v482#w79: u16 = (u16)(v441 + 64);                      @4018f1
+  let v483#w82: u8 = (u8)(v441 & 7);                         @4018fe
+  let v484#w85: u8 = (u8)(v441 & 1);                         @40190a
+  goto L_401a72;                                             @401910
+ L_401915:
+  let v486#w78: i32 = 2;                                     @401915
+  store[4](&stack[-152] + 0) = (v441 * 30);                  @401925
+  let v487#w90: i32 = (u32)(200 - (((v441 * 3) * 4) & 0xffffffff)); @401940
+  let v488#w70: i32 = v441;                                  @401949
+  let v489#w94: i32 = -v441;                                 @401954
+  let v490#w96: u8 = (u8)(((1 << ((u8)(v441 - ((u32)(((((v441 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) & 31)) & 0xffffffff) & 0xffffffff); @401983
+  goto L_401a72;                                             @401986
+ L_40198b:
+  let v479#w78: i32 = 3;                                     @40198b
+  let v480#w107: u16 = (u16)(((v441 + 50) * 16) & 0xffffffff); @40199e
+  store[2](&stack[-150] + 0) = ((u16)((((v441 * 8) & 0xffffffff) + v441) & 0xffffffff) + 600); @4019b5
+  if (((v441 - ((u32)(((((v441 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) < 0)) goto L_4019ee else goto L_4019e3; @4019e1
+ L_4019e3:
+  goto L_401a07;                                             @4019ec
+ L_4019ee:
+  let v169#w122: ?T84 = ⟨(Conv(256->128, vvar_168{reg 224}) + Conv(256->128, vvar_168{reg 224}))⟩; @401a03
+  goto L_401a07;                                             @401a03
+ L_401a07:
+  let v28#w122: ?T84 = φ(L_4019e3: v13, L_4019ee: v169);     @401a07
+  let v193#w122: ?T84 = ⟨(Conv(256->128, vvar_192{reg 224}) + (Conv(256->128, vvar_186{reg 256}) * vvar_28{reg 224}))⟩; @401a1b
+  let v485#w123: ?T85 = (u32)((v192 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)v193); @401a1f
+  goto L_401a72;                                             @401a27
+ L_401a29:
+  let v491#w78: i32 = 4;                                     @401a29
+  snprintf(&stack[-150], 24, 0x4020d0, v441);                @401a52
+ L_401a57:
+ L_401a6a:
+  let v494#w125: u64 = strlen(&stack[-150]);                 @401a6a
+  goto L_401a72;                                             @401a71
+ L_401a72:
+  let v452#w78: i32 = φ(L_401a6a: v491, L_401a07: v479, L_4018e1: v481, L_401915: v486); @401a72
+  let v52#w122: ?T84 = φ(L_401a07: v193, L_4018e1: v13, L_401915: v13, L_401a6a: v13); @401a72
+  queue_push(v469, &stack[-168], &stack[-168]);              @401a83
+ L_401a88:
+  let v496#w70: i32 = (v441 + 1);                            @401a88
+  goto L_401a8c;                                             @401a88
+ L_401a8c:
+  let v441#w70: i32 = φ(L_401a88: v496, L_401851: v476);     @401a8c
+  let v442#w72: i32 = φ(L_401a88: v478);                     @401a8c
+  let v443#w78: i32 = φ(L_401a88: v452);                     @401a8c
+  let v13#w122: ?T84 = φ(L_401a88: v52);                     @401a8c
+  if ((v441 <= 8)) goto L_40188a else goto L_401a96;         @401a90
+ L_401a96:
+  let v260#w128: u64 = queue_count(v469);                    @401ab1
+ L_401ab6:
+  printf(0x4020e0, v260, v469->pushes, v469->drops, v474);   @401acc
+ L_401ad1:
+  queue_foreach(v469, 0x40167a, 0x402121);                   @401ae2
+ L_401ae7:
+  goto L_401b0c;                                             @401ae7
+ L_401ae9:
+  printf(0x402124, v462, v461);                              @401b07
+ L_401b0c:
+  let v461#w72: i32 = φ(L_401ae7: v442, L_401ae9: v461);     @401b0c
+  let v462#w78: i32 = φ(L_401ae7: v443, L_401ae9: v462);     @401b0c
+  let v280#w129: i32 = queue_pop(v469, &stack[-168], &stack[-168]); @401b1d
+ L_401b22:
+  if ((v280 == 0)) goto L_401b26 else goto L_401ae9;         @401b24
+ L_401b26:
+  let v502#w130: i32 = 0;                                    @401b26
+  goto L_401b55;                                             @401b2d
+ L_401b2f:
+  let v503#w131: i32 = (v438 * v438);                        @401b35
+  queue_push(v471, &stack[-176], &stack[-176]);              @401b4c
+ L_401b51:
+  let v505#w130: i32 = (v438 + 1);                           @401b51
+  goto L_401b55;                                             @401b51
+ L_401b55:
+  let v438#w130: i32 = φ(L_401b26: v502, L_401b51: v505);    @401b55
+  if ((v438 <= 5)) goto L_401b2f else goto L_401b5b;         @401b59
+ L_401b5b:
+  queue_foreach(v471, 0x4017d7, &stack[-172]);               @401b6e
+ L_401b73:
+  printf(0x402140);                                          @401b7d
+ L_401b82:
+  goto L_401b9b;                                             @401b82
+ L_401b84:
+  printf(0x40214a, load[4,?](&stack[-180] + 0));             @401b96
+ L_401b9b:
+  let v325#w137: i32 = queue_pop(v471, &stack[-180], &stack[-180]); @401bac
+ L_401bb1:
+  if ((v325 == 0)) goto L_401bb5 else goto L_401b84;         @401bb3
+ L_401bb5:
+  putchar(10);                                               @401bba
+ L_401bbf:
+ L_401bd5:
+  let v512#w138: ptr#d11 ?T36 = arena_alloc(v473, 4, 4);     @401bd5
+ L_401bef:
+  let v514#w139: ptr#d11 ?T36 = arena_alloc(v473, 20, 8);    @401bef
+ L_401c09:
+  let v516#w140: ptr#d11 ?T36 = arena_alloc(v473, 8, 8);     @401c09
+ L_401c23:
+  let v518#w141: ptr#d11 ?T36 = arena_alloc(v473, 32, 1);    @401c23
+  store[2](v512 + 0) = 27;                                   @401c2b
+  store[1](v512 + 3) = 1;                                    @401c34
+  store[4](v514 + 0) = 11;                                   @401c3c
+  store[4](v514 + 4) = 22;                                   @401c46
+  store[1](v514 + 16) = 4;                                   @401c51
+  store[2](v516 + 0) = 1920;                                 @401c59
+  store[2](v516 + 2) = 1080;                                 @401c62
+  store[4](v516 + 4) = 0x40000000;                           @401c74
+  snprintf(v518, 32, 0x40214e);                              @401c8f
+ L_401c94:
+  printf(0x402160, v473->offset, v473->high_water, v473->allocations, (u64)load[2,int](v512 + 0), load[4,int](v514 + 0), load[4,int](v514 + 4), (u64)load[2,int](v516 + 0), (u64)load[2,int](v516 + 2), v518); @401cf1
+ L_401cf6:
+  queue_free(v469);                                          @401d01
+ L_401d06:
+  queue_free(v471);                                          @401d0d
+ L_401d12:
+  arena_free(v473);                                          @401d19
+ L_401d1e:
+  return 0;                                                  @401d2d
+}
+holes: ?T10 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T24 :: [?,?,⊤]
+       ?T36 :: [>=17, 4, agg]  :> { 0: [2/4,2/4,int], 2: [2,2,int], 3: [1,1,int], 4: [4,4,int], 16: [1,1,int] }
+       ?T39 :: [?,?,⊤]
+       ?T40 :: [?,?,⊤]
+       ?T84 :: [?,?,⊤]
+       ?T85 :: [?,?,⊤]
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: offset: u64; 24: high_water: u64; 32: allocations: u32 } size 40
+       struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: drops: u64; 56: callback: u64; 64: context: ptr u8 } size 72

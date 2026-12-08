@@ -1,0 +1,394 @@
+# 04_tagged_union.stripped re-typed by 04_tagged_union.stripped-20261122-195317.sqlite
+
+## claims
+a1 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: payload: i64 } size 120
+a2 (retracted): ?T1 = tagged
+a3 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: i64val: i64; 20: w20: i32; 24: w24: i32; 28: w28: i32; 32: w32: i32; 36: w36: i32; 40: w40: i32; 44: w44: u16; 56: w56: i32 } size 120
+a4 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: payload: u8[104] } size 120
+a5 (retracted): ?T1 = tagged
+a6 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: u_i64: i64; 16: u_i32: i32; 16: u_u16: u16; 20: w20_i32: i32; 20: w20_u16: u16; 24: w24_i32: i32; 24: w24_u8: u8; 28: w28: i32; 32: w32: i32; 36: w36: i32; 40: w40_i32: i32; 40: w40_u8: u8; 44: w44: u16; 56: w56: i32 } size 120
+a7 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: payload: ?T6 } size 120
+a8 (retracted): ?T1 = tagged
+a9 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: i32; 20: f20: u16; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+a10 (retracted): ?T1 = tagged
+a11 (retracted): declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: ?T6; 20: f20: ?T7; 24: f24: ?T8; 28: f28: ?T9; 32: f32: ?T10; 36: f36: ?T11; 40: f40: ?T12; 44: f44: ?T13; 56: f56: ?T14 } size 120
+a12 (retracted): ?T1 = tagged
+a13: declare struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: ?T9; 20: f20: ?T9; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+a14: ?T1 = tagged
+a15 (retracted): ?T54 = tagged
+a16: declare struct tagged_view { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: ?T9; 20: f20: ?T9; 24: b24: u8; 25: b25: u8; 40: b40: u8; 44: w44: u16; 56: w56: i32 } size 120
+a17: ?T54 = tagged_view
+a18: ?T11 = ptr i8
+a19: ?T37 = ptr i8
+a20: ?T52 = ptr u8
+a21: ?T3 = ptr u8
+a22: ?T10 = ptr u8
+a23: ?T13 = ptr u8
+a24: ?T38 = ptr u8
+a25: ?T53 = ptr u8
+a26: ?T55 = ptr u8
+a27: ?T104 = ptr u8
+a28: ?T15 = i32
+a29: ?T16 = u64
+a30: ?T42 = i32
+a31: ?T56 = u32
+a32: ?T61 = i32
+a33: ?T67 = u32
+a34: ?T68 = u32
+a35: ?T70 = u32
+a36: ?T73 = i32
+a37: ?T79 = i32
+a38: ?T85 = i32
+a39: ?T105 = u32
+a40: ?T106 = i32
+a41: ?T41 = ptr u8
+a42: ?T26 = ptr u8
+a43: type(ret of c10) = i32
+a44: ?T97 = u64
+a45: ?T98 = u64
+a46: ?T27 = u32
+a47: name c1 "init_tagged"
+a48: name c2 "make_i64"
+a49: name c3 "make_named"
+a50: name c4 "make_intvec"
+a51: name c5 "make_string"
+a52: name c6 "make_bytes"
+a53: name c7 "make_int"
+a54: name c8 "hash_tagged"
+a55: name c9 "print_tagged"
+a56: name c10 "main"
+a57: name w5 "last_id"
+a58: name w159 "total"
+
+## nogoods
+n1 {a1, a2} [S-Clash] i64 is [8,8,int] but the binary accesses 2 bytes — witness 4013c3: mov word ptr [rax + 0x14], dx
+n2 {a1, a2} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 401296: push rbp; 4012cc: mov dword ptr [rax + 0x10], edx; 4012dc: movss dword ptr [rax + 0x14], xmm0; 40135c: mov word ptr [rax + 0x2c], dx
+n3 {a1, a2} [S-Clash] struct tagged: the binary accesses +20, which is inside field payload — witness 4012dc: movss dword ptr [rax + 0x14], xmm0; 4013c3: mov word ptr [rax + 0x14], dx; 40140b: mov dword ptr [rax + 0x14], edx
+n4 {a1, a2} [S-Clash] struct tagged: the binary accesses +24, which is padding (no field) — witness 4012f2: movss dword ptr [rax + 0x18], xmm0
+n5 {a1, a2} [S-Clash] struct tagged: the binary accesses +28, which is padding (no field) — witness 4012ff: movss dword ptr [rax + 0x1c], xmm0
+n6 {a1, a2} [S-Clash] struct tagged: the binary accesses +32, which is padding (no field) — witness 401316: movss dword ptr [rax + 0x20], xmm0
+n7 {a1, a2} [S-Clash] struct tagged: the binary accesses +36, which is padding (no field) — witness 40132d: movss dword ptr [rax + 0x24], xmm0
+n8 {a1, a2} [S-Clash] struct tagged: the binary accesses +40, which is padding (no field) — witness 401344: movss dword ptr [rax + 0x28], xmm0
+n9 {a1, a2} [S-Clash] struct tagged: the binary accesses +44, which is padding (no field) — witness 40135c: mov word ptr [rax + 0x2c], dx
+n10 {a1, a2} [S-Clash] struct tagged: the binary accesses +56, which is padding (no field) — witness 401290: mov dword ptr [rax + 0x38], edx
+n11 {a3} [K-Struct] struct tagged: fields i64val and w20 overlap — witness 
+n12 {a4, a5} [S-Clash] u8[104] is class agg but the binary uses it as int — witness 40135c: mov word ptr [rax + 0x2c], dx; 4013c3: mov word ptr [rax + 0x14], dx; 40143d: mov byte ptr [rdx + rax + 0x18], cl
+n13 {a4, a5} [S-Clash] struct tagged: the binary accesses +20, which is inside field payload — witness 4012dc: movss dword ptr [rax + 0x14], xmm0; 4013c3: mov word ptr [rax + 0x14], dx; 40140b: mov dword ptr [rax + 0x14], edx
+n14 {a4, a5} [S-Clash] struct tagged: the binary accesses +24, which is inside field payload — witness 4012f2: movss dword ptr [rax + 0x18], xmm0
+n15 {a4, a5} [S-Clash] struct tagged: the binary accesses +28, which is inside field payload — witness 4012ff: movss dword ptr [rax + 0x1c], xmm0
+n16 {a4, a5} [S-Clash] struct tagged: the binary accesses +32, which is inside field payload — witness 401316: movss dword ptr [rax + 0x20], xmm0
+n17 {a4, a5} [S-Clash] struct tagged: the binary accesses +36, which is inside field payload — witness 40132d: movss dword ptr [rax + 0x24], xmm0
+n18 {a4, a5} [S-Clash] struct tagged: the binary accesses +40, which is inside field payload — witness 401344: movss dword ptr [rax + 0x28], xmm0
+n19 {a4, a5} [S-Clash] struct tagged: the binary accesses +44, which is inside field payload — witness 40135c: mov word ptr [rax + 0x2c], dx
+n20 {a4, a5} [S-Clash] struct tagged: the binary accesses +56, which is inside field payload — witness 401290: mov dword ptr [rax + 0x38], edx
+n21 {a6} [K-Struct] struct tagged: fields u_i32 and u_i64 overlap — witness 
+n22 {a6} [K-Struct] struct tagged: fields u_i64 and u_u16 overlap — witness 
+n23 {a6} [K-Struct] struct tagged: fields w20_i32 and w20_u16 overlap — witness 
+n24 {a6} [K-Struct] struct tagged: fields w24_i32 and w24_u8 overlap — witness 
+n25 {a6} [K-Struct] struct tagged: fields w40_i32 and w40_u8 overlap — witness 
+n26 {a7, a8} [S-Clash] struct tagged: the binary accesses +20, which is padding (no field) — witness 4012dc: movss dword ptr [rax + 0x14], xmm0; 4013c3: mov word ptr [rax + 0x14], dx; 40140b: mov dword ptr [rax + 0x14], edx
+n27 {a7, a8} [S-Clash] struct tagged: the binary accesses +24, which is padding (no field) — witness 4012f2: movss dword ptr [rax + 0x18], xmm0
+n28 {a7, a8} [S-Clash] struct tagged: the binary accesses +28, which is padding (no field) — witness 4012ff: movss dword ptr [rax + 0x1c], xmm0
+n29 {a7, a8} [S-Clash] struct tagged: the binary accesses +32, which is padding (no field) — witness 401316: movss dword ptr [rax + 0x20], xmm0
+n30 {a7, a8} [S-Clash] struct tagged: the binary accesses +36, which is padding (no field) — witness 40132d: movss dword ptr [rax + 0x24], xmm0
+n31 {a7, a8} [S-Clash] struct tagged: the binary accesses +40, which is padding (no field) — witness 401344: movss dword ptr [rax + 0x28], xmm0
+n32 {a7, a8} [S-Clash] struct tagged: the binary accesses +44, which is padding (no field) — witness 40135c: mov word ptr [rax + 0x2c], dx
+n33 {a7, a8} [S-Clash] struct tagged: the binary accesses +56, which is padding (no field) — witness 401290: mov dword ptr [rax + 0x38], edx
+n34 {a10, a9} [S-Clash] i32 is [4,4,int] but the binary accesses 2 bytes — witness 40135c: mov word ptr [rax + 0x2c], dx; 4013c3: mov word ptr [rax + 0x14], dx
+n35 {a10, a9} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 4011c6: push rbp; 4011ef: mov qword ptr [rax + 0x10], rdx; 4013c3: mov word ptr [rax + 0x14], dx
+n36 {a11, a12} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 4012f2: movss dword ptr [rax + 0x18], xmm0
+n37 {a13, a15} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 4016e4: movzx eax, byte ptr [rax + 0x28]; 4017f6: movzx eax, byte ptr [rax + 0x18]
+n38 {a13, a15} [S-Clash] struct tagged: the binary accesses +25, which is inside field f24 — witness 4017eb: movzx eax, byte ptr [rax + 0x19]
+
+fn#c1 init_tagged(a0#w1: ptr#d1 tagged, a1#w2: i32) -> void
+{
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+  let v41#w3: ptr#d2 ptr#d22 u8 = &stack_0;                  @401156
+  memset(a0, 0, 120);                                        @401176
+ L_40117b:
+  a0->tag = a1;                                              @401182
+  let last_id#w5: i32 = load[4,?](0x404048 + 0);             @401184
+  store[4](0x404048 + 0) = (last_id + 1);                    @40118d
+  a0->hash = last_id;                                        @401197
+  a0->stamp = ((a0->hash * 37) + 0x5f5e1000);                @4011bf
+  return;                                                    @4011c5
+}
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c2 make_i64(a0#w11: ptr#d1 tagged, a1#w12: ?T9) -> void
+{
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+  let v24#w13: ptr#d4 ptr#d22 u8 = &stack_0;                 @4011c6
+  init_tagged(a0, 0);                                        @4011e2
+ L_4011e7:
+  store[8](a0 + 16) = a1;                                    @4011ef
+  return;                                                    @4011f5
+}
+holes: ?T9 :: [2/4/8,2/4/8,int]
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c3 make_named(a0#w15: ptr#d1 tagged, a1#w16: ptr#d22 i8, a2#w17: i32) -> void
+{
+  local stack_0: ptr#d23 u8;                                 @stack[0]
+ L_4011f6:
+  let v73#w18: ptr#d5 ptr#d23 u8 = &stack_0;                 @4011f6
+  init_tagged(a0, 1);                                        @401215
+ L_40121a:
+  strncpy(&a0->f16, a1, 23);                                 @401231
+ L_401236:
+  let v79#w21: i32 = 0;                                      @401236
+  goto L_401283;                                             @40123d
+ L_40123f:
+  let v40#w23: u64 = strlen(a1);                             @401246
+ L_40124b:
+  store[1]((a0 + v72) + 40) = (u8)((u32)(((v72 * 32) & 0xffffffff) - v72) ^ (u32)a1[(((⟨(Conv(64->s32, (((vvar_72{stack -12} >>a 0x1f<8>) CONCAT vvar_72{stack -12}) Mod (signed) Conv(32->64, vvar_40{reg 16}))) CONCAT Conv(64->s32, (((vvar_72{stack -12} >>a 0x1f<8>) CONCAT vvar_72{stack -12}) Div (signed) Conv(32->64, vvar_40{reg 16}))))⟩ >> 32) & 0xffffffff) & 0xffffffff)]); @40127b
+  let v81#w21: i32 = (v72 + 1);                              @40127f
+  goto L_401283;                                             @40127f
+ L_401283:
+  let v72#w21: i32 = φ(L_401236: v79, L_40124b: v81);        @401283
+  if ((v72 <= 15)) goto L_40123f else goto L_401289;         @401287
+ L_401289:
+  a0->f56 = a2;                                              @401290
+  return;                                                    @401295
+}
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c4 make_intvec(a0#w36: ptr#d1 tagged, a1#w37: ?T9) -> void
+{
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+  let v78#w38: ptr#d8 ptr#d22 u8 = &stack_0;                 @401296
+  init_tagged(a0, 2);                                        @4012c0
+ L_4012c5:
+  store[4](a0 + 16) = a1;                                    @4012cc
+  store[4](a0 + 20) = a1;                                    @4012dc
+  let v34#w40: u32 = ((v32 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_32{reg 224}) + Conv(256->128, vvar_32{reg 224}))⟩); @4012ea
+  a0->f24 = (u32)v34;                                        @4012f2
+  a0->f28 = (u32)(v34 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000); @4012ff
+  a0->f32 = (u32)((v43 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_43{reg 224}) + Conv(32->128, vvar_12{reg 224}))⟩); @401316
+  a0->f36 = (u32)((v51 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_51{reg 224}) + Conv(32->128, vvar_13{reg 256}))⟩); @40132d
+  a0->f40 = (u32)((v59 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_59{reg 224}) + Conv(32->128, vvar_14{reg 288}))⟩); @401344
+  a0->f44 = (u16)((((((a1 * 4) & 0xffffffff) + a1) & 0xffffffff) + 120) & 0xffffffff); @40135c
+  return;                                                    @401362
+}
+holes: ?T9 :: [2/4/8,2/4/8,int]
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c5 make_string(a0#w51: ptr#d1 tagged, a1#w52: ?T9, a2#w53: ptr#d22 i8) -> void
+{
+  local stack_0: ptr#d23 u8;                                 @stack[0]
+  let v43#w54: ptr#d9 ptr#d23 u8 = &stack_0;                 @401363
+  init_tagged(a0, 3);                                        @401382
+ L_401387:
+  store[4](a0 + 16) = a1;                                    @40138e
+  strncpy((a0 + 22), a2, 95);                                @4013a8
+ L_4013ad:
+ L_4013bd:
+  store[2](a0 + 20) = strlen((a0 + 22));                     @4013c3
+  return;                                                    @4013c9
+}
+holes: ?T9 :: [2/4/8,2/4/8,int]
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c6 make_bytes(a0#w59: ptr#d1 tagged, a1#w60: ?T9, a2#w61: ?T9) -> void
+{
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+ L_4013ca:
+  let v60#w62: ptr#d10 ptr#d22 u8 = &stack_0;                @4013ca
+  let v63#w61: ?T9 = a2;                                     @4013d9
+  init_tagged(a0, 4);                                        @4013e8
+ L_4013ed:
+  if ((v63 <= 64)) goto L_4013fa else goto L_4013f3;         @4013f1
+ L_4013f3:
+  let v65#w61: ?T9 = 64;                                     @4013f3
+  goto L_4013fa;                                             @4013f3
+ L_4013fa:
+  let v59#w61: ?T9 = φ(L_4013f3: v65, L_4013ed: v63);        @4013fa
+  store[4](a0 + 16) = a1;                                    @401401
+  store[4](a0 + 20) = v59;                                   @40140b
+  let v66#w64: i32 = 0;                                      @40140e
+  goto L_401445;                                             @401415
+ L_401417:
+  store[1]((a0 + v58) + 24) = (u8)((((a1 + (((a1 * 3) * 4) & 0xffffffff)) & 0xffffffff) + ((((v58 * 4) & 0xffffffff) + v58) & 0xffffffff)) & 0xffffffff); @40143d
+  let v67#w64: i32 = (v58 + 1);                              @401441
+  goto L_401445;                                             @401441
+ L_401445:
+  let v58#w64: i32 = φ(L_4013fa: v66, L_401417: v67);        @401445
+  if ((v58 < v59)) goto L_401417 else goto L_40144d;         @40144b
+ L_40144d:
+  return;                                                    @401450
+}
+holes: ?T9 :: [2/4/8,2/4/8,int]
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c7 make_int(a0#w76: ptr#d1 tagged, a1#w77: ?T9, a2#w78: ptr#d22 u8) -> void
+{
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+  let v33#w79: ptr#d12 ptr#d22 u8 = &stack_0;                @401451
+  init_tagged(a0, 5);                                        @401470
+ L_401475:
+  store[4](a0 + 16) = a1;                                    @40147c
+ L_40149b:
+  return;                                                    @40149d
+}
+holes: ?T9 :: [2/4/8,2/4/8,int]
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
+
+fn#c8 hash_tagged(a0#w81: ptr#d13 tagged_view) -> u32
+{
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+ L_40149e:
+  let v203#w82: ptr#d14 ptr#d22 u8 = &stack_0;               @40149e
+  let v205#w84: u32 = (a0->hash + (a0->tag * 0x9e3779b1));   @4014bb
+  if ((a0->tag <= 5)) goto L_4014cd else goto L_401667;      @4014c7
+ L_4014cd:
+  goto L_-1;                                                 @4014d7
+ L_4014d9:
+  let v206#w84: u32 = (v205 ^ ((u32)load[8,int](a0 + 16) ^ (u32)(load[8,int](a0 + 16) >> 32))); @4014f1
+  goto L_401667;                                             @4014f4
+ L_4014f9:
+  let v207#w91: i32 = 0;                                     @4014f9
+  goto L_401526;                                             @401500
+ L_401502:
+  let v218#w84: u32 = (u32)((u64)load[1,?]((a0 + v194) + 40) + ((((v193 * 32) & 0xffffffff) - v193) & 0xffffffff)); @40151f
+  let v219#w91: i32 = (v194 + 1);                            @401522
+  goto L_401526;                                             @401522
+ L_401526:
+  let v193#w84: u32 = φ(L_4014f9: v205, L_401502: v218);     @401526
+  let v194#w91: i32 = φ(L_4014f9: v207, L_401502: v219);     @401526
+  if ((v194 <= 15)) goto L_401502 else goto L_40152c;        @40152a
+ L_40152c:
+  let v226#w84: u32 = (v193 ^ a0->w56);                      @401533
+  goto L_401667;                                             @401536
+ L_40153b:
+  let v208#w101: u32 = (v205 ^ load[4,int](a0 + 16));        @401542
+  let v209#w103: u32 = (v208 + (u32)((v77 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_77{reg 224}) * Conv(256->128, vvar_78{reg 256}))⟩)); @40155f
+  let v210#w106: u32 = (v209 + (u32)((v89 & 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000) | (u256)⟨(Conv(256->128, vvar_89{reg 224}) * Conv(256->128, vvar_90{reg 256}))⟩)); @40157c
+  let v211#w84: u32 = (v210 + (u32)a0->w44);                 @40158a
+  goto L_401667;                                             @40158d
+ L_401592:
+  let v212#w84: u32 = (v205 ^ load[4,int](a0 + 16));         @401599
+  let v213#w112: i32 = 0;                                    @40159c
+  goto L_4015c6;                                             @4015a3
+ L_4015a5:
+  let v220#w84: u32 = (u32)((u64)load[1,?]((a0 + v198) + 22) + (v197 * 131)); @4015bf
+  let v221#w112: i32 = (v198 + 1);                           @4015c2
+  goto L_4015c6;                                             @4015c2
+ L_4015c6:
+  let v197#w84: u32 = φ(L_401592: v212, L_4015a5: v220);     @4015c6
+  let v198#w112: i32 = φ(L_401592: v213, L_4015a5: v221);    @4015c6
+  if ((v198 < (u32)load[2,int](a0 + 20))) goto L_4015a5 else goto L_401667; @4015d4
+ L_4015db:
+  let v214#w84: u32 = (v205 ^ load[4,int](a0 + 16));         @4015e2
+  let v215#w122: i32 = 0;                                    @4015e5
+  goto L_401611;                                             @4015ec
+ L_4015ee:
+  let v222#w84: u32 = (u32)((u64)load[1,?]((a0 + v200) + 24) + ((((v199 * 16) & 0xffffffff) + v199) & 0xffffffff)); @40160a
+  let v223#w122: i32 = (v200 + 1);                           @40160d
+  goto L_401611;                                             @40160d
+ L_401611:
+  let v199#w84: u32 = φ(L_4015db: v214, L_4015ee: v222);     @401611
+  let v200#w122: i32 = φ(L_4015db: v215, L_4015ee: v223);    @401611
+  if ((v200 < load[4,int](a0 + 20))) goto L_4015ee else goto L_401667; @40161b
+ L_40161f:
+  let v216#w84: u32 = (v205 ^ load[4,int](a0 + 16));         @401626
+  let v217#w132: i32 = 0;                                    @401629
+  goto L_401656;                                             @401630
+ L_401632:
+  let v224#w84: u32 = (u32)((u64)load[1,?]((a0 + v202) + 20) + ((((v201 * 8) & 0xffffffff) - v201) & 0xffffffff)); @40164f
+  let v225#w132: i32 = (v202 + 1);                           @401652
+  goto L_401656;                                             @401652
+ L_401656:
+  let v201#w84: u32 = φ(L_40161f: v216, L_401632: v224);     @401656
+  let v202#w132: i32 = φ(L_40161f: v217, L_401632: v225);    @401656
+  if ((load[1,?]((a0 + v202) + 20) == 0)) goto L_401667 else goto L_401632; @401664
+ L_401667:
+  let v195#w84: u32 = φ(L_40153b: v211, L_4015c6: v197, L_401611: v199, L_401656: v201, L_40152c: v226, L_40149e: v205, L_4014d9: v206); @401667
+  return v195;                                               @40166b
+}
+types: struct tagged_view { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: b24: u8; 25: b25: u8; 40: b40: u8; 44: w44: u16; 56: w56: i32 } size 120
+
+fn#c9 print_tagged(a0#w144: ptr#d13 tagged_view) -> void
+{
+  local local_24: u64;                                       @stack[-24]
+ L_40166c:
+  let v43#w145: u32 = hash_tagged(a0);                       @40167f
+ L_401684:
+  printf(0x402038, a0->hash, a0->stamp, v43);                @4016a1
+ L_4016a6:
+  let v55#w146: i32 = a0->tag;                               @4016aa
+  if ((v55 <= 5)) goto L_4016b5 else goto L_401842;          @4016af
+ L_4016b5:
+  goto L_-1;                                                 @4016bf
+ L_4016c1:
+  let v67#w146: i32 = printf(0x402053, load[8,int](a0 + 16)); @4016d6
+ L_4016db:
+  goto L_401842;                                             @4016db
+ L_4016e0:
+  let v80#w146: i32 = printf(0x402068, &a0->f16, a0->w56, (u64)a0->b40); @401708
+ L_40170d:
+  goto L_401842;                                             @40170d
+ L_401712:
+  let v162#w146: i32 = printf(0x402090, load[4,int](a0 + 16), (u64)a0->w44, load[4,int](a0 + 20), ⟨r8<8>⟩, ⟨r9<8>⟩, local_24, a0, v32); @4017b0
+ L_4017b5:
+  goto L_401842;                                             @4017b5
+ L_4017ba:
+  let v174#w146: i32 = printf(0x4020c5, load[4,int](a0 + 16), (u64)load[2,int](a0 + 20), (a0 + 22)); @4017e0
+ L_4017e5:
+  goto L_401842;                                             @4017e5
+ L_4017e7:
+  let v190#w146: i32 = printf(0x4020e0, load[4,int](a0 + 16), load[4,int](a0 + 20), (u64)a0->b24, (u64)a0->b25); @40181a
+ L_40181f:
+  goto L_401842;                                             @40181f
+ L_401821:
+  let v199#w146: i32 = printf(0x402101, load[4,int](a0 + 16), &a0->f20); @40183c
+ L_401841:
+  goto L_401842;                                             @401841
+ L_401842:
+  let v3#w146: i32 = φ(L_4016a6: v55, L_40170d: v80, L_4016db: v67, L_401841: v199, L_40181f: v190, L_4017b5: v162, L_4017e5: v174); @401842
+  return;                                                    @401844
+}
+types: struct tagged_view { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: b24: u8; 25: b25: u8; 40: b40: u8; 44: w44: u16; 56: w56: i32 } size 120
+
+fn#c10 main() -> i32
+{
+  local local_744: tagged;                                   @stack[-744]
+  local local_624: tagged;                                   @stack[-624]
+  local local_504: tagged;                                   @stack[-504]
+  local local_384: tagged;                                   @stack[-384]
+  local local_264: tagged;                                   @stack[-264]
+  local local_144: tagged;                                   @stack[-144]
+  local stack_0: ptr#d22 u8;                                 @stack[0]
+ L_401845:
+  let v129#w157: ptr#d21 ptr#d22 u8 = &stack_0;              @401845
+  let total#w159: u32 = 0;                                   @401850
+  make_i64(&local_744, 0xdeadbeefcafe1234, 0xdeadbeefcafe1234); @40186e
+ L_401873:
+  make_named(&local_624, 0x402140, 0x30201);                 @40188b
+ L_401890:
+  make_intvec(&local_504, 42, &local_504);                   @4018c0
+ L_4018c5:
+  make_string(&local_384, 7, 0x402149);                      @4018df
+ L_4018e4:
+  make_bytes(&local_264, 99, 24);                            @4018fe
+ L_401903:
+  make_int(&local_144, 0xfffffff5, 0x402162);                @40191d
+ L_401922:
+  let v137#w166: i32 = 0;                                    @401922
+  goto L_401978;                                             @401929
+ L_40192b:
+  print_tagged(((v128 * 120) + &local_744));                 @401949
+ L_40194e:
+ L_401971:
+  let total#w159: u32 = (total + hash_tagged(((v128 * 120) + &local_744))); @401971
+  let v141#w166: i32 = (v128 + 1);                           @401974
+  goto L_401978;                                             @401974
+ L_401978:
+  let total#w159: u32 = φ(L_401922: total, L_401971: total); @401978
+  let v128#w166: i32 = φ(L_401922: v137, L_401971: v141);    @401978
+  if ((v128 <= 5)) goto L_40192b else goto L_40197e;         @40197c
+ L_40197e:
+  printf(0x402175, total);                                   @40198d
+ L_401992:
+  return 0;                                                  @401998
+}
+types: struct tagged { 0: tag: i32; 4: hash: i32; 8: stamp: i64; 16: f16: a1 of sub_4011c6; 20: f20: a1 of sub_4011c6; 24: f24: i32; 28: f28: i32; 32: f32: i32; 36: f36: i32; 40: f40: i32; 44: f44: u16; 56: f56: i32 } size 120
