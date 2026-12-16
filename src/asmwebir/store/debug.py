@@ -69,28 +69,29 @@ def _show(t: tuple) -> str:
     return repr(t)
 
 
-def dump_egraph(eg: EGraph, enc: Encoder, premises: Premises, title: str) -> None:
+def dump_egraph(eg: EGraph, enc: Encoder, premises: Premises, title: str, file=None) -> None:
+    file = file or sys.stderr
     classes: dict[str, list[tuple]] = defaultdict(list)
     for t in _terms(premises):
         classes[str(eg.extract(enc.ty(t)))].append(t)
 
-    print(f"\n===== e-graph {title}: {len(classes)} e-classes =====", file=sys.stderr)
+    print(f"\n===== e-graph {title}: {len(classes)} e-classes =====", file=file)
     for i, (rep, members) in enumerate(classes.items(), 1):
-        print(f"E{i}  (extracts to {rep})", file=sys.stderr)
+        print(f"E{i}  (extracts to {rep})", file=file)
         for t in members:
-            print(f"    {_show(t)}", file=sys.stderr)
+            print(f"    {_show(t)}", file=file)
 
     webs: dict[str, list[str]] = defaultdict(list)
     for base in premises.pointers:
         webs[str(eg.extract(Web(base)))].append(base)
-    print(f"--- data webs ({len(webs)}) ---", file=sys.stderr)
+    print(f"--- data webs ({len(webs)}) ---", file=file)
     for rep, members in webs.items():
-        print(f"  {rep}: {', '.join(members)}", file=sys.stderr)
+        print(f"  {rep}: {', '.join(members)}", file=file)
 
     codes: dict[str, list[str]] = defaultdict(list)
     for fn in dict.fromkeys(p.fn for p in premises.items):
         codes[str(eg.extract(Code(fn)))].append(fn)
-    print(f"--- code webs ({len(codes)}) ---", file=sys.stderr)
+    print(f"--- code webs ({len(codes)}) ---", file=file)
     for rep, members in codes.items():
-        print(f"  {rep}: {', '.join(members)}", file=sys.stderr)
-    print("=" * 40, file=sys.stderr)
+        print(f"  {rep}: {', '.join(members)}", file=file)
+    print("=" * 40, file=file)

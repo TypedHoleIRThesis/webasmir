@@ -285,9 +285,11 @@ class _Fn:
         for i, p in enumerate(fn.params):
             t = self.term(p)
             # witness: the first instruction that uses the incoming register (the entry address
-            # is often a `push`, which says nothing about the parameter)
-            first = next((a for s in fn.stmts if p.id in var_refs(s) and (a := getattr(s, "at", 0) or getattr(s, "lo", 0))),
-                         fn.addr)
+            # is often a `push`, which says nothing about the parameter). A statement carries the
+            # address of its last instruction (`return` at the `ret`); the loads and calls inside
+            # it carry their own, earlier addresses.
+            use = next((s for s in fn.stmts if p.id in var_refs(s)), None)
+            first = min((a for a in _addrs(use) if a), default=fn.addr) if use is not None else fn.addr
             self.out.add(Eq("T-Fn", fn.addr, fn.name, tv(t), ("param", code(fn.name), i), "parameter binding"))
             self.out.add(Kind("S-ABI", first, fn.name, tv(t), p.bits // 8, None, f"live-in {arg_loc(i)} ({p.bits // 8}B)"))
         self.out.add(Arity("S-ABI", fn.addr, fn.name, code(fn.name), len(fn.params),
@@ -714,3 +716,20 @@ class _Fn:
 
 def at_(t: T, off: int) -> T:
     return ("at", t, off)
+
+
+def _addrs(node) -> list[int]:
+    """Instruction addresses carried by a statement and the loads and calls inside it."""
+    out, todo = [], [node]
+    while todo:
+        n = todo.pop()
+        if isinstance(n, (list, tuple)):
+            todo += list(n)
+            continue
+        if not hasattr(n, "__dataclass_fields__"):
+            continue
+        a = getattr(n, "at", 0) or getattr(n, "lo", 0)
+        if isinstance(a, int):
+            out.append(a)
+        todo += [getattr(n, f) for f in n.__dataclass_fields__ if f not in ("at", "lo", "var", "ret", "targets")]
+    return out

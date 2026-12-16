@@ -44,7 +44,9 @@ def sub_name(addr: int) -> str:
     return f"sub_{addr:x}"
 
 
-def lift_binary(path: str, only: list[int] | None = None) -> Program:
+def lift_binary(path: str, only: list[int] | None = None, ail: dict[str, str] | None = None) -> Program:
+    """Lift the user functions of an ELF binary. If `ail` is given, it receives each
+    function's AIL (Clinic's output, the input of our lifter) as text, by function name."""
     angr = _angr()
     proj = angr.Project(path, auto_load_libs=False)
     cfg = proj.analyses.CFGFast(normalize=True, data_references=True)
@@ -67,7 +69,7 @@ def lift_binary(path: str, only: list[int] | None = None) -> Program:
     functions: dict[str, Function] = {}
     call_tables: dict[int, tuple[str, ...]] = {}
     for f in candidates:
-        fn = _lift_function(proj, cfg, f, names, call_tables)
+        fn = _lift_function(proj, cfg, f, names, call_tables, ail)
         functions[fn.name] = fn
     for f, stores in block_copy_stores(candidates).items():
         functions[sub_name(f)].copy_chunks = frozenset(stores)
@@ -331,7 +333,7 @@ def user_code(proj, code: dict[int, object]) -> set[int]:
     return seen
 
 
-def _lift_function(proj, cfg, f, names: dict[int, str], call_tables) -> Function:
+def _lift_function(proj, cfg, f, names: dict[int, str], call_tables, ail: dict[str, str] | None = None) -> Function:
     angr = _angr()
     name = names[f.addr]
     # Clinic consults callee prototypes recovered by earlier Clinic runs, which
@@ -357,6 +359,9 @@ def _lift_function(proj, cfg, f, names: dict[int, str], call_tables) -> Function
     lifter.param_by_reg = {arg.reg: params[i] for i, arg in enumerate(clinic.arg_list) if hasattr(arg, "reg")}
 
     nodes = sorted(clinic.graph.nodes(), key=lambda n: (n.addr, n.idx or 0))
+    if ail is not None:
+        args = ", ".join(f"{a} (size {a.size})" for a in clinic.arg_list)
+        ail[name] = f"args: {args or 'none'}\n" + "\n".join(n.dbg_repr() for n in nodes)
     defined = _defined_vvars(nodes)
     lifter.defined = defined
     blocks = []

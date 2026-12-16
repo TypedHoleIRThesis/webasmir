@@ -1,7 +1,9 @@
 """asmwebir command line.
 
-    asmwebir view <elf> [function...]              the view: holes, webs, kinds (after unification)
-    asmwebir ir   <elf> [function...] [--premises] the lifted IR (and its premises), before unification
+    asmwebir view  <elf> [function...]              the view: holes, webs, kinds (after unification)
+    asmwebir ir    <elf> [function...] [--premises] the lifted IR (and its premises), before unification
+    asmwebir trace <elf> [function...]              the pipeline in order: Clinic's AIL, our IR and its
+                                                    premises, the e-graph before and after saturation
 """
 from __future__ import annotations
 
@@ -19,7 +21,13 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("binary")
     r.add_argument("functions", nargs="*", help="sub_xxxx names or hex addresses (default: all)")
     r.add_argument("--premises", action="store_true", help="also list each function's premises")
+    t = sub.add_parser("trace", help="print AIL, IR + premises, and the e-graph before and after saturation")
+    t.add_argument("binary")
+    t.add_argument("functions", nargs="*", help="sub_xxxx names or hex addresses (default: all)")
     a = ap.parse_args(argv)
+
+    if a.cmd == "trace":
+        return _trace(a)
 
     if a.cmd == "ir":
         return _ir(a)
@@ -59,6 +67,49 @@ def _ir(a) -> int:
     if prog.call_tables:
         for base, names in sorted(prog.call_tables.items()):
             print(f"call table @{base:x}: {', '.join(names)}")
+    return 0
+
+
+def _trace(a) -> int:
+    """Each stage of the pipeline, in order, on stdout. The lifter's and the store's own
+    progress messages stay on stderr."""
+    from .lift.angr_frontend import lift_binary
+    from .lift.premises import extract_premises
+    from .store.canon import load_premises, saturate
+    from .store.debug import dump_egraph
+    from .store.egraph import Encoder, new_egraph
+    from .view.raw import RawPrinter, premise
+
+    ail: dict[str, str] = {}
+    prog = lift_binary(a.binary, ail=ail)
+    fns = _select(prog, a.functions)
+    print("##### 1. AIL (angr Clinic output, the input of the lifter)")
+    for f in fns:
+        print(f"\n--- {f.name} @{f.addr:x} ---")
+        print(ail.get(f.name, "(no AIL: Clinic failed)"))
+
+    P = extract_premises(prog)
+    pr = RawPrinter(prog)
+    print("\n##### 2. Lifted IR and premises (before unification)")
+    for f in fns:
+        print()
+        print(pr.function(f))
+        print(f"premises ({f.name}):")
+        for p in P.items:
+            if p.fn == f.name:
+                print("  " + premise(p, f.name))
+        if f.name in P.failed:
+            print(f"  premise extraction failed: {P.failed[f.name]}")
+
+    # the e-graph holds the premises of every function: unification crosses functions
+    eg = new_egraph()
+    enc = Encoder(eg)
+    load_premises(eg, enc, P)
+    print("\n##### 3. E-graph before saturation (premise equalities applied, no rules run; whole program)")
+    dump_egraph(eg, enc, P, "after loading premises, before saturation", file=sys.stdout)
+    saturate(eg)
+    print("\n##### 4. E-graph after saturation (W-Unify, L-Nest, congruence; whole program)")
+    dump_egraph(eg, enc, P, "after saturation", file=sys.stdout)
     return 0
 
 
