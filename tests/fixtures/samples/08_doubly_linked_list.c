@@ -178,17 +178,17 @@ int main(void)
     lru_dump(&cache, "after rotate(2)");
 
     BENCH_OUTPUT(
-        printf("lookups=%llu misses=%llu evictions=%llu hit_rate=%.1f%%\n",
+        printf("lookups=%llu misses=%llu evictions=%llu hit_rate=%llu permille\n",
                (unsigned long long)cache.lookups,
                (unsigned long long)cache.misses,
                (unsigned long long)cache.evictions,
-               100.0 * (double)(cache.lookups - cache.misses) /
-                   (double)cache.lookups),
-        printf("%llu %llu %llu %.1f\n", (unsigned long long)cache.lookups,
+               (unsigned long long)((cache.lookups - cache.misses) * 1000u /
+                                    cache.lookups)),
+        printf("%llu %llu %llu %llu\n", (unsigned long long)cache.lookups,
                (unsigned long long)cache.misses,
                (unsigned long long)cache.evictions,
-               100.0 * (double)(cache.lookups - cache.misses) /
-                   (double)cache.lookups));
+               (unsigned long long)((cache.lookups - cache.misses) * 1000u /
+                                    cache.lookups)));
 
     lru_free(&cache);
     return 0;

@@ -358,13 +358,15 @@ static uint32_t container_value(const Container *c)
 static void item_print(const Item *it, int depth)
 {
     BENCH_OUTPUT(
-        printf("%*s- #%-3u %-18s %ux%ux%u  $%.2f  ",
+        printf("%*s- #%-3u %-18s %ux%ux%u  $%lld.%02lld  ",
                depth * 2, "", it->id, it->name,
                it->size.w, it->size.h, it->size.d,
-               (double)it->price.units / (double)it->price.scale),
-        printf("%d %u|%s|%u %u %u %.2f %d ", depth, it->id, it->name,
+               (long long)(it->price.units / it->price.scale),
+               (long long)(it->price.units % it->price.scale)),
+        printf("%d %u|%s|%u %u %u %lld.%02lld %d ", depth, it->id, it->name,
                it->size.w, it->size.h, it->size.d,
-               (double)it->price.units / (double)it->price.scale,
+               (long long)(it->price.units / it->price.scale),
+               (long long)(it->price.units % it->price.scale),
                (int)it->kind));
     switch (it->kind) {
     case IT_WEAPON:

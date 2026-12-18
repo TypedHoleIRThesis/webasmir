@@ -16,8 +16,8 @@
 typedef struct Airport {
     char     code[4];
     char     city[16];
-    double   lat;
-    double   lon;
+    int64_t  lat;                       /* micro-degrees */
+    int64_t  lon;                       /* micro-degrees */
     uint32_t annual_pax;
 } Airport;
 
@@ -55,7 +55,7 @@ typedef struct SearchState {
 } SearchState;
 
 static uint16_t graph_add_vertex(Graph *g, const char *code, const char *city,
-                                 double lat, double lon, uint32_t pax)
+                                 int64_t lat, int64_t lon, uint32_t pax)
 {
     Airport *a = &g->vertices[g->n_vertices];
     memset(a, 0, sizeof(*a));
@@ -238,16 +238,17 @@ int main(void)
     int cheapest_idx = -1;
 
     memset(&g, 0, sizeof(g));
-    hn = graph_add_vertex(&g, "HAN", "Hanoi",     21.03, 105.85, 29000000u);
-    sg = graph_add_vertex(&g, "SGN", "Ho Chi Minh",10.82,106.63, 41000000u);
-    hk = graph_add_vertex(&g, "HKG", "Hong Kong", 22.31, 113.91, 71000000u);
-    nr = graph_add_vertex(&g, "NRT", "Tokyo",     35.77, 140.39, 42000000u);
-    ld = graph_add_vertex(&g, "LHR", "London",    51.47, -0.45,  80000000u);
-    pa = graph_add_vertex(&g, "CDG", "Paris",     49.01,  2.55,  76000000u);
-    du = graph_add_vertex(&g, "DXB", "Dubai",     25.25, 55.36,  89000000u);
-    ty = graph_add_vertex(&g, "SIN", "Singapore",  1.36, 103.99, 68000000u);
-    sf = graph_add_vertex(&g, "SFO", "San Francisco",37.62,-122.38,57000000u);
-    ny = graph_add_vertex(&g, "JFK", "New York",  40.64, -73.78, 62000000u);
+    /* lat/lon in micro-degrees */
+    hn = graph_add_vertex(&g, "HAN", "Hanoi",     21030000, 105850000, 29000000u);
+    sg = graph_add_vertex(&g, "SGN", "Ho Chi Minh",10820000,106630000, 41000000u);
+    hk = graph_add_vertex(&g, "HKG", "Hong Kong", 22310000, 113910000, 71000000u);
+    nr = graph_add_vertex(&g, "NRT", "Tokyo",     35770000, 140390000, 42000000u);
+    ld = graph_add_vertex(&g, "LHR", "London",    51470000, -450000,   80000000u);
+    pa = graph_add_vertex(&g, "CDG", "Paris",     49010000,  2550000,  76000000u);
+    du = graph_add_vertex(&g, "DXB", "Dubai",     25250000, 55360000,  89000000u);
+    ty = graph_add_vertex(&g, "SIN", "Singapore",  1360000, 103990000, 68000000u);
+    sf = graph_add_vertex(&g, "SFO", "San Francisco",37620000,-122380000,57000000u);
+    ny = graph_add_vertex(&g, "JFK", "New York",  40640000, -73780000, 62000000u);
 
     graph_add_bidir(&g, hn, sg, 125, 90);
     graph_add_bidir(&g, hn, hk, 105, 180);
@@ -266,12 +267,12 @@ int main(void)
     for (i = 0; i < g.n_vertices; i++) {
         EdgeNode *e;
         BENCH_OUTPUT(
-            printf("  %s %-14s (%6.2f,%7.2f) pax=%-9u ->", g.vertices[i].code,
-                   g.vertices[i].city, g.vertices[i].lat, g.vertices[i].lon,
-                   g.vertices[i].annual_pax),
-            printf("%s|%s|%.2f|%.2f|%u", g.vertices[i].code,
-                   g.vertices[i].city, g.vertices[i].lat, g.vertices[i].lon,
-                   g.vertices[i].annual_pax));
+            printf("  %s %-14s (%9lld,%10lld) pax=%-9u ->", g.vertices[i].code,
+                   g.vertices[i].city, (long long)g.vertices[i].lat,
+                   (long long)g.vertices[i].lon, g.vertices[i].annual_pax),
+            printf("%s|%s|%lld|%lld|%u", g.vertices[i].code,
+                   g.vertices[i].city, (long long)g.vertices[i].lat,
+                   (long long)g.vertices[i].lon, g.vertices[i].annual_pax));
         for (e = g.adj[i]; e; e = e->next)
             BENCH_OUTPUT(printf(" %s/%um/$%u", g.vertices[e->to].code,
                                e->minutes, e->price),

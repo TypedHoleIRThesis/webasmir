@@ -12,7 +12,7 @@
 
 typedef struct Record {
     uint32_t visits;
-    double   score;
+    int64_t  score;          /* tenths (x10) */
     uint8_t  category;
 } Record;
 
@@ -111,7 +111,7 @@ static Entry *ht_lookup(HashTable *t, const char *key)
     return e;
 }
 
-static Entry *ht_put(HashTable *t, const char *key, double score, uint8_t cat)
+static Entry *ht_put(HashTable *t, const char *key, int64_t score, uint8_t cat)
 {
     uint32_t h, idx;
     Entry *e = ht_lookup(t, key);
@@ -186,12 +186,12 @@ static void ht_stats(HashTable *t)
     qsort(stats, t->nbuckets, sizeof(BucketStat), cmp_bucket);
 
     BENCH_OUTPUT(
-        printf("table: entries=%u buckets=%u used=%u load=%.2f longest=%u resizes=%u collisions=%u probes=%llu\n",
+        printf("table: entries=%u buckets=%u used=%u load=%u/1000 longest=%u resizes=%u collisions=%u probes=%llu\n",
                t->nentries, t->nbuckets, used,
-               (double)t->nentries / (double)t->nbuckets, longest, t->resizes,
+               t->nentries * 1000u / t->nbuckets, longest, t->resizes,
                t->collisions, (unsigned long long)t->probe_total),
-        printf("%u %u %u %.2f %u %u %u %llu\n", t->nentries,
-               t->nbuckets, used, (double)t->nentries / (double)t->nbuckets,
+        printf("%u %u %u %u %u %u %u %llu\n", t->nentries,
+               t->nbuckets, used, t->nentries * 1000u / t->nbuckets,
                longest, t->resizes, t->collisions,
                (unsigned long long)t->probe_total));
     BENCH_VERBOSE(printf("top buckets:"));
@@ -212,12 +212,12 @@ static void ht_dump(HashTable *t)
         BENCH_OUTPUT(printf("  bucket %2u:", b), printf("%u", b));
         for (; e; e = e->next)
             BENCH_OUTPUT(
-                printf(" {%s len=%u v=%u s=%.1f c=%u h=%08x}", e->key,
-                       e->key_len, e->value.visits, e->value.score,
-                       e->value.category, e->hash),
-                printf(" %s %u %u %.1f %u %08x", e->key, e->key_len,
-                       e->value.visits, e->value.score, e->value.category,
-                       e->hash));
+                printf(" {%s len=%u v=%u s=%lld c=%u h=%08x}", e->key,
+                       e->key_len, e->value.visits,
+                       (long long)e->value.score, e->value.category, e->hash),
+                printf(" %s %u %u %lld %u %08x", e->key, e->key_len,
+                       e->value.visits, (long long)e->value.score,
+                       e->value.category, e->hash));
         putchar('\n');
     }
 }
@@ -251,7 +251,7 @@ int main(void)
 
     ht_init(&table, 8);
     for (i = 0; i < sizeof(keys) / sizeof(keys[0]); i++)
-        ht_put(&table, keys[i], 1.5 + (double)(i % 5), (uint8_t)(i % 3));
+        ht_put(&table, keys[i], 15 + (int64_t)(i % 5) * 10, (uint8_t)(i % 3));
 
     ht_dump(&table);
     ht_stats(&table);
@@ -259,10 +259,11 @@ int main(void)
     e = ht_lookup(&table, "app.js");
     if (e)
         BENCH_OUTPUT(
-            printf("lookup app.js -> visits=%u score=%.1f cat=%u\n",
-                   e->value.visits, e->value.score, e->value.category),
-            printf("%u %.1f %u\n", e->value.visits, e->value.score,
-                   e->value.category));
+            printf("lookup app.js -> visits=%u score=%lld cat=%u\n",
+                   e->value.visits, (long long)e->value.score,
+                   e->value.category),
+            printf("%u %lld %u\n", e->value.visits,
+                   (long long)e->value.score, e->value.category));
     {
         Entry *missing = ht_lookup(&table, "nope.txt");
         BENCH_OUTPUT(printf("lookup missing -> %p\n", (void *)missing),

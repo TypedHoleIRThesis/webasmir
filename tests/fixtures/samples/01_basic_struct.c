@@ -9,11 +9,12 @@
 #include <stdint.h>
 #include "output_mode.h"
 
-typedef struct Vec3f {
-    float x;
-    float y;
-    float z;
-} Vec3f;
+/* Fixed-point vector: every component is in milli-units (x1000). */
+typedef struct Vec3i {
+    int32_t x;
+    int32_t y;
+    int32_t z;
+} Vec3i;
 
 typedef struct RgbaColor {
     uint8_t r;
@@ -26,17 +27,17 @@ typedef struct Material {
     char      name[16];
     RgbaColor diffuse;
     RgbaColor specular;
-    float     shininess;
+    int32_t   shininess;  /* milli-units */
     uint32_t  flags;      /* bit 0: lit, bit 1: two-sided, bit 2: alpha blend */
 } Material;
 
 typedef struct Transform {
-    Vec3f position;
-    Vec3f rotation;
-    Vec3f scale;
+    Vec3i position;
+    Vec3i rotation;
+    Vec3i scale;
 } Transform;
 
-/* Deliberately padded: uint64 / char[24] / nested / int16 / uint8 / double */
+/* Deliberately padded: uint64 / char[24] / nested / int16 / uint8 / int64 */
 typedef struct SceneObject {
     uint64_t  id;
     char      label[24];
@@ -44,31 +45,36 @@ typedef struct SceneObject {
     Material  material;
     int16_t   layer;
     uint8_t   visible;
-    double    lod_bias;
+    int64_t   lod_bias;   /* milli-units */
 } SceneObject;
 
-static Vec3f vec3_make(float x, float y, float z)
+static Vec3i vec3_make(int32_t x, int32_t y, int32_t z)
 {
-    Vec3f v;
+    Vec3i v;
     v.x = x;
     v.y = y;
     v.z = z;
     return v;
 }
 
-static Vec3f vec3_add(Vec3f a, Vec3f b)
+static Vec3i vec3_add(Vec3i a, Vec3i b)
 {
     return vec3_make(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-static Vec3f vec3_scale(Vec3f a, float k)
+/* k is in milli-units; widen before multiplying so the product cannot overflow. */
+static Vec3i vec3_scale(Vec3i a, int32_t k)
 {
-    return vec3_make(a.x * k, a.y * k, a.z * k);
+    return vec3_make((int32_t)((int64_t)a.x * k / 1000),
+                     (int32_t)((int64_t)a.y * k / 1000),
+                     (int32_t)((int64_t)a.z * k / 1000));
 }
 
-static float vec3_dot(Vec3f a, Vec3f b)
+/* Result in milli-units. */
+static int32_t vec3_dot(Vec3i a, Vec3i b)
 {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+    return (int32_t)(((int64_t)a.x * b.x + (int64_t)a.y * b.y +
+                      (int64_t)a.z * b.z) / 1000);
 }
 
 static RgbaColor color_blend(RgbaColor a, RgbaColor b, uint8_t t)
@@ -81,7 +87,7 @@ static RgbaColor color_blend(RgbaColor a, RgbaColor b, uint8_t t)
     return out;
 }
 
-static void material_init(Material *m, const char *name, RgbaColor diffuse, float shininess)
+static void material_init(Material *m, const char *name, RgbaColor diffuse, int32_t shininess)
 {
     memset(m, 0, sizeof(*m));
     strncpy(m->name, name, sizeof(m->name) - 1);
@@ -91,46 +97,47 @@ static void material_init(Material *m, const char *name, RgbaColor diffuse, floa
     m->flags     = 0x1u | 0x4u;
 }
 
-static void object_init(SceneObject *o, uint64_t id, const char *label, Vec3f pos)
+static void object_init(SceneObject *o, uint64_t id, const char *label, Vec3i pos)
 {
     memset(o, 0, sizeof(*o));
     o->id = id;
     strncpy(o->label, label, sizeof(o->label) - 1);
     o->xform.position = pos;
-    o->xform.rotation = vec3_make(0.0f, 0.0f, 0.0f);
-    o->xform.scale    = vec3_make(1.0f, 1.0f, 1.0f);
+    o->xform.rotation = vec3_make(0, 0, 0);
+    o->xform.scale    = vec3_make(1000, 1000, 1000);
     o->layer          = (int16_t)(id % 8);
     o->visible        = 1;
-    o->lod_bias       = 0.5 + (double)(id % 4) * 0.25;
+    o->lod_bias       = 500 + (int64_t)(id % 4) * 250;
 }
 
-static float object_radius(const SceneObject *o)
+/* Result in milli-units. */
+static int32_t object_radius(const SceneObject *o)
 {
-    Vec3f s = o->xform.scale;
-    return vec3_dot(s, s) * o->material.shininess;
+    Vec3i s = o->xform.scale;
+    return (int32_t)((int64_t)vec3_dot(s, s) * o->material.shininess / 1000);
 }
 
 static void object_dump(const SceneObject *o)
 {
     BENCH_OUTPUT(
-        printf("obj #%llu '%s' layer=%d visible=%u lod=%.2f\n",
+        printf("obj #%llu '%s' layer=%d visible=%u lod=%lld\n",
                (unsigned long long)o->id, o->label, (int)o->layer,
-               (unsigned)o->visible, o->lod_bias),
-        printf("%llu %s %d %u %.2f\n", (unsigned long long)o->id, o->label,
-               (int)o->layer, (unsigned)o->visible, o->lod_bias));
+               (unsigned)o->visible, (long long)o->lod_bias),
+        printf("%llu %s %d %u %lld\n", (unsigned long long)o->id, o->label,
+               (int)o->layer, (unsigned)o->visible, (long long)o->lod_bias));
     BENCH_OUTPUT(
-        printf("   pos=(%.2f %.2f %.2f) scale=(%.2f %.2f %.2f)\n",
+        printf("   pos=(%d %d %d) scale=(%d %d %d)\n",
                o->xform.position.x, o->xform.position.y, o->xform.position.z,
                o->xform.scale.x, o->xform.scale.y, o->xform.scale.z),
-        printf("%.2f %.2f %.2f %.2f %.2f %.2f\n",
+        printf("%d %d %d %d %d %d\n",
                o->xform.position.x, o->xform.position.y, o->xform.position.z,
                o->xform.scale.x, o->xform.scale.y, o->xform.scale.z));
     BENCH_OUTPUT(
-        printf("   mat '%s' diffuse=%02x%02x%02x%02x shininess=%.1f flags=0x%x radius=%.3f\n",
+        printf("   mat '%s' diffuse=%02x%02x%02x%02x shininess=%d flags=0x%x radius=%d\n",
                o->material.name, o->material.diffuse.r, o->material.diffuse.g,
                o->material.diffuse.b, o->material.diffuse.a,
                o->material.shininess, o->material.flags, object_radius(o)),
-        printf("%s %02x %02x %02x %02x %.1f %x %.3f\n", o->material.name,
+        printf("%s %02x %02x %02x %02x %d %x %d\n", o->material.name,
                o->material.diffuse.r, o->material.diffuse.g,
                o->material.diffuse.b, o->material.diffuse.a,
                o->material.shininess, o->material.flags, object_radius(o)));
@@ -139,7 +146,7 @@ static void object_dump(const SceneObject *o)
 int main(void)
 {
     SceneObject scene[4];
-    Vec3f centroid = vec3_make(0.0f, 0.0f, 0.0f);
+    Vec3i centroid = vec3_make(0, 0, 0);
     unsigned i;
 
     for (i = 0; i < 4; i++) {
@@ -153,19 +160,20 @@ int main(void)
         c.a = 255;
 
         object_init(&scene[i], 1000 + i, label,
-                    vec3_make((float)i, (float)(i * 2), (float)(i * i)));
-        material_init(&scene[i].material, label, c, 8.0f + (float)i);
-        scene[i].xform.scale = vec3_scale(scene[i].xform.scale, 1.0f + 0.1f * (float)i);
+                    vec3_make((int32_t)i * 1000, (int32_t)(i * 2) * 1000,
+                              (int32_t)(i * i) * 1000));
+        material_init(&scene[i].material, label, c, 8000 + (int32_t)i * 1000);
+        scene[i].xform.scale = vec3_scale(scene[i].xform.scale, 1000 + 100 * (int32_t)i);
         centroid = vec3_add(centroid, scene[i].xform.position);
     }
 
-    centroid = vec3_scale(centroid, 0.25f);
+    centroid = vec3_scale(centroid, 250);
 
     for (i = 0; i < 4; i++)
         object_dump(&scene[i]);
 
     BENCH_OUTPUT(
-        printf("centroid=(%.2f %.2f %.2f)\n", centroid.x, centroid.y, centroid.z),
-        printf("%.2f %.2f %.2f\n", centroid.x, centroid.y, centroid.z));
+        printf("centroid=(%d %d %d)\n", centroid.x, centroid.y, centroid.z),
+        printf("%d %d %d\n", centroid.x, centroid.y, centroid.z));
     return 0;
 }
