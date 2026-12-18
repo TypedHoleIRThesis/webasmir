@@ -1,0 +1,310 @@
+# 06_multidim_array.stripped re-typed by 06_multidim_array.stripped-20261218-195055.sqlite
+
+## claims
+a1: declare struct Cell { 0: ch: u8; 1: kind: u8; 2: val: u16 } size 4
+a2: ?T6 = Cell
+a3: declare struct Grid { 0: name: u8[16]; 16: cells: Cell[64]; 272: mat: i32[3][8][8]; 1040: weights: i32[3][3]; 1076: mask: u8[8] } size 1084
+a4: type(param 1 of c1) = ptr Grid
+a5: ?T2 = ptr i8
+a6: ?T3 = ptr u8
+a7: ?T4 = i32
+a8: ?T5 = i32
+a9: ?T49 = i32
+a10: ?T50 = i32
+a11: ?T51 = i32
+a12: ?T66 = i32
+a13: ?T67 = i32
+a14: ?T68 = i32
+a15: ?T32 = i32
+a16: ?T76 = ptr i32
+a17: ?T77 = i32
+a18: ?T78 = i32
+a19: ?T79 = i32
+a20: ?T80 = i32
+a21: type(param 1 of c3) = ptr Grid
+a22: ?T88 = i32
+a23: ?T89 = ptr i32
+a24: ?T90 = i32
+a25: ?T91 = i32
+a26: ?T92 = i32
+a27: ?T93 = i32
+a28: ?T94 = i32
+a29: ?T95 = i32
+a30: ?T96 = i32
+a31 (retracted): declare struct Tensor { 0: dims: u16[4]; 8: data: i64[2][3][4][5] } size 968
+a32 (retracted): ?T123 = Tensor
+a33: declare struct Tensor { 0: d0: u16; 2: d1: u16; 4: d2: u16; 6: d3: u16; 8: data: i64[2][3][4][5] } size 968
+a34: ?T123 = Tensor
+a35: ?T124 = ptr u8
+a36: ?T125 = i32
+a37: ?T126 = i32
+a38: ?T127 = i32
+a39: ?T128 = i32
+a40: ?T129 = i64
+a41: ?T153 = ptr Tensor
+a42: ?T154 = i64
+a43: ?T155 = i32
+a44: ?T159 = i32
+a45: declare struct Strings { 0: text: u8[6][32]; 192: lens: i32[6] } size 216
+a46: ?T172 = ptr Strings
+a47: ?T173 = i32
+a48: ?T186 = i32
+a49: ?T187 = i32
+a50: ?T204 = i32
+a51: ?T219 = i32
+a52: ?T194 = i32
+a53: ?T207 = i32
+a54: ?T208 = i32
+a55: ?T209 = i32
+a56: type(ret of c7) = i32
+a57: name c1 "init_grid"
+a58: name(param 1 of c1) = "g"
+a59: name(param 2 of c1) = "title"
+a60: name c2 "sum_rows"
+a61: name(param 1 of c2) = "rows"
+a62: name(param 2 of c2) = "nrows"
+a63: name c3 "convolve"
+a64: name(param 1 of c3) = "g"
+a65: name(param 2 of c3) = "slice"
+a66: name(param 3 of c3) = "out"
+a67: name c4 "init_tensor"
+a68: name(param 1 of c4) = "t"
+a69: name c5 "tensor_sum"
+a70: name(param 1 of c5) = "t"
+a71: name c6 "make_strings"
+a72: name(param 1 of c6) = "s"
+a73: name c7 "main"
+
+## nogoods
+n1 {a31, a32} [S-Clash] u16[4] is class agg but the binary uses it as int — witness 40157d: mov word ptr [rax], 2
+n2 {a31, a32} [S-Clash] struct Tensor: the binary accesses +2, which is inside field dims — witness 401586: mov word ptr [rax + 2], 3
+n3 {a31, a32} [S-Clash] struct Tensor: the binary accesses +4, which is inside field dims — witness 401590: mov word ptr [rax + 4], 4
+n4 {a31, a32} [S-Clash] struct Tensor: the binary accesses +6, which is inside field dims — witness 40159a: mov word ptr [rax + 6], 5
+
+fn#c1 init_grid(g#w1: ptr#d30 Grid, title#w2: ptr#d31 i8) -> void
+{
+  local stack_0: ptr#d32 u8;                                 @stack[0]
+  let v303#w3: ptr#d1 ptr#d32 u8 = &stack_0;                 @401166
+  memset(g, 0, 1084);                                        @401187
+  strncpy(g, title, 15);                                     @40119f
+  let v298#w5: i32 = 0;                                      @4011a4
+  while ((v298 <= 7)) {                                      @401303
+    let v301#w6: i32 = 0;                                    @4011b0
+    while ((v301 <= 7)) {                                    @4012f5
+      let v310#w7: ptr#d2 Cell = (g + (((v301 + (v298 * 8)) + 4) * 4)); @4011e1
+      if (((u32)((v301 + v298) - ((((((v301 + v298) / 5) * 4) & 0xffffffff) + ((v301 + v298) / 5)) & 0xffffffff)) == 0)) { @401214
+        let v45#w23: u8 = (u8)(((v298 * v301) - ((u32)((((v298 * v301) / 6) & 0xffffffff) - ((v298 * v301) >>s 31)) * 6)) + 1); @401245
+      } else {
+        v45 = 0;                                             @40124a
+      }
+      v310->ch = v45;                                        @401253
+      if ((v310->ch == 0)) {                                 @40125e
+        let v66#w34: u8 = 0;                                 @401274
+      } else {
+        if ((v298 <= 3)) {                                   @401264
+          v66 = 1;                                           @401266
+        } else {
+          v66 = 2;                                           @40126d
+        }
+      }
+      v310->kind = v66;                                      @40127d
+      let v175#w35: i32 = (u32)v310->ch;                     @401287
+      v310->val = (u16)((v298 - v301) + ((u32)(((v175 * 4) & 0xffffffff) + v175) * 2)); @4012ab
+      if ((v310->ch != 0)) {                                 @4012b8
+        g->mask[v298] = (u8)((u32)g->mask[v298] | (u32)(1 << ((u8)v301 & 31))); @4012e6
+      }
+      v301 = (v301 + 1);                                     @4012ed
+    }
+    v298 = (v298 + 1);                                       @4012fb
+  }
+  let v294#w57: i32 = 0;                                     @401309
+  while ((v294 <= 2)) {                                      @40137d
+    let v295#w58: i32 = 0;                                   @401312
+    while ((v295 <= 7)) {                                    @401373
+      let v297#w59: i32 = 0;                                 @40131b
+      while ((v297 <= 7)) {                                  @401369
+        store[4]((g + (((v297 + ((v295 + (v294 * 8)) * 8)) + 68) * 4)) + 0) = (((v297 * v297) - v295) * (v294 + 1)); @40135e
+        v297 = (v297 + 1);                                   @401361
+      }
+      v295 = (v295 + 1);                                     @40136b
+    }
+    v294 = (v294 + 1);                                       @401375
+  }
+  let v289#w78: i32 = 0;                                     @40137f
+  while ((v289 <= 2)) {                                      @4013e0
+    let v291#w79: i32 = 0;                                   @401388
+    while ((v291 <= 2)) {                                    @4013d6
+      if ((v289 == 1)) {                                     @401395
+        if ((v291 == 1)) {                                   @40139b
+          let v80#w80: i32 = 8;                              @40139d
+        } else {
+          v80 = 1;                                           @4013a4
+        }
+      } else {
+        v80 = 1;                                             @4013a4
+      }
+      store[4]((g + ((((v289 * 3) + v291) + 260) * 4)) + 0) = v80; @4013cb
+      v291 = (v291 + 1);                                     @4013ce
+    }
+    v289 = (v289 + 1);                                       @4013d8
+  }
+  return;                                                    @4013e5
+}
+types: struct Cell { 0: ch: u8; 1: kind: u8; 2: val: u16 } size 4
+       struct Grid { 0: name: u8[16]; 16: cells: Cell[64]; 272: mat: i32[3][8][8]; 1040: weights: i32[3][3]; 1076: mask: u8[8] } size 1084
+
+fn#c2 sum_rows(rows#w91: ptr#d30 i32, nrows#w92: i32) -> i32
+{
+  let v45#w93: i32 = 0;                                      @4013f1
+  let v48#w94: i32 = 0;                                      @4013f8
+  while ((v48 < nrows)) {                                    @40143c
+    let v46#w95: i32 = 0;                                    @401401
+    while ((v46 <= 7)) {                                     @401430
+      v45 = (v45 + load[4,?]((((v48 * 32) + rows) + (v46 * 4)) + 0)); @401425
+      v46 = (v46 + 1);                                       @401428
+    }
+    v48 = (v48 + 1);                                         @401432
+  }
+  return v45;                                                @401442
+}
+
+fn#c3 convolve(g#w106: ptr#d30 Grid, slice#w107: i32, out#w108: ptr#d8 ptr#d31 i32) -> void
+{
+  let v146#w109: i32 = 0;                                    @401452
+  while ((v146 <= 7)) {                                      @401567
+    let v153#w110: i32 = 0;                                  @40145e
+    while ((v153 <= 7)) {                                    @401559
+      let v159#w111: i32 = 0;                                @40146a
+      let v138#w112: i32 = 0xffffffff;                       @401471
+      while ((v138 <= 1)) {                                  @40152c
+        let v143#w113: i32 = 0xffffffff;                     @40147d
+        while ((v143 <= 1)) {                                @40151e
+          let v169#w114: i32 = (v138 + v146);                @401491
+          let v170#w116: i32 = (v143 + v153);                @40149c
+          if ((v169 < 0)) {                                  @4014a3
+          } else {
+            if ((v169 <= 7)) {                               @4014a9
+              if ((v170 < 0)) {                              @4014af
+              } else {
+                if ((v170 <= 7)) {                           @4014b5
+                  v159 = (v159 + (load[4,?]((g + (((((v138 + 1) * 3) + (v143 + 1)) + 260) * 4)) + 0) * load[4,?]((g + (((v170 + ((v169 + (slice * 8)) * 8)) + 68) * 4)) + 0))); @401510
+                }
+              }
+            }
+          }
+          v143 = (v143 + 1);                                 @401516
+        }
+        v138 = (v138 + 1);                                   @401524
+      }
+      store[4]((((v146 * 32) + out) + (v153 * 4)) + 0) = v159; @40154e
+      v153 = (v153 + 1);                                     @401551
+    }
+    v146 = (v146 + 1);                                       @40155f
+  }
+  return;                                                    @401570
+}
+types: struct Grid { 0: name: u8[16]; 16: cells: Cell[64]; 272: mat: i32[3][8][8]; 1040: weights: i32[3][3]; 1076: mask: u8[8] } size 1084
+
+fn#c4 init_tensor(t#w152: ptr#d12 Tensor) -> void
+{
+  local stack_0: ptr#d30 u8;                                 @stack[0]
+  let v138#w153: ptr#d13 ptr#d30 u8 = &stack_0;              @401571
+  t->d0 = 2;                                                 @40157d
+  t->d1 = 3;                                                 @401586
+  t->d2 = 4;                                                 @401590
+  t->d3 = 5;                                                 @40159a
+  let v128#w155: i32 = 0;                                    @4015a0
+  let v32#w152: ptr#d12 Tensor = t;                          @40169e
+  while ((v128 <= 1)) {                                      @4016a2
+    let v132#w156: i32 = 0;                                  @4015ac
+    while ((v132 <= 2)) {                                    @401694
+      let v135#w157: i32 = 0;                                @4015b8
+      while ((v135 <= 3)) {                                  @401686
+        let v137#w158: i32 = 0;                              @4015c4
+        while ((v137 <= 4)) {                                @401678
+          let v79#w159: i64 = ((((v137 + (((((v128 * 100) + (((((((v132 * 4) & 0xffffffff) + v132) & 0xffffffff) & 0xffffffff) * 4) & 0xffffffff)) & 0xffffffff) + ((((v135 * 4) & 0xffffffff) + v135) & 0xffffffff)) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 1000); @4015f9
+          v32 = (((v135 * 5) + ((v128 * 60) + (v132 * 20))) + v137); @401668
+          t->data[0][0][0][v32] = ((u64)(⟨(vvar_79{reg 24} Mull (signed) 0x4924924924924925<64>)⟩ >>s 65) - (v79 >>s 63)); @40166b
+          v137 = (v137 + 1);                                 @401670
+        }
+        v135 = (v135 + 1);                                   @40167e
+      }
+      v132 = (v132 + 1);                                     @40168c
+    }
+    v128 = (v128 + 1);                                       @40169a
+  }
+  return;                                                    @4016ab
+}
+types: struct Tensor { 0: d0: u16; 2: d1: u16; 4: d2: u16; 6: d3: u16; 8: data: i64[2][3][4][5] } size 968
+
+fn#c5 tensor_sum(t#w190: ptr#d30 Tensor) -> i64
+{
+  let v66#w191: i64 = 0;                                     @4016b4
+  let v65#w192: i32 = 0;                                     @4016bc
+  while ((v65 <= 1)) {                                       @4016eb
+    v66 = (v66 + load[8,?](((v65 * 688) + t) + 8));          @4016df
+    v65 = (v65 + 1);                                         @4016e3
+  }
+  let v67#w199: i32 = 0;                                     @4016ed
+  while ((v67 <= 2)) {                                       @401745
+    v66 = (v66 + t->data[0][0][0][((((v67 * 20) + ((v67 + 1) * 5)) + (v67 + 2)) + 60)]); @401739
+    v67 = (v67 + 1);                                         @40173d
+  }
+  return v66;                                                @40174c
+}
+types: struct Tensor { 0: d0: u16; 2: d1: u16; 4: d2: u16; 6: d3: u16; 8: data: i64[2][3][4][5] } size 968
+
+fn#c6 make_strings(s#w215: ptr#d30 Strings) -> void
+{
+  let v72#w216: i32 = 0;                                     @401759
+  while ((v72 <= 5)) {                                       @4017d8
+    snprintf(((v72 * 32) + s), 32, 0x402015, v72, (v72 * 3)); @40179d
+    store[4]((s + ((v72 + 48) * 4)) + 0) = strlen((s + (v72 * 32))); @4017cd
+    v72 = (v72 + 1);                                         @4017d0
+  }
+  return;                                                    @4017dd
+}
+types: struct Strings { 0: text: u8[6][32]; 192: lens: i32[6] } size 216
+
+fn#c7 main() -> i32
+{
+  local local_296: ptr#d30 i32;                              @stack[-296]
+  local local_268: i32;                                      @stack[-268]
+  local local_72: i32;                                       @stack[-72]
+  local local_44: i32;                                       @stack[-44]
+  init_grid(0x404060, 0x402021);                             @4017f4
+  init_tensor(0x4044a0);                                     @4017fe
+  make_strings(0x404880);                                    @401808
+  printf(0x402027, 0x404060);                                @40181c
+  let v213#w231: i32 = 0;                                    @401821
+  while ((v213 <= 7)) {                                      @4018cb
+    let v216#w232: i32 = 0;                                  @40182d
+    while ((v216 <= 7)) {                                    @4018a1
+      if ((load[1,?]((((v216 + (v213 * 8)) + 4) * 4) + 4210785) == 0)) { @401878
+        let v27#w239: i32 = 46;                              @401881
+      } else {
+        v27 = 80;                                            @40187a
+      }
+      printf(0x402033, v27, (u64)load[1,?]((((v216 + (v213 * 8)) + 4) * 4) + 4210784)); @401894
+      v216 = (v216 + 1);                                     @401899
+    }
+    printf(0x402039, (u64)load[1,?]((v213 + 0x404494) + 0)); @4018be
+    v213 = (v213 + 1);                                       @4018c3
+  }
+  let v218#w252: i32 = 0;                                    @4018d1
+  while ((v218 <= 2)) {                                      @40191a
+    let v126#w256: i32 = sum_rows(((v218 * 256) + 0x404170), 8); @4018f7
+    printf(0x402045, v218, v126);                            @40190d
+    v218 = (v218 + 1);                                       @401912
+  }
+  convolve(0x404060, 1, &local_296);                         @401930
+  printf(0x402060, load[4,?](&local_296 + 0), local_268, local_72, local_44); @401956
+  let v156#w262: i64 = tensor_sum(0x4044a0);                 @401967
+  printf(0x402088, (u64)load[2,?](0x4044a0 + 0), (u64)load[2,?](0x4044a2 + 0), (u64)load[2,?](0x4044a4 + 0), (u64)load[2,?](0x4044a6 + 0), v156, load[8,?](0x404860 + 0)); @4019ae
+  let v220#w272: i32 = 0;                                    @4019b7
+  while ((v220 <= 5)) {                                      @4019fc
+    printf(0x4020c4, v220, load[4,?](((v220 + 48) * 4) + 4212864), ((v220 * 32) + 0x404880)); @4019ef
+    v220 = (v220 + 1);                                       @4019f4
+  }
+  return 0;                                                  @401a08
+}

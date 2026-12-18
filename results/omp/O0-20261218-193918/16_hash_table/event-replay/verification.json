@@ -1,0 +1,20 @@
+{
+  "before": {
+    "functions": 11,
+    "visible_holes": 72,
+    "claims": 0,
+    "retractions": 0,
+    "nogoods": 0
+  },
+  "after": {
+    "functions": 11,
+    "visible_holes": 4,
+    "claims": 54,
+    "retractions": 4,
+    "nogoods": 5
+  },
+  "original_entries": 69,
+  "replayed_entries": 69,
+  "identical_log_payloads": true,
+  "tool_error_discrepancies": []
+}

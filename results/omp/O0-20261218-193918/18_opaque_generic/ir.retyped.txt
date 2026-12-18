@@ -1,0 +1,338 @@
+# 18_opaque_generic.stripped re-typed by 18_opaque_generic.stripped-20261218-202825.sqlite
+
+## claims
+a1: declare struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+a2: ?T3 = Ring
+a3: declare struct Arena { 0: data: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+a4: ?T26 = Arena
+a5: ?T7 = u64
+a6: ?T9 = ptr u8
+a7: ?T6 = u8
+a8: ?T10 = u8
+a9: ?T11 = u8
+a10: ?T19 = i32
+a11: ?T22 = u8
+a12: ?T23 = ptr u8
+a13: ?T24 = u8
+a14: ?T28 = u64
+a15: ?T29 = u64
+a16: ?T30 = u8
+a17: ?T31 = u64
+a18: ?T36 = u8
+a19: ?T42 = i32
+a20: ?T43 = u32
+a21: ?T46 = i32
+a22: ?T47 = i32
+a23: ?T48 = u16
+a24: ?T50 = u8
+a25: ?T52 = u8
+a26: ?T56 = u32
+a27: ?T59 = i32
+a28: ?T60 = u8
+a29: ?T70 = u16
+a30: ?T54 = i32
+a31: ?T73 = u16
+a32: ?T78 = u32
+a33: ?T86 = u64
+a34: ?T87 = i32
+a35: ?T88 = i32
+a36: type(ret of c11) = i32
+a37: ?T39 = i32
+a38: ?T40 = i32
+a39: name c1 "ring_create"
+a40: name(param 1 of c1) = "elem_size"
+a41: name(param 2 of c1) = "capacity"
+a42: name c2 "ring_slot"
+a43: name(param 2 of c2) = "index"
+a44: name c3 "ring_push"
+a45: name(param 2 of c3) = "elem"
+a46: name c4 "ring_pop"
+a47: name(param 2 of c4) = "out"
+a48: name c5 "ring_count"
+a49: name c6 "ring_destroy"
+a50: name c7 "ring_foreach"
+a51: name(param 2 of c7) = "fn"
+a52: name(param 3 of c7) = "ctx"
+a53: name c8 "arena_create"
+a54: name(param 1 of c8) = "capacity"
+a55: name c9 "arena_alloc"
+a56: name(param 2 of c9) = "size"
+a57: name(param 3 of c9) = "align"
+a58: name c10 "arena_destroy"
+a59: name c11 "main"
+
+## nogoods
+none
+
+fn#c1 ring_create(elem_size#w1: u64, capacity#w2: u64) -> ptr#d1 Ring
+{
+  let v52#w3: ptr#d1 Ring = calloc(1, 72);                   @4011d5
+  if (v52 == null) {                                         @4011de
+    exit(1);                                                 @4011e5
+  }
+  v52->data = calloc(capacity, elem_size);                   @401204
+  if (v52->data == null) {                                   @401211
+    exit(1);                                                 @401218
+  }
+  v52->elem_size = elem_size;                                @401225
+  v52->capacity = capacity;                                  @401231
+  return v52;                                                @40123a
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c2 ring_slot(a0#w6: ptr#d1 Ring, index#w7: u64) -> ptr#d2 u8
+{
+  local stack_0: u8;                                         @stack[0]
+  let v31#w8: ptr#d3 u8 = &stack_0;                          @40123b
+  let v34#w10: u64 = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_1)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_1)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @401269
+  return ((v34 * a0->elem_size) + a0->data);                 @401285
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c3 ring_push(a0#w14: ptr#d1 Ring, elem#w15: ptr#d4 u8) -> void
+{
+  local stack_0: u8;                                         @stack[0]
+  let v108#w16: ptr#d5 u8 = &stack_0;                        @401286
+  a0->written = (a0->written + 1);                           @4012a6
+  if ((a0->count == a0->capacity)) {                         @4012bd
+    if ((a0->full_cb != 0)) {                                @4012ce
+      call#c? *a0->full_cb(((a0->head * a0->elem_size) + a0->data), a0->ctx, a0->full_cb, ((a0->head * a0->elem_size) + a0->data)); @401304
+    }
+    a0->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @40132f
+    a0->count = (a0->count - 1);                             @401343
+    a0->wrapped = (a0->wrapped + 1);                         @401357
+  }
+  let v113#w26: ptr#d2 u8 = ring_slot(a0, a0->count, a0->count); @401372
+  memcpy(v113, elem, a0->elem_size);                         @40138c
+  a0->count = (a0->count + 1);                               @4013a1
+  return;                                                    @4013a7
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c4 ring_pop(a0#w28: ptr#d1 Ring, out#w29: ptr#d4 u8) -> i32
+{
+  if ((a0->count == 0)) {                                    @4013c3
+    let v4#w30: i32 = 0;                                     @4013c5
+  } else {
+    memcpy(out, (a0->data + (a0->head * a0->elem_size)), a0->elem_size); @4013fd
+    a0->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @40142b
+    a0->count = (a0->count - 1);                             @40143f
+    v4 = 1;                                                  @401443
+  }
+  return v4;                                                 @401449
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c5 ring_count(a0#w35: ptr#d1 Ring) -> u64
+{
+  local stack_0: u8;                                         @stack[0]
+  let v13#w36: ptr#d6 u8 = &stack_0;                         @40144a
+  return a0->count;                                          @40145b
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c6 ring_destroy(a0#w38: ptr#d1 Ring) -> void
+{
+  free(a0->data);                                            @401472
+  free(a0);                                                  @40147e
+  return;                                                    @401485
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c7 ring_foreach(a0#w39: ptr#d1 Ring, fn#w40: ptr#d2 u8, ctx#w41: ptr#d7 u8) -> void
+{
+  let v48#w42: u64 = 0;                                      @40149a
+  while ((v48 < a0->count)) {                                @4014dc
+    let v32#w43: ptr#d2 u8 = ring_slot(a0, v48, v48);        @4014b2
+    call#c? *fn(v32, v48, ctx, fn);                          @4014c9
+    v48 = (v48 + 1);                                         @4014cb
+  }
+  return;                                                    @4014e1
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c8 arena_create(capacity#w44: u64) -> ptr#d8 Arena
+{
+  let v47#w45: ptr#d8 Arena = calloc(1, 40);                 @4014fd
+  if (v47 == null) {                                         @401506
+    exit(1);                                                 @40150d
+  }
+  v47->data = calloc(1, capacity);                           @40152a
+  if (v47->data == null) {                                   @401537
+    exit(1);                                                 @40153e
+  }
+  v47->capacity = capacity;                                  @40154b
+  return v47;                                                @401554
+}
+types: struct Arena { 0: data: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+
+fn#c9 arena_alloc(a0#w48: ptr#d8 Arena, size#w49: u64, align#w50: u64) -> ptr#d11 u8
+{
+  local stack_0: u8;                                         @stack[0]
+  let v61#w51: ptr#d10 u8 = &stack_0;                        @401555
+  let v65#w53: u64 = (-align & ((align + a0->used) - 1));    @401582
+  if ((a0->capacity < (v65 + size))) {                       @40159c
+    let v6#w59: ptr#d11 u8 = 0;                              @40159e
+  } else {
+    v6 = (v65 + a0->data);                                   @4015b3
+    a0->used = (v65 + size);                                 @4015c6
+    if ((a0->high_water < a0->used)) {                       @4015dd
+      a0->high_water = a0->used;                             @4015eb
+    }
+    a0->allocs = (a0->allocs + 1);                           @4015fd
+  }
+  return v6;                                                 @401605
+}
+types: struct Arena { 0: data: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+
+fn#c10 arena_destroy(a0#w63: ptr#d8 Arena) -> void
+{
+  free(a0->data);                                            @40161c
+  free(a0);                                                  @401628
+  return;                                                    @40162f
+}
+types: struct Arena { 0: data: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+
+fn#c11 main() -> i32
+{
+  local local_180: u8;                                       @stack[-180]
+  local local_176: u8;                                       @stack[-176]
+  local local_172: u8;                                       @stack[-172]
+  local local_168: u8;                                       @stack[-168]
+  local local_108: u8;                                       @stack[-108]
+ L_401809:
+ L_401828:
+  let v415#w64: ptr#d1 Ring = ring_create(48, 5);            @401828
+ L_40183b:
+  let v417#w65: ptr#d1 Ring = ring_create(4, 8);             @40183b
+ L_401849:
+  let v419#w66: ptr#d8 Arena = arena_create(1024);           @401849
+  let v420#w67: i32 = 0;                                     @40184d
+  let v421#w68: i32 = 10;                                    @401854
+  v415->full_cb = 0x401630;                                  @401862
+  v415->ctx = &local_108;                                    @401872
+  let v422#w70: i32 = 0;                                     @401876
+  goto L_401a4c;                                             @40187d
+ L_401882:
+  memset(&local_168, 0, 48);                                 @401896
+ L_40189b:
+  let v424#w72: u32 = ((u32)(((v384 * 16) & 0xffffffff) + v384) + 0x1388); @4018ac
+  let v94#w76: i32 = (v384 & 3);                             @4018b6
+  if ((v94 == 2)) goto L_401983 else goto L_4018c2;          @4018bc
+ L_4018c2:
+  if ((v94 <= 2)) goto L_4018cb else goto L_4019e9;          @4018c5
+ L_4018cb:
+  if ((v94 == 0)) goto L_4018d9 else goto L_4018cf;          @4018cd
+ L_4018cf:
+  if ((v94 == 1)) goto L_40190d else goto L_4019e9;          @4018d2
+ L_4018d9:
+  let v428#w78: i32 = 1;                                     @4018d9
+  let v429#w79: u16 = (u16)(v384 + 64);                      @4018e9
+  let v430#w82: u8 = (u8)(v384 & 7);                         @4018f6
+  let v431#w85: u8 = (u8)(v384 & 1);                         @401902
+  goto L_401a32;                                             @401908
+ L_40190d:
+  let v432#w78: i32 = 2;                                     @40190d
+  store[4](&stack[-152] + 0) = (v384 * 30);                  @40191d
+  let v433#w90: u32 = (u32)(200 - (((v384 * 3) * 4) & 0xffffffff)); @401938
+  let v434#w70: i32 = v384;                                  @401941
+  let v435#w94: i32 = -v384;                                 @40194c
+  let v436#w96: u8 = (u8)((1 << ((u8)(v384 - ((u32)(((((v384 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) & 31)) & 0xffffffff); @40197b
+  goto L_401a32;                                             @40197e
+ L_401983:
+  let v425#w78: i32 = 3;                                     @401983
+  let v426#w107: u16 = (u16)(((v384 + 50) * 16) & 0xffffffff); @401996
+  store[2](&stack[-150] + 0) = ((u16)((((v384 * 8) & 0xffffffff) + v384) & 0xffffffff) + 600); @4019ad
+  let v427#w116: u32 = (((v384 - ((u32)(((((v384 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) * 250) + 1000); @4019e1
+  goto L_401a32;                                             @4019e7
+ L_4019e9:
+  let v437#w78: i32 = 4;                                     @4019e9
+  snprintf(&stack[-150], 24, 0x4020d8, v384);                @401a12
+ L_401a17:
+ L_401a2a:
+  let v440#w125: u64 = strlen(&stack[-150]);                 @401a2a
+  goto L_401a32;                                             @401a31
+ L_401a32:
+  let v398#w78: i32 = φ(L_401a2a: v437, L_4018d9: v428, L_401983: v425, L_40190d: v432); @401a32
+  ring_push(v415, &local_168, &local_168);                   @401a43
+ L_401a48:
+  let v442#w70: i32 = (v384 + 1);                            @401a48
+  goto L_401a4c;                                             @401a48
+ L_401a4c:
+  let v384#w70: i32 = φ(L_401a48: v442, L_401849: v422);     @401a4c
+  let v385#w72: u32 = φ(L_401a48: v424);                     @401a4c
+  let v386#w78: i32 = φ(L_401a48: v398);                     @401a4c
+  if ((v384 <= 8)) goto L_401882 else goto L_401a56;         @401a50
+ L_401a56:
+  let v209#w128: u64 = ring_count(v415);                     @401a71
+ L_401a76:
+  printf(0x4020e8, v209, v415->written, v415->wrapped, v420); @401a8c
+ L_401a91:
+  ring_foreach(v415, 0x401686, 0x402129);                    @401aa2
+ L_401aa7:
+  goto L_401acc;                                             @401aa7
+ L_401aa9:
+  printf(0x40212c, v408, v407);                              @401ac7
+ L_401acc:
+  let v407#w72: u32 = φ(L_401aa7: v385, L_401aa9: v407);     @401acc
+  let v408#w78: i32 = φ(L_401aa7: v386, L_401aa9: v408);     @401acc
+  let v229#w129: i32 = ring_pop(v415, &local_168, &local_168); @401add
+ L_401ae2:
+  if ((v229 == 0)) goto L_401ae6 else goto L_401aa9;         @401ae4
+ L_401ae6:
+  let v448#w130: i32 = 0;                                    @401ae6
+  goto L_401b15;                                             @401aed
+ L_401aef:
+  let v449#w131: i32 = (v395 * v395);                        @401af5
+  ring_push(v417, &local_176, &local_176);                   @401b0c
+ L_401b11:
+  let v451#w130: i32 = (v395 + 1);                           @401b11
+  goto L_401b15;                                             @401b11
+ L_401b15:
+  let v395#w130: i32 = φ(L_401ae6: v448, L_401b11: v451);    @401b15
+  if ((v395 <= 5)) goto L_401aef else goto L_401b1b;         @401b19
+ L_401b1b:
+  ring_foreach(v417, 0x4017cf, &local_172);                  @401b2e
+ L_401b33:
+  printf(0x402148);                                          @401b3d
+ L_401b42:
+  goto L_401b5b;                                             @401b42
+ L_401b44:
+  printf(0x402152, load[4,?](&local_180 + 0));               @401b56
+ L_401b5b:
+  let v274#w137: i32 = ring_pop(v417, &local_180, &local_180); @401b6c
+ L_401b71:
+  if ((v274 == 0)) goto L_401b75 else goto L_401b44;         @401b73
+ L_401b75:
+  putchar(10);                                               @401b7a
+ L_401b7f:
+ L_401b95:
+  let v458#w138: ptr#d11 u8 = arena_alloc(v419, 4, 4);       @401b95
+ L_401baf:
+  let v460#w139: ptr#d11 u8 = arena_alloc(v419, 20, 8);      @401baf
+ L_401bc9:
+  let v462#w140: ptr#d11 u8 = arena_alloc(v419, 8, 8);       @401bc9
+ L_401be3:
+  let v464#w141: ptr#d11 u8 = arena_alloc(v419, 32, 1);      @401be3
+  store[2](v458 + 0) = 27;                                   @401beb
+  store[1](v458 + 3) = 1;                                    @401bf4
+  store[4](v460 + 0) = 11;                                   @401bfc
+  store[4](v460 + 4) = 22;                                   @401c06
+  store[1](v460 + 16) = 4;                                   @401c11
+  store[2](v462 + 0) = 1920;                                 @401c19
+  store[2](v462 + 2) = 1080;                                 @401c22
+  store[4](v462 + 4) = 2000;                                 @401c2c
+  snprintf(v464, 32, 0x402156);                              @401c49
+ L_401c4e:
+  printf(0x402168, v419->used, v419->high_water, v419->allocs, (u64)load[2,int](v458 + 0), load[4,int](v460 + 0), load[4,int](v460 + 4), (u64)load[2,int](v462 + 0), (u64)load[2,int](v462 + 2), v464); @401cab
+ L_401cb0:
+  ring_destroy(v415);                                        @401cbb
+ L_401cc0:
+  ring_destroy(v417);                                        @401cc7
+ L_401ccc:
+  arena_destroy(v419);                                       @401cd3
+ L_401cd8:
+  return 0;                                                  @401ce7
+}
+types: struct Arena { 0: data: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+       struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: written: u64; 48: wrapped: u64; 56: full_cb: u64; 64: ctx: ptr u8 } size 72

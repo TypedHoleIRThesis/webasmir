@@ -1,0 +1,525 @@
+# 17_graph.stripped re-typed by 17_graph.stripped-20261218-202432.sqlite
+
+## claims
+a1: declare struct Vertex { 0: id: i8[4]; 4: name: i8[16]; 24: x: i64; 32: y: i64; 40: w: i32 } size 48
+a2: declare struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+a3: declare struct Edge { 0: from: u16; 2: to: u16; 4: w: u16; 8: val: i32 } size 12
+a4: declare struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+a5: declare struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+a6: ?T1 = Graph
+a7: ?T8 = Vertex
+a8: ?T2 = ptr i8
+a9: ?T3 = ptr i8
+a10: ?T4 = i64
+a11: ?T5 = i64
+a12: ?T6 = i32
+a13 (retracted): ?T12 = u16
+a14 (retracted): ?T12 = i32
+a15 (retracted): ?T12 = u64
+a16: ?T15 = Graph
+a17 (retracted): ?T19 = Adj
+a18: ?T35 = Edge
+a19: ?T45 = State
+a20: declare struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+a21: ?T19 = Adj
+a22: ?T38 = u32
+a23: ?T58 = Graph
+a24: ?T78 = Adj
+a25: ?T102 = Graph
+a26: ?T124 = Graph
+a27: ?T147 = Adj
+a28: ?T191 = Graph
+a29: ?T221 = Graph
+a30: ?T251 = Adj
+a31: ?T170 = ptr Graph
+a32: ?T12 = u16
+a33: ?T72 = i16
+a34: ?T171 = i16
+a35: ?T103 = i32
+a36: ?T48 = u16
+a37: ?T129 = u16
+a38: ?T131 = u16
+a39: ?T152 = u32
+a40: ?T130 = i32
+a41: ?T122 = u64
+a42: ?T219 = u64
+a43: ?T233 = u64
+a44: ?T184 = ptr i8
+a45: ?T266 = ptr i8
+a46: ?T173 = i32
+a47: ?T236 = i32
+a48: ?T237 = i32
+a49: ?T276 = i32
+a50: ?T192 = u16
+a51: ?T198 = u16
+a52: ?T202 = u16
+a53: ?T222 = u16
+a54: ?T242 = u16
+a55: ?T261 = u16
+a56: ?T289 = u16
+a57: type(ret of c11) = i32
+a58: dead @401196 of sub_401196
+a59: dead @401266 of sub_401266
+a60: dead @4013ad of sub_4013ad
+a61: dead @401415 of sub_401415
+a62: dead @401485 of sub_401485
+a63: dead @40163c of sub_40163c
+a64: dead @40177a of sub_40177a
+a65: dead @401933 of sub_401933
+a66: dead @401c22 of sub_401c22
+a67: ?T223 = Adj
+a68 (retracted): ?T140 = i32
+a69: ?T175 = i16[12]
+
+## nogoods
+n1 {a13} [S-Clash] u16 is [2,2,int] but the binary accesses 4 bytes — witness 40125d: mov word ptr [rdx + 0x600], cx
+n2 {a13} [S-Clash] u16 is [2,2,int] but the binary accesses 8 bytes — witness 40124f: movzx eax, word ptr [rax + 0x600]
+n3 {a1, a13, a14, a5, a6, a7} [S-Clash] i32 is [4,4,int] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n4 {a14} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40124f: movzx eax, word ptr [rax + 0x600]
+n5 {a15} [S-Clash] u64 is [8,8,int] but the binary accesses 2 bytes — witness 4012b2: mov word ptr [rax], dx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx; 40132a: mov word ptr [rcx + rdx*2], ax
+n6 {a15} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 40125d: mov word ptr [rdx + 0x600], cx
+n7 {a17, a2} [S-Clash] u16 is [2,2,int] but the binary accesses 4 bytes — witness 40125d: mov word ptr [rdx + 0x600], cx
+n8 {a17, a2} [S-Clash] u16 is [2,2,int] but the binary accesses 8 bytes — witness 40124f: movzx eax, word ptr [rax + 0x600]
+n9 {a68} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 401826: movzx eax, word ptr [rax + 0x600]; 40191f: movzx eax, word ptr [rax + 0x600]
+
+fn#c1 sub_401196(a0#w1: ptr#d1 Graph, a1#w2: ptr#d74 i8, a2#w3: ptr#d74 i8, a3#w4: i64, a4#w5: i64, a5#w6: i32) -> u16
+{
+  let v69#w9: ptr#d3 Vertex = &a0->nodes[(u64)a0->n_nodes];  @4011db
+  memset(v69, 0, 48);                                        @4011f0
+  strncpy(v69, a1, 3);                                       @401208
+  strncpy(&v69->name, a2, 15);                               @401224
+  v69->x = a3;                                               @401231
+  v69->y = a4;                                               @40123d
+  v69->w = a5;                                               @401248
+  let v54#w14: u16 = (u64)a0->n_nodes;                       @40124f
+  a0->n_nodes = (u16)((v54 + 1) & 0xffffffff);               @40125d
+  return v54;                                                @401265
+}
+holes: ?T7 :: [?,?,⊤]
+types: struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+       struct Vertex { 0: id: i8[4]; 4: name: i8[16]; 24: x: i64; 32: y: i64; 40: w: i32 } size 48
+
+fn#c2 sub_401266(a0#w18: ptr#d4 Graph, a1#w19: u16, a2#w20: u16, a3#w21: u16, a4#w22: i32) -> void
+{
+  let v104#w25: ptr#d6 Adj = calloc(1, 16);                  @401295
+  if (v104 == null) {                                        @40129e
+    exit(1);                                                 @4012a5
+  }
+  v104->to = a2;                                             @4012b2
+  v104->w = a3;                                              @4012bd
+  v104->label = a4;                                          @4012c8
+  v104->next = load[8,?]((a0 + ((u64)(a1 + 72) * 8)) + 0);   @4012e2
+  store[8]((a0 + ((u64)(a1 + 72) * 8)) + 0) = v104;          @4012f9
+  store[2]((a0 + (((((u64)a1 * 12) + (u64)a2) + 336) * 2)) + 0) = a3; @40132a
+  let v9#w45: ptr#d10 Edge = (u64)a0->n_edges;               @401332
+  if ((((v9 & 0xffff) * 0x1000000000000) <= 0x2f000000000000)) { @40133d
+    let v68#w49: u32 = (u32)a0->n_edges;                     @401343
+    a0->n_edges = (u16)(v68 + 1);                            @401351
+    v9 = &a0->edges[v68];                                    @401379
+    v9->from = a1;                                           @401385
+    v9->to = a2;                                             @401390
+    v9->w = a3;                                              @40139c
+    v9->val = a4;                                            @4013a7
+  }
+  return;                                                    @4013ac
+}
+holes: ?T18 :: [?,?,⊤]
+types: struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+       struct Edge { 0: from: u16; 2: to: u16; 4: w: u16; 8: val: i32 } size 12
+       struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c3 sub_4013ad(a0#w57: ptr#d4 Graph, a1#w58: u16, a2#w59: u16, a3#w60: u16, a4#w61: i32) -> void
+{
+  sub_401266(a0, (u64)a1, (u64)a2, (u64)a3, a4);             @4013e6
+  sub_401266(a0, (u64)a2, (u64)a1, (u64)(a3 + 10), (a4 + 25)); @40140d
+  return;                                                    @401414
+}
+holes: ?T44 :: [?,?,⊤]
+types: struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c4 sub_401415(a0#w66: ptr#d12 State, a1#w67: u16) -> void
+{
+  memset(a0, 0, 144);                                        @401438
+  let v46#w70: u16 = 0;                                      @40143d
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_46{stack -10}), Conv(16->64, vvar_1), vvar_8{reg 168})⟩) { @40147f
+    a0->dist[(u64)v46] = 0xf4240;                            @401450
+    store[2]((a0 + ((u64)(v46 + 24) * 2)) + 0) = 0xffff;     @401466
+    v46 = (v46 + 1);                                         @401473
+  }
+  return;                                                    @401484
+}
+holes: ?T47 :: [?,?,⊤]
+       ?T56 :: [?,?,⊤]
+types: struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+
+fn#c5 sub_401485(a0#w83: ptr#d16 Graph, a1#w84: u16, a2#w85: ptr#d12 State) -> void
+{
+ L_401485:
+  sub_401415(a2, (u64)a0->n_nodes, (u32)a0->n_nodes);        @4014b2
+ L_4014b7:
+  a2->dist[(u64)a1] = 0;                                     @4014c2
+  a2->visited[(u64)a1] = 1;                                  @4014d3
+  let v47#w96: i32 = a2->tail;                               @4014dc
+  a2->tail = (v47 + 1);                                      @4014e9
+  store[2]((a2 + ((v47 + 40) * 2)) + 4) = a1;                @4014fd
+  goto L_40161c;                                             @401502
+ L_401507:
+  let v62#w103: i32 = a2->head;                              @40150b
+  a2->head = (v62 + 1);                                      @401518
+  let v142#w105: i16 = load[2,?]((a2 + ((v62 + 40) * 2)) + 4); @40152d
+  a2->count = (a2->count + 1);                               @401542
+  let v143#w112: ptr#d22 Adj = load[8,?]((a0 + ((u64)(v142 + 72) * 8)) + 0); @40155b
+  goto L_401611;                                             @40155f
+ L_401564:
+  if ((a2->visited[(u64)v134->to] == 0)) goto L_401581 else goto L_401605; @40157b
+ L_401581:
+  a2->visited[(u64)v134->to] = 1;                            @401591
+  a2->dist[(u64)v134->to] = (a2->dist[(u64)v142] + 1);       @4015b8
+  store[2]((a2 + ((u64)(v134->to + 24) * 2)) + 0) = v142;    @4015d4
+  let v116#w138: i32 = a2->tail;                             @4015dc
+  a2->tail = (v116 + 1);                                     @4015e9
+  store[2]((a2 + ((v116 + 40) * 2)) + 4) = v134->to;         @401600
+  goto L_401605;                                             @401600
+ L_401605:
+  let v144#w112: ptr#d22 Adj = v134->next;                   @40160d
+  goto L_401611;                                             @40160d
+ L_401611:
+  let v134#w112: ptr#d22 Adj = φ(L_401605: v144, L_401507: v143); @401611
+  if (v134 == null) goto L_40161c else goto L_401564;        @401616
+ L_40161c:
+  let v57#w145: i32 = a2->tail;                              @40162a
+  if ((a2->head < v57)) goto L_401507 else goto L_401638;    @401632
+ L_401638:
+  return;                                                    @40163b
+}
+holes: ?T59 :: [?,?,⊤]
+types: struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+       struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+       struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+
+fn#c6 sub_40163c(a0#w146: ptr#d30 Graph, a1#w147: u16, a2#w148: ptr#d12 State, a3#w149: i32) -> void
+{
+ L_40163c:
+  a2->visited[(u64)a1] = 1;                                  @40165f
+  a2->count = (a2->count + 1);                               @401675
+  printf(0x403009, (a3 * 2), 0x403008);                      @4016d1
+ L_4016d6:
+  let v130#w157: u16 = 0;                                    @4016d6
+  goto L_401761;                                             @4016dc
+ L_4016e1:
+  if ((load[2,?]((a0 + (((((u64)a1 * 12) + (u64)v122) + 336) * 2)) + 0) == 0)) goto L_401756 else goto L_401712; @401710
+ L_401712:
+  if ((a2->visited[(u64)v122] == 0)) goto L_401725 else goto L_401756; @401723
+ L_401725:
+  store[2]((a2 + ((u64)(v122 + 24) * 2)) + 0) = a1;          @401738
+  sub_40163c(a0, (u64)v122, a2, (a3 + 1));                   @401751
+ L_401756:
+  let v132#w157: u16 = (v122 + 1);                           @40175d
+  goto L_401761;                                             @40175d
+ L_401761:
+  let v122#w157: u16 = φ(L_4016d6: v130, L_401756: v132);    @401761
+  let v14#w176: ?T121 = φ(L_401756: v14);                    @401761
+  let v69#w177: u64 = (u64)a0->n_nodes;                      @401765
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_122{stack -10}), And(vvar_69{reg 16}, 0xffff<64>), vvar_14{reg 168})⟩) goto L_4016e1 else goto L_401776; @401770
+ L_401776:
+  return;                                                    @401779
+}
+holes: ?T104 :: [?,?,⊤]
+       ?T121 :: [?,?,⊤]
+types: struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+       struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+
+fn#c7 sub_40177a(a0#w180: ptr#d36 Graph, a1#w181: u16, a2#w182: ptr#d12 State) -> void
+{
+ L_40177a:
+  sub_401415(a2, (u64)a0->n_nodes, (u32)a0->n_nodes);        @4017a7
+ L_4017ac:
+  a2->dist[(u64)a1] = 0;                                     @4017b7
+  let v196#w190: u16 = 0;                                    @4017be
+  goto L_40191b;                                             @4017c4
+ L_4017c9:
+  let v197#w191: i32 = 0xffffffff;                           @4017c9
+  let v198#w192: u16 = 0;                                    @4017d0
+  goto L_401822;                                             @4017d6
+ L_4017d8:
+  if ((a2->visited[(u64)v189] == 0)) goto L_4017eb else goto L_401817; @4017e9
+ L_4017eb:
+  if ((v188 < 0)) goto L_401810 else goto L_4017f1;          @4017ef
+ L_4017f1:
+  if ((a2->dist[(u64)v189] < a2->dist[v188])) goto L_401810 else goto L_401817; @40180e
+ L_401810:
+  let v199#w191: i32 = (u32)v189;                            @401814
+  goto L_401817;                                             @401814
+ L_401817:
+  let v190#w191: i32 = φ(L_401810: v199, L_4017d8: v188, L_4017f1: v188); @401817
+  let v200#w192: u16 = (v189 + 1);                           @40181e
+  goto L_401822;                                             @40181e
+ L_401822:
+  let v188#w191: i32 = φ(L_4017c9: v197, L_401817: v190);    @401822
+  let v189#w192: u16 = φ(L_4017c9: v198, L_401817: v200);    @401822
+  let v74#w206: ?T140 = (u64)a0->n_nodes;                    @401826
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_189{stack -18}), And(vvar_74{reg 16}, 0xffff<64>), vvar_9{reg 168})⟩) goto L_4017d8 else goto L_401833; @401831
+ L_401833:
+  if ((v188 < 0)) goto L_401930 else goto L_40183d;          @401837
+ L_40183d:
+  let v111#w206: ?T140 = a2->dist[v188];                     @401847
+  if ((v111 == 0xf4240)) goto L_401930 else goto L_401855;   @40184f
+ L_401855:
+  a2->visited[v188] = 1;                                     @40185e
+  a2->count = (a2->count + 1);                               @401874
+  let v201#w217: ptr#d22 Adj = load[8,?]((a0 + ((v188 + 72) * 8)) + 0); @40188c
+  goto L_401909;                                             @401890
+ L_401892:
+  let v202#w223: u32 = (u32)((u64)v179->w + a2->dist[v188]); @4018ac
+  if ((v202 < a2->dist[(u64)v179->to])) goto L_4018c8 else goto L_4018fd; @4018c6
+ L_4018c8:
+  a2->dist[(u64)v179->to] = v202;                            @4018dc
+  store[2]((a2 + ((u64)(v179->to + 24) * 2)) + 0) = (u16)v188; @4018f9
+  goto L_4018fd;                                             @4018f9
+ L_4018fd:
+  let v203#w217: ptr#d22 Adj = v179->next;                   @401905
+  goto L_401909;                                             @401905
+ L_401909:
+  let v179#w217: ptr#d22 Adj = φ(L_4018fd: v203, L_401855: v201); @401909
+  if (v179 == null) goto L_401910 else goto L_401892;        @40190e
+ L_401910:
+  let v204#w190: u16 = (v183 + 1);                           @401917
+  goto L_40191b;                                             @401917
+ L_40191b:
+  let v183#w190: u16 = φ(L_4017ac: v196, L_401910: v204);    @40191b
+  let v9#w245: ?T168 = φ(L_401910: v9);                      @40191b
+  let v69#w206: ?T140 = (u64)a0->n_nodes;                    @40191f
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_183{stack -10}), And(vvar_69{reg 16}, 0xffff<64>), vvar_9{reg 168})⟩) goto L_4017c9 else goto L_401930; @40192a
+ L_401930:
+  let v44#w206: ?T140 = φ(L_40191b: v69, L_401833: v74, L_40183d: v111); @401930
+  return;                                                    @401932
+}
+holes: ?T125 :: [?,?,⊤]
+       ?T140 :: [4/8,4/8,⊤]
+       ?T168 :: [?,?,⊤]
+types: struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+       struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+       struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+
+fn#c8 sub_401933(a0#w248: ptr#d74 Graph, a1#w249: ptr#d12 State, a2#w250: i16) -> void
+{
+  local local_40: i16[12];                                   @stack[-40]
+ L_401933:
+  let v101#w253: i32 = 0;                                    @401949
+  let v102#w250: i16 = a2;                                   @401954
+  goto L_401985;                                             @401958
+ L_40195a:
+  let v37#w253: i32 = v93;                                   @40195a
+  let v103#w253: i32 = (v37 + 1);                            @401960
+  local_40[v37] = v94;                                       @401969
+  let v104#w250: i16 = load[2,?]((a1 + ((u64)(v94 + 24) * 2)) + 0); @401981
+  goto L_401985;                                             @401981
+ L_401985:
+  let v93#w253: i32 = φ(L_401933: v101, L_40195a: v103);     @401985
+  let v94#w250: i16 = φ(L_401933: v102, L_40195a: v104);     @401985
+  let v8#w265: ?T182 = φ(L_40195a: v8);                      @401985
+  if ((u1)⟨amd64g_calculate_condition(0x8<64>, 0x6<64>, Conv(16->64, vvar_94{stack -14}), 0x0<64>, vvar_8{reg 168})⟩) goto L_4019df else goto L_40198c; @40198a
+ L_40198c:
+  if ((v93 <= 11)) goto L_40195a else goto L_4019df;         @401990
+ L_401994:
+  if ((v105 == 0)) goto L_4019a1 else goto L_40199a;         @401998
+ L_40199a:
+  let v57#w267: ptr#d75 i8 = 0x403015;                       @40199a
+  goto L_4019a6;                                             @40199f
+ L_4019a1:
+  let v58#w267: ptr#d75 i8 = 0x403008;                       @4019a1
+  goto L_4019a6;                                             @4019a1
+ L_4019a6:
+  let v19#w267: ptr#d75 i8 = φ(L_40199a: v57, L_4019a1: v58); @4019a6
+  printf(0x40301a, &a0->nodes[(u64)local_40[v105]], v19);    @4019da
+ L_4019df:
+  let v95#w253: i32 = φ(L_401985: v93, L_40198c: v93, L_4019a6: v105); @4019df
+  let v49#w253: i32 = v95;                                   @4019df
+  let v105#w253: i32 = (v49 - 1);                            @4019e5
+  if ((v49 <= 0)) goto L_4019ec else goto L_401994;          @4019ea
+ L_4019ec:
+ L_401a0b:
+  return;                                                    @401a0d
+}
+holes: ?T172 :: [?,?,⊤]
+       ?T182 :: [?,?,⊤]
+types: struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+       struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+
+fn#c9 sub_401a0e(a0#w276: ptr#d55 Graph) -> void
+{
+ L_401a0e:
+  printf(0x40302c);                                          @401a24
+ L_401a29:
+  let v175#w277: u16 = 0;                                    @401a29
+  goto L_401a69;                                             @401a2f
+ L_401a31:
+  printf(0x403033, &a0->nodes[(u64)v168]);                   @401a59
+ L_401a5e:
+  let v177#w277: u16 = (v168 + 1);                           @401a65
+  goto L_401a69;                                             @401a65
+ L_401a69:
+  let v168#w277: u16 = φ(L_401a29: v175, L_401a5e: v177);    @401a69
+  let v8#w282: ?T196 = φ(L_401a5e: v8);                      @401a69
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_168{stack -12}), Conv(16->64, Load(addr=(vvar_0 + 0x600<64>), size=2, endness=Iend_LE)), vvar_8{reg 168})⟩) goto L_401a31 else goto L_401a7a; @401a78
+ L_401a7a:
+  putchar(10);                                               @401a7f
+ L_401a84:
+  let v179#w284: u16 = 0;                                    @401a84
+  goto L_401b7e;                                             @401a8a
+ L_401a8f:
+  printf(0x403037, &a0->nodes[(u64)v166]);                   @401ab7
+ L_401abc:
+  let v181#w288: u16 = 0;                                    @401abc
+  goto L_401b54;                                             @401ac2
+ L_401ac7:
+  if ((load[2,?]((a0 + (((((u64)v166 * 12) + (u64)v170) + 336) * 2)) + 0) == 0)) goto L_401b3a else goto L_401af8; @401af6
+ L_401af8:
+  printf(0x40303d, (u64)load[2,?]((a0 + (((((u64)v166 * 12) + (u64)v170) + 336) * 2)) + 0)); @401b33
+ L_401b38:
+  goto L_401b49;                                             @401b38
+ L_401b3a:
+  printf(0x403041);                                          @401b44
+ L_401b49:
+  let v184#w288: u16 = (v170 + 1);                           @401b50
+  goto L_401b54;                                             @401b50
+ L_401b54:
+  let v170#w288: u16 = φ(L_401abc: v181, L_401b49: v184);    @401b54
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_170{stack -12}), Conv(16->64, Load(addr=(vvar_0 + 0x600<64>), size=2, endness=Iend_LE)), vvar_8{reg 168})⟩) goto L_401ac7 else goto L_401b69; @401b63
+ L_401b69:
+  putchar(10);                                               @401b6e
+ L_401b73:
+  let v186#w284: u16 = (v166 + 1);                           @401b7a
+  goto L_401b7e;                                             @401b7a
+ L_401b7e:
+  let v166#w284: u16 = φ(L_401a84: v179, L_401b73: v186);    @401b7e
+  let v81#w309: u64 = (u64)a0->n_nodes;                      @401b82
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_166{stack -10}), And(vvar_81{reg 16}, 0xffff<64>), vvar_8{reg 168})⟩) goto L_401a8f else goto L_401b93; @401b8d
+ L_401b93:
+  return;                                                    @401b96
+}
+holes: ?T196 :: [?,?,⊤]
+types: struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c10 sub_401b97(a0#w312: ptr#d58 Graph) -> void
+{
+ L_401b97:
+  let v71#w313: u16 = 0;                                     @401ba3
+  goto L_401c0d;                                             @401ba9
+ L_401bab:
+  let v72#w314: ptr#d22 Adj = load[8,?]((a0 + ((u64)(v65 + 72) * 8)) + 0); @401bbe
+  goto L_401be4;                                             @401bc2
+ L_401bc4:
+  let v73#w314: ptr#d22 Adj = v62->next;                     @401bcc
+  free(v62);                                                 @401bd7
+ L_401bdc:
+  let v75#w314: ptr#d22 Adj = v73;                           @401be0
+  goto L_401be4;                                             @401be0
+ L_401be4:
+  let v62#w314: ptr#d22 Adj = φ(L_401bdc: v75, L_401bab: v72); @401be4
+  if (v62 == null) goto L_401beb else goto L_401bc4;         @401be9
+ L_401beb:
+  store[8]((a0 + ((u64)(v65 + 72) * 8)) + 0) = 0;            @401bfa
+  let v76#w313: u16 = (v65 + 1);                             @401c09
+  goto L_401c0d;                                             @401c09
+ L_401c0d:
+  let v65#w313: u16 = φ(L_401beb: v76, L_401b97: v71);       @401c0d
+  let v7#w326: ?T232 = φ(L_401beb: v7);                      @401c0d
+  let v26#w327: u64 = (u64)a0->n_nodes;                      @401c11
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_65{stack -10}), And(vvar_26{reg 16}, 0xffff<64>), vvar_7{reg 168})⟩) goto L_401bab else goto L_401c1e; @401c1c
+ L_401c1e:
+  return;                                                    @401c21
+}
+holes: ?T232 :: [?,?,⊤]
+types: struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+       struct Graph { 0: nodes: Vertex[12]; 576: adj: ptr Adj[12]; 672: mat: u16[144]; 960: edges: Edge[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c11 sub_401c22() -> i32
+{
+  local local_200: State;                                    @stack[-200]
+  let v603#w332: i32 = 0xffffffff;                           @401c2d
+  let v604#w333: i32 = 0xffffffff;                           @401c34
+  memset(0x405080, 0, 1544);                                 @401c4a
+  let v610#w334: u16 = sub_401196(0x405080, 0x40304c, 0x403046, 0x140e470, 0x64f2490, 0x1ba8140); @401c74
+  let v612#w335: u16 = sub_401196(0x405080, 0x40305c, 0x403050, 0xa519a0, 0x65b0b70, 0x2719c40); @401c9d
+  let v614#w336: u16 = sub_401196(0x405080, 0x40306a, 0x403060, 0x1546c70, 0x6ca20f0, 0x43b5fc0); @401cc6
+  let v616#w337: u16 = sub_401196(0x405080, 0x403074, 0x40306e, 0x221ce90, 0x85e2e70, 0x280de80); @401cef
+  let v618#w338: u16 = sub_401196(0x405080, 0x40307f, 0x403078, 0x3115eb0, 0xfffffffffff92230, 0x4c4b400); @401d19
+  let v620#w339: u16 = sub_401196(0x405080, 0x403089, 0x403083, 0x2ebd550, 0x26e8f0, 0x487ab00); @401d42
+  let v622#w340: u16 = sub_401196(0x405080, 0x403093, 0x40308d, 0x18148d0, 0x34cba00, 0x54e0840); @401d6b
+  let v624#w341: u16 = sub_401196(0x405080, 0x4030a1, 0x403097, 0x14c080, 0x632c2f0, 0x40d9900); @401d94
+  let v626#w342: u16 = sub_401196(0x405080, 0x4030b3, 0x4030a5, 0x23e0920, 0xfffffffff8b4a120, 0x365c040); @401dbe
+  let v628#w343: u16 = sub_401196(0x405080, 0x4030c0, 0x4030b7, 0x26c1e00, 0xfffffffffb9a34e0, 0x3b20b80); @401de8
+  sub_4013ad(0x405080, (u64)v610, (u64)v612, 125, 90);       @401e06
+  sub_4013ad(0x405080, (u64)v610, (u64)v614, 105, 180);      @401e25
+  sub_4013ad(0x405080, (u64)v612, (u64)v624, 110, 140);      @401e44
+  sub_4013ad(0x405080, (u64)v614, (u64)v616, 230, 320);      @401e63
+  sub_4013ad(0x405080, (u64)v614, (u64)v622, 505, 640);      @401e82
+  sub_4013ad(0x405080, (u64)v624, (u64)v622, 445, 590);      @401ea1
+  sub_4013ad(0x405080, (u64)v622, (u64)v618, 430, 700);      @401ec0
+  sub_4013ad(0x405080, (u64)v618, (u64)v620, 80, 120);       @401edf
+  sub_4013ad(0x405080, (u64)v616, (u64)v626, 585, 880);      @401efe
+  sub_4013ad(0x405080, (u64)v626, (u64)v628, 330, 260);      @401f1d
+  sub_4013ad(0x405080, (u64)v618, (u64)v628, 425, 540);      @401f3c
+  printf(0x4030c4, (u64)load[2,?](0x405680 + 0), (u64)load[2,?](0x405682 + 0)); @401f61
+  let v594#w348: u16 = 0;                                    @401f66
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_594{stack -10}), Conv(16->64, Load(addr=0x405680<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @4020ac
+    printf(0x4030e0, (((u64)v594 * 48) + 0x405080), (((u64)v594 * 48) + 0x405084), load[8,?](((u64)v594 * 48) + 4214936)); @402016
+    let v591#w357: ptr#d22 Adj = load[8,?](((u64)(v594 + 72) * 8) + 4214912); @40202d
+    while (v591 != null) {                                   @40208a
+      printf(0x403106, (((u64)v591->to * 48) + 0x405080), (u64)v591->w, v591->label); @402074
+      v591 = v591->next;                                     @402081
+    }
+    putchar(10);                                             @402091
+    v594 = (v594 + 1);                                       @40209d
+  }
+  puts(0x403112);                                            @4020b7
+  sub_401a0e(0x405080);                                      @4020c1
+  puts(0x40312f);                                            @4020cb
+  sub_401485(0x405080, (u64)v610, &local_200);               @4020e2
+  let v597#w369: u16 = 0;                                    @4020e7
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_597{stack -10}), Conv(16->64, Load(addr=0x405680<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @4021a7
+    if ((load[2,?]((&local_200 + ((u64)(v597 + 24) * 2)) + 0) < 0)) { @402107
+      let v35#w375: ptr#d74 i8 = 0x40313e;                   @402135
+    } else {
+      v35 = (((u64)load[2,?]((&local_200 + ((u64)(v597 + 24) * 2)) + 0) * 48) + 0x405080); @40212c
+    }
+    if ((local_200.dist[(u64)v597] == 0xf4240)) {            @40214c
+      let v37#w388: i32 = 0xffffffff;                        @40215d
+    } else {
+      v37 = local_200.dist[(u64)v597];                       @402154
+    }
+    printf(0x403140, (((u64)v597 * 48) + 0x405080), v37, v35); @40218c
+    v597 = (v597 + 1);                                       @402198
+  }
+  printf(0x403156, local_200.count);                         @4021bc
+  puts(0x403167);                                            @4021c6
+  sub_401415(&local_200, (u64)load[2,?](0x405680 + 0), (u32)load[2,?](0x405680 + 0)); @4021e1
+  sub_40163c(0x405080, (u64)v610, &local_200, 1);            @4021fd
+  puts(0x403188);                                            @402207
+  sub_40177a(0x405080, (u64)v610, &local_200);               @40221e
+  let v599#w400: i16 = 0;                                    @402223
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_599{stack -10}), Conv(16->64, Load(addr=0x405680<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @402285
+    printf(0x4031a8, (((u64)v599 * 48) + 0x405080));         @402252
+    sub_401933(0x405080, &local_200, (u64)v599);             @40226a
+    v599 = (v599 + 1);                                       @402276
+  }
+  let v602#w406: u16 = 0;                                    @402287
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_602{stack -10}), Conv(16->64, Load(addr=0x405682<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @4022ec
+    if ((load[4,?](((u64)v602 * 12) + 4215880) < v603)) {    @4022ae
+      v603 = load[4,?](((u64)v602 * 12) + 4215880);          @4022cc
+      v604 = (u32)v602;                                      @4022d3
+    }
+    v602 = (v602 + 1);                                       @4022dd
+  }
+  if ((v604 >= 0)) {                                         @4022f2
+    printf(0x4031b8, (((u64)load[2,?]((v604 * 12) + 4215872) * 48) + 0x405080), (((u64)load[2,?]((v604 * 12) + 4215874) * 48) + 0x405080), load[4,?]((v604 * 12) + 4215880), (u64)load[2,?]((v604 * 12) + 4215876)); @4023b0
+  }
+  sub_401b97(0x405080);                                      @4023ba
+  return 0;                                                  @4023c5
+}
+holes: ?T235 :: [?,?,⊤]
+       ?T259 :: [?,?,⊤]
+       ?T284 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+types: struct Adj { 0: to: u16; 2: w: u16; 4: label: i32; 8: next: ptr Adj } size 16
+       struct State { 0: dist: i32[12]; 48: parent: i16[12]; 72: visited: i8[12]; 84: queue: i16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144

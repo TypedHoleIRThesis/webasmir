@@ -1,0 +1,276 @@
+# 08_doubly_linked_list.stripped re-typed by 08_doubly_linked_list.stripped-20261218-195432.sqlite
+
+## claims
+a1 (retracted): declare struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: i64; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+a2 (retracted): ?T1 = Cache
+a3 (retracted): type(param 2 of c8) = i32
+a4 (retracted): type(a1 of sub_401592) = i32
+a5 (retracted): type(param 2 of c1) = u64
+a6 (retracted): type(ret of c8) = i64
+a7 (retracted): dead @4015e9#1 of sub_401592
+a8 (retracted): dead @4015df#1 of sub_401592
+a9 (retracted): type(a1 of sub_401592) = i32
+a10 (retracted): dead @4015df#1 of sub_401592
+a11 (retracted): raise @4015e9#1 of sub_401592 = 0
+a12 (retracted): declare struct Cache32 { 0: next: ptr Cache32; 8: prev: ptr Cache32; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: i32; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+a13 (retracted): ?T1 = Cache32
+a14: declare struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: ?T17; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+a15: ?T1 = Cache
+a16: ?T12 = ptr u8
+a17: ?T20 = ptr u8
+a18: ?T40 = i32
+a19: ?T38 = i32
+a20: ?T26 = i32
+a21: ?T27 = i32
+a22: ?T28 = i32
+a23: ?T29 = i32
+a24: ?T30 = i32
+a25: ?T31 = i32
+a26: ?T32 = i32
+a27: ?T33 = i32
+a28: ?T34 = i32
+a29: ?T35 = i32
+a30: ?T36 = i32
+a31: ?T37 = i32
+a32: type(ret of c10) = i32
+a33: ?T52 = ptr u8
+a34: ?T53 = ptr u8
+a35: ?T54 = i64
+a36: ?T55 = i64
+a37: ?T56 = i64
+a38: ?T22 = i32
+a39: ?T23 = i32
+a40: ?T3 = ptr u8
+
+## nogoods
+n1 {a1, a2} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 40159e: mov dword ptr [rbp - 0x1c], esi; 4015d4: mov dword ptr [rbp - 0x1c], edx
+n2 {a1, a2, a3} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 4012cc: mov eax, dword ptr [rax + 0x10]; 4012d8: mov eax, dword ptr [rax + 0x2c]; 4012e2: mov dword ptr [rax + 0x2c], edx; 40135f: mov qword ptr [rbp - 8], rax
+n3 {a1, a2, a4} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 4012cc: mov eax, dword ptr [rax + 0x10]; 4012d8: mov eax, dword ptr [rax + 0x2c]; 4012e2: mov dword ptr [rax + 0x2c], edx; 40135f: mov qword ptr [rbp - 8], rax
+n4 {a7} [E-Dead] dead @4015e9#1 of sub_401592: no statement @4015e9#1 in sub_401592 — witness 
+n5 {a8} [E-Dead] dead @4015df#1 of sub_401592: its value is read at @4015e9 — witness 4015e9: nop
+n6 {a1, a2, a9} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 4012cc: mov eax, dword ptr [rax + 0x10]; 4012d8: mov eax, dword ptr [rax + 0x2c]; 4012e2: mov dword ptr [rax + 0x2c], edx; 40135f: mov qword ptr [rbp - 8], rax
+n7 {a10} [E-Dead] dead @4015df#1 of sub_401592: its value is read at @4015e9 — witness 4015e9: nop
+n8 {a12, a13} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40138f: mov rdx, qword ptr [rax + 0x30]; 4013f3: mov rax, qword ptr [rax + 0x30]; 4013ff: mov qword ptr [rax + 0x30], rdx; 401478: mov rax, qword ptr [rax + 0x30]
+
+fn#c1 sub_401196(a0#w1: ptr#d1 Cache, a1#w2: i64) -> void
+{
+  local stack_0: ptr#d19 u8;                                 @stack[0]
+  let v29#w3: ptr#d2 ptr#d19 u8 = &stack_0;                  @401196
+  memset(a0, 0, 88);                                         @4011b7
+  a0->next = a0;                                             @4011c4
+  a0->prev = a0;                                             @4011cf
+  a0->capacity = a1;                                         @4011db
+  return;                                                    @4011e1
+}
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c2 sub_4011e2(a0#w5: ptr#d1 Cache) -> void
+{
+  let v21#w6: ptr#d3 ?T4 = &stack[0];                        @4011e2
+  store[8](a0->next + 8) = a0->prev;                         @4011f9
+  store[8](a0->prev + 0) = a0->next;                         @40120c
+  a0->next = 0;                                              @401213
+  a0->prev = 0;                                              @40121e
+  return;                                                    @401228
+}
+holes: ?T4 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c3 sub_401229(a0#w10: ptr#d1 Cache, a1#w11: ptr#d1 Cache) -> void
+{
+  let v22#w12: ptr#d4 ?T5 = &stack[0];                       @401229
+  a1->next = a0;                                             @40123d
+  a1->prev = a0->prev;                                       @40124c
+  store[8](a0->prev + 0) = a1;                               @40125c
+  a0->prev = a1;                                             @401267
+  return;                                                    @40126d
+}
+holes: ?T5 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c4 sub_40126e(a0#w15: ptr#d1 Cache, a1#w16: ptr#d1 Cache) -> void
+{
+  let v24#w17: ptr#d5 ?T6 = &stack[0];                       @40126e
+  sub_401229(a0->next, a1, a1);                              @40128f
+  return;                                                    @401296
+}
+holes: ?T6 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c5 sub_401297(a0#w19: ptr#d1 Cache, a1#w20: i32) -> ptr#d1 Cache
+{
+ L_401297:
+  let v68#w21: ptr#d6 ?T8 = &stack[0];                       @401297
+  a0->searches = (a0->searches + 1);                         @4012b6
+  let v71#w24: ptr#d1 Cache = a0->prev;                      @4012c2
+  goto L_401316;                                             @4012c6
+ L_4012c8:
+  if ((a1 == v67->key)) goto L_4012d4 else goto L_40130a;    @4012d2
+ L_4012d4:
+  v67->hits = (v67->hits + 1);                               @4012e2
+  sub_4011e2(v67);                                           @4012ec
+ L_4012f1:
+  sub_401229(a0, v67, v67);                                  @4012ff
+ L_401304:
+  let v60#w24: ptr#d1 Cache = v67;                           @401304
+  goto L_401339;                                             @401308
+ L_40130a:
+  let v72#w24: ptr#d1 Cache = v67->prev;                     @401312
+  goto L_401316;                                             @401312
+ L_401316:
+  let v67#w24: ptr#d1 Cache = φ(L_40130a: v72, L_401297: v71); @401316
+  if ((v67 == a0)) goto L_401320 else goto L_4012c8;         @40131e
+ L_401320:
+  a0->misses = (a0->misses + 1);                             @401330
+  let v53#w24: ptr#d1 Cache = 0;                             @401334
+  goto L_401339;                                             @401334
+ L_401339:
+  let v11#w24: ptr#d1 Cache = φ(L_401320: v53, L_401304: v60); @401339
+  return v11;                                                @40133a
+}
+holes: ?T8 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c6 sub_40133b(a0#w27: ptr#d1 Cache, a1#w28: i32, a2#w29: ptr#d7 ptr#d19 u8) -> void
+{
+  let v123#w30: ptr#d8 ?T13 = &stack[0];                     @40133b
+  let v128#w32: ptr#d1 Cache = sub_401297(a0, a1, a1);       @40135f
+  if (v128 == null) {                                        @401368
+    if ((load[8,int](a0 + 48) == a0->capacity)) {            @40139e
+      let v130#w35: ptr#d1 Cache = a0->next;                 @4013a7
+      printf(0x402008, v130->key, &v130->name, v130->hits);  @4013d2
+      sub_4011e2(v130);                                      @4013de
+      free(v130);                                            @4013ea
+      store[8](a0 + 48) = (load[8,int](a0 + 48) - 1);        @4013ff
+      a0->evictions = (a0->evictions + 1);                   @401413
+    }
+    let v135#w39: ptr#d1 Cache = calloc(1, 48);              @401426
+    if (v135 == null) {                                      @40142f
+      exit(1);                                               @401436
+    }
+    v135->key = a1;                                          @401442
+    strncpy(&v135->name, a2, 23);                            @40145c
+    sub_401229(a0, v135, v135);                              @40146f
+    store[8](a0 + 48) = (load[8,int](a0 + 48) + 1);          @401484
+  } else {
+    let a0#w27: ptr#d1 Cache = strncpy(&v128->name, a2, 23); @401381
+  }
+  return;                                                    @401489
+}
+holes: ?T13 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c7 sub_40148a(a0#w43: ptr#d1 Cache, a1#w44: ptr#d19 u8) -> void
+{
+  let v103#w45: ptr#d9 ?T21 = &stack[0];                     @40148a
+  let v97#w47: i32 = 0;                                      @40149a
+  let v100#w48: i32 = 0;                                     @4014a2
+  printf(0x402028, a1);                                      @4014bb
+  let v99#w49: ptr#d1 Cache = a0->prev;                      @4014c8
+  while ((v99 != a0)) {                                      @401513
+    printf(0x402034, v99->key, &v99->name, v99->hits);       @4014f5
+    v99 = v99->prev;                                         @401502
+    v97 = (v97 + 1);                                         @401506
+  }
+  puts(0x402040);                                            @40151a
+  printf(0x402047);                                          @401529
+  let v102#w51: ptr#d1 Cache = a0->next;                     @401535
+  while ((v102 != a0)) {                                     @40156b
+    printf(0x402058, v102->key);                             @40154e
+    v102 = v102->next;                                       @40155a
+    v100 = (v100 + 1);                                       @40155e
+  }
+  return;                                                    @401591
+}
+holes: ?T21 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c8 sub_401592(a0#w52: ptr#d1 Cache, a1#w53: ?T17) -> void
+{
+ L_401592:
+  let v56#w53: ?T17 = a1;                                    @40159e
+  goto L_4015ce;                                             @4015a1
+ L_4015a3:
+  let v58#w54: ptr#d1 Cache = a0->prev;                      @4015ab
+  sub_4011e2(v58);                                           @4015b6
+ L_4015bb:
+  sub_40126e(a0, v58, v58);                                  @4015c9
+ L_4015ce:
+  let v51#w53: ?T17 = φ(L_4015bb: v57, L_401592: v56);       @4015ce
+  let v24#w55: ?T17 = v51;                                   @4015ce
+  let v57#w53: ?T17 = (u32)(v24 - 1);                        @4015d4
+  if ((v24 <= 0)) goto L_4015e9 else goto L_4015db;          @4015d9
+ L_4015db:
+  let v30#w55: ?T17 = load[8,int](a0 + 48);                  @4015df
+  if ((load[8,int](a0 + 48) <= 1)) goto L_4015e9 else goto L_4015a3; @4015e7
+ L_4015e9:
+  let v14#w55: ?T17 = φ(L_4015ce: v24, L_4015db: v30);       @4015e9
+  return;                                                    @4015eb
+}
+holes: ?T17 :: [4/8,4/8,int]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c9 sub_4015ec(a0#w57: ptr#d1 Cache) -> void
+{
+  let v40#w58: ptr#d1 Cache = a0->prev;                      @401600
+  while ((v40 != a0)) {                                      @40162e
+    let v46#w58: ptr#d1 Cache = v40->prev;                   @40160e
+    free(v40);                                               @401619
+    v40 = v46;                                               @401626
+  }
+  a0->prev = a0;                                             @401638
+  a0->next = a0;                                             @401644
+  store[8](a0 + 48) = 0;                                     @40164b
+  return;                                                    @401655
+}
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88
+
+fn#c10 sub_401656() -> i32
+{
+  local local_184: ptr#d19 u8;                               @stack[-184]
+  local local_152: i32;                                      @stack[-152]
+  let v140#w59: ptr#d10 ?T25 = &stack[0];                    @401656
+  let v141#w61: i32 = 1;                                     @401661
+  let v142#w62: i32 = 2;                                     @40166b
+  let v143#w63: i32 = 3;                                     @401675
+  let v144#w64: i32 = 2;                                     @40167f
+  let v145#w65: i32 = 4;                                     @401689
+  let v146#w66: i32 = 1;                                     @401690
+  let v147#w67: i32 = 5;                                     @401697
+  let v148#w68: i32 = 3;                                     @40169e
+  let v149#w69: i32 = 6;                                     @4016a5
+  let v150#w70: i32 = 2;                                     @4016ac
+  let v151#w71: i32 = 2;                                     @4016b3
+  let v152#w72: i32 = 7;                                     @4016ba
+  sub_401196(&stack[-104], 4);                               @4016cd
+  let v139#w74: i32 = 0;                                     @4016d2
+  while ((v139 <= 11)) {                                     @401747
+    snprintf(&local_184, 24, 0x402078, load[4,?]((&local_152 + (v139 * 4)) + 0)); @401700
+    printf(0x402082, load[4,?]((&local_152 + (v139 * 4)) + 0)); @40171b
+    sub_40133b(&stack[-104], load[4,?]((&local_152 + (v139 * 4)) + 0), &local_184, load[4,?]((&local_152 + (v139 * 4)) + 0)); @40173a
+    v139 = (v139 + 1);                                       @40173f
+  }
+  sub_40148a(&stack[-104], 0x40208e);                        @401755
+  let v66#w94: ptr#d1 Cache = sub_401297(&stack[-104], 2);   @401766
+  if (v66 == null) {                                         @40176e
+    let v10#w95: ptr#d19 u8 = 0x4020a1;                      @401777
+  } else {
+    v10 = 0x40209d;                                          @401770
+  }
+  printf(0x4020a6, v10);                                     @401789
+  let v81#w96: ptr#d1 Cache = sub_401297(&stack[-104], 99);  @40179a
+  if (v81 == null) {                                         @4017a2
+    let v11#w97: ptr#d19 u8 = 0x4020a1;                      @4017ab
+  } else {
+    v11 = 0x40209d;                                          @4017a4
+  }
+  printf(0x4020b6, v11);                                     @4017bd
+  sub_40148a(&stack[-104], 0x4020c7);                        @4017ce
+  sub_401592(&stack[-104], 2);                               @4017df
+  sub_40148a(&stack[-104], 0x4020d5);                        @4017f0
+  printf(0x4020e8, load[8,?](&stack[-40] + 0), load[8,?](&stack[-32] + 0), load[8,?](&stack[-24] + 0), (u64)⟨(Conv(128->64, ((0x0<64> CONCAT ((Load(addr=stack_base-40, size=8, endness=Iend_LE) - Load(addr=stack_base-32, size=8, endness=Iend_LE)) * 0x3e8<64>)) % Conv(64->128, Load(addr=stack_base-40, size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT ((Load(addr=stack_base-40, size=8, endness=Iend_LE) - Load(addr=stack_base-32, size=8, endness=Iend_LE)) * 0x3e8<64>)) / Conv(64->128, Load(addr=stack_base-40, size=8, endness=Iend_LE)))))⟩); @401832
+  sub_4015ec(&stack[-104]);                                  @40183e
+  return 0;                                                  @401849
+}
+holes: ?T25 :: [?,?,⊤]
+types: struct Cache { 0: next: ptr Cache; 8: prev: ptr Cache; 16: key: i32; 20: name: u8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: capacity: i64; 64: searches: i64; 72: misses: i64; 80: evictions: i64 } size 88

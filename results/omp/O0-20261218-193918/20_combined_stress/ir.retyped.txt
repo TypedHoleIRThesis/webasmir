@@ -1,0 +1,697 @@
+# 20_combined_stress.stripped re-typed by 20_combined_stress.stripped-20261218-203336.sqlite
+
+## claims
+a1: declare struct Link { 0: next: ptr Link; 8: prev: ptr Link } size 16
+a2: ?T1 = Link
+a3: ?T3 = Link
+a4: dead @4011b6 of sub_4011b6
+a5: declare struct Node { 0: name: i8[16]; 16: f16: u16; 18: f18: u16; 20: f20: u16; 24: events: Link; 40: count: i32; 48: parent: ptr Node; 56: child: ptr Node; 64: sibling: ptr Node; 72: grid: i8[24] } size 96
+a6 (retracted): ?T11 = Node
+a7: declare struct Node2 { 0: f0: u16; 2: f2: u16; 4: name_tail: i8[12]; 16: f16: u16; 18: f18: u16; 20: f20: u16; 24: events: Link; 40: count: i32; 48: parent: ptr Node2; 56: child: ptr Node2; 64: sibling: ptr Node2; 72: grid: i8[24] } size 96
+a8 (retracted): ?T11 = Node2
+a9 (retracted): type(v95 of sub_40166f) = ptr i8
+a10 (retracted): ?T11 = Node2
+a11 (retracted): declare struct Exp { 0: a: i8; 0: b: u16 } size 4
+a12 (retracted): type(v50 of sub_401832) = ptr ?T109
+a13: declare struct Payload { 0: len: u16; 2: cap: u16 } size 4
+a14 (retracted): type(ret of sub_401832) = ptr Payload
+a15: declare struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?T11; 88: fn: ptr void } size 96
+a16: ?T18 = Event
+
+## nogoods
+n1 {a5, a6} [S-Clash] i8[16] is class agg but the binary uses it as int — witness 40185c: mov qword ptr [rbp - 8], rax; 40189e: call 0x4010a0
+n2 {a5, a6} [S-Clash] struct Node: the binary accesses +2, which is inside field name — witness 401884: mov word ptr [rax + 2], dx
+n3 {a7, a8} [S-Clash] u16 is [2,2,int] but the binary accesses 1 bytes — witness 40171d: mov byte ptr [rax], dil
+n4 {a10, a7} [S-Clash] u16 is [2,2,int] but the binary accesses 1 bytes — witness 40171d: mov byte ptr [rax], dil
+n5 {a11} [K-Struct] struct Exp: fields a and b overlap — witness 
+n6 {a10, a11, a7, a9} [S-Clash] Node2 is class agg but the binary uses it as int — witness 40185c: mov qword ptr [rbp - 8], rax; 40189e: call 0x4010a0
+n7 {a13, a14} [S-Clash] u16 is [2,2,int] but the binary accesses 1 bytes — witness 40171d: mov byte ptr [rax], dil
+n8 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +16..+18 — witness 401476: mov word ptr [rax + 0x10], dx; 401dd7: movzx eax, word ptr [rax + 0x10]
+n9 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +18..+20 — witness 401482: mov word ptr [rax + 0x12], dx; 401dcb: movzx eax, word ptr [rax + 0x12]
+n10 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +20..+22 — witness 40148e: mov word ptr [rax + 0x14], dx; 401dc0: movzx eax, word ptr [rax + 0x14]
+n11 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +24..+32 — witness 401ac9: mov rax, qword ptr [rax + 0x18]; 401ead: mov rax, qword ptr [rax + 0x18]; 4020e2: mov rax, qword ptr [rax + 0x18]
+n12 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +40..+44 — witness 40169e: mov eax, dword ptr [rax + 0x28]; 4016a8: mov dword ptr [rax + 0x28], edx; 401774: mov eax, dword ptr [rax + 0x28]; 40177e: mov dword ptr [rax + 0x28], edx
+n13 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +48..+56 — witness 4014f0: mov qword ptr [rax + 0x30], rdx
+n14 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +56..+64 — witness 401b1d: mov rax, qword ptr [rax + 0x38]; 401eec: mov rax, qword ptr [rax + 0x38]; 402145: mov rax, qword ptr [rax + 0x38]
+n15 {a13, a14} [S-Clash] struct Payload has size 4 but the binary accesses +64..+72 — witness 401b3a: mov rax, qword ptr [rax + 0x40]; 401f0e: mov rax, qword ptr [rax + 0x40]; 402153: mov rax, qword ptr [rax + 0x40]
+n16 {a15, a16} [S-Clash] ptr is class ptr but the binary uses it as int — witness 401617: mov qword ptr [rax + 0x58], 0x40125d; 401625: mov qword ptr [rax + 0x58], 0x40129c; 401633: mov qword ptr [rax + 0x58], 0x4012fb; 401641: mov qword ptr [rax + 0x58], 0x401361
+n17 {a15, a16} [S-Clash] struct Event: the binary accesses +74, which is inside field payload — witness 402289: mov word ptr [rax + 0x4a], 0x1c; 40230d: mov word ptr [rax + 0x4a], 0x2d
+n18 {a15, a16} [S-Clash] struct Event: the binary accesses +76, which is inside field payload — witness 402293: mov byte ptr [rax + 0x4c], 7; 402317: mov word ptr [rax + 0x4c], 0x12c
+n19 {a15, a16} [S-Clash] struct Event: the binary accesses +78, which is inside field payload — witness 402321: mov byte ptr [rax + 0x4e], 3
+n20 {a15, a16} [S-Clash] struct Event: the binary accesses +80, which is padding (no field) — witness 401f51: mov eax, dword ptr [rax + 0x50]; 401f5b: mov dword ptr [rax + 0x50], edx; 402458: mov edx, dword ptr [rax + 0x50]; 402482: mov edx, dword ptr [rax + 0x50]
+
+fn#c1 sub_4011b6(a0#w1: ptr#d1 Link) -> void
+{
+  a0->next = a0;                                             @4011c6
+  a0->prev = a0;                                             @4011d1
+  return;                                                    @4011d7
+}
+holes: ?T2 :: [?,?,⊤]
+types: struct Link { 0: next: ptr Link; 8: prev: ptr Link } size 16
+
+fn#c2 sub_4011d8(a0#w4: ptr#d1 Link, a1#w5: ptr#d1 Link) -> void
+{
+  let v22#w6: ptr#d4 ?T4 = &stack[0];                        @4011d8
+  a1->prev = a0->prev;                                       @4011f0
+  a1->next = a0;                                             @4011fc
+  store[8](a0->prev + 0) = a1;                               @40120b
+  a0->prev = a1;                                             @401216
+  return;                                                    @40121c
+}
+holes: ?T4 :: [?,?,⊤]
+types: struct Link { 0: next: ptr Link; 8: prev: ptr Link } size 16
+
+fn#c3 sub_40121d(a0#w9: ptr#d1 Link) -> void
+{
+  let v28#w10: ptr#d5 ?T5 = &stack[0];                       @40121d
+  store[8](a0->prev + 0) = a0->next;                         @401238
+  store[8](a0->next + 8) = a0->prev;                         @40124a
+  sub_4011b6(a0);                                            @401255
+  return;                                                    @40125c
+}
+holes: ?T5 :: [?,?,⊤]
+types: struct Link { 0: next: ptr Link; 8: prev: ptr Link } size 16
+
+fn#c4 sub_401416(a0#w14: ?T6, a1#w15: ?T7, a2#w16: ?T8, a3#w17: ?T9) -> ptr#d7 ?T11
+{
+  let v53#w18: ptr#d6 ?T10 = &stack[0];                      @401416
+  let v59#w20: ptr#d7 ?T11 = calloc(1, 96);                  @401441
+  if (v59 == null) {                                         @40144a
+    exit(1);                                                 @401451
+  }
+  strncpy(v59, a0, 15);                                      @401469
+  store[2](v59 + 16) = a1;                                   @401476
+  store[2](v59 + 18) = a2;                                   @401482
+  store[2](v59 + 20) = a3;                                   @40148e
+  sub_4011b6((v59 + 24));                                    @40149d
+  return v59;                                                @4014a7
+}
+holes: ?T6 :: [8,8,⊤]
+       ?T7 :: [2,2,⊤]
+       ?T8 :: [2,2,⊤]
+       ?T9 :: [2,2,⊤]
+       ?T10 :: [?,?,⊤]
+       ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+
+fn#c5 sub_4014a8(a0#w23: ptr#d7 ?T11, a1#w24: ptr#d7 ?T11) -> ptr#d7 ?T11
+{
+  let v37#w25: ptr#d7 ptr#d7 ?T11 = (a0 + 56);               @4014bc
+  while (*v37 != null) {                                     @4014db
+    v37 = (*v37 + 64);                                       @4014cd
+  }
+  *v37 = a1;                                                 @4014e5
+  store[8](a1 + 48) = a0;                                    @4014f0
+  return a1;                                                 @4014f9
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T12 :: [?,?,⊤]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+
+fn#c6 sub_4014fa(a0#w28: ptr#d8 ?T13, a1#w29: ?T14, a2#w30: i32, a3#w31: u64) -> ptr#d10 Event
+{
+ L_4014fa:
+  let v103#w32: ptr#d9 ?T17 = &stack[0];                     @4014fa
+ L_401520:
+  let v109#w34: ptr#d10 Event = calloc(1, 96);               @401520
+  if (v109 == null) goto L_40152b else goto L_401535;        @401529
+ L_40152b:
+  exit(1);                                                   @401530
+ L_401535:
+  let v26#w36: i32 = load[4,int](a0 + 16);                   @401539
+  store[4](a0 + 16) = (v26 + 1);                             @401543
+  v109->id = v26;                                            @40154a
+  strncpy(&v109->name, a1, 19);                              @401563
+ L_401568:
+  v109->kind = a2;                                           @40156f
+  v109->f32 = a3;                                            @40157a
+  v109->f40 = 100;                                           @401582
+  memcpy(&v109->f42, 0x403008, 4);                           @40159d
+ L_4015a2:
+  v109->f24 = (u16)((v109->id - ((u32)(((((v109->id * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) + 1); @4015ce
+  v109->f26 = (u16)((v109->id & 1) + 1);                     @4015e2
+  v109->f28 = 1;                                             @4015ea
+  sub_4011b6(&v109->events);                                 @4015fb
+ L_401600:
+  if ((a2 <= 4)) goto L_401606 else goto L_401658;           @401604
+ L_401606:
+  goto L_-1;                                                 @401611
+ L_401613:
+  v109->fn = 0x40125d;                                       @401617   ⚠ n16
+  goto L_401658;                                             @40161f
+ L_401621:
+  v109->fn = 0x40129c;                                       @401625   ⚠ n16
+  goto L_401658;                                             @40162d
+ L_40162f:
+  v109->fn = 0x4012fb;                                       @401633   ⚠ n16
+  goto L_401658;                                             @40163b
+ L_40163d:
+  v109->fn = 0x401361;                                       @401641   ⚠ n16
+  goto L_401658;                                             @401649
+ L_40164b:
+  v109->fn = 0x4013b9;                                       @40164f   ⚠ n16
+  goto L_401658;                                             @401657
+ L_401658:
+  store[4](a0 + 20) = (load[4,int](a0 + 20) + 1);            @401666
+  return v109;                                               @40166e
+}
+holes: ?T13 :: [>=24, 4, agg]  :> { 16: i32, 20: [4,4,int] }
+       ?T14 :: [8,8,⊤]
+       ?T17 :: [?,?,⊤]
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+marks: n16 {a15, a16}: ptr is class ptr but the binary uses it as int — witness 401617: mov qword ptr [rax + 0x58], 0x40125d; 401625: mov qword ptr [rax + 0x58], 0x40129c; 401633: mov qword ptr [rax + 0x58], 0x4012fb; 401641: mov qword ptr [rax + 0x58], 0x401361
+
+fn#c7 sub_40166f(a0#w53: ptr#d7 ?T11) -> void
+{
+ L_40166f:
+  let v105#w54: ptr#d11 ?T34 = &stack[0];                    @40166f
+  sub_4011d8((a0 + 24), (v30 + 56), (v30 + 56));             @401695
+ L_40169a:
+  let v45#w53: ptr#d7 ?T11 = a0;                             @4016a4
+  store[4](a0 + 40) = (load[4,int](a0 + 40) + 1);            @4016a8
+  let v109#w61: ?T38 = 0;                                    @4016ab
+  goto L_40173f;                                             @4016b1
+ L_4016b6:
+  let v110#w62: ?T39 = 0;                                    @4016b6
+  goto L_40172d;                                             @4016bc
+ L_4016be:
+  if ((load[1,?](((((u64)v101 * 6) + a0) + (u64)v103) + 72) == 0)) goto L_4016ed else goto L_401722; @4016eb
+ L_4016ed:
+  let v95#w53: ptr#d7 ?T11 = (((((u64)v101 * 6) + a0) + (u64)v103) + 72); @401719
+  store[1](v95 + 0) = (u8)load[4,⊤](v30 + 0);                @40171d
+  goto L_40174a;                                             @401720
+ L_401722:
+  let v111#w62: ?T39 = (v103 + 1);                           @401729
+  goto L_40172d;                                             @401729
+ L_40172d:
+  let v103#w62: ?T39 = φ(L_4016b6: v110, L_401722: v111);    @40172d
+  if ((((u64)v103 * 0x1000000000000) <= 0x5000000000000)) goto L_4016be else goto L_401734; @401732
+ L_401734:
+  let v77#w53: ptr#d7 ?T11 = (u64)(v101 + 1);                @401738
+  let v112#w61: ?T38 = (u16)v77;                             @40173b
+  goto L_40173f;                                             @40173b
+ L_40173f:
+  let v101#w61: ?T38 = φ(L_401734: v112, L_40169a: v109);    @40173f
+  let v3#w53: ptr#d7 ?T11 = φ(L_40169a: v45, L_401734: v77); @40173f
+  if ((((u64)v101 * 0x1000000000000) <= 0x3000000000000)) goto L_4016b6 else goto L_40174a; @401744
+ L_40174a:
+  let v17#w53: ptr#d7 ?T11 = φ(L_40173f: v3, L_4016ed: v95); @40174a
+  return;                                                    @40174b
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T34 :: [?,?,⊤]
+       ?T35 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T38 :: [2,2,int]
+       ?T39 :: [2,2,int]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+
+fn#c8 sub_40174c(a0#w84: ptr#d7 ?T11, a1#w85: ptr#d7 ?T11, a2#w86: ptr#d10 Event) -> void
+{
+  let v106#w87: ptr#d14 ?T56 = &stack[0];                    @40174c
+  sub_40121d(&a2->events);                                   @40176b
+  store[4](a0 + 40) = (load[4,int](a0 + 40) - 1);            @40177e
+  let v103#w91: ?T57 = 0;                                    @401781
+  while ((((u64)v103 * 0x1000000000000) <= 0x3000000000000)) { @401816
+    let v105#w92: ?T58 = 0;                                  @40178c
+    while ((((u64)v105 * 0x1000000000000) <= 0x5000000000000)) { @401804
+      if ((load[1,?](((((u64)v103 * 6) + a0) + (u64)v105) + 72) == (u8)a2->id)) { @4017c7
+        store[1](((((u64)v103 * 6) + a0) + (u64)v105) + 72) = 0; @4017f1
+      }
+      v105 = (v105 + 1);                                     @4017fb
+    }
+    v103 = (v103 + 1);                                       @40180d
+  }
+  sub_40166f(a1, a2, a2);                                    @40182a
+  return;                                                    @401831
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T56 :: [?,?,⊤]
+       ?T57 :: [2,2,int]
+       ?T58 :: [2,2,int]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+
+fn#c9 sub_401832(a0#w112: ?T74, a1#w113: ?T50, a2#w114: ?T75) -> ptr#d7 ?T11
+{
+  let v45#w115: ptr#d17 ?T76 = &stack[0];                    @401832
+  let v50#w117: ptr#d7 ?T11 = malloc((u64)(a1 + 4));         @40185c
+  if (v50 == null) {                                         @401865
+    exit(1);                                                 @40186c
+  }
+  store[2](v50 + 0) = a1;                                    @401879
+  store[2](v50 + 2) = a2;                                    @401884
+  memcpy((v50 + 4), a0, (u64)a1);                            @40189e
+  return v50;                                                @4018a8
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T50 :: [1/2,1/2,int]
+       ?T74 :: [8,8,ptr]
+       ?T75 :: [2,2,⊤]
+       ?T76 :: [?,?,⊤]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+
+fn#c10 sub_4018a9(a0#w123: ptr#d18 ?T81, a1#w124: ptr#d10 Event, a2#w125: ?T82) -> ptr#d18 ?T81
+{
+  if (a0 == null) {                                          @4018c1
+    a0 = calloc(1, 40);                                      @4018d2
+    if (a0 == null) {                                        @4018db
+      exit(1);                                               @4018e2
+    }
+    store[4](a0 + 0) = a1->id;                               @4018f1
+    store[8](a0 + 8) = a1;                                   @4018fb
+    store[4](a0 + 32) = a2;                                  @401906
+  } else {
+    if ((a1->id < load[4,int](a0 + 0))) {                    @40191d
+      store[8](a0 + 16) = sub_4018a9(load[8,ptr](a0 + 16), a1, (a2 + 1)); @401940
+    } else {
+      store[8](a0 + 24) = sub_4018a9(load[8,ptr](a0 + 24), a1, (a2 + 1)); @401967
+    }
+  }
+  return a0;                                                 @401970
+}
+holes: ?T81 :: [>=36, 8, agg]  :> { 0: i32, 8: ptr#d10 Event, 16: ptr#d18 ?T81, 24: ptr#d18 ?T81, 32: [4,4,int] }
+       ?T82 :: [4,4,int]
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+
+fn#c11 sub_401971(a0#w129: ptr#d18 ?T81, a1#w130: ?T83) -> ptr#d10 Event
+{
+ L_401971:
+  let v43#w129: ptr#d18 ?T81 = a0;                           @401975
+  goto L_4019b4;                                             @40197c
+ L_40197e:
+  if ((a1 == load[4,int](v41 + 0))) goto L_401989 else goto L_401993; @401987
+ L_401989:
+  let v35#w131: ptr#d10 Event = load[8,ptr](v41 + 8);        @40198d
+  goto L_4019c0;                                             @401991
+ L_401993:
+  if ((a1 < load[4,int](v41 + 0))) goto L_40199e else goto L_4019a8; @40199c
+ L_40199e:
+  let v31#w129: ptr#d18 ?T81 = load[8,ptr](v41 + 16);        @4019a2
+  goto L_4019b0;                                             @4019a6
+ L_4019a8:
+  let v33#w129: ptr#d18 ?T81 = load[8,ptr](v41 + 24);        @4019ac
+  goto L_4019b0;                                             @4019ac
+ L_4019b0:
+  let v7#w129: ptr#d18 ?T81 = φ(L_40199e: v31, L_4019a8: v33); @4019b0
+  let v45#w129: ptr#d18 ?T81 = v7;                           @4019b0
+  goto L_4019b4;                                             @4019b0
+ L_4019b4:
+  let v41#w129: ptr#d18 ?T81 = φ(L_4019b0: v45, L_401971: v43); @4019b4
+  if (v41 == null) goto L_4019bb else goto L_40197e;         @4019b9
+ L_4019bb:
+  let v36#w131: ptr#d10 Event = 0;                           @4019bb
+  goto L_4019c0;                                             @4019bb
+ L_4019c0:
+  let v11#w131: ptr#d10 Event = φ(L_4019bb: v36, L_401989: v35); @4019c0
+  return v11;                                                @4019c1
+}
+holes: ?T81 :: [>=36, 8, agg]  :> { 0: i32, 8: ptr#d10 Event, 16: ptr#d18 ?T81, 24: ptr#d18 ?T81, 32: [4,4,int] }
+       ?T83 :: [4,4,⊤]
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+
+fn#c12 sub_4019c2(a0#w132: ptr#d18 ?T81) -> void
+{
+  if (a0 != null) {                                          @4019d3
+    sub_4019c2(load[8,ptr](a0 + 16));                        @4019e4
+    if ((load[8,?](load[8,ptr](a0 + 8) + 88) == 0)) {        @4019f8
+    } else {
+      call#c? *load[8,?](load[8,ptr](a0 + 8) + 88)(load[8,ptr](a0 + 8)); @401a11
+    }
+    printf(0x403038, load[4,int](a0 + 0), load[4,int](a0 + 32), (load[8,ptr](a0 + 8) + 4)); @401a54
+    sub_4019c2(load[8,ptr](a0 + 24));                        @401a64
+  }
+  return;                                                    @401a6d
+}
+holes: ?T81 :: [>=36, 8, agg]  :> { 0: i32, 8: ptr#d10 Event, 16: ptr#d18 ?T81, 24: ptr#d18 ?T81, 32: [4,4,int] }
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+
+fn#c13 sub_401a6e(a0#w135: ptr#d18 ?T81) -> void
+{
+  if (a0 != null) {                                          @401a7f
+    sub_401a6e(load[8,ptr](a0 + 16));                        @401a8c
+    sub_401a6e(load[8,ptr](a0 + 24));                        @401a9c
+    free(a0);                                                @401aa8
+  }
+  return;                                                    @401ab1
+}
+holes: ?T81 :: [>=36, 8, agg]  :> { 0: i32, 8: ptr#d10 Event, 16: ptr#d18 ?T81, 24: ptr#d18 ?T81, 32: [4,4,int] }
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+
+fn#c14 sub_401ab2(a0#w136: ptr#d7 ?T11) -> ?T86
+{
+  let v85#w137: ptr#d19 ?T85 = &stack[0];                    @401ab2
+  let v76#w139: ?T86 = 0;                                    @401abe
+  let v80#w140: ptr#d20 ?T87 = load[8,ptr](a0 + 24);         @401acd
+  while ((v80 != (a0 + 24))) {                               @401b17
+    let v89#w141: ptr#d21 ?T88 = (v80 - 56);                 @401adb
+    if ((load[8,⊤](v89 + 88) != 0)) {                        @401aea
+      v76 = (v76 + call#c? *load[8,⊤](v89 + 88)(v89));       @401afd
+    }
+    v80 = load[8,ptr](v80 + 0);                              @401b07
+  }
+  let v78#w145: ptr#d7 ?T11 = load[8,ptr](a0 + 56);          @401b21
+  while (v78 != null) {                                      @401b47
+    v76 = (v76 + sub_401ab2(v78));                           @401b33
+    v78 = load[8,ptr](v78 + 64);                             @401b3e
+  }
+  return v76;                                                @401b4d
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T85 :: [?,?,⊤]
+       ?T86 :: [4,4,int]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+       ?T88 :: [>=96, 8, agg]  :> { 88: [8,8,⊤] }
+
+fn#c15 sub_401b4e(a0#w147: ptr#d22 ?T90, a1#w148: ?T91) -> void
+{
+ L_401b4e:
+  let v201#w149: ptr#d23 ?T92 = &stack[0];                   @401b4e
+  let v204#w151: ?T93 = (u64)(⟨(Conv(128->s64, (((Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE) >>a 0x3f<8>) CONCAT Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE)) Mod (signed) Conv(16->s128, Load(addr=(vvar_0 + 0x28<64>), size=2, endness=Iend_LE)))) CONCAT Conv(128->s64, (((Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE) >>a 0x3f<8>) CONCAT Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE)) Div (signed) Conv(16->s128, Load(addr=(vvar_0 + 0x28<64>), size=2, endness=Iend_LE)))))⟩ >> 64); @401bca
+  let v205#w153: ?T94 = (u64)⟨(Conv(128->s64, (((Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE) >>a 0x3f<8>) CONCAT Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE)) Mod (signed) Conv(16->s128, Load(addr=(vvar_0 + 0x28<64>), size=2, endness=Iend_LE)))) CONCAT Conv(128->s64, (((Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE) >>a 0x3f<8>) CONCAT Load(addr=(vvar_0 + 0x20<64>), size=8, endness=Iend_LE)) Div (signed) Conv(16->s128, Load(addr=(vvar_0 + 0x28<64>), size=2, endness=Iend_LE)))))⟩; @401bcc
+  let v206#w155: ?T95 = (u64)load[2,⊤](a0 + 28);             @401bce
+  let v207#w157: ?T96 = (u64)load[2,⊤](a0 + 26);             @401bcf
+  printf(0x403068, (a1 * 2), 0x403065, load[4,⊤](a0 + 0), (a0 + 4), (u64)load[2,⊤](a0 + 24)); @401be4
+ L_401be9:
+  if ((load[4,⊤](a0 + 48) <= 4)) goto L_401bfd else goto L_401d5f; @401bf7
+ L_401bfd:
+  goto L_-1;                                                 @401c07
+ L_401c09:
+  printf(0x403092, (u64)load[2,ptr](a0 + 72), (u64)load[2,⊤](a0 + 74), (u64)load[1,⊤](a0 + 76), (a0 + 77)); @401c41
+ L_401c46:
+  goto L_401d5f;                                             @401c46
+ L_401c4b:
+  printf(0x4030ac, (u64)load[2,ptr](a0 + 72), (u64)load[2,⊤](a0 + 74)); @401c84
+ L_401c89:
+  goto L_401d5f;                                             @401c89
+ L_401c8e:
+  printf(0x4030c7, load[4,ptr](a0 + 72), (u64)load[1,⊤](a0 + 76), (u64)load[1,⊤](a0 + 77)); @401cb7
+ L_401cbc:
+  goto L_401d5f;                                             @401cbc
+ L_401cc1:
+  if (load[8,ptr](a0 + 72) == null) goto L_401ce6 else goto L_401cd5; @401cd3
+ L_401cd5:
+  let v150#w170: ?T108 = (u64)load[2,?](load[8,ptr](a0 + 72) + 2); @401ce1
+  goto L_401ceb;                                             @401ce4
+ L_401ce6:
+  let v151#w170: ?T108 = 0;                                  @401ce6
+  goto L_401ceb;                                             @401ce6
+ L_401ceb:
+  let v20#w170: ?T108 = φ(L_401cd5: v150, L_401ce6: v151);   @401ceb
+  if (load[8,ptr](a0 + 72) == null) goto L_401d08 else goto L_401cf8; @401cf6
+ L_401cf8:
+  let v170#w173: ?T110 = (u32)load[2,?](load[8,ptr](a0 + 72) + 0); @401d03
+  goto L_401d0d;                                             @401d06
+ L_401d08:
+  let v171#w173: ?T110 = 0;                                  @401d08
+  goto L_401d0d;                                             @401d08
+ L_401d0d:
+  let v21#w173: ?T110 = φ(L_401cf8: v170, L_401d08: v171);   @401d0d
+  printf(0x4030e8, v21, v20, load[4,⊤](a0 + 80));            @401d19
+ L_401d1e:
+  goto L_401d5f;                                             @401d1e
+ L_401d20:
+  if (load[8,ptr](a0 + 72) == null) goto L_401d45 else goto L_401d38; @401d36
+ L_401d38:
+  let v154#w176: ptr#d24 ?T109 = load[8,ptr](a0 + 72);       @401d40
+  goto L_401d4a;                                             @401d43
+ L_401d45:
+  let v155#w176: ptr#d24 ?T109 = 0x403107;                   @401d45
+  goto L_401d4a;                                             @401d45
+ L_401d4a:
+  let v18#w176: ptr#d24 ?T109 = φ(L_401d38: v154, L_401d45: v155); @401d4a
+  printf(0x403109, v18, (u64)load[2,⊤](a0 + 80));            @401d59
+ L_401d5e:
+  goto L_401d5f;                                             @401d5e
+ L_401d5f:
+  if ((load[8,⊤](a0 + 88) == 0)) goto L_401d7f else goto L_401d6c; @401d6a
+ L_401d6c:
+  let v187#w178: ?T112 = call#c? *load[8,⊤](a0 + 88)(a0);    @401d7b
+ L_401d7d:
+  goto L_401d84;                                             @401d7d
+ L_401d7f:
+  let v188#w178: ?T112 = 0;                                  @401d7f
+  goto L_401d84;                                             @401d7f
+ L_401d84:
+  let v14#w178: ?T112 = φ(L_401d7f: v188, L_401d7d: v187);   @401d84
+ L_401d95:
+  return;                                                    @401d97
+}
+holes: ?T90 :: [>=96, 8, agg]  :> { 0: [4,4,⊤], 24: [2,2,⊤], 26: [2,2,⊤], 28: [2,2,⊤], 48: [4,4,⊤], 72: ptr#d24 ?T109, 74: [2,2,⊤], 76: [1,1,⊤], 77: [1,1,⊤], 80: [2/4,2/4,⊤], 88: [8,8,⊤] }
+       ?T91 :: [4,4,int]
+       ?T92 :: [?,?,⊤]
+       ?T93 :: [?,?,⊤]
+       ?T94 :: [?,?,⊤]
+       ?T95 :: [8,8,⊤]
+       ?T96 :: [8,8,⊤]
+       ?T108 :: [8,8,⊤]
+       ?T109 :: [>=4, 2, agg]  :> { 0: [2,2,⊤], 2: [2,2,⊤] }
+       ?T110 :: [4,4,⊤]
+       ?T112 :: [?,?,⊤]
+
+fn#c16 sub_401d98(a0#w179: ptr#d7 ?T11, a1#w180: ?T113) -> void
+{
+  let v186#w181: ?T86 = sub_401ab2(a0);                      @401dec
+  let v187#w182: ?T37 = load[4,int](a0 + 40);                @401ded
+  printf(0x403158, (a1 * 2), 0x403065, a0, (u64)load[2,⊤](a0 + 16), (u64)load[2,⊤](a0 + 18), (u64)load[2,⊤](a0 + 20)); @401e01
+  let v174#w187: ?T118 = 0;                                  @401e0a
+  while ((((u64)v174 * 0x1000000000000) <= 0x3000000000000)) { @401ea3
+    printf(0x403180);                                        @401e2b
+    let v177#w188: ?T119 = 0;                                @401e30
+    while ((((u64)v177 * 0x1000000000000) <= 0x5000000000000)) { @401e87
+      printf(0x40318b, (u64)load[1,?](((((u64)v174 * 6) + a0) + (u64)v177) + 72)); @401e72
+      v177 = (v177 + 1);                                     @401e7e
+    }
+    putchar(10);                                             @401e8e
+    v174 = (v174 + 1);                                       @401e9a
+  }
+  let v181#w202: ptr#d20 ?T87 = load[8,ptr](a0 + 24);        @401eb1
+  while ((v181 != (a0 + 24))) {                              @401ee6
+    sub_401b4e((v181 - 56), (a1 + 1), (a1 + 1));             @401eca
+    v181 = load[8,ptr](v181 + 0);                            @401ed6
+  }
+  let v33#w207: ptr#d7 ?T11 = load[8,ptr](a0 + 56);          @401eec
+  let v179#w208: ptr#d7 ?T11 = load[8,ptr](a0 + 56);         @401ef0
+  while (v179 != null) {                                     @401f1b
+    sub_401d98(v179, (a1 + 1));                              @401f05
+    v33 = load[8,ptr](v179 + 64);                            @401f0e
+    v179 = load[8,ptr](v179 + 64);                           @401f12
+  }
+  return;                                                    @401f20
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T37 :: [4,4,int]
+       ?T86 :: [4,4,int]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+       ?T113 :: [4,4,int]
+       ?T118 :: [2,2,int]
+       ?T119 :: [2,2,int]
+
+fn#c17 sub_401f21(a0#w210: ptr#d10 Event) -> ?T134
+{
+ L_401f21:
+  let v199#w211: ptr#d26 ?T132 = &stack[0];                  @401f21
+  let v201#w213: ?T133 = 0;                                  @401f29
+  let v202#w214: ptr#d7 ?T11 = a0->payload;                  @401f38
+  if (v202 == null) goto L_401f43 else goto L_401f4d;        @401f41
+ L_401f43:
+  let v64#w215: ?T134 = 0;                                   @401f43
+  goto L_4020d0;                                             @401f48
+ L_401f4d:
+  store[4](a0 + 80) = (load[4,int](a0 + 80) + 1);            @401f5b   ⚠ n20
+  let v203#w217: ?T136 = 0;                                  @401f5e
+  goto L_4020a6;                                             @401f64
+ L_401f69:
+  let v204#w218: ?T137 = load[1,?]((v202 + (u64)v196) + 4);  @401f78
+  if (((v204 >> 4) <= 4)) goto L_401f8e else goto L_40209b;  @401f88
+ L_401f8e:
+  goto L_-1;                                                 @401f98
+ L_401f9a:
+  if ((v195 <= 15)) goto L_401fa4 else goto L_40208e;        @401f9e
+ L_401fa4:
+  let v103#w213: ?T133 = v195;                               @401fa8
+  let v205#w213: ?T133 = (v103 + 1);                         @401fae
+  store[4]((&stack[-104] + (v103 * 4)) + 0) = (u32)(v204 & 15); @401fb8
+  goto L_40208e;                                             @401fbc
+ L_401fc1:
+  if ((v195 <= 1)) goto L_402091 else goto L_401fcb;         @401fc5
+ L_401fcb:
+  store[4]((&stack[-104] + ((v195 - 2) * 4)) + 0) = (load[4,?]((&stack[-104] + ((v195 - 2) * 4)) + 0) + load[4,?]((&stack[-104] + ((v195 - 1) * 4)) + 0)); @401fee
+  let v206#w213: ?T133 = (v195 - 1);                         @401ff2
+  goto L_402091;                                             @401ff6
+ L_401ffb:
+  if ((v195 <= 1)) goto L_402094 else goto L_402005;         @401fff
+ L_402005:
+  store[4]((&stack[-104] + ((v195 - 2) * 4)) + 0) = (load[4,?]((&stack[-104] + ((v195 - 1) * 4)) + 0) * load[4,?]((&stack[-104] + ((v195 - 2) * 4)) + 0)); @402029
+  let v207#w213: ?T133 = (v195 - 1);                         @40202d
+  goto L_402094;                                             @402031
+ L_402033:
+  if ((v195 <= 1)) goto L_402097 else goto L_402039;         @402037
+ L_402039:
+  store[4]((&stack[-104] + ((v195 - 2) * 4)) + 0) = (load[4,?]((&stack[-104] + ((v195 - 2) * 4)) + 0) - load[4,?]((&stack[-104] + ((v195 - 1) * 4)) + 0)); @40205c
+  let v208#w213: ?T133 = (v195 - 1);                         @402060
+  goto L_402097;                                             @402064
+ L_402066:
+  if ((v195 <= 0)) goto L_40209a else goto L_40206c;         @40206a
+ L_40206c:
+  store[4]((&stack[-104] + ((v195 - 1) * 4)) + 0) = -load[4,?]((&stack[-104] + ((v195 - 1) * 4)) + 0); @402085
+  goto L_40209a;                                             @402089
+ L_40208e:
+  let v190#w213: ?T133 = φ(L_401f9a: v195, L_401fa4: v205);  @40208e
+  goto L_40209b;                                             @40208f
+ L_402091:
+  let v188#w213: ?T133 = φ(L_401fc1: v195, L_401fcb: v206);  @402091
+  goto L_40209b;                                             @402092
+ L_402094:
+  let v191#w213: ?T133 = φ(L_401ffb: v195, L_402005: v207);  @402094
+  goto L_40209b;                                             @402095
+ L_402097:
+  let v189#w213: ?T133 = φ(L_402033: v195, L_402039: v208);  @402097
+  goto L_40209b;                                             @402098
+ L_40209a:
+  goto L_40209b;                                             @40209a
+ L_40209b:
+  let v198#w213: ?T133 = φ(L_402091: v188, L_40209a: v195, L_402097: v189, L_40208e: v190, L_402094: v191, L_401f69: v195); @40209b
+  let v209#w217: ?T136 = (v196 + 1);                         @4020a2
+  goto L_4020a6;                                             @4020a2
+ L_4020a6:
+  let v195#w213: ?T133 = φ(L_401f4d: v201, L_40209b: v198);  @4020a6
+  let v196#w217: ?T136 = φ(L_401f4d: v203, L_40209b: v209);  @4020a6
+  let v7#w294: ?T195 = φ(L_40209b: v7);                      @4020a6
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_196{stack -14}), Conv(16->64, Load(addr=vvar_202{stack -24}, size=2, endness=Iend_LE)), vvar_7{reg 168})⟩) goto L_401f69 else goto L_4020b7; @4020b1
+ L_4020b7:
+  if ((v195 <= 0)) goto L_4020cb else goto L_4020bd;         @4020bb
+ L_4020bd:
+  let v182#w215: ?T134 = load[4,?]((&stack[-104] + ((v195 - 1) * 4)) + 0); @4020c5
+  goto L_4020d0;                                             @4020c9
+ L_4020cb:
+  let v183#w215: ?T134 = 0;                                  @4020cb
+  goto L_4020d0;                                             @4020cb
+ L_4020d0:
+  let v46#w215: ?T134 = φ(L_401f43: v64, L_4020bd: v182, L_4020cb: v183); @4020d0
+  return v46;                                                @4020d1
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+       ?T132 :: [?,?,⊤]
+       ?T133 :: [4,4,int]
+       ?T134 :: [4,4,⊤]
+       ?T136 :: [2,2,int]
+       ?T137 :: [1,1,int]
+       ?T142 :: [?,?,⊤]
+       ?T195 :: [?,?,⊤]
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+marks: n20 {a15, a16}: struct Event: the binary accesses +80, which is padding (no field) — witness 401f51: mov eax, dword ptr [rax + 0x50]; 401f5b: mov dword ptr [rax + 0x50], edx; 402458: mov edx, dword ptr [rax + 0x50]; 402482: mov edx, dword ptr [rax + 0x50]
+
+fn#c18 sub_4020d2(a0#w301: ptr#d7 ?T11) -> void
+{
+  let v77#w302: ptr#d20 ?T87 = load[8,ptr](a0 + 24);         @4020e6
+  while ((v77 != (a0 + 24))) {                               @40213f
+    let v84#w302: ptr#d20 ?T87 = load[8,ptr](v77 + 0);       @4020f3
+    let v85#w303: ptr#d42 ?T201 = (v77 - 56);                @4020ff
+    if ((load[4,⊤](v85 + 48) == 3)) {                        @40210d
+      free(load[8,ptr](v85 + 72));                           @40211a
+    }
+    free(v85);                                               @402126
+    v77 = v84;                                               @402133
+  }
+  let v74#w306: ptr#d7 ?T11 = load[8,ptr](a0 + 56);          @402149
+  while (v74 != null) {                                      @402174
+    let v90#w306: ptr#d7 ?T11 = load[8,ptr](v74 + 64);       @402157
+    sub_4020d2(v74);                                         @402162
+    v74 = v90;                                               @40216f
+  }
+  free(a0);                                                  @40217d
+  return;                                                    @402184
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+       ?T201 :: [>=80, 8, agg]  :> { 48: [4,4,⊤], 72: [8,8,ptr] }
+
+fn#c19 sub_402185() -> ?T215
+{
+  memset(&stack[-120], 0, 32);                               @40219e
+  let v330#w308: ?T203 = 1;                                  @4021a3
+  let v332#w309: ptr#d7 ?T11 = sub_401416(0x4031c0, 16, 16, 16); @4021c3
+  let v39#w310: ptr#d7 ?T11 = sub_401416(0x4031c6, 6, 4, 2); @4021db
+  let v335#w311: ptr#d7 ?T11 = sub_4014a8(v332, v39, v39);   @4021f2
+  let v51#w312: ptr#d7 ?T11 = sub_401416(0x4031cf, 8, 6, 4); @40220a
+  let v338#w313: ptr#d7 ?T11 = sub_4014a8(v332, v51, v51);   @402221
+  let v63#w314: ptr#d7 ?T11 = sub_401416(0x4031d5, 2, 2, 1); @402239
+  let v341#w315: ptr#d7 ?T11 = sub_4014a8(v335, v63, v63);   @402250
+  let v344#w316: ptr#d10 Event = sub_4014fa(&stack[-120], 0x4031db, 0, 0x30d4); @402277
+  store[2](v344 + 72) = 12;                                  @40227f
+  store[2](v344 + 74) = 28;                                  @402289   ⚠ n17
+  store[1](v344 + 76) = 7;                                   @402293   ⚠ n18
+  memcpy((v344 + 77), 0x4031e6, 6);                          @4022ac
+  sub_40166f(v335, v344, v344);                              @4022bf
+  let v349#w318: ptr#d18 ?T81 = sub_4018a9(v347, v344, 0, v344); @4022dc
+  let v351#w320: ptr#d10 Event = sub_4014fa(&stack[-120], 0x4031ec, 1, 3200); @4022fb
+  store[2](v351 + 72) = 120;                                 @402303
+  store[2](v351 + 74) = 45;                                  @40230d   ⚠ n17
+  store[2](v351 + 76) = 300;                                 @402317   ⚠ n18
+  store[1](v351 + 78) = 3;                                   @402321   ⚠ n19
+  sub_40166f(v335, v351, v351);                              @402333
+  let v354#w321: ptr#d18 ?T81 = sub_4018a9(v349, v351, 0, v351); @402350
+  let v356#w322: ptr#d10 Event = sub_4014fa(&stack[-120], 0x4031f3, 2, 500); @40236f
+  store[4](v356 + 72) = 0x1267;                              @402377
+  let v327#w323: ?T205 = 0;                                  @40237e
+  while ((v327 <= 7)) {                                      @4023aa
+    store[1]((v356 + v327) + 76) = (u8)((v327 * 3) + 90);    @40239e
+    v327 = (v327 + 1);                                       @4023a2
+  }
+  sub_40166f(v341, v356, v356);                              @4023ba
+  let v361#w331: ptr#d18 ?T81 = sub_4018a9(v354, v356, 0, v356); @4023d7
+  let v363#w332: ptr#d10 Event = sub_4014fa(&stack[-120], 0x4031fd, 3, 0x2260); @4023f6
+  v363->payload = sub_401832(0x4032d8, 8, 8);                @402412
+  sub_40166f(v338, v363, v363);                              @402424
+  let v367#w333: ptr#d18 ?T81 = sub_4018a9(v361, v363, 0, v363); @402441
+  let v369#w334: ?T134 = sub_401f21(v363);                   @402451
+  printf(0x403209, v369, load[4,int](v363 + 80));            @40246a
+  let v372#w335: ?T134 = sub_401f21(v363);                   @40247b
+  printf(0x403209, v372, load[4,int](v363 + 80));            @402494
+  let v375#w336: ptr#d10 Event = sub_4014fa(&stack[-120], 0x403227, 4, 0x3a98); @4024b4
+  v375->payload = v335;                                      @4024c0
+  store[2](v375 + 80) = 20;                                  @4024c8   ⚠ n20
+  sub_40166f(v338, v375, v375);                              @4024dc
+  let v378#w337: ptr#d18 ?T81 = sub_4018a9(v367, v375, 0, v375); @4024f9
+  puts(0x403233);                                            @402502
+  sub_401d98(v332, 0);                                       @402513
+  sub_40174c(v335, v341, v344, v341);                        @40252a
+  printf(0x403248, &v344->name);                             @402544
+  sub_401d98(v332, 0);                                       @402555
+  puts(0x40326f);                                            @40255f
+  sub_4019c2(v378);                                          @40256b
+  let v387#w339: ptr#d10 Event = sub_401971(v378, 3);        @402581
+  if (v387 == null) {                                        @40258a
+    let v8#w340: i32 = 0xffffffff;                           @402597
+  } else {
+    v8 = v387->kind;                                         @402593
+  }
+  if (v387 == null) {                                        @4025a1
+    let v12#w341: ptr#d10 i8[20] = 0x403283;                 @4025ad
+  } else {
+    v12 = &v387->name;                                       @4025a7
+  }
+  printf(0x403290, v12, v8);                                 @4025bf
+  let v390#w343: ?T86 = sub_401ab2(v332);                    @4025d2
+  printf(0x4032b0, v390, load[4,?](&stack[-100] + 0), v330); @4025ed
+  sub_401a6e(v378);                                          @4025f9
+  sub_4020d2(v332);                                          @402605
+  return 0;                                                  @402610
+}
+holes: ?T11 :: [>=72, 8, agg]  :> { 0: [1/2,1/2,int], 2: [2,2,⊤], 16: [2,2,⊤], 18: [2,2,⊤], 20: [2,2,⊤], 24: ptr#d20 ?T87, 40: [4,4,int], 48: ptr#d7 ?T11, 56: ptr#d7 ?T11, 64: ptr#d7 ?T11 }
+       ?T13 :: [>=24, 4, agg]  :> { 16: i32, 20: [4,4,int] }
+       ?T81 :: [>=36, 8, agg]  :> { 0: i32, 8: ptr#d10 Event, 16: ptr#d18 ?T81, 24: ptr#d18 ?T81, 32: [4,4,int] }
+       ?T86 :: [4,4,int]
+       ?T87 :: [?,?,⊤]  :> { 0: ptr#d20 ?T87 }
+       ?T134 :: [4,4,⊤]
+       ?T203 :: [?,?,⊤]
+       ?T205 :: [4,4,int]
+       ?T213 :: [?,?,⊤]
+       ?T214 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T215 :: [?,?,⊤]
+types: struct Event { 0: id: i32; 4: name: i8[20]; 24: f24: u16; 26: f26: u16; 28: f28: u16; 32: f32: u64; 40: f40: u16; 42: f42: i8[4]; 48: kind: i32; 56: events: Link; 72: payload: ptr ?*sub_401416.ret1@401441; 88: fn: ptr void } size 96
+marks: n17 {a15, a16}: struct Event: the binary accesses +74, which is inside field payload — witness 402289: mov word ptr [rax + 0x4a], 0x1c; 40230d: mov word ptr [rax + 0x4a], 0x2d
+       n18 {a15, a16}: struct Event: the binary accesses +76, which is inside field payload — witness 402293: mov byte ptr [rax + 0x4c], 7; 402317: mov word ptr [rax + 0x4c], 0x12c
+       n19 {a15, a16}: struct Event: the binary accesses +78, which is inside field payload — witness 402321: mov byte ptr [rax + 0x4e], 3
+       n20 {a15, a16}: struct Event: the binary accesses +80, which is padding (no field) — witness 401f51: mov eax, dword ptr [rax + 0x50]; 401f5b: mov dword ptr [rax + 0x50], edx; 402458: mov edx, dword ptr [rax + 0x50]; 402482: mov edx, dword ptr [rax + 0x50]

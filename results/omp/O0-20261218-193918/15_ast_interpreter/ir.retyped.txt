@@ -1,0 +1,972 @@
+# 15_ast_interpreter.stripped re-typed by 15_ast_interpreter.stripped-20261218-201653.sqlite
+
+## claims
+a1 (retracted): type(param 1 of c1) = i32
+a2 (retracted): type(param 0 of c1) = i32
+a3: ?T4 = ptr i8
+a4 (retracted): declare struct Node { 0: kind: i32; 4: id: i32; 8: a: ptr Node; 16: b: ptr Node; 24: c: ptr Node; 56: flag: i8; 72: argc: u8 } size 80
+a5 (retracted): ?T1 = Node
+a6 (retracted): type(a0 of sub_4011e6) = i32
+a7 (retracted): type(v35 of c1) = i32
+a8 (retracted): type(v35 of sub_4011e6) = i32
+a9 (retracted): declare struct Node { 0: kind: i32; 4: id: i32; 8: payload: i8[64]; 72: argc: u8 } size 80
+a10 (retracted): ?T1 = Node
+a11 (retracted): declare struct NodeTest { 0: kind: i32; 4: id: i32; 8: op: i32; 8: child: ptr NodeTest } size 80
+
+## nogoods
+n1 {a4, a5} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 40121c: mov dword ptr [rax], edx; 40121e: mov eax, dword ptr [rip + 0x3e7c]; 401227: mov dword ptr [rip + 0x3e73], edx; 401231: mov dword ptr [rdx + 4], eax
+n2 {a4, a5} [S-Clash] ptr is class ptr but the binary uses it as int — witness 401227: mov dword ptr [rip + 0x3e73], edx; 40128f: mov dword ptr [rax + 8], 2; 4012bd: mov qword ptr [rdx + 0x18], rax; 402073: mov rax, qword ptr [rax*8 + 0x4050c0]
+n3 {a10, a4} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 40121c: mov dword ptr [rax], edx; 40121e: mov eax, dword ptr [rip + 0x3e7c]; 401227: mov dword ptr [rip + 0x3e73], edx; 401231: mov dword ptr [rdx + 4], eax
+n4 {a10, a4} [S-Clash] ptr is class ptr but the binary uses it as int — witness 401227: mov dword ptr [rip + 0x3e73], edx; 40128f: mov dword ptr [rax + 8], 2; 4012bd: mov qword ptr [rdx + 0x18], rax; 402073: mov rax, qword ptr [rax*8 + 0x4050c0]
+n5 {a10, a9} [S-Clash] struct Node: the binary accesses +16, which is inside field payload — witness 401267: mov qword ptr [rax + 0x10], rdx; 4012a9: mov qword ptr [rax + 0x10], rdx; 401336: mov qword ptr [rax + 0x10], rdx; 40137b: mov qword ptr [rax + 0x10], rdx
+n6 {a10, a9} [S-Clash] struct Node: the binary accesses +24, which is inside field payload — witness 4012bd: mov qword ptr [rdx + 0x18], rax; 401342: mov qword ptr [rax + 0x18], rdx; 4013c7: mov qword ptr [rax + 0x18], rdx; 401413: mov qword ptr [rax + 0x18], rdx
+n7 {a10, a9} [S-Clash] struct Node: the binary accesses +56, which is inside field payload — witness 401467: mov byte ptr [rax + 0x38], 1; 401c89: movzx eax, byte ptr [rax + 0x38]; 402106: movzx eax, byte ptr [rax + 0x38]; 402161: movzx eax, byte ptr [rax + 0x38]
+n8 {a11} [K-Struct] struct NodeTest: fields child and op overlap — witness 
+
+fn#c1 sub_4011e6(a0#w1: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v35#w2: ptr#d1 ?T1 = calloc(1, 80);                    @401200
+  if (v35 == null) {                                         @401209
+    exit(1);                                                 @401210
+  }
+  store[4](v35 + 0) = a0;                                    @40121c
+  let v23#w4: ?T2 = load[4,?](0x4050a0 + 0);                 @40121e
+  store[4](0x4050a0 + 0) = (v23 + 1);                        @401227
+  store[4](v35 + 4) = v23;                                   @401231
+  return v35;                                                @401239
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T2 :: [4,4,int]
+
+fn#c2 sub_40123a(a0#w7: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v26#w8: ptr#d1 ?T1 = sub_4011e6(0);                    @401250
+  store[4](v26 + 8) = 0;                                     @401258
+  store[8](v26 + 16) = a0;                                   @401267
+  return v26;                                                @401270
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+
+fn#c3 sub_401271(a0#w9: ptr#d64 i8) -> ptr#d1 ?T1
+{
+  let v35#w10: ptr#d1 ?T1 = sub_4011e6(0);                   @401287
+  store[4](v35 + 8) = 2;                                     @40128f
+  store[8](v35 + 16) = strdup(a0);                           @4012a9
+  store[8](v35 + 24) = strlen(a0);                           @4012bd
+  return v35;                                                @4012c6
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+
+fn#c4 sub_4012c7(a0#w12: ?T5) -> ptr#d1 ?T1
+{
+  let v31#w13: ptr#d1 ?T1 = sub_4011e6(1);                   @4012dd
+  strncpy((v31 + 8), a0, 15);                                @4012f8
+  return v31;                                                @401302
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T5 :: [8,8,⊤]
+
+fn#c5 sub_401303(a0#w15: ptr#d1 ?T1, a1#w16: ptr#d1 ?T1, a2#w17: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v33#w18: ptr#d1 ?T1 = sub_4011e6(3);                   @401320
+  store[4](v33 + 8) = a0;                                    @40132b
+  store[8](v33 + 16) = a1;                                   @401336
+  store[8](v33 + 24) = a2;                                   @401342
+  return v33;                                                @40134b
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+
+fn#c6 sub_40134c(a0#w19: ptr#d1 ?T1, a1#w20: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v29#w21: ptr#d1 ?T1 = sub_4011e6(2);                   @401365
+  store[4](v29 + 8) = a0;                                    @401370
+  store[8](v29 + 16) = a1;                                   @40137b
+  return v29;                                                @401384
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+
+fn#c7 sub_401385(a0#w22: ?T7, a1#w23: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v35#w24: ptr#d1 ?T1 = sub_4011e6(7);                   @40139f
+  strncpy((v35 + 8), a0, 15);                                @4013ba
+  store[8](v35 + 24) = a1;                                   @4013c7
+  return v35;                                                @4013d0
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T7 :: [8,8,⊤]
+
+fn#c8 sub_4013d1(a0#w26: ptr#d1 ?T1, a1#w27: ptr#d1 ?T1, a2#w28: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v33#w29: ptr#d1 ?T1 = sub_4011e6(5);                   @4013ef
+  store[8](v33 + 8) = a0;                                    @4013fb
+  store[8](v33 + 16) = a1;                                   @401407
+  store[8](v33 + 24) = a2;                                   @401413
+  return v33;                                                @40141c
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+
+fn#c9 sub_40141d(a0#w30: ?T9, a1#w31: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v36#w32: ptr#d1 ?T1 = sub_4011e6(4);                   @401437
+  strncpy((v36 + 8), a0, 15);                                @401452
+  store[8](v36 + 24) = a1;                                   @40145f
+  store[1](v36 + 56) = 1;                                    @401467
+  return v36;                                                @401470
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T9 :: [8,8,⊤]
+
+fn#c10 sub_401471(a0#w34: ptr#d3 ?T11, a1#w35: ?T12) -> ptr#d1 ?T1
+{
+  let v53#w36: ptr#d1 ?T1 = sub_4011e6(6);                   @40148a
+  if ((a1 > 8)) {                                            @401492
+    a1 = 8;                                                  @401494
+  }
+  let v48#w37: ?T13 = 0;                                     @40149b
+  while ((v48 < a1)) {                                       @4014cf
+    store[8]((v53 + (v48 * 8)) + 8) = load[8,?]((a0 + (v48 * 8)) + 0); @4014c0
+    v48 = (v48 + 1);                                         @4014c5
+  }
+  store[1](v53 + 72) = (u8)a1;                               @4014da
+  return v53;                                                @4014e2
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T11 :: [?,?,⊤]
+       ?T12 :: [4,4,⊤]
+       ?T13 :: [4,4,int]
+
+fn#c11 sub_4014e3(a0#w48: ptr#d6 ?T21, a1#w49: ?T22) -> void
+{
+  let v18#w50: ptr#d7 ?T23 = &stack[0];                      @4014e3
+  let v21#w52: ?T24 = 0;                                     @4014ef
+  store[8](a0 + 0) = load[8,?](&stack[-40] + 0);             @40150a
+  store[8](a0 + 8) = a1;                                     @40150d
+  store[8](a0 + 16) = load[8,?](&stack[-24] + 0);            @401515
+  return;                                                    @40151e
+}
+holes: ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T22 :: [8,8,int]
+       ?T23 :: [?,?,⊤]
+       ?T24 :: [?,?,⊤]
+       ?T25 :: [?,?,⊤]
+       ?T26 :: [?,?,⊤]
+
+fn#c12 sub_40151f(a0#w55: ptr#d6 ?T21, a1#w56: ?T27) -> void
+{
+  let v18#w57: ptr#d10 ?T28 = &stack[0];                     @40151f
+  let v21#w59: ?T29 = 1;                                     @40152a
+  let v11#w60: ?T30 = load[8,?](&stack[-32] + 0);            @40153f
+  store[8](a0 + 0) = load[8,?](&stack[-40] + 0);             @401543
+  store[8](a0 + 8) = v11;                                    @401546
+  store[8](a0 + 16) = load[8,?](&stack[-24] + 0);            @40154e
+  return;                                                    @401557
+}
+holes: ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T27 :: [4,4,int]
+       ?T28 :: [?,?,⊤]
+       ?T29 :: [?,?,⊤]
+       ?T30 :: [8,8,⊤]
+       ?T31 :: [?,?,⊤]
+       ?T32 :: [?,?,⊤]
+       ?T33 :: [?,?,⊤]
+
+fn#c13 sub_401558(a0#w64: ptr#d6 ?T21) -> void
+{
+  let v27#w65: ptr#d14 ?T34 = &stack[0];                     @401558
+  memset(&stack[-40], 0, 24);                                @401575
+  let v30#w68: ?T36 = 3;                                     @40157a
+  let v19#w69: ?T37 = load[8,?](&stack[-32] + 0);            @401589
+  store[8](a0 + 0) = load[8,?](&stack[-40] + 0);             @40158d
+  store[8](a0 + 8) = v19;                                    @401590
+  store[8](a0 + 16) = load[8,?](&stack[-24] + 0);            @401598
+  return;                                                    @4015a1
+}
+holes: ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T34 :: [?,?,⊤]
+       ?T35 :: [?,?,⊤]
+       ?T36 :: [?,?,⊤]
+       ?T37 :: [8,8,⊤]
+       ?T38 :: [?,?,⊤]
+       ?T39 :: [?,?,⊤]
+
+fn#c14 sub_4015a2(a0#w72: ptr#d18 ?T40, a1#w73: ?T41) -> ptr#d19 ?T47
+{
+ L_4015a2:
+  let v141#w74: ?T42 = 0;                                    @4015b3
+  goto L_40160c;                                             @4015ba
+ L_4015bc:
+  let v51#w78: ?T46 = strcmp((a0 + (v135 * 40)), a1);        @4015de
+ L_4015e3:
+  if ((v51 == 0)) goto L_4015e7 else goto L_401608;          @4015e5
+ L_4015e7:
+  let v68#w79: ptr#d19 ?T47 = (a0 + ((v135 * 40) + 16));     @401600
+  goto L_4016e4;                                             @401603
+ L_401608:
+  let v143#w74: ?T42 = (v135 + 1);                           @401608
+  goto L_40160c;                                             @401608
+ L_40160c:
+  let v135#w74: ?T42 = φ(L_401608: v143, L_4015a2: v141);    @40160c
+  if ((v135 < load[4,int](a0 + 640))) goto L_4015bc else goto L_40161b; @401619
+ L_40161b:
+  if ((load[4,int](a0 + 640) == 16)) goto L_40162a else goto L_401634; @401628
+ L_40162a:
+  let v74#w79: ptr#d19 ?T47 = 0;                             @40162a
+  goto L_4016e4;                                             @40162f
+ L_401634:
+  strncpy(((load[4,int](a0 + 640) * 40) + a0), a1, 15);      @401665
+ L_40166a:
+  let v105#w88: ptr#d20 ?T54 = (((load[4,int](a0 + 640) * 40) + a0) + 16); @40168b
+  sub_401558(&stack[-88]);                                   @401696
+ L_40169b:
+  let v111#w94: ?T58 = load[8,?](&stack[-80] + 0);           @40169f
+  store[8](v105 + 0) = load[8,?](&stack[-88] + 0);           @4016a3
+  store[8](v105 + 8) = v111;                                 @4016a6
+  store[8](v105 + 16) = load[8,?](&stack[-72] + 0);          @4016ae
+  let v114#w97: ?T61 = load[4,int](a0 + 640);                @4016b6
+  store[4](a0 + 640) = (v114 + 1);                           @4016c3
+  let v127#w79: ptr#d19 ?T47 = (a0 + ((v114 * 40) + 16));    @4016e1
+  goto L_4016e4;                                             @4016e1
+ L_4016e4:
+  let v16#w79: ptr#d19 ?T47 = φ(L_40162a: v74, L_4015e7: v68, L_40169b: v127); @4016e4
+  return v16;                                                @4016e9
+}
+holes: ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T40 :: [>=648, 4, agg]  :> { 640: [4,4,int], 644: [4,4,int] }
+       ?T41 :: [8,8,⊤]
+       ?T42 :: [4,4,int]
+       ?T46 :: [?,?,⊤]
+       ?T47 :: [?,?,⊤]
+       ?T54 :: [?,?,⊤]
+       ?T58 :: [8,8,⊤]
+       ?T59 :: [?,?,⊤]
+       ?T60 :: [?,?,⊤]
+       ?T61 :: [4,4,int]
+
+fn#c15 sub_4016ea(a0#w103: ptr#d6 ?T21) -> ?T66
+{
+  let v16#w104: ?T65 = load[4,⊤](a0 + 0);                    @4016f6
+  if ((v16 == 3)) {                                          @4016fb
+    let v5#w105: ?T66 = 0;                                   @401746
+  } else {
+    if ((v16 <= 3)) {                                        @401700
+      if ((v16 == 2)) {                                      @401705
+        v5 = (u64)(load[8,⊤](a0 + 16) != 0);                 @401741
+      } else {
+        if ((v16 <= 2)) {                                    @40170a
+          if ((v16 == 0)) {                                  @40170e
+            v5 = (u64)(load[8,⊤](a0 + 8) != 0);              @401725
+          } else {
+            if ((v16 == 1)) {                                @401713
+              v5 = load[4,⊤](a0 + 8);                        @40172e
+            } else {
+              v5 = 0;                                        @40174d
+            }
+          }
+        } else {
+          v5 = 0;                                            @40174d
+        }
+      }
+    } else {
+      v5 = 0;                                                @40174d
+    }
+  }
+  return v5;                                                 @401753
+}
+holes: ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T65 :: [4,4,⊤]
+       ?T66 :: [4/8,4/8,⊤]
+
+fn#c16 sub_401754(a0#w108: ptr#d6 ?T21, a1#w109: ptr#d1 ?T1) -> void
+{
+ L_401754:
+  if ((a1 == 11)) goto L_40176d else goto L_401829;          @401767
+ L_40176d:
+  if ((load[4,?](&stack[8] + 0) == 2)) goto L_401779 else goto L_401829; @401773
+ L_401779:
+  if ((load[4,?](&stack[32] + 0) == 2)) goto L_401785 else goto L_401829; @40177f
+ L_401785:
+  let v262#w112: ?T67 = (load[8,?](&stack[48] + 0) + load[8,?](&stack[24] + 0)); @401790
+ L_4017a4:
+  let v264#w116: ptr#d25 ?T70 = malloc((v262 + 1));          @4017a4
+  if (v264 == null) goto L_4017af else goto L_4017b9;        @4017ad
+ L_4017af:
+  exit(1);                                                   @4017b4
+ L_4017b9:
+  memcpy(v264, load[8,?](&stack[16] + 0), load[8,?](&stack[24] + 0)); @4017cb
+ L_4017d0:
+  memcpy((v264 + load[8,?](&stack[24] + 0)), load[8,?](&stack[40] + 0), (load[8,?](&stack[48] + 0) + 1)); @4017ed
+ L_4017f2:
+  let v277#w123: ?T76 = 2;                                   @4017f2
+  let v278#w116: ptr#d25 ?T70 = v264;                        @4017fd
+  let v279#w112: ?T67 = v262;                                @401805
+  store[8](a0 + 0) = load[8,?](&stack[-56] + 0);             @401815
+  store[8](a0 + 8) = v278;                                   @401818
+  store[8](a0 + 16) = v279;                                  @401820
+  goto L_4019b9;                                             @401824
+ L_401829:
+  if ((a1 <= 8)) goto L_401833 else goto L_4019ad;           @40182d
+ L_401833:
+  goto L_-1;                                                 @40183e
+ L_401840:
+  sub_4014e3(a0, (load[8,?](&stack[16] + 0) + load[8,?](&stack[40] + 0)), (load[8,?](&stack[16] + 0) + load[8,?](&stack[40] + 0))); @401855
+ L_40185a:
+  goto L_4019b9;                                             @40185a
+ L_40185f:
+  sub_4014e3(a0, (load[8,?](&stack[16] + 0) - load[8,?](&stack[40] + 0)), (load[8,?](&stack[16] + 0) - load[8,?](&stack[40] + 0))); @401874
+ L_401879:
+  goto L_4019b9;                                             @401879
+ L_40187e:
+  sub_4014e3(a0, (load[8,?](&stack[40] + 0) * load[8,?](&stack[16] + 0)), (load[8,?](&stack[40] + 0) * load[8,?](&stack[16] + 0))); @401894
+ L_401899:
+  goto L_4019b9;                                             @401899
+ L_40189e:
+  if ((load[8,?](&stack[40] + 0) == 0)) goto L_4018b9 else goto L_4018a7; @4018a5
+ L_4018a7:
+  let v196#w131: ?T22 = (u64)⟨(Conv(128->s64, (((Load(addr=stack_base+16, size=8, endness=Iend_LE) >>a 0x3f<8>) CONCAT Load(addr=stack_base+16, size=8, endness=Iend_LE)) Mod (signed) Conv(64->s128, Load(addr=stack_base+40, size=8, endness=Iend_LE)))) CONCAT Conv(128->s64, (((Load(addr=stack_base+16, size=8, endness=Iend_LE) >>a 0x3f<8>) CONCAT Load(addr=stack_base+16, size=8, endness=Iend_LE)) Div (signed) Conv(64->s128, Load(addr=stack_base+40, size=8, endness=Iend_LE)))))⟩; @4018b4
+  goto L_4018be;                                             @4018b7
+ L_4018b9:
+  let v197#w131: ?T22 = 0;                                   @4018b9
+  goto L_4018be;                                             @4018b9
+ L_4018be:
+  let v20#w131: ?T22 = φ(L_4018a7: v196, L_4018b9: v197);    @4018be
+  sub_4014e3(a0, v20);                                       @4018c8
+ L_4018cd:
+  goto L_4019b9;                                             @4018cd
+ L_4018d2:
+  sub_40151f(a0, (u64)(load[8,?](&stack[16] + 0) < load[8,?](&stack[40] + 0)), (u32)(load[8,?](&stack[16] + 0) < load[8,?](&stack[40] + 0))); @4018ec
+ L_4018f1:
+  goto L_4019b9;                                             @4018f1
+ L_4018f6:
+  sub_40151f(a0, (u64)(load[8,?](&stack[40] + 0) < load[8,?](&stack[16] + 0)), (u32)(load[8,?](&stack[40] + 0) < load[8,?](&stack[16] + 0))); @401910
+ L_401915:
+  goto L_4019b9;                                             @401915
+ L_40191a:
+  sub_40151f(a0, (u64)(load[8,?](&stack[16] + 0) == load[8,?](&stack[40] + 0)), (u32)(load[8,?](&stack[16] + 0) == load[8,?](&stack[40] + 0))); @401934
+ L_401939:
+  goto L_4019b9;                                             @401939
+ L_40193b:
+  let v174#w139: ?T66 = sub_4016ea(&stack[8]);               @40193f
+ L_401944:
+  if ((v174 == 0)) goto L_40195f else goto L_401948;         @401946
+ L_401948:
+  let v218#w140: ?T66 = sub_4016ea(&stack[32]);              @40194f
+ L_401954:
+  if ((v218 == 0)) goto L_40195f else goto L_401958;         @401956
+ L_401958:
+  let v229#w141: ?T27 = 1;                                   @401958
+  goto L_401964;                                             @40195d
+ L_40195f:
+  let v230#w141: ?T27 = 0;                                   @40195f
+  goto L_401964;                                             @40195f
+ L_401964:
+  let v34#w141: ?T27 = φ(L_40195f: v230, L_401958: v229);    @401964
+  sub_40151f(a0, v34);                                       @40196d
+ L_401972:
+  goto L_4019b9;                                             @401972
+ L_401974:
+  let v177#w142: ?T66 = sub_4016ea(&stack[8]);               @401978
+ L_40197d:
+  if ((v177 == 0)) goto L_401981 else goto L_401991;         @40197f
+ L_401981:
+  let v222#w143: ?T66 = sub_4016ea(&stack[32]);              @401988
+ L_40198d:
+  if ((v222 == 0)) goto L_401998 else goto L_401991;         @40198f
+ L_401991:
+  let v231#w144: ?T27 = 1;                                   @401991
+  goto L_40199d;                                             @401996
+ L_401998:
+  let v232#w144: ?T27 = 0;                                   @401998
+  goto L_40199d;                                             @401998
+ L_40199d:
+  let v27#w144: ?T27 = φ(L_401991: v231, L_401998: v232);    @40199d
+  sub_40151f(a0, v27);                                       @4019a6
+ L_4019ab:
+  goto L_4019b9;                                             @4019ab
+ L_4019ad:
+  sub_401558(a0);                                            @4019b4
+ L_4019b9:
+  return;                                                    @4019be
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T22 :: [8,8,int]
+       ?T27 :: [4,4,int]
+       ?T66 :: [4/8,4/8,⊤]
+       ?T67 :: [?,?,⊤]
+       ?T68 :: [?,?,⊤]  :> { 0: [8,8,⊤] }
+       ?T69 :: [?,?,⊤]  :> { 0: [8,8,int] }
+       ?T70 :: [?,?,⊤]
+       ?T72 :: [?,?,⊤]  :> { 0: [8,8,int/ptr] }
+       ?T74 :: [?,?,⊤]  :> { 0: [8,8,int/ptr] }
+       ?T76 :: [?,?,⊤]
+       ?T77 :: [?,?,⊤]
+
+fn#c17 sub_4019bf(a0#w145: ptr#d6 ?T21, a1#w146: ?T80, a2#w147: ?T81, a3#w148: ptr#d29 ?T82, a4#w149: ?T83, a5#w150: ?T84, a6#w151: ?T85, a7#w152: ?T86, a8#w153: ?T87) -> void
+{
+  let v112#w154: ptr#d30 ?T88 = &stack[0];                   @4019bf
+  let v37#w156: ?T89 = strcmp(a1, 0x403050);                 @4019db
+  if ((v37 == 0)) {                                          @4019e2
+    if ((u1)(-v7 >> 63)) {                                   @4019ee
+    }
+    sub_4014e3();                                            @4019fc
+  } else {
+    let v54#w161: ?T94 = strcmp(a1, 0x403054);               @401a0f
+    if ((v54 == 0)) {                                        @401a16
+      sub_4014e3(a0, (v7 * v7), (v7 * v7));                  @401a2e
+    } else {
+      let v85#w164: ?T95 = strcmp(a1, 0x403058);             @401a41
+      if ((v85 == 0)) {                                      @401a48
+        if ((v6 == 2)) {                                     @401a50
+        } else {
+          let v11#w166: ?T22 = 0;                            @401a5b
+        }
+        sub_4014e3(a0, v11);                                 @401a6a
+      } else {
+        sub_401558(a0);                                      @401a78
+      }
+    }
+  }
+  return;                                                    @401a82
+}
+holes: ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T22 :: [8,8,int]
+       ?T80 :: [8,8,⊤]
+       ?T81 :: [8,8,⊤]
+       ?T82 :: [?,?,⊤]
+       ?T83 :: [8,8,⊤]
+       ?T84 :: [8,8,⊤]
+       ?T85 :: [4,4,⊤]
+       ?T86 :: [8,8,⊤]
+       ?T87 :: [8,8,⊤]
+       ?T88 :: [?,?,⊤]
+       ?T89 :: [?,?,⊤]
+       ?T90 :: [8,8,int]
+       ?T94 :: [?,?,⊤]
+       ?T95 :: [?,?,⊤]
+       ?T96 :: [?,?,⊤]
+
+fn#c18 sub_401a83(a0#w167: ptr#d6 ?T21, a1#w168: ptr#d1 ?T1, a2#w169: ptr#d18 ?T40) -> void
+{
+ L_401a83:
+  let v311#w170: ptr#d31 ?T97 = &stack[0];                   @401a83
+  store[4](a2 + 644) = (load[4,int](a2 + 644) + 1);          @401aba
+  if ((load[4,ptr](a1 + 0) <= 7)) goto L_401ad2 else goto L_401f05; @401acc
+ L_401ad2:
+  goto L_-1;                                                 @401adc
+ L_401ade:
+  let v53#w167: ptr#d6 ?T21 = a0;                            @401ade
+  let v56#w173: ?T99 = load[8,ptr](a1 + 16);                 @401af0
+  store[8](v53 + 0) = load[8,ptr](a1 + 8);                   @401af4
+  store[8](v53 + 8) = v56;                                   @401af7
+  store[8](v53 + 16) = load[8,ptr](a1 + 24);                 @401aff
+  goto L_401f14;                                             @401b03
+ L_401b08:
+ L_401b25:
+  let v322#w174: ptr#d19 ?T47 = sub_4015a2(a2, (a1 + 8), (a1 + 8)); @401b25
+  if (v322 == null) goto L_401b56 else goto L_401b30;        @401b2e
+ L_401b30:
+  let v145#w167: ptr#d6 ?T21 = a0;                           @401b30
+  let v146#w174: ptr#d19 ?T47 = v322;                        @401b37
+  let v148#w177: ?T101 = load[8,?](v146 + 8);                @401b3e
+  store[8](v145 + 0) = load[8,?](v146 + 0);                  @401b42
+  store[8](v145 + 8) = v148;                                 @401b45
+  store[8](v145 + 16) = load[8,?](v146 + 16);                @401b4d
+  goto L_401f14;                                             @401b51
+ L_401b56:
+  sub_401558(a0);                                            @401b60
+ L_401b65:
+  goto L_401f14;                                             @401b65
+ L_401b6a:
+  sub_401a83(&stack[-56], load[8,ptr](a1 + 16), a2);         @401b86
+ L_401b8b:
+  if ((load[4,ptr](a1 + 8) == 9)) goto L_401b9a else goto L_401bbb; @401b98
+ L_401b9a:
+  sub_4014e3(a0, -load[8,?](&stack[-48] + 0), -load[8,?](&stack[-48] + 0)); @401bb1
+ L_401bb6:
+  goto L_401f14;                                             @401bb6
+ L_401bbb:
+  let v168#w182: ?T66 = sub_4016ea(&stack[-56]);             @401bc2
+ L_401bc7:
+  sub_40151f(a0, (u64)(v168 == 0), (u32)(v168 == 0));        @401bdb
+ L_401be0:
+  goto L_401f14;                                             @401be0
+ L_401be5:
+  sub_401a83(&stack[-88], load[8,ptr](a1 + 16), a2);         @401c01
+ L_401c06:
+  sub_401a83(&stack[-120], load[8,ptr](a1 + 24), a2);        @401c22
+ L_401c27:
+  let v332#w187: ?T103 = load[8,?](&stack[-120] + 0);        @401c47
+  let v333#w188: ?T104 = load[8,?](&stack[-112] + 0);        @401c4a
+  let v334#w190: ?T106 = load[8,?](&stack[-104] + 0);        @401c52
+  let v335#w192: ?T108 = load[8,?](&stack[-88] + 0);         @401c65
+  let v336#w193: ?T109 = load[8,?](&stack[-80] + 0);         @401c68
+  let v337#w195: ?T111 = load[8,?](&stack[-72] + 0);         @401c70
+  sub_401754(a0, load[4,ptr](a1 + 8), load[8,?](&stack[-80] + 0), &stack[-360]); @401c74
+ L_401c79:
+  goto L_401f14;                                             @401c7d
+ L_401c82:
+  if ((load[1,int](a1 + 56) == 0)) goto L_401cb7 else goto L_401c91; @401c8f
+ L_401c91:
+  sub_401a83(&stack[-152], load[8,ptr](a1 + 24), a2);        @401cb0
+ L_401cb5:
+  goto L_401cc6;                                             @401cb5
+ L_401cb7:
+  sub_401558(&stack[-152]);                                  @401cc1
+ L_401cc6:
+  let v346#w199: ?T114 = load[8,?](&stack[-152] + 0);        @401cf1
+  let v347#w200: ?T115 = load[8,?](&stack[-144] + 0);        @401cf4
+  let v348#w202: ?T117 = load[8,?](&stack[-136] + 0);        @401cfc
+  sub_4019bf(a0, (a1 + 8), load[8,?](&stack[-144] + 0), &stack[-344]); @401d00
+ L_401d05:
+  goto L_401f14;                                             @401d09
+ L_401d0e:
+  sub_401a83(&stack[-184], load[8,ptr](a1 + 8), a2);         @401d2d
+ L_401d32:
+  let v137#w207: ?T66 = sub_4016ea(&stack[-184]);            @401d3c
+ L_401d41:
+  if ((v137 == 0)) goto L_401d6e else goto L_401d45;         @401d43
+ L_401d45:
+  sub_401a83(a0, load[8,ptr](a1 + 16), a2);                  @401d64
+ L_401d69:
+  goto L_401f14;                                             @401d69
+ L_401d6e:
+  if (load[8,ptr](a1 + 24) == null) goto L_401da7 else goto L_401d7e; @401d7c
+ L_401d7e:
+  sub_401a83(a0, load[8,ptr](a1 + 24), a2);                  @401d9d
+ L_401da2:
+  goto L_401f14;                                             @401da2
+ L_401da7:
+  sub_401558(a0);                                            @401db1
+ L_401db6:
+  goto L_401f14;                                             @401db6
+ L_401dbb:
+  sub_401558(&stack[-216]);                                  @401dc5
+ L_401dca:
+  let v327#w209: ?T119 = 0;                                  @401dca
+  goto L_401e30;                                             @401dce
+ L_401dd0:
+  sub_401a83(&stack[-312], load[8,?]((a1 + ((u64)v307 * 8)) + 8), a2); @401df7
+ L_401dfc:
+  let v340#w215: ?T123 = load[8,?](&stack[-312] + 0);        @401e0a
+  let v341#w216: ?T124 = load[8,?](&stack[-304] + 0);        @401e11
+  let v342#w218: ?T126 = load[8,?](&stack[-296] + 0);        @401e1f
+  let v343#w209: ?T119 = (v307 + 1);                         @401e2d
+  goto L_401e30;                                             @401e2d
+ L_401e30:
+  let v307#w209: ?T119 = φ(L_401dca: v327, L_401dfc: v343);  @401e30
+  let v308#w215: ?T123 = φ(L_401dfc: v340);                  @401e30
+  let v309#w216: ?T124 = φ(L_401dfc: v341);                  @401e30
+  let v310#w218: ?T126 = φ(L_401dfc: v342);                  @401e30
+  if (((u64)v307 < (u64)load[1,⊤](a1 + 72))) goto L_401dd0 else goto L_401e40; @401e3e
+ L_401e40:
+  let v258#w167: ptr#d6 ?T21 = a0;                           @401e40
+  store[8](v258 + 0) = v308;                                 @401e55
+  store[8](v258 + 8) = v309;                                 @401e58
+  store[8](v258 + 16) = v310;                                @401e63
+  goto L_401f14;                                             @401e67
+ L_401e6c:
+  sub_401a83(&stack[-248], load[8,ptr](a1 + 24), a2);        @401e8b
+ L_401e90:
+ L_401ead:
+  let v344#w224: ptr#d19 ?T47 = sub_4015a2(a2, (a1 + 8), (a1 + 8)); @401ead
+  if (v344 == null) goto L_401edc else goto L_401eb8;        @401eb6
+ L_401eb8:
+  let v262#w224: ptr#d19 ?T47 = v344;                        @401eb8
+  let v264#w227: ?T130 = load[8,?](&stack[-240] + 0);        @401ec3
+  store[8](v262 + 0) = load[8,?](&stack[-248] + 0);          @401eca
+  store[8](v262 + 8) = v264;                                 @401ecd
+  store[8](v262 + 16) = load[8,?](&stack[-232] + 0);         @401ed8
+  goto L_401edc;                                             @401ed8
+ L_401edc:
+  let v282#w167: ptr#d6 ?T21 = a0;                           @401edc
+  let v284#w230: ?T133 = load[8,?](&stack[-240] + 0);        @401eea
+  store[8](v282 + 0) = load[8,?](&stack[-248] + 0);          @401ef1
+  store[8](v282 + 8) = v284;                                 @401ef4
+  store[8](v282 + 16) = load[8,?](&stack[-232] + 0);         @401eff
+  goto L_401f14;                                             @401f03
+ L_401f05:
+  sub_401558(a0);                                            @401f0f
+ L_401f14:
+  return;                                                    @401f1c
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T40 :: [>=648, 4, agg]  :> { 640: [4,4,int], 644: [4,4,int] }
+       ?T47 :: [?,?,⊤]
+       ?T66 :: [4/8,4/8,⊤]
+       ?T82 :: [?,?,⊤]
+       ?T97 :: [?,?,⊤]
+       ?T99 :: [8,8,⊤]
+       ?T101 :: [8,8,⊤]
+       ?T102 :: [?,?,⊤]  :> { 0: [8,8,int] }
+       ?T103 :: [8,8,⊤]
+       ?T104 :: [8,8,⊤]
+       ?T105 :: [?,?,⊤]
+       ?T106 :: [8,8,⊤]
+       ?T107 :: [?,?,⊤]
+       ?T108 :: [8,8,⊤]
+       ?T109 :: [8,8,⊤]
+       ?T110 :: [?,?,⊤]  :> { 0: [8,8,⊤] }
+       ?T111 :: [8,8,⊤]
+       ?T112 :: [?,?,⊤]
+       ?T113 :: [?,?,⊤]
+       ?T114 :: [8,8,⊤]
+       ?T115 :: [8,8,⊤]
+       ?T116 :: [?,?,⊤]  :> { 0: [8,8,⊤] }
+       ?T117 :: [8,8,⊤]
+       ?T118 :: [?,?,⊤]
+       ?T119 :: [1,1,int]
+       ?T123 :: [8,8,⊤]
+       ?T124 :: [8,8,⊤]
+       ?T125 :: [?,?,⊤]
+       ?T126 :: [8,8,⊤]
+       ?T127 :: [?,?,⊤]
+       ?T130 :: [8,8,⊤]
+       ?T131 :: [?,?,⊤]
+       ?T132 :: [?,?,⊤]
+       ?T133 :: [8,8,⊤]
+
+fn#c19 sub_401f1d(a0#w231: ptr#d45 ?T134) -> void
+{
+  let v4#w232: ?T135 = load[4,⊤](a0 + 0);                    @401f2d
+  if (((u32)v4 == 3)) {                                      @401f32
+    let v4#w232: ?T135 = printf(0x4030bd);                   @401fcf
+  } else {
+    if (((u32)v4 <= 3)) {                                    @401f3b
+      if (((u32)v4 == 2)) {                                  @401f44
+        let v4#w232: ?T135 = printf(0x4030b3, load[8,⊤](a0 + 8), load[8,⊤](a0 + 16)); @401fbe
+      } else {
+        if (((u32)v4 <= 2)) {                                @401f49
+          if (((u32)v4 == 0)) {                              @401f51
+            let v4#w232: ?T135 = printf(0x4030a0, load[8,⊤](a0 + 8)); @401f6f
+          } else {
+            if (((u32)v4 == 1)) {                            @401f56
+              if ((load[4,⊤](a0 + 8) == 0)) {                @401f7f
+                let v2#w233: ?T136 = 0x4030aa;               @401f88
+              } else {
+                v2 = 0x4030a5;                               @401f81
+              }
+              let v4#w232: ?T135 = printf(0x4030b0, v2);     @401f9a
+            }
+          }
+        }
+      }
+    }
+  }
+  return;                                                    @401fd7
+}
+holes: ?T134 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T135 :: [4,4,⊤]
+       ?T136 :: [?,?,⊤]
+
+fn#c20 sub_401fd8(a0#w234: ptr#d1 ?T1, a1#w235: ?T137) -> ptr#d1 ?T1
+{
+ L_401fd8:
+  let v251#w236: ptr#d46 ?T138 = &stack[0];                  @401fd8
+  printf(0x4030c2);                                          @401ffd
+ L_402002:
+  let v53#w238: ptr#d1 ?T1 = load[4,ptr](a0 + 0);            @402006
+  if ((v53 <= 7)) goto L_402011 else goto L_402267;          @40200b
+ L_402011:
+  goto L_-1;                                                 @40201b
+ L_40201d:
+  printf(0x4030c6);                                          @402027
+ L_40202c:
+  sub_401f1d((a0 + 8));                                      @402037
+ L_40203c:
+  let v165#w238: ptr#d1 ?T1 = putchar(10);                   @402041
+ L_402046:
+  goto L_402267;                                             @402046
+ L_40204b:
+  let v72#w238: ptr#d1 ?T1 = printf(0x4030cf, (a0 + 8));     @402060
+ L_402065:
+  goto L_402267;                                             @402065
+ L_40206a:
+  printf(0x4030d7, load[8,?]((load[4,ptr](a0 + 8) * 8) + 4214976)); @402088
+ L_40208d:
+  let v138#w238: ptr#d1 ?T1 = sub_401fd8(load[8,ptr](a0 + 16), (a1 + 1)); @4020a0
+ L_4020a5:
+  goto L_402267;                                             @4020a5
+ L_4020aa:
+  printf(0x4030e1, load[8,?]((load[4,ptr](a0 + 8) * 8) + 4214976)); @4020c8
+ L_4020cd:
+  sub_401fd8(load[8,ptr](a0 + 16), (a1 + 1));                @4020e0
+ L_4020e5:
+  let v173#w238: ptr#d1 ?T1 = sub_401fd8(load[8,ptr](a0 + 24), (a1 + 1)); @4020f8
+ L_4020fd:
+  goto L_402267;                                             @4020fd
+ L_402102:
+  printf(0x4030ec, (a0 + 8), (u64)load[1,int](a0 + 56));     @402124
+ L_402129:
+  let v266#w247: ?T143 = 0;                                  @402129
+  goto L_40215d;                                             @40212d
+ L_40212f:
+  sub_401fd8(load[8,?]((a0 + ((u64)(v248 + 2) * 8)) + 8), (a1 + 1)); @40214e
+ L_402153:
+  let v273#w247: ?T143 = (v248 + 1);                         @40215a
+  goto L_40215d;                                             @40215a
+ L_40215d:
+  let v248#w247: ?T143 = φ(L_402129: v266, L_402153: v273);  @40215d
+  let v175#w238: ptr#d1 ?T1 = (u64)load[1,int](a0 + 56);     @402161
+  if (((u64)v248 < ((v175 & 255) & 255))) goto L_40212f else goto L_402267; @402168
+ L_40216f:
+  puts(0x4030f8);                                            @402174
+ L_402179:
+  sub_401fd8(load[8,ptr](a0 + 8), (a1 + 1));                 @40218c
+ L_402191:
+  sub_401fd8(load[8,ptr](a0 + 16), (a1 + 1));                @4021a4
+ L_4021a9:
+  let v227#w238: ptr#d1 ?T1 = load[8,ptr](a0 + 24);          @4021ad
+  if (load[8,ptr](a0 + 24) == null) goto L_402266 else goto L_4021ba; @4021b4
+ L_4021ba:
+  let v238#w238: ptr#d1 ?T1 = sub_401fd8(load[8,ptr](a0 + 24), (a1 + 1)); @4021cd
+ L_4021d2:
+  goto L_402266;                                             @4021d2
+ L_4021d7:
+  printf(0x4030fb, (u64)load[1,⊤](a0 + 72));                 @4021ee
+ L_4021f3:
+  let v268#w263: ?T152 = 0;                                  @4021f3
+  goto L_402223;                                             @4021f7
+ L_4021f9:
+  sub_401fd8(load[8,?]((a0 + ((u64)v250 * 8)) + 8), (a1 + 1)); @402214
+ L_402219:
+  let v276#w263: ?T152 = (v250 + 1);                         @402220
+  goto L_402223;                                             @402220
+ L_402223:
+  let v250#w263: ?T152 = φ(L_4021f3: v268, L_402219: v276);  @402223
+  let v207#w238: ptr#d1 ?T1 = (u64)load[1,⊤](a0 + 72);       @402227
+  if (((u64)v250 < ((v207 & 255) & 255))) goto L_4021f9 else goto L_402267; @40222e
+ L_402232:
+  printf(0x403103, (a0 + 8));                                @402247
+ L_40224c:
+  let v162#w238: ptr#d1 ?T1 = sub_401fd8(load[8,ptr](a0 + 24), (a1 + 1)); @40225f
+ L_402264:
+  goto L_402267;                                             @402264
+ L_402266:
+  let v22#w238: ptr#d1 ?T1 = φ(L_4021a9: v227, L_4021d2: v238); @402266
+  goto L_402267;                                             @402266
+ L_402267:
+  let v27#w238: ptr#d1 ?T1 = φ(L_402002: v53, L_402065: v72, L_4020a5: v138, L_402264: v162, L_4020fd: v173, L_402046: v165, L_402266: v22, L_40215d: v175, L_402223: v207); @402267
+  return v27;                                                @402269
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T137 :: [4,4,int]
+       ?T138 :: [?,?,⊤]
+       ?T143 :: [1,1,int]
+       ?T152 :: [1,1,int]
+
+fn#c21 sub_40226a(a0#w276: ptr#d1 ?T1) -> ?T161
+{
+ L_40226a:
+  let v158#w277: ptr#d50 ?T160 = &stack[0];                  @40226a
+  let v161#w279: ?T161 = 1;                                  @402277
+  if ((load[4,ptr](a0 + 0) <= 7)) goto L_40228d else goto L_4023b6; @402287
+ L_40228d:
+  goto L_-1;                                                 @402297
+ L_402299:
+ L_4022a9:
+  let v168#w279: ?T161 = (v161 + sub_40226a(load[8,ptr](a0 + 16))); @4022a9
+  goto L_4023ba;                                             @4022ac
+ L_4022b1:
+  let v55#w281: ?T161 = sub_40226a(load[8,ptr](a0 + 16));    @4022bc
+ L_4022c1:
+ L_4022d3:
+  let v178#w279: ?T161 = (v161 + (sub_40226a(load[8,ptr](a0 + 24)) + v55)); @4022d5
+  goto L_4023ba;                                             @4022d8
+ L_4022dd:
+  let v164#w284: ?T163 = 0;                                  @4022dd
+  goto L_40230c;                                             @4022e1
+ L_4022e3:
+ L_4022ff:
+  let v171#w279: ?T161 = (v155 + sub_40226a(load[8,?]((a0 + ((u64)(v157 + 2) * 8)) + 8))); @4022ff
+  let v172#w284: ?T163 = (v157 + 1);                         @402309
+  goto L_40230c;                                             @402309
+ L_40230c:
+  let v155#w279: ?T161 = φ(L_4022dd: v161, L_4022ff: v171);  @40230c
+  let v157#w284: ?T163 = φ(L_4022dd: v164, L_4022ff: v172);  @40230c
+  if (((u64)v157 < (u64)load[1,int](a0 + 56))) goto L_4022e3 else goto L_4023ba; @402317
+ L_40231e:
+  let v60#w294: ?T161 = sub_40226a(load[8,ptr](a0 + 8));     @402329
+ L_40232e:
+ L_402340:
+  let v179#w279: ?T161 = (v161 + (sub_40226a(load[8,ptr](a0 + 16)) + v60)); @402342
+  if (load[8,ptr](a0 + 24) == null) goto L_4023b9 else goto L_402352; @402350
+ L_402352:
+ L_402362:
+  let v181#w279: ?T161 = (v179 + sub_40226a(load[8,ptr](a0 + 24))); @402362
+  goto L_4023b9;                                             @402365
+ L_402367:
+  let v166#w298: ?T171 = 0;                                  @402367
+  goto L_402392;                                             @40236b
+ L_40236d:
+ L_402385:
+  let v175#w279: ?T161 = (v152 + sub_40226a(load[8,?]((a0 + ((u64)v154 * 8)) + 8))); @402385
+  let v176#w298: ?T171 = (v154 + 1);                         @40238f
+  goto L_402392;                                             @40238f
+ L_402392:
+  let v152#w279: ?T161 = φ(L_402367: v161, L_402385: v175);  @402392
+  let v154#w298: ?T171 = φ(L_402367: v166, L_402385: v176);  @402392
+  if (((u64)v154 < (u64)load[1,⊤](a0 + 72))) goto L_40236d else goto L_4023ba; @40239d
+ L_4023a1:
+ L_4023b1:
+  let v177#w279: ?T161 = (v161 + sub_40226a(load[8,ptr](a0 + 24))); @4023b1
+  goto L_4023ba;                                             @4023b4
+ L_4023b6:
+  goto L_4023ba;                                             @4023b7
+ L_4023b9:
+  let v147#w279: ?T161 = φ(L_402362: v181, L_402340: v179);  @4023b9
+  goto L_4023ba;                                             @4023b9
+ L_4023ba:
+  let v149#w279: ?T161 = φ(L_4023b6: v161, L_4023b9: v147, L_4023b1: v177, L_4022a9: v168, L_4022d3: v178, L_402392: v152, L_40230c: v155); @4023ba
+  return v149;                                               @4023c2
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T160 :: [?,?,⊤]
+       ?T161 :: [4,4,int]
+       ?T163 :: [1,1,int]
+       ?T171 :: [1,1,int]
+
+fn#c22 sub_4023c3(a0#w308: ptr#d1 ?T1) -> void
+{
+ L_4023c3:
+  if ((load[4,ptr](a0 + 0) <= 7)) goto L_4023de else goto L_40250f; @4023d8
+ L_4023de:
+  goto L_-1;                                                 @4023e8
+ L_4023ea:
+  if ((load[4,ptr](a0 + 8) == 2)) goto L_4023fa else goto L_402512; @4023f4
+ L_4023fa:
+  free(load[8,ptr](a0 + 16));                                @402405
+ L_40240a:
+  goto L_402512;                                             @40240a
+ L_40240f:
+  sub_4023c3(load[8,ptr](a0 + 16));                          @40241a
+ L_40241f:
+  goto L_402516;                                             @40241f
+ L_402424:
+  sub_4023c3(load[8,ptr](a0 + 16));                          @40242f
+ L_402434:
+  sub_4023c3(load[8,ptr](a0 + 24));                          @40243f
+ L_402444:
+  goto L_402516;                                             @402444
+ L_402449:
+  let v152#w309: ?T177 = 0;                                  @402449
+  goto L_402475;                                             @40244d
+ L_40244f:
+  sub_4023c3(load[8,?]((a0 + ((u64)(v147 + 2) * 8)) + 8));   @402466
+ L_40246b:
+  let v159#w309: ?T177 = (v147 + 1);                         @402472
+  goto L_402475;                                             @402472
+ L_402475:
+  let v147#w309: ?T177 = φ(L_402449: v152, L_40246b: v159);  @402475
+  if (((u64)v147 < (u64)load[1,int](a0 + 56))) goto L_40244f else goto L_402516; @402480
+ L_402487:
+  sub_4023c3(load[8,ptr](a0 + 8));                           @402492
+ L_402497:
+  sub_4023c3(load[8,ptr](a0 + 16));                          @4024a2
+ L_4024a7:
+  if (load[8,ptr](a0 + 24) == null) goto L_402515 else goto L_4024b4; @4024b2
+ L_4024b4:
+  sub_4023c3(load[8,ptr](a0 + 24));                          @4024bf
+ L_4024c4:
+  goto L_402515;                                             @4024c4
+ L_4024c6:
+  let v154#w318: ?T184 = 0;                                  @4024c6
+  goto L_4024ee;                                             @4024ca
+ L_4024cc:
+  sub_4023c3(load[8,?]((a0 + ((u64)v145 * 8)) + 8));         @4024df
+ L_4024e4:
+  let v162#w318: ?T184 = (v145 + 1);                         @4024eb
+  goto L_4024ee;                                             @4024eb
+ L_4024ee:
+  let v145#w318: ?T184 = φ(L_4024c6: v154, L_4024e4: v162);  @4024ee
+  if (((u64)v145 < (u64)load[1,⊤](a0 + 72))) goto L_4024cc else goto L_402516; @4024f9
+ L_4024fd:
+  sub_4023c3(load[8,ptr](a0 + 24));                          @402508
+ L_40250d:
+  goto L_402516;                                             @40250d
+ L_40250f:
+  goto L_402516;                                             @402510
+ L_402512:
+  goto L_402516;                                             @402513
+ L_402515:
+  goto L_402516;                                             @402515
+ L_402516:
+  free(a0);                                                  @40251d
+ L_402522:
+  return;                                                    @402524
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T177 :: [1,1,int]
+       ?T184 :: [1,1,int]
+
+fn#c23 sub_402525() -> ?T212
+{
+  let v316#w326: ptr#d1 ?T1 = sub_401385(0x4031d0, sub_40123a(12)); @40254c
+  let v48#w327: ptr#d1 ?T1 = sub_40123a(4);                  @402555
+  let v52#w328: ptr#d1 ?T1 = sub_40123a(3);                  @402562
+  let v56#w329: ptr#d1 ?T1 = sub_4012c7(0x4031d0);           @40256f
+  let v61#w330: ptr#d1 ?T1 = sub_401303(2, v56, v52);        @40257f
+  let v323#w331: ptr#d1 ?T1 = sub_401385(0x4031d2, sub_401303(1, v61, v48)); @4025a1
+  let v73#w332: ptr#d1 ?T1 = sub_4012c7(0x4031d2);           @4025aa
+  let v77#w333: ptr#d1 ?T1 = sub_40134c(9, v73);             @4025b7
+  let v81#w334: ptr#d1 ?T1 = sub_40141d(0x403050, v77);      @4025c4
+  let v85#w335: ptr#d1 ?T1 = sub_4012c7(0x4031d0);           @4025d1
+  let v89#w336: ptr#d1 ?T1 = sub_40141d(0x403054, v85);      @4025de
+  let v93#w337: ptr#d1 ?T1 = sub_40123a(20);                 @4025eb
+  let v97#w338: ptr#d1 ?T1 = sub_4012c7(0x4031d2);           @4025f8
+  let v102#w339: ptr#d1 ?T1 = sub_401303(5, v97, v93);       @402608
+  let v334#w340: ptr#d1 ?T1 = sub_401385(0x4031d4, sub_4013d1(v102, v89, v81)); @402628
+  let v114#w341: ptr#d1 ?T1 = sub_401271(0x4031d6);          @402631
+  let v118#w342: ptr#d1 ?T1 = sub_401271(0x4031d9);          @40263e
+  let v339#w343: ptr#d1 ?T1 = sub_401385(0x4031de, sub_401303(11, v118, v114)); @402660
+  let v130#w344: ptr#d1 ?T1 = sub_4012c7(0x4031de);          @402669
+  let v134#w345: ptr#d1 ?T1 = sub_40141d(0x403058, v130);    @402676
+  let v344#w346: ptr#d1 ?T1 = sub_401303(0, sub_4012c7(0x4031d4), v134); @402698
+  let v346#w347: ptr#d1 ?T1 = sub_401471(&stack[-104], 5);   @4026ad
+  let v152#w349: ?T161 = sub_40226a(v346);                   @4026b8
+  printf(0x4031e2, v152);                                    @4026c9
+  sub_401fd8(v346, 0);                                       @4026da
+  memset(&stack[-760], 0, 648);                              @4026f3
+  sub_401a83(&stack[-824], v346, &stack[-760], v346);        @402710
+  let v352#w352: ?T190 = load[8,?](&stack[-824] + 0);        @402723
+  let v353#w353: ?T191 = load[8,?](&stack[-816] + 0);        @40272a
+  let v354#w355: ?T193 = load[8,?](&stack[-808] + 0);        @402738
+  printf(0x4031f3);                                          @402749
+  sub_401f1d(&stack[-792]);                                  @402758
+  printf(0x4031fd, load[4,?](&stack[-116] + 0));             @40276c
+  printf(0x403211, load[4,?](&stack[-120] + 0));             @402780
+  let v309#w360: ?T197 = 0;                                  @402785
+  while ((v309 < load[4,?](&stack[-120] + 0))) {             @402820
+    printf(0x40322d);                                        @4027b9
+    sub_401f1d((&stack[-744] + (v309 * 40)));                @4027e0
+    printf(0x403237, load[4,?]((&stack[-744] + (v309 * 40)) + 0)); @402811
+    v309 = (v309 + 1);                                       @402816
+  }
+  let v307#w370: ?T204 = 0;                                  @402826
+  while ((v307 < load[4,?](&stack[-120] + 0))) {             @402887
+    if ((load[4,?]((&stack[-744] + (v307 * 40)) + 0) == 2)) { @402852
+      free(load[8,?]((&stack[-736] + (v307 * 40)) + 0));     @402878
+    }
+    v307 = (v307 + 1);                                       @40287d
+  }
+  sub_4023c3(v346);                                          @402890
+  return 0;                                                  @4028a7
+}
+holes: ?T1 :: [>=73, 8, agg]  :> { 0: ptr#d1 ?T1, 4: [4,4,int], 8: ptr#d1 ?T1, 16: ptr#d1 ?T1, 24: ptr#d1 ?T1, 56: [1,1,int], 72: [1,1,⊤] }
+       ?T11 :: [?,?,⊤]
+       ?T21 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T40 :: [>=648, 4, agg]  :> { 640: [4,4,int], 644: [4,4,int] }
+       ?T134 :: [>=24, 8, agg]  :> { 0: [4,4,⊤], 8: [4/8,4/8,⊤], 16: [8,8,⊤] }
+       ?T161 :: [4,4,int]
+       ?T190 :: [8,8,⊤]
+       ?T191 :: [8,8,⊤]
+       ?T192 :: [?,?,⊤]
+       ?T193 :: [8,8,⊤]
+       ?T194 :: [?,?,⊤]
+       ?T195 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T196 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T197 :: [4,4,int]
+       ?T198 :: [?,?,⊤]
+       ?T204 :: [4,4,int]
+       ?T209 :: [?,?,⊤]
+       ?T212 :: [?,?,⊤]

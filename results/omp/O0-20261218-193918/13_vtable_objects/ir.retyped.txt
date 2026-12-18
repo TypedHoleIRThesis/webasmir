@@ -1,0 +1,441 @@
+# 13_vtable_objects.stripped re-typed by 13_vtable_objects.stripped-20261218-200932.sqlite
+
+## claims
+a1: declare struct Point { 0: x: i64; 8: y: i64 } size 16
+a2: declare struct VTable { 0: name: ptr u8; 8: area: ptr void; 16: perim: ptr void; 24: scale: ptr void; 32: describe: ptr void; 40: destroy: ptr void } size 48
+a3: declare struct Circle { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: r: i64 } size 32
+a4: declare struct Rect { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64 } size 40
+a5: declare struct Box { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64; 40: d: i64 } size 48
+a6 (retracted): declare struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: pts: Point[8] } size 160
+a7: ?T10 = Circle
+a8: ?T17 = Circle
+a9: ?T23 = Circle
+a10: ?T30 = Circle
+a11: ?T40 = Rect
+a12: ?T44 = Rect
+a13: ?T55 = Rect
+a14: ?T34 = Box
+a15: ?T155 = Box
+a16: ?T59 = Polygon
+a17: ?T90 = Polygon
+a18: ?T115 = Polygon
+a19: ?T143 = Polygon
+a20: declare struct Object { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12] } size 24
+a21: ?T202 = VTable
+a22: ?T198 = Object
+a23: ?T193 = ptr Object
+a24: ?T220 = Box
+a25 (retracted): ?T226 = Polygon
+a26: declare struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: x0: i64; 40: y0: i64; 48: x1: i64; 56: y1: i64; 64: x2: i64; 72: y2: i64; 80: x3: i64; 88: y3: i64; 96: x4: i64; 104: y4: i64; 112: x5: i64; 120: y5: i64; 128: x6: i64; 136: y6: i64; 144: x7: i64; 152: y7: i64 } size 160
+a27: ?T226 = Polygon
+a28: ?T31 = ptr u8
+a29: ?T32 = u64
+a30: ?T56 = ptr u8
+a31: ?T57 = u64
+a32: ?T144 = ptr u8
+a33: ?T145 = u64
+a34: ?T156 = ptr u8
+a35: ?T157 = u64
+a36: ?T161 = ptr VTable
+a37: ?T162 = ptr u8
+a38: ?T164 = i32
+a39: ?T173 = ptr Point
+a40: type(ret of c5) = i32
+a41: type(ret of c9) = i32
+a42: type(ret of c13) = i32
+a43: type(ret of c15) = i32
+a44: ?T1 = i64
+a45: ?T6 = i64
+a46: ?T12 = i64
+a47: type(ret of c2) = i64
+a48: ?T19 = i64
+a49: type(ret of c3) = i64
+a50: ?T24 = i64
+a51: ?T26 = i64
+a52: ?T36 = i64
+a53: type(ret of c6) = i64
+a54: type(ret of c7) = i64
+a55: ?T45 = i64
+a56: ?T47 = i64
+a57: ?T51 = i64
+a58: ?T61 = i64
+a59: ?T62 = i32
+a60: ?T63 = i32
+a61: type(ret of c10) = i64
+a62: ?T92 = i64
+a63: ?T93 = i32
+a64: ?T94 = i32
+a65: ?T95 = i64
+a66: ?T104 = i64
+a67: ?T116 = i64
+a68: ?T117 = i32
+a69: ?T118 = i64
+a70: ?T130 = i64
+a71: type(ret of c12) = u32
+a72: ?T148 = i64
+a73: ?T149 = i64
+a74: type(ret of c14) = i64
+a75: ?T159 = ptr void
+a76: type(ret of c18) = ptr Object
+a77: type(ret of c19) = ptr Object
+a78: type(ret of c20) = ptr Object
+a79: type(ret of c21) = ptr Object
+a80: ?T169 = i64
+a81: ?T171 = i64
+a82 (retracted): ?T168 = i64
+a83: ?T175 = i32
+a84: ?T168 = i32
+
+## nogoods
+n1 {a25, a6} [S-Clash] struct Polygon: the binary accesses +40, which is inside field pts — witness 401d85: mov rdx, qword ptr [rax + 0x28]
+n2 {a82} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 4019db: mov dword ptr [rbp - 0x1c], esi; 401a1a: mov dword ptr [rax + 0x18], edx
+n3 {a84} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 4018d6: mov qword ptr [rax + 0x18], rdx; 401931: mov qword ptr [rax + 0x18], rdx; 40199c: mov qword ptr [rax + 0x18], rdx
+
+fn#c1 sub_401196(a0#w1: i64) -> i64
+{
+ L_401196:
+  let v61#w1: i64 = a0;                                      @4011a2
+  if ((a0 <= 1)) goto L_4011ad else goto L_4011b3;           @4011ab
+ L_4011ad:
+  let v65#w1: i64 = a0;                                      @4011b2
+  goto L_401209;                                             @4011b1
+ L_4011b3:
+  let v62#w1: i64 = (((v61 + 1) + ((v61 + 1) >> 63)) >>s 1); @4011c8
+  goto L_4011fb;                                             @4011cc
+ L_4011ce:
+  let v63#w1: i64 = v58;                                     @4011d2
+  let v42#w7: i64 = (v63 + (u64)⟨(Conv(128->s64, (((vvar_0 >>a 0x3f<8>) CONCAT vvar_0) Mod (signed) Conv(64->s128, vvar_63{stack -16}))) CONCAT Conv(128->s64, (((vvar_0 >>a 0x3f<8>) CONCAT vvar_0) Div (signed) Conv(64->s128, vvar_63{stack -16}))))⟩); @4011e7
+  let v64#w1: i64 = ((v42 + (v42 >> 63)) >>s 1);             @4011f7
+  goto L_4011fb;                                             @4011f7
+ L_4011fb:
+  let v57#w1: i64 = φ(L_4011b3: v61, L_4011ce: v63);         @4011fb
+  let v58#w1: i64 = φ(L_4011b3: v62, L_4011ce: v64);         @4011fb
+  if ((v58 < v57)) goto L_4011ce else goto L_401205;         @401203
+ L_401205:
+  let v66#w1: i64 = v57;                                     @401208
+  goto L_401209;                                             @401205
+ L_401209:
+  let v7#w1: i64 = φ(L_4011ad: v65, L_401205: v66);          @401209
+  return v7;                                                 @40120a
+}
+
+fn#c2 sub_40120b(a0#w13: ptr#d1 Circle) -> i64
+{
+  let v29#w14: ptr#d2 ?T11 = &stack[0];                      @40120b
+  let v12#w16: i64 = ((a0->r * a0->r) * 0x2fefd9);           @401227
+  return ((u64)(⟨(vvar_12{reg 24} Mull (signed) 0x112e0be826d694b3<64>)⟩ >>s 90) - (v12 >>s 63)); @401250
+}
+holes: ?T11 :: [?,?,⊤]
+types: struct Circle { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: r: i64 } size 32
+
+fn#c3 sub_401251(a0#w22: ptr#d3 Circle) -> i64
+{
+  let v26#w23: ptr#d4 ?T18 = &stack[0];                      @401251
+  let v9#w25: i64 = (a0->r * 0x5fdfb2);                      @401261
+  return ((u64)(⟨(vvar_9{reg 24} Mull (signed) 0x431bde82d7b634db<64>)⟩ >>s 82) - (v9 >>s 63)); @40128a
+}
+holes: ?T18 :: [?,?,⊤]
+types: struct Circle { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: r: i64 } size 32
+
+fn#c4 sub_40128b(a0#w30: ptr#d5 Circle, a1#w31: i64) -> ptr#d5 Circle
+{
+  let v28#w32: ptr#d6 ?T25 = &stack[0];                      @40128b
+  let v11#w34: i64 = (a1 * a0->r);                           @4012a4
+  a0->r = ((u64)(⟨(vvar_11{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v11 >>s 63)); @4012c9
+  return a0;                                                 @4012cf
+}
+holes: ?T25 :: [?,?,⊤]
+types: struct Circle { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: r: i64 } size 32
+
+fn#c5 sub_4012d0(a0#w39: ptr#d7 Circle, a1#w40: ptr#d70 u8, a2#w41: u64) -> i32
+{
+  let v28#w42: ptr#d8 ?T33 = &stack[0];                      @4012d0
+  return snprintf(a1, a2, 0x402020, a0->r);                  @40130b
+}
+holes: ?T33 :: [?,?,⊤]
+types: struct Circle { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: r: i64 } size 32
+
+fn#c6 sub_40130c(a0#w44: ptr#d9 Box) -> i64
+{
+  let v30#w45: ptr#d10 ?T35 = &stack[0];                     @40130c
+  let v13#w47: i64 = (a0->h * a0->w);                        @40132f
+  return ((u64)(⟨(vvar_13{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v13 >>s 63)); @401355
+}
+holes: ?T35 :: [?,?,⊤]
+types: struct Box { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64; 40: d: i64 } size 48
+
+fn#c7 sub_401356(a0#w52: ptr#d11 Rect) -> i64
+{
+  let v21#w53: ptr#d12 ?T41 = &stack[0];                     @401356
+  return ((a0->h + a0->w) * 2);                              @40137d
+}
+holes: ?T41 :: [?,?,⊤]
+types: struct Rect { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c8 sub_40137e(a0#w57: ptr#d13 Rect, a1#w58: i64) -> ptr#d13 Rect
+{
+  let v42#w59: ptr#d14 ?T46 = &stack[0];                     @40137e
+  let v12#w61: i64 = (a1 * a0->w);                           @40139f
+  a0->w = ((u64)(⟨(vvar_12{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v12 >>s 63)); @4013c4
+  let v25#w66: i64 = (a1 * a0->h);                           @4013d5
+  a0->h = ((u64)(⟨(vvar_25{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v25 >>s 63)); @4013fa
+  return a0;                                                 @401400
+}
+holes: ?T46 :: [?,?,⊤]
+types: struct Rect { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c9 sub_401401(a0#w71: ptr#d15 Rect, a1#w72: ptr#d70 u8, a2#w73: u64) -> i32
+{
+  let v32#w74: ptr#d16 ?T58 = &stack[0];                     @401401
+  return snprintf(a1, a2, 0x40202e, a0->w, a0->h);           @40144f
+}
+holes: ?T58 :: [?,?,⊤]
+types: struct Rect { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c10 sub_401450(a0#w76: ptr#d17 Polygon) -> i64
+{
+  let v107#w77: ptr#d18 ?T60 = &stack[0];                    @401450
+  let v9#w79: i64 = 0;                                       @401460
+  let v105#w80: i32 = 0;                                     @401468
+  while ((v105 < a0->n)) {                                   @40150c
+    let v112#w81: i32 = (u32)(⟨(Conv(64->32, ((0x0<32> CONCAT (vvar_105{stack -20} + 0x1<32>)) % Conv(32->64, Load(addr=(vvar_0 + 0x18<64>), size=4, endness=Iend_LE)))) CONCAT Conv(64->32, ((0x0<32> CONCAT (vvar_105{stack -20} + 0x1<32>)) / Conv(32->64, Load(addr=(vvar_0 + 0x18<64>), size=4, endness=Iend_LE)))))⟩ >> 32); @40148a
+    v9 = (v9 + ((load[8,?]((a0 + ((v112 + 2) * 16)) + 8) * load[8,?]((a0 + ((v105 + 2) * 16)) + 0)) - (load[8,?]((a0 + ((v112 + 2) * 16)) + 0) * load[8,?]((a0 + ((v105 + 2) * 16)) + 8)))); @4014fa
+    v105 = (v105 + 1);                                       @4014fe
+  }
+  if ((u1)((-v9 >> 63) ^ 1)) {                               @40151c
+    v9 = -v9;                                                @40151c
+  }
+  return ((u64)(⟨(vvar_77{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 72) - (v9 >>s 63)); @401545
+}
+holes: ?T60 :: [?,?,⊤]
+types: struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: x0: i64; 40: y0: i64; 48: x1: i64; 56: y1: i64; 64: x2: i64; 72: y2: i64; 80: x3: i64; 88: y3: i64; 96: x4: i64; 104: y4: i64; 112: x5: i64; 120: y5: i64; 128: x6: i64; 136: y6: i64; 144: x7: i64; 152: y7: i64 } size 160
+
+fn#c11 sub_401546(a0#w116: ptr#d23 Polygon) -> i64
+{
+  let v90#w117: ptr#d24 ?T91 = &stack[0];                    @401546
+  let v83#w119: i64 = 0;                                     @40155a
+  let v84#w120: i32 = 0;                                     @401562
+  while ((v84 < a0->n)) {                                    @401629
+    let v95#w121: i32 = (u32)(⟨(Conv(64->32, ((0x0<32> CONCAT (vvar_84{stack -20} + 0x1<32>)) % Conv(32->64, Load(addr=(vvar_0 + 0x18<64>), size=4, endness=Iend_LE)))) CONCAT Conv(64->32, ((0x0<32> CONCAT (vvar_84{stack -20} + 0x1<32>)) / Conv(32->64, Load(addr=(vvar_0 + 0x18<64>), size=4, endness=Iend_LE)))))⟩ >> 32); @401584
+    let v96#w123: i64 = (load[8,?]((a0 + ((v95 + 2) * 16)) + 0) - load[8,?]((a0 + ((v84 + 2) * 16)) + 0)); @4015b4
+    let v97#w135: i64 = (load[8,?]((a0 + ((v95 + 2) * 16)) + 8) - load[8,?]((a0 + ((v84 + 2) * 16)) + 8)); @4015ed
+    let v98#w147: i64 = ((v97 * v97) + (v96 * v96));         @401607
+    v83 = (v83 + sub_401196(v98));                           @401617
+    v84 = (v84 + 1);                                         @40161b
+  }
+  return v83;                                                @401634
+}
+holes: ?T91 :: [?,?,⊤]
+types: struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: x0: i64; 40: y0: i64; 48: x1: i64; 56: y1: i64; 64: x2: i64; 72: y2: i64; 80: x3: i64; 88: y3: i64; 96: x4: i64; 104: y4: i64; 112: x5: i64; 120: y5: i64; 128: x6: i64; 136: y6: i64; 144: x7: i64; 152: y7: i64 } size 160
+
+fn#c12 sub_401635(a0#w153: ptr#d29 Polygon, a1#w154: i64) -> u32
+{
+ L_401635:
+  let v76#w155: i32 = 0;                                     @401649
+  goto L_401701;                                             @401650
+ L_401655:
+  let v27#w156: i64 = (a1 * load[8,?]((a0 + ((v71 + 2) * 16)) + 0)); @40166f
+  store[8]((a0 + ((v71 + 2) * 16)) + 0) = ((u64)(⟨(vvar_27{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v27 >>s 63)); @4016a2
+  let v49#w171: i64 = (a1 * load[8,?]((a0 + ((v71 + 2) * 16)) + 8)); @4016c3
+  store[8]((a0 + ((v71 + 2) * 16)) + 8) = ((u64)(⟨(vvar_49{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v49 >>s 63)); @4016fa
+  let v77#w155: i32 = (v71 + 1);                             @4016fd
+  goto L_401701;                                             @4016fd
+ L_401701:
+  let v71#w155: i32 = φ(L_401655: v77, L_401635: v76);       @401701
+  let v16#w187: u32 = a0->n;                                 @401705
+  if ((v71 < v16)) goto L_401655 else goto L_401711;         @40170b
+ L_401711:
+  return v16;                                                @401714
+}
+types: struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: x0: i64; 40: y0: i64; 48: x1: i64; 56: y1: i64; 64: x2: i64; 72: y2: i64; 80: x3: i64; 88: y3: i64; 96: x4: i64; 104: y4: i64; 112: x5: i64; 120: y5: i64; 128: x6: i64; 136: y6: i64; 144: x7: i64; 152: y7: i64 } size 160
+
+fn#c13 sub_401715(a0#w188: ptr#d34 Polygon, a1#w189: ptr#d70 u8, a2#w190: u64) -> i32
+{
+  let v28#w191: ptr#d35 ?T146 = &stack[0];                   @401715
+  return snprintf(a1, a2, 0x40203d, a0->n);                  @40174e
+}
+holes: ?T146 :: [?,?,⊤]
+types: struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: x0: i64; 40: y0: i64; 48: x1: i64; 56: y1: i64; 64: x2: i64; 72: y2: i64; 80: x3: i64; 88: y3: i64; 96: x4: i64; 104: y4: i64; 112: x5: i64; 120: y5: i64; 128: x6: i64; 136: y6: i64; 144: x7: i64; 152: y7: i64 } size 160
+
+fn#c14 sub_40174f(a0#w193: ptr#d9 Box) -> i64
+{
+  let v40#w194: ptr#d36 ?T147 = &stack[0];                   @40174f
+  let v43#w196: i64 = a0->d;                                 @40176b
+  let v21#w197: i64 = ((v43 * v43) * 0xd1927);               @401786
+  return (sub_40130c(a0) + ((v21 >>s 63) - (u64)(⟨(vvar_21{reg 24} Mull (signed) 0x112e0be826d694b3<64>)⟩ >>s 90))); @4017b3
+}
+holes: ?T147 :: [?,?,⊤]
+types: struct Box { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64; 40: d: i64 } size 48
+
+fn#c15 sub_4017b4(a0#w204: ptr#d37 Box, a1#w205: ptr#d70 u8, a2#w206: u64) -> i32
+{
+  let v35#w207: ptr#d38 ?T158 = &stack[0];                   @4017b4
+  return snprintf(a1, a2, 0x40204a, a0->w, a0->h, a0->d);    @40180d
+}
+holes: ?T158 :: [?,?,⊤]
+types: struct Box { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64; 40: d: i64 } size 48
+
+fn#c16 sub_40180e(a0#w209: ptr#d70 void) -> void
+{
+  free(a0);                                                  @401821
+  return;                                                    @401828
+}
+
+fn#c17 sub_401829(a0#w210: ptr#d39 ?T160, a1#w211: ptr#d54 VTable, a2#w212: ptr#d70 u8) -> void
+{
+  let v39#w213: ptr#d40 ?T163 = &stack[0];                   @401829
+  store[8](a0 + 0) = a1;                                     @401845
+  let v12#w215: i32 = load[4,?](0x404050 + 0);               @401848
+  store[4](0x404050 + 0) = (v12 + 1);                        @401851
+  store[4](a0 + 8) = v12;                                    @40185b
+  memset((a0 + 12), 0, 12);                                  @401873
+  strncpy((a0 + 12), a2, 11);                                @40188f
+  return;                                                    @401899
+}
+holes: ?T160 :: [>=48, 8, agg]  :> { 0: ptr#d54 VTable, 8: i32, 24: i32, 32: i64, 40: i64 }
+       ?T163 :: [?,?,⊤]
+types: struct VTable { 0: name: ptr u8; 8: area: ptr void; 16: perim: ptr void; 24: scale: ptr void; 32: describe: ptr void; 40: destroy: ptr void } size 48
+
+fn#c18 sub_40189a(a0#w220: i32, a1#w221: ptr#d70 u8) -> void
+{
+  let v39#w222: ptr#d39 ?T160 = calloc(1, 32);               @4018b9
+  if (v39 == null) {                                         @4018c2
+    exit(1);                                                 @4018c9
+  }
+  store[8](v39 + 24) = a0;                                   @4018d6   ⚠ n3
+  sub_401829(v39, 0x402080, a1);                             @4018ea
+  return;                                                    @4018f0
+}
+holes: ?T160 :: [>=48, 8, agg]  :> { 0: ptr#d54 VTable, 8: i32, 24: i32, 32: i64, 40: i64 }
+types: struct VTable { 0: name: ptr u8; 8: area: ptr void; 16: perim: ptr void; 24: scale: ptr void; 32: describe: ptr void; 40: destroy: ptr void } size 48
+marks: n3 {a84}: i32 is [4,4,int] but the binary accesses 8 bytes — witness 4018d6: mov qword ptr [rax + 0x18], rdx; 401931: mov qword ptr [rax + 0x18], rdx; 40199c: mov qword ptr [rax + 0x18], rdx
+
+fn#c19 sub_4018f1(a0#w224: i32, a1#w225: i64, a2#w226: ptr#d70 u8) -> void
+{
+  let v38#w227: ptr#d42 ?T170 = &stack[0];                   @4018f1
+  let v43#w229: ptr#d39 ?T160 = calloc(1, 40);               @401914
+  if (v43 == null) {                                         @40191d
+    exit(1);                                                 @401924
+  }
+  store[8](v43 + 24) = a0;                                   @401931   ⚠ n3
+  store[8](v43 + 32) = a1;                                   @40193d
+  sub_401829(v43, 0x4020c0, a2);                             @401951
+  return;                                                    @401957
+}
+holes: ?T160 :: [>=48, 8, agg]  :> { 0: ptr#d54 VTable, 8: i32, 24: i32, 32: i64, 40: i64 }
+       ?T170 :: [?,?,⊤]
+types: struct VTable { 0: name: ptr u8; 8: area: ptr void; 16: perim: ptr void; 24: scale: ptr void; 32: describe: ptr void; 40: destroy: ptr void } size 48
+marks: n3 {a84}: i32 is [4,4,int] but the binary accesses 8 bytes — witness 4018d6: mov qword ptr [rax + 0x18], rdx; 401931: mov qword ptr [rax + 0x18], rdx; 40199c: mov qword ptr [rax + 0x18], rdx
+
+fn#c20 sub_401958(a0#w231: i32, a1#w232: i64, a2#w233: i64, a3#w234: ptr#d70 u8) -> void
+{
+  let v41#w235: ptr#d43 ?T172 = &stack[0];                   @401958
+  let v47#w237: ptr#d39 ?T160 = calloc(1, 48);               @40197f
+  if (v47 == null) {                                         @401988
+    exit(1);                                                 @40198f
+  }
+  store[8](v47 + 24) = a0;                                   @40199c   ⚠ n3
+  store[8](v47 + 32) = a1;                                   @4019a8
+  store[8](v47 + 40) = a2;                                   @4019b4
+  sub_401829(v47, 0x402140, a3);                             @4019c8
+  return;                                                    @4019ce
+}
+holes: ?T160 :: [>=48, 8, agg]  :> { 0: ptr#d54 VTable, 8: i32, 24: i32, 32: i64, 40: i64 }
+       ?T172 :: [?,?,⊤]
+types: struct VTable { 0: name: ptr u8; 8: area: ptr void; 16: perim: ptr void; 24: scale: ptr void; 32: describe: ptr void; 40: destroy: ptr void } size 48
+marks: n3 {a84}: i32 is [4,4,int] but the binary accesses 8 bytes — witness 4018d6: mov qword ptr [rax + 0x18], rdx; 401931: mov qword ptr [rax + 0x18], rdx; 40199c: mov qword ptr [rax + 0x18], rdx
+
+fn#c21 sub_4019cf(a0#w239: ptr#d70 Point, a1#w240: i32, a2#w241: ptr#d71 u8) -> void
+{
+  let v80#w242: ptr#d44 ?T174 = &stack[0];                   @4019cf
+  let v85#w244: ptr#d39 ?T160 = calloc(1, 160);              @4019f1
+  if (v85 == null) {                                         @4019fa
+    exit(1);                                                 @401a01
+  }
+  if ((a1 > 8)) {                                            @401a0a
+    a1 = 8;                                                  @401a0c
+  }
+  store[4](v85 + 24) = a1;                                   @401a1a
+  let v79#w246: i32 = 0;                                     @401a1d
+  while ((v79 < a1)) {                                       @401a93
+    store[8]((v85 + ((v79 + 2) * 16)) + 0) = load[8,?]((a0 + ((v79 * 2) * 8)) + 0); @401a51
+    store[8]((v85 + ((v79 + 2) * 16)) + 8) = load[8,?]((a0 + (((v79 * 2) + 1) * 8)) + 0); @401a86
+    v79 = (v79 + 1);                                         @401a89
+  }
+  sub_401829(v85, 0x402100, a2);                             @401aa5
+  return;                                                    @401aab
+}
+holes: ?T160 :: [>=48, 8, agg]  :> { 0: ptr#d54 VTable, 8: i32, 24: i32, 32: i64, 40: i64 }
+       ?T174 :: [?,?,⊤]
+types: struct Point { 0: x: i64; 8: y: i64 } size 16
+       struct VTable { 0: name: ptr u8; 8: area: ptr void; 16: perim: ptr void; 24: scale: ptr void; 32: describe: ptr void; 40: destroy: ptr void } size 48
+
+fn#c22 sub_401aac(a0#w269: ptr#d49 ptr#d70 Object, a1#w270: ?T194) -> void
+{
+  let v118#w271: ptr#d50 ?T195 = &stack[0];                  @401aac
+  let v112#w273: ?T196 = 0;                                  @401abd
+  let v113#w274: ?T197 = 0;                                  @401ac5
+  while ((v113 < a1)) {                                      @401ba3
+    let v124#w275: ptr#d51 Object = a0[v113];                @401ae8
+    call#c? *load[8,?](v124->vtable + 32)(v124, &stack[-120], 64, &stack[-120], load[8,?](v124->vtable + 32)); @401b0a
+    call#c? *load[8,?](v124->vtable + 16)(v124);             @401b1f
+    let v62#w281: ?T203 = call#c? *load[8,?](v124->vtable + 8)(v124); @401b36
+    let v128#w282: ptr#d53 ?T201 = &stack[-120];             @401b5c
+    printf(0x402170, v124->id, &v124->name, load[8,?](v124->vtable + 0), v62); @401b75
+    v112 = (v112 + call#c? *load[8,?](v124->vtable + 8)(v124)); @401b92
+    v113 = (v113 + 1);                                       @401b96
+  }
+  return;                                                    @401bc5
+}
+holes: ?T194 :: [8,8,⊤]
+       ?T195 :: [?,?,⊤]
+       ?T196 :: [?,?,⊤]
+       ?T197 :: [8,8,int]
+       ?T201 :: [?,?,⊤]
+       ?T203 :: [?,?,⊤]
+types: struct Object { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12] } size 24
+
+fn#c23 sub_401bc6() -> ?T241
+{
+  local local_72: ptr#d70 Object;                            @stack[-72]
+  let v210#w286: ptr#d70 Object = sub_40189a(2500, 0x4021b3); @401bdd
+  let v212#w287: ptr#d70 Object = sub_4018f1(3000, 4000, 0x4021b6); @401bf5
+  let v214#w288: ptr#d70 Object = sub_4019cf(0x402260, 3, 0x4021b9); @401c0d
+  let v216#w289: ptr#d70 Object = sub_4019cf(0x4022a0, 4, 0x4021bd); @401c25
+  let v218#w290: ptr#d70 Object = sub_401958(0x1770, 4000, 1000, 0x4021c2); @401c42
+  puts(0x4021c6);                                            @401c4b
+  sub_401aac(&local_72, 5);                                  @401c5c
+  let v198#w292: ?T209 = 0;                                  @401c61
+  while ((v198 <= 4)) {                                      @401c98
+    call#c? *load[8,?](load[8,?](load[8,?]((&local_72 + (v198 * 8)) + 0) + 0) + 24)(load[8,?]((&local_72 + (v198 * 8)) + 0), 1500, load[8,?](load[8,?](load[8,?]((&local_72 + (v198 * 8)) + 0) + 0) + 24)); @401c8c
+    v198 = (v198 + 1);                                       @401c8e
+  }
+  puts(0x4021cf);                                            @401c9f
+  sub_401aac(&local_72, 5);                                  @401cb0
+  let v200#w301: ?T216 = 0;                                  @401cb5
+  while ((v200 <= 4)) {                                      @401dbe
+    if ((load[8,?](load[8,?]((&local_72 + (v200 * 8)) + 0) + 0) == 0x402140)) { @401cd4
+      let v227#w306: ptr#d61 Box = load[8,?]((&local_72 + (v200 * 8)) + 0); @401cdf
+      printf(0x4021e8, v227->w, v227->h, v227->d, v227->id); @401d12
+    } else {
+      if ((load[8,?](load[8,?]((&local_72 + (v200 * 8)) + 0) + 0) == 0x402100)) { @401d2e
+        let v229#w314: ptr#d65 Polygon = load[8,?]((&local_72 + (v200 * 8)) + 0); @401d3d
+        printf(0x402220, &v229->name, v229->x0, v229->y0, load[8,?]((v229 + ((v229->n + 1) * 16)) + 0), load[8,?]((v229 + ((v229->n + 1) * 16)) + 8)); @401daf
+      }
+    }
+    v200 = (v200 + 1);                                       @401db4
+  }
+  let v204#w329: ?T238 = 0;                                  @401dc4
+  while ((v204 <= 4)) {                                      @401df6
+    call#c? *load[8,?](load[8,?](load[8,?]((&local_72 + (v204 * 8)) + 0) + 0) + 40)(load[8,?]((&local_72 + (v204 * 8)) + 0)); @401dea
+    v204 = (v204 + 1);                                       @401dec
+  }
+  return 0;                                                  @401dfe
+}
+holes: ?T209 :: [8,8,int]
+       ?T216 :: [8,8,int]
+       ?T238 :: [8,8,int]
+       ?T241 :: [?,?,⊤]
+types: struct Box { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: w: i64; 32: h: i64; 40: d: i64 } size 48
+       struct Object { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12] } size 24
+       struct Polygon { 0: vtable: ptr VTable; 8: id: i32; 12: name: u8[12]; 24: n: u32; 32: x0: i64; 40: y0: i64; 48: x1: i64; 56: y1: i64; 64: x2: i64; 72: y2: i64; 80: x3: i64; 88: y3: i64; 96: x4: i64; 104: y4: i64; 112: x5: i64; 120: y5: i64; 128: x6: i64; 136: y6: i64; 144: x7: i64; 152: y7: i64 } size 160

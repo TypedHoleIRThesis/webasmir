@@ -1,0 +1,167 @@
+# 05_anon_union.stripped re-typed by 05_anon_union.stripped-20261218-194707.sqlite
+
+## claims
+a1: declare struct Stats { 0: vals: i32[8]; 32: flags: u8; 36: count: i32; 40: limit: i32; 44: name: i8[12] } size 56
+a2: ?T4 = Stats
+a3: type(param 1 of c1) = ptr i8
+a4: type(param 2 of c1) = i32
+a5: ?T3 = i8
+a6: ?T5 = ptr i8
+a7: ?T6 = i8
+a8: ?T7 = i32
+a9: ?T13 = i32
+a10: ?T14 = i32
+a11: ?T15 = i8
+a12: ?T16 = i32
+a13: ?T49 = i32
+a14: ?T50 = i8
+a15: ?T51 = u16
+a16: ?T64 = i8
+a17: ?T66 = u64
+a18 (retracted): ?T68 = u64
+a19: ?T73 = u8
+a20: ?T82 = u8
+a21: ?T88 = u8
+a22: ?T89 = u8
+a23: ?T90 = u64
+a24 (retracted): ?T91 = u64
+a25: ?T96 = u64
+a26: ?T111 = u64
+a27: ?T129 = u64
+a28: ?T131 = u64
+a29: ?T132 = u64
+a30: ?T156 = i32
+a31: ?T163 = i32
+a32: type(ret of c5) = i32
+a33: ?T68 = u32
+a34: ?T91 = u32
+a35: ?T65 = u32
+a36 (retracted): ?T67 = u16
+a37 (retracted): ?T153 = u32
+a38 (retracted): ?T154 = u32
+a39 (retracted): ?T85 = u8
+a40 (retracted): ?T153 = u32
+a41 (retracted): ?T153 = i32
+a42: ?T67 = u16
+a43: ?T85 = u8
+a44: ?T112 = u32
+a45: ?T113 = u32
+a46: ?T114 = u8
+a47: ?T116 = u8
+a48: ?T118 = u8
+a49: ?T121 = u8
+a50: ?T123 = u8
+a51: ?T125 = u8
+a52: ?T130 = u32
+a53: ?T128 = Stats
+a54: ?T153 = i32
+a55: ?T154 = i32
+a56: ?T155 = i8
+a57: ?T158 = u8
+a58: raise @40139a of sub_401359 = (u32)(v36 >> 7)
+a59: raise @4013e4 of sub_401359 = (u32)(v65 >> 7)
+a60: raise @40139a#1 of sub_401359 = (u32)(v36 >> 7)
+a61: raise @4013e4#1 of sub_401359 = (u32)(v65 >> 7)
+
+## nogoods
+n1 {a18} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4013cd: call 0x401050
+n2 {a18, a24} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4013cd: call 0x401050; 401400: mov word ptr [rbp - 0x26], ax
+n3 {a18, a24, a27} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4013cd: call 0x401050; 401400: mov word ptr [rbp - 0x26], ax; 401584: call 0x401050
+n4 {a33} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 40139a: shr ax, 7
+n5 {a33, a34} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 40139a: shr ax, 7; 4013e4: shr ax, 7
+
+fn#c1 sub_401156(a0#w1: ptr#d34 i8, a1#w2: i32) -> void
+{
+  local stack_0: i8;                                         @stack[0]
+  let v45#w3: ptr#d1 i8 = &stack_0;                          @401156
+  return;                                                    @4011bc
+}
+
+fn#c2 sub_4011bd(a0#w5: ptr#d2 Stats, a1#w6: ptr#d34 i8) -> void
+{
+  local stack_0: i8;                                         @stack[0]
+  let v51#w7: ptr#d3 i8 = &stack_0;                          @4011bd
+  memset(a0, 0, 56);                                         @4011de
+  let v50#w9: i32 = 0;                                       @4011e3
+  while ((v50 <= 7)) {                                       @40120a
+    a0->vals[v50] = ((v50 + 1) * 0x11111111);                @4011ff
+    v50 = (v50 + 1);                                         @401202
+  }
+  a0->count = 0x400500;                                      @401210
+  a0->limit = 0x7ffff000;                                    @40121b
+  return;                                                    @401240
+}
+types: struct Stats { 0: vals: i32[8]; 32: flags: u8; 36: count: i32; 40: limit: i32; 44: name: i8[12] } size 56
+
+fn#c3 sub_401241(a0#w17: ptr#d2 Stats, a1#w18: i32, a2#w19: i32) -> void
+{
+  local stack_0: i8;                                         @stack[0]
+  let v62#w20: ptr#d5 i8 = &stack_0;                         @401241
+  let v66#w22: i32 = (a0->vals[a2] + a0->vals[a1]);          @40126a
+  let v67#w32: i32 = v66;                                    @401272
+  a0->flags = (u8)((u32)(a0->flags & 0xfffffffe) | (((u32)(v66 >> 32) & 1) & 1)); @401292
+  a0->flags = (u8)((u32)(a0->flags & 0xfffffffd) | (u32)(((u32)((a0 & 0xffffffffffffff00) | (u64)(v67 == 0)) & 1) * 2)); @4012af
+  a0->flags = (u8)((u32)(a0->flags & 0xfffffffb) | (u32)((((v67 >> 31) & 1) & 1) * 4)); @4012d2
+  a0->flags = (a0->flags & 0xfffffff7);                      @4012e0
+  a0->vals[a1] = v67;                                        @4012ed
+  a0->count = (a0->count + 4);                               @4012fe
+  return;                                                    @401303
+}
+types: struct Stats { 0: vals: i32[8]; 32: flags: u8; 36: count: i32; 40: limit: i32; 44: name: i8[12] } size 56
+
+fn#c4 sub_401304(a0#w63: ptr#d2 Stats, a1#w64: i32) -> void
+{
+  local stack_0: i8;                                         @stack[0]
+  let v27#w65: ptr#d9 i8 = &stack_0;                         @401304
+  let v30#w67: u16 = load[2,?](&a0->vals[a1] + 0);           @40131a
+  store[2](&a0->vals[a1] + 0) = load[2,?](&a0->vals[a1] + 2); @401331
+  store[2](&a0->vals[a1] + 2) = v30;                         @401340
+  a0->count = (a0->count + 4);                               @401353
+  return;                                                    @401358
+}
+types: struct Stats { 0: vals: i32[8]; 32: flags: u8; 36: count: i32; 40: limit: i32; 44: name: i8[12] } size 56
+
+fn#c5 sub_401359() -> i32
+{
+  local stack_0: i8;                                         @stack[0]
+  let v257#w85: ptr#d14 i8 = &stack_0;                       @401359
+  store[4](&stack[-48] + 0) = 0xf8eded18;                    @401366
+  let v36#w88: u64 = (u64)load[2,?](&stack[-46] + 0);        @401396
+  let v38#w91: u32 = ((v36 & 0xffffffffffff0000) | (((v36 & 0xffff) >> 7) & 0xffff)); @40139a   ⚠ n4,n5
+  printf(0x402048, load[4,?](&stack[-48] + 0), load[4,?](&stack[-48] + 0), (u64)(v262 >> 7), ((((v38 & 0xffffffffffff00ff) | (((v38 >> 8) & 255) * 256)) & 0xffffffff) & 0xffffffff), (load[4,?](&stack[-48] + 0) & 0x7fffff), (u64)v261, (u64)load[1,?](&stack[-46] + 0), (u64)load[1,?](&stack[-47] + 0), (u64)load[1,?](&stack[-48] + 0)); @4013cd
+  let v269#w112: u8 = (v268 & 127);                          @4013dd
+  let v65#w115: u64 = (u64)load[2,?](&stack[-46] + 0);       @4013e0
+  let v67#w117: u32 = ((v65 & 0xffffffffffff0000) | (((v65 & 0xffff) >> 7) & 0xffff)); @4013e4   ⚠ n5
+  let v74#w123: u64 = (u64)load[2,?](&stack[-46] + 0);       @4013f6
+  store[2](&stack[-46] + 0) = (u16)((u32)((v74 & 0xffffffffffff0000) | (u64)((u16)v74 & 0x807f)) | (u32)(((u32)((v67 & 0xffffffffffff00ff) | (((v67 >> 8) & 255) * 256)) + 1) * 128)); @401400
+  printf(0x40208e, load[4,?](&stack[-48] + 0), load[4,?](&stack[-48] + 0)); @401416
+  let v271#w139: u64 = 0xfffee2461895db7d;                   @401425
+  printf(0x4020a8, v271, v271, load[4,?](&stack[-56] + 0), load[4,?](&stack[-52] + 0), (u64)load[1,?](&stack[-49] + 0), (u64)load[1,?](&stack[-50] + 0), (u64)load[1,?](&stack[-51] + 0), (u64)load[1,?](&stack[-52] + 0), (u64)load[1,?](&stack[-53] + 0), (u64)load[1,?](&stack[-54] + 0), (u64)load[1,?](&stack[-55] + 0), (u64)load[1,?](&stack[-56] + 0)); @401497
+  sub_4011bd(&stack[-120], 0x4020f3);                        @4014ac
+  sub_401156(0x4020fd, load[4,?](&stack[-120] + 0));         @4014bb
+  sub_401156(0x402100, load[4,?](&stack[-108] + 0));         @4014ca
+  sub_401241(&stack[-120], 0, 7);                            @4014e0
+  sub_401304(&stack[-120], 3);                               @4014f1
+  sub_401241(&stack[-120], 3, 3);                            @401507
+  sub_401156(0x402103, load[4,?](&stack[-120] + 0));         @401516
+  sub_401156(0x402107, load[4,?](&stack[-108] + 0));         @401525
+  let v175#w158: u64 = (u64)load[1,?](&stack[-88] + 0);      @401530
+  let v180#w161: u64 = (u64)load[1,?](&stack[-88] + 0);      @40153e
+  let v185#w163: u64 = (u64)load[1,?](&stack[-88] + 0);      @40154c
+  printf(0x402110, load[4,?](&stack[-88] + 0), (u64)(load[1,?](&stack[-88] + 0) & 1), ((u32)((v185 & 0xffffffffffffff00) | (((v185 & 255) >> 1) & 255)) & 1), ((u32)((v180 & 0xffffffffffffff00) | (((v180 & 255) >> 2) & 255)) & 1), ((u32)((v175 & 0xffffffffffffff00) | (((v175 & 255) >> 3) & 255)) & 1), load[4,?](&stack[-84] + 0), load[4,?](&stack[-80] + 0), &stack[-76]); @401584
+  let v254#w188: i32 = 0;                                    @40158d
+  while ((v254 <= 7)) {                                      @4015ab
+    store[1]((&stack[-119] + (v254 * 4)) + 0) = (u8)(v254 - 96); @40159f
+    v254 = (v254 + 1);                                       @4015a3
+  }
+  printf(0x402149);                                          @4015b7
+  let v256#w197: i32 = 0;                                    @4015bc
+  while ((v256 <= 7)) {                                      @4015e5
+    printf(0x40215d, load[4,?]((&stack[-120] + (v256 * 4)) + 0)); @4015d8
+    v256 = (v256 + 1);                                       @4015dd
+  }
+  putchar(10);                                               @4015ec
+  return 0;                                                  @401600
+}
+marks: n4 {a33}: u32 is [4,4,int] but the binary accesses 8 bytes — witness 40139a: shr ax, 7
+       n5 {a33, a34}: u32 is [4,4,int] but the binary accesses 8 bytes — witness 40139a: shr ax, 7; 4013e4: shr ax, 7

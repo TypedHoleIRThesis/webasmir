@@ -1,0 +1,298 @@
+# 19_state_machine.stripped re-typed by 19_state_machine.stripped-20261218-203155.sqlite
+
+## claims
+a1 (retracted): declare struct Probe { 0: a: i32; 2: b: i16 } size 8
+a2 (retracted): declare struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload: u64[4] } size 104
+a3 (retracted): ?T61 = StateMachine
+a4: declare struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_int: i32; 76: payload_int2: i32; 80: payload_short: i16; 82: payload_byte: i8; 88: payload_word: i32; 92: payload_short2: i16; 94: payload_byte2: i8; 96: pad: u64 } size 104
+a5 (retracted): ?T61 = StateMachine
+a6: ?T7 = StateMachine
+a7: declare struct Transition { 0: next_state: i32; 8: action: ptr void } size 24
+a8: ?T1 = i32
+a9: ?T4 = i32
+a10: ?T2 = ptr i8
+a11: ?T5 = ptr i8
+a12: ?T8 = i32
+a13: ?T12 = i32
+a14: ?T22 = i32
+a15: ?T11 = StateMachine
+a16: ?T21 = StateMachine
+a17: ?T38 = StateMachine
+a18: ?T48 = StateMachine
+a19: ?T24 = i32
+a20: ?T28 = i32
+a21: ?T39 = i32
+a22 (retracted): ?T43 = i32
+a23 (retracted): ?T43 = u64
+a24: ?T45 = u64
+a25: ?T49 = i32
+a26: ?T62 = i32
+a27: ?T63 = ptr i8
+a28: ?T83 = i32
+a29: ?T67 = Transition
+a30: ?T98 = i32
+a31: type(ret of sub_401322) = i32
+a32: type(ret of sub_401392) = ptr i8
+a33: type(ret of sub_40178e) = i32
+a34: ?T100 = i32
+a35: ?T102 = i32
+a36: ?T103 = i32
+a37: ?T104 = i32
+a38: dead @4011b8 of sub_4011b8
+a39 (retracted): declare struct StateMachineBig { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_a: u64; 80: payload_b: u64; 88: payload_c: u32; 92: payload_d: i16; 94: payload_e: i8; 96: pad: u64 } size 104
+a40 (retracted): ?T27 = StateMachineBig
+a41: name c1 "state_name"
+a42: name c2 "event_name"
+a43: name c10 "state_machine_init"
+a44: name c11 "state_machine_process"
+a45: name c12 "state_machine_display"
+a46: name c13 "main"
+a47: ?T9 = ptr void
+a48: ?T13 = ptr void
+a49: ?T23 = ptr void
+a50: ?T29 = ptr void
+a51: ?T40 = ptr void
+a52: ?T44 = ptr void
+a53: ?T50 = ptr void
+a54: ?T64 = ptr void
+a55: ?T66 = ptr void
+a56: ?T85 = ptr void
+a57: ?T97 = ptr void
+
+## nogoods
+n1 {a1} [K-Struct] struct Probe: fields a and b overlap — witness 
+n2 {a2, a3} [S-Clash] struct StateMachine: the binary accesses +76, which is inside field payload — witness 4016c1: mov edx, dword ptr [rax + 0x4c]
+n3 {a2, a3} [S-Clash] struct StateMachine: the binary accesses +80, which is inside field payload — witness 4016b6: movzx eax, word ptr [rax + 0x50]; 401702: mov rdx, qword ptr [rax + 0x50]
+n4 {a2, a3} [S-Clash] struct StateMachine: the binary accesses +82, which is inside field payload — witness 4016ab: movzx eax, byte ptr [rax + 0x52]
+n5 {a2, a3} [S-Clash] struct StateMachine: the binary accesses +88, which is inside field payload — witness 4016fb: mov ecx, dword ptr [rax + 0x58]
+n6 {a2, a3} [S-Clash] struct StateMachine: the binary accesses +92, which is inside field payload — witness 4016f0: movzx eax, word ptr [rax + 0x5c]
+n7 {a2, a3} [S-Clash] struct StateMachine: the binary accesses +94, which is inside field payload — witness 4016e5: movzx eax, byte ptr [rax + 0x5e]
+n8 {a4, a5} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40170a: mov rax, qword ptr [rax + 0x48]
+n9 {a4, a5} [S-Clash] i16 is [2,2,int] but the binary accesses 8 bytes — witness 401702: mov rdx, qword ptr [rax + 0x50]
+n10 {a22} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 401335: mov rdx, qword ptr [rax + 0x48]
+n11 {a23} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 401369: mov dword ptr [rax + 0x48], edx
+n12 {a39, a40} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4012fc: mov dword ptr [rax + 0x58], edx
+
+fn#c1 state_name(a0#w1: i32) -> ptr#d29 i8
+{
+  if ((a0 <= 5)) {                                           @401181
+    let v2#w2: ptr#d29 i8 = load[8,?]((a0 * 8) + 4210784);   @401186
+  } else {
+    v2 = 0x402020;                                           @401190
+  }
+  return v2;                                                 @401196
+}
+
+fn#c2 event_name(a0#w4: i32) -> ptr#d29 i8
+{
+  if ((a0 <= 6)) {                                           @4011a2
+    let v2#w5: ptr#d29 i8 = load[8,?]((a0 * 8) + 4210848);   @4011a7
+  } else {
+    v2 = 0x402020;                                           @4011b1
+  }
+  return v2;                                                 @4011b7
+}
+
+fn#c3 sub_4011b8(a0#w7: ptr#d3 StateMachine, a1#w8: i32) -> ptr#d3 StateMachine
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  memset(&a0->payload_int, 0, 32);                           @4011dc
+  a0->payload_short = 0x2000;                                @4011e5
+  return a0;                                                 @4011ed
+}
+types: struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_int: i32; 76: payload_int2: i32; 80: payload_short: i16; 82: payload_byte: i8; 88: payload_word: i32; 92: payload_short2: i16; 94: payload_byte2: i8; 96: pad: u64 } size 104
+
+fn#c4 sub_4011ee(a0#w12: ptr#d5 StateMachine, a1#w13: i32) -> ptr#d5 StateMachine
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v32#w14: ptr#d6 ptr#d29 void = &stack_0;               @4011ee
+  a0->payload_int = (u32)(((((a0->id * 8) & 0xffffffff) - a0->id) & 0xffffffff) + 0x1000); @401210
+  a0->payload_int2 = (u32)((((((a0->id * 3) * 4) & 0xffffffff) + a0->id) & 0xffffffff) + 0x9000); @40122e
+  a0->payload_byte = 0;                                      @401235
+  return a0;                                                 @40123b
+}
+types: struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_int: i32; 76: payload_int2: i32; 80: payload_short: i16; 82: payload_byte: i8; 88: payload_word: i32; 92: payload_short2: i16; 94: payload_byte2: i8; 96: pad: u64 } size 104
+
+fn#c5 sub_40123c(a0#w23: ptr#d7 StateMachine, a1#w24: i32) -> ptr#d7 StateMachine
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v31#w25: ptr#d8 ptr#d29 void = &stack_0;               @40123c
+  let v34#w27: i32 = a0->payload_int;                        @401252
+  memset(&a0->payload_int, 0, 32);                           @40126a
+  a0->payload_word = (v34 + 1);                              @401279
+  a0->payload_short2 = 1460;                                 @401280
+  a0->payload_byte2 = 1;                                     @40128a
+  return a0;                                                 @401290
+}
+types: struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_int: i32; 76: payload_int2: i32; 80: payload_short: i16; 82: payload_byte: i8; 88: payload_word: i32; 92: payload_short2: i16; 94: payload_byte2: i8; 96: pad: u64 } size 104
+
+fn#c6 sub_401291(a0#w30: ptr#d9 ?T27, a1#w31: i32) -> ptr#d9 ?T27
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v42#w32: ptr#d10 ptr#d29 void = &stack_0;              @401291
+  store[8](a0 + 72) = (load[8,int](a0 + 72) + ((((load[4,int](a0 + 36) + 64) * 8) & 0xffffffff) & 0xffffffff)); @4012ba
+  store[8](a0 + 80) = (load[8,⊤](a0 + 80) + ((load[4,int](a0 + 36) * 3) - 0xffffff80)); @4012e0
+  store[4](a0 + 88) = (u32)(load[4,int](a0 + 88) + (load[8,int](a0 + 72) & 0xffffffff)); @4012fc
+  return a0;                                                 @401301
+}
+holes: ?T27 :: [>=92, 8, agg]  :> { 36: [4,4,int], 72: [4/8,4/8,int], 80: [8,8,⊤], 88: [4,4,int] }
+
+fn#c7 sub_401302(a0#w42: ptr#d11 StateMachine, a1#w43: i32) -> ptr#d11 StateMachine
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v16#w44: ptr#d12 ptr#d29 void = &stack_0;              @401302
+  a0->payload_byte = (a0->payload_byte + 1);                 @40131c
+  return a0;                                                 @401321
+}
+types: struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_int: i32; 76: payload_int2: i32; 80: payload_short: i16; 82: payload_byte: i8; 88: payload_word: i32; 92: payload_short2: i16; 94: payload_byte2: i8; 96: pad: u64 } size 104
+
+fn#c8 sub_401322(a0#w47: ptr#d13 ?T42, a1#w48: ?T43) -> i32
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v40#w49: ptr#d14 ptr#d29 void = &stack_0;              @401322
+  let v43#w51: u64 = (load[8,⊤](a0 + 80) + load[8,⊤](a0 + 72)); @401344
+  memset((a0 + 72), 0, 32);                                  @40135d
+  store[4](a0 + 72) = a1;                                    @401369
+  return snprintf((a0 + 76), 24, 0x402022, v43);             @401391
+}
+holes: ?T42 :: [>=88, 8, agg]  :> { 72: [4/8,4/8,⊤], 80: [8,8,⊤] }
+       ?T43 :: [4/8,4/8,⊤]
+
+fn#c9 sub_401392(a0#w55: ptr#d15 StateMachine, a1#w56: i32) -> ptr#d29 i8
+{
+  local stack_0: ptr#d30 void;                               @stack[0]
+  let v39#w57: ptr#d16 ptr#d30 void = &stack_0;              @401392
+  memset(&a0->payload_int, 0, 32);                           @4013b6
+  a0->payload_int = (u32)((a1 & 0xffffffffffff00ff) | ((u64)((u8)(a1 >> 8) | 128) * 256)); @4013c7
+  return strncpy(&a0->payload_int2, 0x402032, 23);           @4013e6
+}
+types: struct StateMachine { 0: id: i32; 4: name: i8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: stays: i32; 44: event_counts: u32[7]; 72: payload_int: i32; 76: payload_int2: i32; 80: payload_short: i16; 82: payload_byte: i8; 88: payload_word: i32; 92: payload_short2: i16; 94: payload_byte2: i8; 96: pad: u64 } size 104
+
+fn#c10 state_machine_init(a0#w69: ptr#d17 ?T61, a1#w70: i32, a2#w71: ptr#d29 i8) -> void
+{
+  local stack_0: ptr#d30 void;                               @stack[0]
+  let v36#w72: ptr#d18 ptr#d30 void = &stack_0;              @4013e7
+  memset(a0, 0, 104);                                        @40140b
+  store[4](a0 + 0) = a1;                                     @401417
+  strncpy((a0 + 4), a2, 23);                                 @401430
+  store[4](a0 + 28) = 0;                                     @401439
+  store[4](a0 + 32) = 0;                                     @401444
+  return;                                                    @40144d
+}
+holes: ?T61 :: [>=95, 8, agg]  :> { 0: i32, 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }
+
+fn#c11 state_machine_process(a0#w75: ptr#d17 ?T61, a1#w76: i32) -> void
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v163#w77: ptr#d19 ptr#d29 void = &stack_0;             @40144e
+  let v169#w79: ptr#d20 Transition = (((load[4,int](a0 + 28) * 168) + (a1 * 24)) + 0x402220); @4014a0
+  store[4]((a0 + ((a1 + 8) * 4)) + 12) = (load[4,?]((a0 + ((a1 + 8) * 4)) + 12) + 1); @4014c1
+  if ((v169->next_state == load[4,int](a0 + 28))) {          @4014d4
+    if (v169->action == null) {                              @4014e1
+      store[4](a0 + 40) = (load[4,int](a0 + 40) + 1);        @4014f1
+      event_name(a1);                                        @401501
+      let v95#w98: ptr#d30 i8 = state_name(load[4,int](a0 + 28)); @401512
+      let v17#w99: i32 = printf(0x402610, v95);              @40152a
+    } else {
+      if (v169->action != null) {                            @40153f
+        call#c? *v169->action(a0, a1, a1, v169->action);     @401555
+      }
+      store[4](a0 + 32) = load[4,int](a0 + 28);              @401562
+      store[4](a0 + 28) = v169->next_state;                  @40156f
+      store[4](a0 + 36) = (load[4,int](a0 + 36) + 1);        @401580
+      state_name(load[4,int](a0 + 28));                      @401594
+      event_name(a1);                                        @4015a1
+      let v138#w101: ptr#d30 i8 = state_name(load[4,int](a0 + 32)); @4015b2
+      let v17#w99: i32 = printf(0x40262e, v138);             @4015cd
+    }
+  } else {
+    if (v169->action != null) {                              @40153f
+      call#c? *v169->action(a0, a1, a1, v169->action);       @401555
+    }
+    store[4](a0 + 32) = load[4,int](a0 + 28);                @401562
+    store[4](a0 + 28) = v169->next_state;                    @40156f
+    store[4](a0 + 36) = (load[4,int](a0 + 36) + 1);          @401580
+    state_name(load[4,int](a0 + 28));                        @401594
+    event_name(a1);                                          @4015a1
+    let v138#w101: ptr#d30 i8 = state_name(load[4,int](a0 + 32)); @4015b2
+    let v17#w99: i32 = printf(0x40262e, v138);               @4015cd
+  }
+  return;                                                    @4015dc
+}
+holes: ?T61 :: [>=95, 8, agg]  :> { 0: i32, 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }
+types: struct Transition { 0: next_state: i32; 8: action: ptr void } size 24
+
+fn#c12 state_machine_display(a0#w102: ptr#d17 ?T61) -> void
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v186#w103: ptr#d23 ptr#d29 void = &stack_0;            @4015dd
+  let v52#w105: ptr#d30 i8 = state_name(load[4,int](a0 + 32)); @401606
+  let v58#w106: ptr#d30 i8 = state_name(load[4,int](a0 + 28)); @401617
+  printf(0x402650, load[4,int](a0 + 0), (a0 + 4), v58, v52, load[4,int](a0 + 36), load[4,int](a0 + 40)); @401644
+  let v78#w108: i32 = load[4,int](a0 + 28);                  @401651
+  if ((v78 == 5)) {                                          @401657
+    printf(0x40268e, load[4,⊤](a0 + 72), (a0 + 76));         @40169d
+  } else {
+    if ((v78 <= 5)) {                                        @40165c
+      if ((v78 <= 4)) {                                      @401665
+        if ((v78 < 3)) {                                     @40166e
+          if ((v78 == 0)) {                                  @401672
+            printf(0x40268e, load[4,⊤](a0 + 72), (a0 + 76)); @40169d
+          } else {
+            if (((v78 - 1) <= 1)) {                          @40167a
+              printf(0x4026b0, load[4,⊤](a0 + 72), load[4,⊤](a0 + 76), (u64)load[2,⊤](a0 + 80), (u64)load[1,⊤](a0 + 82)); @4016da
+            }
+          }
+        } else {
+          printf(0x4026e8, load[8,⊤](a0 + 72), load[8,⊤](a0 + 80), load[4,⊤](a0 + 88), (u64)load[2,⊤](a0 + 92), (u64)load[1,⊤](a0 + 94)); @401721
+        }
+      }
+    }
+  }
+  printf(0x40271f);                                          @401733
+  let v185#w115: i32 = 0;                                    @401738
+  while ((v185 <= 6)) {                                      @401776
+    let v159#w116: ptr#d30 i8 = event_name(v185);            @401755
+    printf(0x402729, v159, load[4,?]((a0 + ((v185 + 8) * 4)) + 12)); @401769
+    v185 = (v185 + 1);                                       @40176e
+  }
+  return;                                                    @40178d
+}
+holes: ?T61 :: [>=95, 8, agg]  :> { 0: i32, 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }
+
+fn#c13 main() -> i32
+{
+  local stack_0: ptr#d29 void;                               @stack[0]
+  let v150#w123: ptr#d25 ptr#d29 void = &stack_0;            @40178e
+  state_machine_init(&stack[-136], 1, 0x402730);             @4017aa
+  state_machine_init(&stack[-248], 2, 0x40273d);             @4017c3
+  puts(0x40274c);                                            @4017cd
+  let v141#w127: i32 = 0;                                    @4017d2
+  while ((v141 <= 7)) {                                      @4017fb
+    state_machine_process(&stack[-136], load[4,?]((v141 * 4) + 4204512), load[4,?]((v141 * 4) + 4204512)); @4017ee
+    v141 = (v141 + 1);                                       @4017f3
+  }
+  state_machine_display(&stack[-136]);                       @401804
+  puts(0x402757);                                            @40180e
+  let v143#w130: i32 = 0;                                    @401813
+  while ((v143 <= 7)) {                                      @40183f
+    state_machine_process(&stack[-248], load[4,?]((v143 * 4) + 4204544), load[4,?]((v143 * 4) + 4204544)); @401832
+    v143 = (v143 + 1);                                       @401837
+  }
+  state_machine_display(&stack[-248]);                       @40184b
+  let v149#w133: i32 = 0;                                    @401850
+  let v145#w134: i32 = 0;                                    @401857
+  while ((v145 <= 5)) {                                      @4018bf
+    let v148#w135: i32 = 0;                                  @401860
+    while ((v148 <= 6)) {                                    @4018b5
+      if ((load[8,?](((v145 * 168) + (v148 * 24)) + 4203048) != 0)) { @4018a7
+        v149 = (v149 + 1);                                   @4018a9
+      }
+      v148 = (v148 + 1);                                     @4018ad
+    }
+    v145 = (v145 + 1);                                       @4018b7
+  }
+  printf(0x402768, 42, v149);                                @4018d5
+  return 0;                                                  @4018e0
+}
+holes: ?T61 :: [>=95, 8, agg]  :> { 0: i32, 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }

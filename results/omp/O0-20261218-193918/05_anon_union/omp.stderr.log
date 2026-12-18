@@ -1,0 +1,4 @@
+Still starting after 10s — phase: createAgentSession > discoverAndLoadMCPTools
+  logs: C:\Users\ADMIN\.omp\logs\omp.2026-12-18.5588.log · re-run with PI_DEBUG_STARTUP=1 for streaming phase markers
+Still starting after 20s — phase: createAgentSession > discoverAndLoadMCPTools
+  logs: C:\Users\ADMIN\.omp\logs\omp.2026-12-18.5588.log · re-run with PI_DEBUG_STARTUP=1 for streaming phase markers
