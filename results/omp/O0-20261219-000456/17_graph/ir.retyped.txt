@@ -1,0 +1,557 @@
+# 17_graph.stripped re-typed by 17_graph.stripped-20261219-002528.sqlite
+
+## claims
+a1: declare struct Node { 0: name: i8[3]; 4: label: i8[15]; 24: val: u64; 32: extra: u64; 40: kind: u32 } size 48
+a2: ?T7 = Node
+a3: declare struct Edge { 0: to: u16; 2: weight: u16; 4: extra: u32; 8: next: ptr Edge } size 16
+a4: declare struct EdgeRec { 0: from: u16; 2: to: u16; 4: weight: u16; 8: dist: u32 } size 12
+a5: declare struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+a6: declare struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+a7 (retracted): ?T1 = Graph
+a8 (retracted): ?T14 = Graph
+a9: ?T55 = Graph
+a10: ?T98 = Graph
+a11: ?T119 = Graph
+a12: ?T183 = Graph
+a13: ?T212 = Graph
+a14: ?T163 = ptr Graph
+a15: ?T43 = DistState
+a16: ?T17 = Edge
+a17: ?T33 = EdgeRec
+a18: ?T74 = Edge
+a19: ?T139 = Edge
+a20: ?T214 = Edge
+a21: ?T238 = Edge
+a22 (retracted): declare struct GraphB { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16 } size 1544
+a23 (retracted): ?T14 = GraphB
+a24 (retracted): ?T14 = Graph
+a25: ?T1 = Graph
+a26 (retracted): declare struct GraphP { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: p: ptr EdgeRec } size 1544
+a27: type(param 2 of c1) = ptr i8
+a28: type(v46 of c4) = u16
+a29: type(v142 of c5) = u16
+a30: type(v183 of c7) = u16
+a31: type(v202 of c7) = i32
+a32: type(v57 of c8) = ptr i8
+a33: type(v93 of c8) = i32
+a34: type(param 3 of c1) = ptr i8
+a35: type(param 3 of c8) = u16
+a36: type(v168 of c9) = u16
+a37: type(v166 of c9) = u16
+a38: type(v170 of c9) = u16
+a39: type(v65 of c10) = u16
+a40: type(v594 of c11) = u16
+a41: type(v597 of c11) = u16
+a42: type(v602 of c11) = i16
+a43: type(v603 of c11) = u32
+a44: type(v36 of c11) = ptr i8
+a45: type(v37 of c11) = i32
+a46: type(ret of c11) = i32
+a47: type(param 4 of c6) = i32
+a48 (retracted): type(v188 of c7) = i16
+a49 (retracted): type(v188 of c7) = i32
+a50: arity c4 = 3
+a51: name c11 "main"
+a52: name c1 "add_node"
+a53: name c2 "add_edge"
+a54: name c3 "add_undirected_edge"
+a55: name c4 "init_dist"
+a56: name c5 "bfs"
+a57: name c6 "dfs"
+a58: name c7 "dijkstra"
+a59: name c8 "print_path"
+a60: name c9 "print_graph"
+a61: name c10 "free_graph"
+a62: name(param 1 of c1) = "g"
+a63: name(param 2 of c1) = "name"
+a64: name(param 3 of c1) = "label"
+a65: name(param 4 of c1) = "val"
+a66: name(param 5 of c1) = "extra"
+a67: name(param 6 of c1) = "kind"
+a68: name(param 1 of c2) = "g"
+a69: name(param 2 of c2) = "from"
+a70: name(param 3 of c2) = "to"
+a71: name(param 4 of c2) = "weight"
+a72: name(param 5 of c2) = "cost"
+a73: name(param 1 of c3) = "g"
+a74: name(param 2 of c3) = "u"
+a75: name(param 3 of c3) = "v"
+a76: name(param 4 of c3) = "weight"
+a77: name(param 5 of c3) = "cost"
+a78: name(param 1 of c4) = "s"
+a79: name(param 2 of c4) = "n"
+a80: name(param 1 of c5) = "g"
+a81: name(param 2 of c5) = "start"
+a82: name(param 3 of c5) = "s"
+a83: name(param 1 of c6) = "g"
+a84: name(param 2 of c6) = "u"
+a85: name(param 3 of c6) = "s"
+a86: name(param 4 of c6) = "depth"
+a87: name(param 1 of c7) = "g"
+a88: name(param 2 of c7) = "start"
+a89: name(param 3 of c7) = "s"
+a90: name(param 1 of c8) = "g"
+a91: name(param 2 of c8) = "s"
+a92: name(param 3 of c8) = "node"
+a93: name(param 1 of c9) = "g"
+a94: name(param 1 of c10) = "g"
+
+## nogoods
+n1 {a5, a7, a8} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n2 {a5, a7, a8} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n3 {a5, a7, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n4 {a5, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 401847: mov eax, dword ptr [rax + rdx*4]
+n5 {a5, a7, a8, a9} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n6 {a10, a5, a7, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n7 {a10, a12, a5, a7, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n8 {a10, a12, a13, a5, a7, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n9 {a10, a12, a13, a16, a3, a5, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n10 {a16, a3, a5, a8, a9} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n11 {a10, a12, a13, a16, a18, a3, a5, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n12 {a16, a18, a3, a5, a8, a9} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n13 {a10, a12, a13, a16, a18, a19, a3, a5, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n14 {a16, a18, a19, a3, a5, a8, a9} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n15 {a10, a12, a13, a16, a18, a19, a21, a3, a5, a8, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n16 {a16, a18, a19, a21, a3, a5, a8, a9} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n17 {a22, a23} [S-Clash] struct GraphB: the binary accesses +1538, which is padding (no field) — witness 401332: movzx eax, word ptr [rax + 0x602]; 401343: movzx eax, word ptr [rax + 0x602]; 401351: mov word ptr [rdx + 0x602], cx
+n18 {a10, a12, a13, a16, a18, a19, a21, a24, a3, a5, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 2 bytes — witness 4011ba: movzx eax, word ptr [rax + 0x600]; 4011db: mov qword ptr [rbp - 8], rax; 40124f: movzx eax, word ptr [rax + 0x600]; 40125d: mov word ptr [rdx + 0x600], cx
+n19 {a24, a5, a9} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 401847: mov eax, dword ptr [rax + rdx*4]
+n20 {a16, a18, a19, a21, a24, a3, a5, a9} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4011db: mov qword ptr [rbp - 8], rax; 40125d: mov word ptr [rdx + 0x600], cx; 4012da: mov rdx, qword ptr [rax + rdx*8]; 4012f9: mov qword ptr [rax + rcx*8], rdx
+n21 {a26} [K-Struct] struct GraphP: field p at +1538 is not 8-aligned — witness 
+n22 {a26} [K-Struct] struct GraphP: fields end at 1546 > size 1544 — witness 
+n23 {a48} [S-Clash] i16 is [2,2,int] but the binary accesses 4 bytes — witness 401809: mov eax, dword ptr [rax + rdx*4]; 401847: mov eax, dword ptr [rax + rdx*4]; 40185e: mov byte ptr [rdx + rax + 0x48], 1; 40189c: mov edx, dword ptr [rax + rdx*4]
+n24 {a49} [S-Clash] i32 is [4,4,int] but the binary accesses 2 bytes — witness 4017e2: movzx eax, byte ptr [rdx + rax + 0x48]; 4017fc: mov ecx, dword ptr [rax + rdx*4]; 40181e: mov word ptr [rbp - 0xa], ax
+
+fn#c1 add_node(g#w1: ptr#d1 Graph, name#w2: ptr#d65 i8, label#w3: ptr#d65 i8, val#w4: u64, extra#w5: u64, kind#w6: u32) -> u16
+{
+  let v69#w7: ptr#d2 Node = &g->nodes[(u64)g->n_nodes];      @4011db
+  memset(v69, 0, 48);                                        @4011f0
+  strncpy(v69, name, 3);                                     @401208
+  strncpy(&v69->label, label, 15);                           @401224
+  v69->val = val;                                            @401231
+  v69->extra = extra;                                        @40123d
+  v69->kind = kind;                                          @401248
+  let v54#w12: u16 = (u64)g->n_nodes;                        @40124f
+  g->n_nodes = (u16)((v54 + 1) & 0xffffffff);                @40125d
+  return v54;                                                @401265
+}
+types: struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+       struct Node { 0: name: i8[3]; 4: label: i8[15]; 24: val: u64; 32: extra: u64; 40: kind: u32 } size 48
+
+fn#c2 add_edge(g#w16: ptr#d3 ?T14, from#w17: u16, to#w18: u16, weight#w19: u16, cost#w20: u32) -> void
+{
+  let v104#w21: ptr#d4 Edge = calloc(1, 16);                 @401295
+  if (v104 == null) {                                        @40129e
+    exit(1);                                                 @4012a5
+  }
+  v104->to = to;                                             @4012b2
+  v104->weight = weight;                                     @4012bd
+  v104->extra = cost;                                        @4012c8
+  v104->next = load[8,?]((g + ((u64)(from + 72) * 8)) + 0);  @4012e2
+  store[8]((g + ((u64)(from + 72) * 8)) + 0) = v104;         @4012f9
+  store[2]((g + (((((u64)from * 12) + (u64)to) + 336) * 2)) + 0) = weight; @40132a
+  let v9#w41: ptr#d8 EdgeRec = (u64)load[2,ptr](g + 1538);   @401332
+  if ((((v9 & 0xffff) * 0x1000000000000) <= 0x2f000000000000)) { @40133d
+    let v68#w45: ptr#d8 EdgeRec = (u32)load[2,ptr](g + 1538); @401343
+    store[2](g + 1538) = (u16)(v68 + 1);                     @401351
+    v9 = (g + ((v68 * 12) + 960));                           @401379
+    v9->from = from;                                         @401385
+    v9->to = to;                                             @401390
+    v9->weight = weight;                                     @40139c
+    v9->dist = cost;                                         @4013a7
+  }
+  return;                                                    @4013ac
+}
+holes: ?T14 :: [>=1540, 2, agg]  :> { 1538: ptr#d8 EdgeRec }
+types: struct Edge { 0: to: u16; 2: weight: u16; 4: extra: u32; 8: next: ptr Edge } size 16
+       struct EdgeRec { 0: from: u16; 2: to: u16; 4: weight: u16; 8: dist: u32 } size 12
+
+fn#c3 add_undirected_edge(g#w54: ptr#d3 ?T14, u#w55: u16, v#w56: u16, weight#w57: u16, cost#w58: u32) -> void
+{
+  add_edge(g, (u64)u, (u64)v, (u64)weight, cost);            @4013e6
+  add_edge(g, (u64)v, (u64)u, (u64)(weight + 10), (cost + 25)); @40140d
+  return;                                                    @401414
+}
+holes: ?T14 :: [>=1540, 2, agg]  :> { 1538: ptr#d8 EdgeRec }
+types: struct EdgeRec { 0: from: u16; 2: to: u16; 4: weight: u16; 8: dist: u32 } size 12
+
+fn#c4 init_dist(s#w61: ptr#d9 DistState, n#w62: u16) -> void
+{
+  memset(s, 0, 144);                                         @401438
+  let v46#w63: u16 = 0;                                      @40143d
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_46{stack -10}), Conv(16->64, vvar_1), vvar_8{reg 168})⟩) { @40147f
+    s->dist[(u64)v46] = 0xf4240;                             @401450
+    store[2]((s + ((u64)(v46 + 24) * 2)) + 0) = 0xffff;      @401466
+    v46 = (v46 + 1);                                         @401473
+  }
+  return;                                                    @401484
+}
+holes: ?T53 :: [?,?,⊤]
+types: struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+
+fn#c5 bfs(g#w76: ptr#d12 Graph, start#w77: u16, s#w78: ptr#d9 DistState) -> void
+{
+ L_401485:
+  init_dist(s, (u64)g->n_nodes, (u32)g->n_nodes);            @4014b2
+ L_4014b7:
+  s->dist[(u64)start] = 0;                                   @4014c2
+  s->visited[(u64)start] = 1;                                @4014d3
+  let v47#w87: i32 = s->tail;                                @4014dc
+  s->tail = (v47 + 1);                                       @4014e9
+  store[2]((s + ((v47 + 40) * 2)) + 4) = start;              @4014fd
+  goto L_40161c;                                             @401502
+ L_401507:
+  let v62#w94: i32 = s->head;                                @40150b
+  s->head = (v62 + 1);                                       @401518
+  let v142#w96: u16 = load[2,?]((s + ((v62 + 40) * 2)) + 4); @40152d
+  s->count = (s->count + 1);                                 @401542
+  let v143#w103: ptr#d17 Edge = load[8,?]((g + ((u64)(v142 + 72) * 8)) + 0); @40155b
+  goto L_401611;                                             @40155f
+ L_401564:
+  if ((s->visited[(u64)v134->to] == 0)) goto L_401581 else goto L_401605; @40157b
+ L_401581:
+  s->visited[(u64)v134->to] = 1;                             @401591
+  s->dist[(u64)v134->to] = (s->dist[(u64)v142] + 1);         @4015b8
+  store[2]((s + ((u64)(v134->to + 24) * 2)) + 0) = v142;     @4015d4
+  let v116#w129: i32 = s->tail;                              @4015dc
+  s->tail = (v116 + 1);                                      @4015e9
+  store[2]((s + ((v116 + 40) * 2)) + 4) = v134->to;          @401600
+  goto L_401605;                                             @401600
+ L_401605:
+  let v144#w103: ptr#d17 Edge = v134->next;                  @40160d
+  goto L_401611;                                             @40160d
+ L_401611:
+  let v134#w103: ptr#d17 Edge = φ(L_401605: v144, L_401507: v143); @401611
+  if (v134 == null) goto L_40161c else goto L_401564;        @401616
+ L_40161c:
+  let v57#w136: i32 = s->tail;                               @40162a
+  if ((s->head < v57)) goto L_401507 else goto L_401638;     @401632
+ L_401638:
+  return;                                                    @40163b
+}
+types: struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+       struct Edge { 0: to: u16; 2: weight: u16; 4: extra: u32; 8: next: ptr Edge } size 16
+       struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c6 dfs(g#w137: ptr#d25 Graph, u#w138: u16, s#w139: ptr#d9 DistState, depth#w140: i32) -> void
+{
+ L_40163c:
+  s->visited[(u64)u] = 1;                                    @40165f
+  s->count = (s->count + 1);                                 @401675
+  printf(0x403009, (depth * 2), 0x403008);                   @4016d1
+ L_4016d6:
+  let v130#w146: u16 = 0;                                    @4016d6
+  goto L_401761;                                             @4016dc
+ L_4016e1:
+  if ((load[2,?]((g + (((((u64)u * 12) + (u64)v122) + 336) * 2)) + 0) == 0)) goto L_401756 else goto L_401712; @401710
+ L_401712:
+  if ((s->visited[(u64)v122] == 0)) goto L_401725 else goto L_401756; @401723
+ L_401725:
+  store[2]((s + ((u64)(v122 + 24) * 2)) + 0) = u;            @401738
+  dfs(g, (u64)v122, s, (depth + 1));                         @401751
+ L_401756:
+  let v132#w146: u16 = (v122 + 1);                           @40175d
+  goto L_401761;                                             @40175d
+ L_401761:
+  let v122#w146: u16 = φ(L_4016d6: v130, L_401756: v132);    @401761
+  let v14#w165: ?T116 = φ(L_401756: v14);                    @401761
+  let v69#w166: u16 = (u64)g->n_nodes;                       @401765
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_122{stack -10}), And(vvar_69{reg 16}, 0xffff<64>), vvar_14{reg 168})⟩) goto L_4016e1 else goto L_401776; @401770
+ L_401776:
+  return;                                                    @401779
+}
+holes: ?T116 :: [?,?,⊤]
+types: struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+       struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c7 dijkstra(g#w168: ptr#d30 Graph, start#w169: u16, s#w170: ptr#d9 DistState) -> void
+{
+ L_40177a:
+  init_dist(s, (u64)g->n_nodes, (u32)g->n_nodes);            @4017a7
+ L_4017ac:
+  s->dist[(u64)start] = 0;                                   @4017b7
+  let v196#w176: u16 = 0;                                    @4017be
+  goto L_40191b;                                             @4017c4
+ L_4017c9:
+  let v197#w177: ?T124 = 0xffffffff;                         @4017c9
+  let v198#w178: ?T124 = 0;                                  @4017d0
+  goto L_401822;                                             @4017d6
+ L_4017d8:
+  if ((s->visited[(u64)v189] == 0)) goto L_4017eb else goto L_401817; @4017e9
+ L_4017eb:
+  if ((v188 < 0)) goto L_401810 else goto L_4017f1;          @4017ef
+ L_4017f1:
+  if ((s->dist[(u64)v189] < s->dist[v188])) goto L_401810 else goto L_401817; @40180e
+ L_401810:
+  let v199#w177: ?T124 = (u32)v189;                          @401814
+  goto L_401817;                                             @401814
+ L_401817:
+  let v190#w177: ?T124 = φ(L_401810: v199, L_4017d8: v188, L_4017f1: v188); @401817
+  let v200#w178: ?T124 = (v189 + 1);                         @40181e
+  goto L_401822;                                             @40181e
+ L_401822:
+  let v188#w177: ?T124 = φ(L_4017c9: v197, L_401817: v190);  @401822
+  let v189#w178: ?T124 = φ(L_4017c9: v198, L_401817: v200);  @401822
+  let v74#w191: u16 = (u64)g->n_nodes;                       @401826
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_189{stack -18}), And(vvar_74{reg 16}, 0xffff<64>), vvar_9{reg 168})⟩) goto L_4017d8 else goto L_401833; @401831
+ L_401833:
+  if ((v188 < 0)) goto L_401930 else goto L_40183d;          @401837
+ L_40183d:
+  let v111#w191: u16 = s->dist[v188];                        @401847
+  if ((v111 == 0xf4240)) goto L_401930 else goto L_401855;   @40184f
+ L_401855:
+  s->visited[v188] = 1;                                      @40185e
+  s->count = (s->count + 1);                                 @401874
+  let v201#w201: ptr#d17 Edge = load[8,?]((g + ((v188 + 72) * 8)) + 0); @40188c
+  goto L_401909;                                             @401890
+ L_401892:
+  let v202#w208: i32 = (u32)((u64)v179->weight + s->dist[v188]); @4018ac
+  if ((v202 < s->dist[(u64)v179->to])) goto L_4018c8 else goto L_4018fd; @4018c6
+ L_4018c8:
+  s->dist[(u64)v179->to] = v202;                             @4018dc
+  store[2]((s + ((u64)(v179->to + 24) * 2)) + 0) = (u16)v188; @4018f9
+  goto L_4018fd;                                             @4018f9
+ L_4018fd:
+  let v203#w201: ptr#d17 Edge = v179->next;                  @401905
+  goto L_401909;                                             @401905
+ L_401909:
+  let v179#w201: ptr#d17 Edge = φ(L_4018fd: v203, L_401855: v201); @401909
+  if (v179 == null) goto L_401910 else goto L_401892;        @40190e
+ L_401910:
+  let v204#w176: u16 = (v183 + 1);                           @401917
+  goto L_40191b;                                             @401917
+ L_40191b:
+  let v183#w176: u16 = φ(L_4017ac: v196, L_401910: v204);    @40191b
+  let v9#w230: ?T161 = φ(L_401910: v9);                      @40191b
+  let v69#w191: u16 = (u64)g->n_nodes;                       @40191f
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_183{stack -10}), And(vvar_69{reg 16}, 0xffff<64>), vvar_9{reg 168})⟩) goto L_4017c9 else goto L_401930; @40192a
+ L_401930:
+  let v44#w191: u16 = φ(L_40191b: v69, L_401833: v74, L_40183d: v111); @401930
+  return;                                                    @401932
+}
+holes: ?T124 :: [2/4,2/4,int]
+       ?T161 :: [?,?,⊤]
+types: struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+       struct Edge { 0: to: u16; 2: weight: u16; 4: extra: u32; 8: next: ptr Edge } size 16
+       struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c8 print_path(g#w232: ptr#d65 Graph, s#w233: ptr#d9 DistState, node#w234: u16) -> void
+{
+ L_401933:
+  let v101#w235: i32 = 0;                                    @401949
+  let v102#w234: u16 = node;                                 @401954
+  goto L_401985;                                             @401958
+ L_40195a:
+  let v37#w235: i32 = v93;                                   @40195a
+  let v103#w235: i32 = (v37 + 1);                            @401960
+  store[2]((&stack[-40] + (v37 * 2)) + 0) = v94;             @401969
+  let v104#w234: u16 = load[2,?]((s + ((u64)(v94 + 24) * 2)) + 0); @401981
+  goto L_401985;                                             @401981
+ L_401985:
+  let v93#w235: i32 = φ(L_401933: v101, L_40195a: v103);     @401985
+  let v94#w234: u16 = φ(L_401933: v102, L_40195a: v104);     @401985
+  let v8#w247: ?T174 = φ(L_40195a: v8);                      @401985
+  if ((u1)⟨amd64g_calculate_condition(0x8<64>, 0x6<64>, Conv(16->64, vvar_94{stack -14}), 0x0<64>, vvar_8{reg 168})⟩) goto L_4019df else goto L_40198c; @40198a
+ L_40198c:
+  if ((v93 <= 11)) goto L_40195a else goto L_4019df;         @401990
+ L_401994:
+  if ((v105 == 0)) goto L_4019a1 else goto L_40199a;         @401998
+ L_40199a:
+  let v57#w249: ptr#d66 i8 = 0x403015;                       @40199a
+  goto L_4019a6;                                             @40199f
+ L_4019a1:
+  let v58#w249: ptr#d66 i8 = 0x403008;                       @4019a1
+  goto L_4019a6;                                             @4019a1
+ L_4019a6:
+  let v19#w249: ptr#d66 i8 = φ(L_40199a: v57, L_4019a1: v58); @4019a6
+  printf(0x40301a, &g->nodes[(u64)load[2,?]((&stack[-40] + (v105 * 2)) + 0)], v19); @4019da
+ L_4019df:
+  let v95#w235: i32 = φ(L_401985: v93, L_40198c: v93, L_4019a6: v105); @4019df
+  let v49#w235: i32 = v95;                                   @4019df
+  let v105#w235: i32 = (v49 - 1);                            @4019e5
+  if ((v49 <= 0)) goto L_4019ec else goto L_401994;          @4019ea
+ L_4019ec:
+ L_401a0b:
+  return;                                                    @401a0d
+}
+holes: ?T167 :: [?,?,⊤]
+       ?T174 :: [?,?,⊤]
+types: struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+       struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c9 print_graph(g#w258: ptr#d47 Graph) -> void
+{
+ L_401a0e:
+  printf(0x40302c);                                          @401a24
+ L_401a29:
+  let v175#w259: u16 = 0;                                    @401a29
+  goto L_401a69;                                             @401a2f
+ L_401a31:
+  printf(0x403033, &g->nodes[(u64)v168]);                    @401a59
+ L_401a5e:
+  let v177#w259: u16 = (v168 + 1);                           @401a65
+  goto L_401a69;                                             @401a65
+ L_401a69:
+  let v168#w259: u16 = φ(L_401a29: v175, L_401a5e: v177);    @401a69
+  let v8#w264: ?T188 = φ(L_401a5e: v8);                      @401a69
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_168{stack -12}), Conv(16->64, Load(addr=(vvar_0 + 0x600<64>), size=2, endness=Iend_LE)), vvar_8{reg 168})⟩) goto L_401a31 else goto L_401a7a; @401a78
+ L_401a7a:
+  putchar(10);                                               @401a7f
+ L_401a84:
+  let v179#w266: u16 = 0;                                    @401a84
+  goto L_401b7e;                                             @401a8a
+ L_401a8f:
+  printf(0x403037, &g->nodes[(u64)v166]);                    @401ab7
+ L_401abc:
+  let v181#w270: u16 = 0;                                    @401abc
+  goto L_401b54;                                             @401ac2
+ L_401ac7:
+  if ((load[2,?]((g + (((((u64)v166 * 12) + (u64)v170) + 336) * 2)) + 0) == 0)) goto L_401b3a else goto L_401af8; @401af6
+ L_401af8:
+  printf(0x40303d, (u64)load[2,?]((g + (((((u64)v166 * 12) + (u64)v170) + 336) * 2)) + 0)); @401b33
+ L_401b38:
+  goto L_401b49;                                             @401b38
+ L_401b3a:
+  printf(0x403041);                                          @401b44
+ L_401b49:
+  let v184#w270: u16 = (v170 + 1);                           @401b50
+  goto L_401b54;                                             @401b50
+ L_401b54:
+  let v170#w270: u16 = φ(L_401abc: v181, L_401b49: v184);    @401b54
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_170{stack -12}), Conv(16->64, Load(addr=(vvar_0 + 0x600<64>), size=2, endness=Iend_LE)), vvar_8{reg 168})⟩) goto L_401ac7 else goto L_401b69; @401b63
+ L_401b69:
+  putchar(10);                                               @401b6e
+ L_401b73:
+  let v186#w266: u16 = (v166 + 1);                           @401b7a
+  goto L_401b7e;                                             @401b7a
+ L_401b7e:
+  let v166#w266: u16 = φ(L_401a84: v179, L_401b73: v186);    @401b7e
+  let v81#w290: u16 = (u64)g->n_nodes;                       @401b82
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_166{stack -10}), And(vvar_81{reg 16}, 0xffff<64>), vvar_8{reg 168})⟩) goto L_401a8f else goto L_401b93; @401b8d
+ L_401b93:
+  return;                                                    @401b96
+}
+holes: ?T188 :: [?,?,⊤]
+types: struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c10 free_graph(g#w292: ptr#d50 Graph) -> void
+{
+ L_401b97:
+  let v71#w293: u16 = 0;                                     @401ba3
+  goto L_401c0d;                                             @401ba9
+ L_401bab:
+  let v72#w294: ptr#d17 Edge = load[8,?]((g + ((u64)(v65 + 72) * 8)) + 0); @401bbe
+  goto L_401be4;                                             @401bc2
+ L_401bc4:
+  let v73#w294: ptr#d17 Edge = v62->next;                    @401bcc
+  free(v62);                                                 @401bd7
+ L_401bdc:
+  let v75#w294: ptr#d17 Edge = v73;                          @401be0
+  goto L_401be4;                                             @401be0
+ L_401be4:
+  let v62#w294: ptr#d17 Edge = φ(L_401bdc: v75, L_401bab: v72); @401be4
+  if (v62 == null) goto L_401beb else goto L_401bc4;         @401be9
+ L_401beb:
+  store[8]((g + ((u64)(v65 + 72) * 8)) + 0) = 0;             @401bfa
+  let v76#w293: u16 = (v65 + 1);                             @401c09
+  goto L_401c0d;                                             @401c09
+ L_401c0d:
+  let v65#w293: u16 = φ(L_401beb: v76, L_401b97: v71);       @401c0d
+  let v7#w306: ?T223 = φ(L_401beb: v7);                      @401c0d
+  let v26#w307: u16 = (u64)g->n_nodes;                       @401c11
+  if ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_65{stack -10}), And(vvar_26{reg 16}, 0xffff<64>), vvar_7{reg 168})⟩) goto L_401bab else goto L_401c1e; @401c1c
+ L_401c1e:
+  return;                                                    @401c21
+}
+holes: ?T223 :: [?,?,⊤]
+types: struct Edge { 0: to: u16; 2: weight: u16; 4: extra: u32; 8: next: ptr Edge } size 16
+       struct Graph { 0: nodes: Node[12]; 576: heads: ptr Edge[12]; 672: adj: u16[144]; 960: recs: EdgeRec[48]; 1536: n_nodes: u16; 1538: n_edges: u16 } size 1544
+
+fn#c11 main() -> i32
+{
+  local local_200: DistState;                                @stack[-200]
+  let v603#w309: u32 = 0xffffffff;                           @401c2d
+  let v604#w310: i16 = 0xffffffff;                           @401c34
+  memset(0x4050a0, 0, 1544);                                 @401c4a
+  let v610#w311: u16 = add_node(0x4050a0, 0x40304c, 0x403046, 0x140e470, 0x64f2490, 0x1ba8140); @401c74
+  let v612#w312: u16 = add_node(0x4050a0, 0x40305c, 0x403050, 0xa519a0, 0x65b0b70, 0x2719c40); @401c9d
+  let v614#w313: u16 = add_node(0x4050a0, 0x40306a, 0x403060, 0x1546c70, 0x6ca20f0, 0x43b5fc0); @401cc6
+  let v616#w314: u16 = add_node(0x4050a0, 0x403074, 0x40306e, 0x221ce90, 0x85e2e70, 0x280de80); @401cef
+  let v618#w315: u16 = add_node(0x4050a0, 0x40307f, 0x403078, 0x3115eb0, 0xfffffffffff92230, 0x4c4b400); @401d19
+  let v620#w316: u16 = add_node(0x4050a0, 0x403089, 0x403083, 0x2ebd550, 0x26e8f0, 0x487ab00); @401d42
+  let v622#w317: u16 = add_node(0x4050a0, 0x403093, 0x40308d, 0x18148d0, 0x34cba00, 0x54e0840); @401d6b
+  let v624#w318: u16 = add_node(0x4050a0, 0x4030a1, 0x403097, 0x14c080, 0x632c2f0, 0x40d9900); @401d94
+  let v626#w319: u16 = add_node(0x4050a0, 0x4030b3, 0x4030a5, 0x23e0920, 0xfffffffff8b4a120, 0x365c040); @401dbe
+  let v628#w320: u16 = add_node(0x4050a0, 0x4030c0, 0x4030b7, 0x26c1e00, 0xfffffffffb9a34e0, 0x3b20b80); @401de8
+  add_undirected_edge(0x4050a0, (u64)v610, (u64)v612, 125, 90); @401e06
+  add_undirected_edge(0x4050a0, (u64)v610, (u64)v614, 105, 180); @401e25
+  add_undirected_edge(0x4050a0, (u64)v612, (u64)v624, 110, 140); @401e44
+  add_undirected_edge(0x4050a0, (u64)v614, (u64)v616, 230, 320); @401e63
+  add_undirected_edge(0x4050a0, (u64)v614, (u64)v622, 505, 640); @401e82
+  add_undirected_edge(0x4050a0, (u64)v624, (u64)v622, 445, 590); @401ea1
+  add_undirected_edge(0x4050a0, (u64)v622, (u64)v618, 430, 700); @401ec0
+  add_undirected_edge(0x4050a0, (u64)v618, (u64)v620, 80, 120); @401edf
+  add_undirected_edge(0x4050a0, (u64)v616, (u64)v626, 585, 880); @401efe
+  add_undirected_edge(0x4050a0, (u64)v626, (u64)v628, 330, 260); @401f1d
+  add_undirected_edge(0x4050a0, (u64)v618, (u64)v628, 425, 540); @401f3c
+  printf(0x4030c4, (u64)load[2,?](0x4056a0 + 0), (u64)load[2,?](0x4056a2 + 0)); @401f61
+  let v594#w323: u16 = 0;                                    @401f66
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_594{stack -10}), Conv(16->64, Load(addr=0x4056a0<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @4020ad
+    printf(0x4030e0, (((u64)v594 * 48) + 0x4050a0), (((u64)v594 * 48) + 0x4050a4), load[8,?](((u64)v594 * 48) + 4214968)); @402019
+    let v591#w331: ptr#d17 Edge = load[8,?](((u64)(v594 + 72) * 8) + 4214944); @402030
+    while (v591 != null) {                                   @40208b
+      printf(0x403106, (((u64)v591->to * 48) + 0x4050a0), (u64)v591->weight, v591->extra); @402075
+      v591 = v591->next;                                     @402082
+    }
+    putchar(10);                                             @402092
+    v594 = (v594 + 1);                                       @40209e
+  }
+  puts(0x403112);                                            @4020b8
+  print_graph(0x4050a0);                                     @4020c2
+  puts(0x40312f);                                            @4020cc
+  bfs(0x4050a0, (u64)v610, &local_200);                      @4020e3
+  let v597#w341: u16 = 0;                                    @4020e8
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_597{stack -10}), Conv(16->64, Load(addr=0x4056a0<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @4021a5
+    if ((load[2,?]((&local_200 + ((u64)(v597 + 24) * 2)) + 0) < 0)) { @402108
+      let v36#w347: ptr#d65 i8 = 0x40313e;                   @402136
+    } else {
+      v36 = (((u64)load[2,?]((&local_200 + ((u64)(v597 + 24) * 2)) + 0) * 48) + 0x4050a0); @40212d
+    }
+    if ((local_200.dist[(u64)v597] == 0xf4240)) {            @40214d
+      let v37#w360: i32 = 0xffffffff;                        @40215e
+    } else {
+      v37 = local_200.dist[(u64)v597];                       @402155
+    }
+    printf(0x403140, (((u64)v597 * 48) + 0x4050a0), v37, v36); @40218a
+    v597 = (v597 + 1);                                       @402196
+  }
+  printf(0x403156, local_200.count);                         @4021ba
+  puts(0x403167);                                            @4021c4
+  init_dist(&local_200, (u64)load[2,?](0x4056a0 + 0), (u32)load[2,?](0x4056a0 + 0)); @4021df
+  dfs(0x4050a0, (u64)v610, &local_200, 1);                   @4021fb
+  puts(0x403188);                                            @402205
+  dijkstra(0x4050a0, (u64)v610, &local_200);                 @40221c
+  let v599#w372: u16 = 0;                                    @402221
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_599{stack -10}), Conv(16->64, Load(addr=0x4056a0<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @402283
+    printf(0x4031a8, (((u64)v599 * 48) + 0x4050a0));         @402250
+    print_path(0x4050a0, &local_200, (u64)v599);             @402268
+    v599 = (v599 + 1);                                       @402274
+  }
+  let v602#w378: i16 = 0;                                    @402285
+  while ((u1)⟨amd64g_calculate_condition(0x2<64>, 0x6<64>, Conv(16->64, vvar_602{stack -10}), Conv(16->64, Load(addr=0x4056a2<64>, size=2, endness=Iend_LE)), vvar_12{reg 168})⟩) { @4022ea
+    if ((v603 > load[4,?](((u64)v602 * 12) + 4215912))) {    @4022ac
+      v603 = load[4,?](((u64)v602 * 12) + 4215912);          @4022ca
+      v604 = (u32)v602;                                      @4022d1
+    }
+    v602 = (v602 + 1);                                       @4022db
+  }
+  if ((v604 >= 0)) {                                         @4022f0
+    printf(0x4031b8, (((u64)load[2,?]((v604 * 12) + 4215904) * 48) + 0x4050a0), (((u64)load[2,?]((v604 * 12) + 4215906) * 48) + 0x4050a0), load[4,?]((v604 * 12) + 4215912), (u64)load[2,?]((v604 * 12) + 4215908)); @4023b0
+  }
+  free_graph(0x4050a0);                                      @4023ba
+  return 0;                                                  @4023c5
+}
+holes: ?T244 :: [?,?,⊤]
+       ?T269 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+types: struct DistState { 0: dist: i32[12]; 48: prev: i16[12]; 72: visited: u8[12]; 84: queue: u16[24]; 132: head: i32; 136: tail: i32; 140: count: i32 } size 144
+       struct Edge { 0: to: u16; 2: weight: u16; 4: extra: u32; 8: next: ptr Edge } size 16

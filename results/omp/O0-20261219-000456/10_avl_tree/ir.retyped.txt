@@ -1,0 +1,425 @@
+# 10_avl_tree.stripped re-typed by 10_avl_tree.stripped-20261219-000938.sqlite
+
+## claims
+a1: declare struct Record { 0: key: i32; 4: name: i8[44] } size 48
+a2: ?T33 = Record
+a3 (retracted): declare struct Node { 0: key: i32; 8: rec: Record; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+a4 (retracted): ?T1 = Node
+a5 (retracted): declare struct Node { 0: key: i32; 8: rec: Record; 56: height: i32; 64: left: ptr Node; 72: right: ptr Node } size 80
+a6 (retracted): ?T1 = Node
+a7 (retracted): ?T2 = u8
+a8: declare struct Node { 0: key: i32; 8: rec: Record; 56: height: ?T2; 64: left: ptr Node; 72: right: ptr Node } size 80
+a9: ?T1 = Node
+a10: declare struct Tree { 0: root: ptr Node; 8: size: u64; 16: ll: i32; 20: rr: i32; 24: lr: i32; 28: rl: i32 } size 32
+a11: ?T24 = Tree
+a12: ?T4 = i32
+a13: ?T5 = i32
+a14: ?T41 = i32
+a15: ?T52 = i32
+a16: ?T25 = i32
+a17: ?T29 = i32
+a18: ?T65 = i32
+a19: ?T66 = i32
+a20: ?T72 = i32
+a21: ?T71 = i32
+a22: ?T84 = ptr i8
+a23 (retracted): ?T78 = u64
+a24: type(ret of c17) = i32
+a25 (retracted): ?T85 = ptr Record
+a26: ?T85 = ptr i8
+a27 (retracted): ?T80 = i32
+a28: ?T34 = u64
+a29: ?T35 = u64
+a30: ?T36 = u64
+a31: ?T38 = u64
+a32: ?T39 = u64
+a33: ?T40 = u64
+a34: ?T62 = u64
+a35: ?T63 = u64
+a36: ?T64 = u64
+a37: ?T67 = u64
+a38: ?T68 = u64
+a39 (retracted): type(ret of c1) = i32
+a40: ?T81 = i32
+a41: ?T78 = u64
+a42: ?T80 = i32
+a43: ?T82 = i32
+a44: ?T83 = i32
+a45: name c1 "get_height"
+a46: name c3 "update_height"
+a47: name c4 "balance_factor"
+a48: name c5 "rotate"
+a49: name c6 "rebalance"
+a50: name c7 "create_node"
+a51: name c8 "insert_node"
+a52: name c9 "tree_insert"
+a53: name c10 "min_node"
+a54: name c11 "delete_node"
+a55: name c12 "tree_delete"
+a56: name c13 "tree_find"
+a57: name c14 "print_tree"
+a58: name c15 "is_balanced"
+a59: name c16 "free_tree"
+a60: name c17 "main"
+a61: name c2 "max_height"
+a62: name(param 1 of c1) = "node"
+a63: name(param 1 of c2) = "a"
+a64: name(param 2 of c2) = "b"
+a65: name(param 1 of c3) = "node"
+a66: name(param 1 of c4) = "node"
+a67: name(param 1 of c5) = "node"
+a68: name(param 2 of c5) = "dir"
+a69: name(param 1 of c6) = "tree"
+a70: name(param 2 of c6) = "node"
+a71: name(param 1 of c7) = "key"
+a72: name(param 2 of c7) = "rec"
+a73: name(param 1 of c8) = "tree"
+a74: name(param 2 of c8) = "node"
+a75: name(param 3 of c8) = "key"
+a76: name(param 4 of c8) = "rec"
+a77: name(param 1 of c9) = "tree"
+a78: name(param 2 of c9) = "rec"
+a79: name(param 1 of c10) = "node"
+a80: name(param 1 of c11) = "tree"
+a81: name(param 2 of c11) = "node"
+a82: name(param 3 of c11) = "key"
+a83: name(param 1 of c12) = "tree"
+a84: name(param 2 of c12) = "key"
+a85: name(param 1 of c13) = "node"
+a86: name(param 2 of c13) = "key"
+a87: name(param 1 of c14) = "node"
+a88: name(param 2 of c14) = "depth"
+a89: name(param 1 of c15) = "node"
+a90: name(param 1 of c16) = "node"
+a91: name c2 "max_height"
+
+## nogoods
+n1 {a3, a4} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 40123e: ret
+n2 {a5, a6} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401189: movzx eax, byte ptr [rax + 0x38]; 4011a4: movzx edx, byte ptr [rbp - 8]; 4011a8: movzx eax, byte ptr [rbp - 4]; 4011f8: mov byte ptr [rax + 0x38], dl
+n3 {a7} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 40123e: ret
+n4 {a39} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401189: movzx eax, byte ptr [rax + 0x38]; 4011a4: movzx edx, byte ptr [rbp - 8]; 4011a8: movzx eax, byte ptr [rbp - 4]; 4011f8: mov byte ptr [rax + 0x38], dl
+
+fn#c1 get_height(node#w1: ptr#d1 Node) -> ?T2
+{
+  if (node == null) {                                        @401183
+    let v2#w2: ?T2 = 0;                                      @40118f
+  } else {
+    v2 = (u64)load[1,int](node + 56);                        @401189
+  }
+  return v2;                                                 @401195
+}
+holes: ?T2 :: [1/4,1/4,int]
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c2 max_height(a#w3: ?T2, b#w4: ?T2) -> ?T2
+{
+  let v16#w5: ?T2 = (u64)b;                                  @4011a4
+  let v18#w6: ?T2 = (u64)a;                                  @4011a8
+  if ((u1)⟨amd64g_calculate_condition(0xd<64>, 0x5<64>, And(vvar_16{reg 32}, 0xff<64>), And(vvar_18{reg 16}, 0xff<64>), vvar_24{reg 168})⟩) { @4011ae
+    let v3#w8: ?T2 = (v16 & 0xffffffff);                     @4011ae
+  } else {
+    v3 = (v18 & 0xffffffff);                                 @4011ae
+  }
+  return v3;                                                 @4011b2
+}
+holes: ?T2 :: [1/4,1/4,int]
+
+fn#c3 update_height(node#w9: ptr#d1 Node) -> void
+{
+  let v17#w10: ?T2 = get_height(node->right);                @4011cb
+  store[1](node + 56) = (max_height(get_height(node->left), v17) + 1); @4011f8
+  return;                                                    @401201
+}
+holes: ?T2 :: [1/4,1/4,int]
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c4 balance_factor(node#w12: ptr#d1 Node) -> i32
+{
+  let v17#w13: ?T2 = get_height(node->left);                 @40121a
+  return (v17 - get_height(node->right));                    @40123e
+}
+holes: ?T2 :: [1/4,1/4,int]
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c5 rotate(node#w15: ptr#d1 Node, dir#w16: i32) -> ptr#d1 Node
+{
+  let v52#w17: ptr#d1 Node = load[8,?]((node + (((1 - dir) + 8) * 8)) + 0); @401267
+  store[8]((node + (((1 - dir) + 8) * 8)) + 0) = load[8,?]((v52 + ((dir + 8) * 8)) + 0); @401292
+  store[8]((v52 + ((dir + 8) * 8)) + 0) = node;              @4012a8
+  update_height(node);                                       @4012b3
+  update_height(v52);                                        @4012bf
+  return v52;                                                @4012c9
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c6 rebalance(tree#w40: ptr#d6 Tree, node#w41: ptr#d1 Node) -> ptr#d1 Node
+{
+  update_height(node);                                       @4012e1
+  let v114#w42: i32 = balance_factor(node);                  @4012f2
+  if ((v114 <= 1)) {                                         @4012f9
+    if ((v114 < 0xffffffff)) {                               @401367
+      let v56#w49: i32 = balance_factor(node->right);        @401374
+      if ((v56 <= 0)) {                                      @40137b
+        tree->rr = (tree->rr + 1);                           @4013bb
+      } else {
+        let v78#w50: i32 = (tree->rl + 1);                   @401384
+        tree->rl = (tree->rl + 1);                           @40138b
+        node->right = rotate(node->right, 0, v78);           @4013a7
+      }
+      let node#w41: ptr#d1 Node = rotate(node, 1);           @4013ca
+    }
+  } else {
+    let v45#w43: i32 = balance_factor(node->left);           @401306
+    if ((v45 < 0)) {                                         @40130d
+      let v60#w44: i32 = (tree->lr + 1);                     @401316
+      tree->lr = (tree->lr + 1);                             @40131d
+      node->left = rotate(node->left, 1, v60);               @401339
+    } else {
+      tree->ll = (tree->ll + 1);                             @40134d
+    }
+    let node#w41: ptr#d1 Node = rotate(node, 0);             @40135c
+  }
+  return node;                                               @4013d6
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Tree { 0: root: ptr Node; 8: size: u64; 16: ll: i32; 20: rr: i32; 24: lr: i32; 28: rl: i32 } size 32
+
+fn#c7 create_node(key#w55: i32, rec#w56: ptr#d7 Record) -> ptr#d1 Node
+{
+  let v47#w57: ptr#d1 Node = calloc(1, 80);                  @4013f6
+  if (v47 == null) {                                         @4013ff
+    exit(1);                                                 @401406
+  }
+  v47->key = key;                                            @401412
+  let v29#w59: u64 = load[8,?](rec + 8);                     @40141f
+  store[8](v47 + 8) = load[8,?](rec + 0);                    @401423
+  store[8](v47 + 16) = v29;                                  @401427
+  let v31#w60: u64 = load[8,?](rec + 24);                    @40142f
+  store[8](v47 + 24) = load[8,?](rec + 16);                  @401433
+  store[8](v47 + 32) = v31;                                  @401437
+  let v33#w61: u64 = load[8,?](rec + 40);                    @40143f
+  store[8](v47 + 40) = load[8,?](rec + 32);                  @401443
+  store[8](v47 + 48) = v33;                                  @401447
+  store[1](v47 + 56) = 1;                                    @40144f
+  return v47;                                                @40145c
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Record { 0: key: i32; 4: name: i8[44] } size 48
+
+fn#c8 insert_node(tree#w62: ptr#d6 Tree, node#w63: ptr#d1 Node, key#w64: i32, rec#w65: ptr#d7 Record) -> ptr#d1 Node
+{
+  if (node == null) {                                        @40147a
+    tree->size = (tree->size + 1);                           @40148c
+    let node#w63: ptr#d1 Node = create_node(key, rec, rec);  @40149c
+  } else {
+    if ((key == node->key)) {                                @4014af
+      let v45#w67: u64 = load[8,?](rec + 8);                 @4014bc
+      store[8](node + 8) = load[8,?](rec + 0);               @4014c0
+      store[8](node + 16) = v45;                             @4014c4
+      let v47#w68: u64 = load[8,?](rec + 24);                @4014cc
+      store[8](node + 24) = load[8,?](rec + 16);             @4014d0
+      store[8](node + 32) = v47;                             @4014d4
+      let v49#w69: u64 = load[8,?](rec + 40);                @4014dc
+      store[8](node + 40) = load[8,?](rec + 32);             @4014e0
+      store[8](node + 48) = v49;                             @4014e4
+    } else {
+      let v98#w70: i32 = (u32)(node->key < key);             @4014fd
+      store[8]((node + ((v98 + 8) * 8)) + 0) = insert_node(tree, load[8,?]((node + ((v98 + 8) * 8)) + 0), key, rec); @401533
+      let node#w63: ptr#d1 Node = rebalance(tree, node, node, (v98 + 8)); @401545
+    }
+  }
+  return node;                                               @40154f
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Record { 0: key: i32; 4: name: i8[44] } size 48
+       struct Tree { 0: root: ptr Node; 8: size: u64; 16: ll: i32; 20: rr: i32; 24: lr: i32; 28: rl: i32 } size 32
+
+fn#c9 tree_insert(tree#w84: ptr#d6 Tree, rec#w85: ptr#d7 Record) -> void
+{
+  tree->root = insert_node(tree, tree->root, rec->key, rec); @401581
+  return;                                                    @401586
+}
+types: struct Record { 0: key: i32; 4: name: i8[44] } size 48
+       struct Tree { 0: root: ptr Node; 8: size: u64; 16: ll: i32; 20: rr: i32; 24: lr: i32; 28: rl: i32 } size 32
+
+fn#c10 min_node(node#w86: ptr#d1 Node) -> ptr#d1 Node
+{
+  while (node->left != null) {                               @4015a8
+    node = node->left;                                       @401599
+  }
+  return node;                                               @4015af
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c11 delete_node(tree#w87: ptr#d6 Tree, node#w88: ptr#d1 Node, key#w89: i32) -> ptr#d1 Node
+{
+  if (node == null) {                                        @4015c9
+    let v14#w90: ptr#d1 Node = 0;                            @4015cb
+  } else {
+    if ((key == node->key)) {                                @4015de
+      if (node->left == null) {                              @40164b
+        if (node->left == null) {                            @401665
+          v14 = node->right;                                 @401675
+        } else {
+          v14 = node->left;                                  @40166b
+        }
+        free(node);                                          @401684
+        tree->size = (tree->size - 1);                       @401699
+      } else {
+        if (node->right == null) {                           @401658
+          if (node->left == null) {                          @401665
+            v14 = node->right;                               @401675
+          } else {
+            v14 = node->left;                                @40166b
+          }
+          free(node);                                        @401684
+          tree->size = (tree->size - 1);                     @401699
+        } else {
+          let v148#w106: ptr#d1 Node = min_node(node->right); @4016b6
+          node->key = v148->key;                             @4016c4
+          let v99#w107: u64 = load[8,?](v148 + 16);          @4016d2
+          store[8](node + 8) = load[8,?](v148 + 8);          @4016d6
+          store[8](node + 16) = v99;                         @4016da
+          let v101#w108: u64 = load[8,?](v148 + 32);         @4016e2
+          store[8](node + 24) = load[8,?](v148 + 24);        @4016e6
+          store[8](node + 32) = v101;                        @4016ea
+          let v103#w109: u64 = load[8,?](v148 + 48);         @4016f2
+          store[8](node + 40) = load[8,?](v148 + 40);        @4016f6
+          store[8](node + 48) = v103;                        @4016fa
+          node->right = delete_node(tree, node->right, v148->key); @40171f
+          let v14#w90: ptr#d1 Node = rebalance(tree, node, node); @401731
+        }
+      }
+    } else {
+      let v144#w91: i32 = (u32)(node->key < key);            @4015ef
+      store[8]((node + ((v144 + 8) * 8)) + 0) = delete_node(tree, load[8,?]((node + ((v144 + 8) * 8)) + 0), key); @401624
+      let v14#w90: ptr#d1 Node = rebalance(tree, node, node, (v144 + 8)); @401636
+    }
+  }
+  return v14;                                                @40173b
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Tree { 0: root: ptr Node; 8: size: u64; 16: ll: i32; 20: rr: i32; 24: lr: i32; 28: rl: i32 } size 32
+
+fn#c12 tree_delete(tree#w110: ptr#d6 Tree, key#w111: i32) -> void
+{
+  tree->root = delete_node(tree, tree->root, key, tree->root); @401768
+  return;                                                    @40176d
+}
+types: struct Tree { 0: root: ptr Node; 8: size: u64; 16: ll: i32; 20: rr: i32; 24: lr: i32; 28: rl: i32 } size 32
+
+fn#c13 tree_find(node#w112: ptr#d1 Node, key#w113: i32) -> ptr#d1 Node
+{
+ L_40176e:
+  let v33#w112: ptr#d1 Node = node;                          @401772
+  let v35#w112: ptr#d1 Node = 0;                             @401779
+  goto L_4017b0;                                             @401781
+ L_401783:
+  if ((key <= v30->key)) goto L_40178e else goto L_4017a4;   @40178c
+ L_40178e:
+  let v36#w112: ptr#d1 Node = v30;                           @401792
+  let v37#w112: ptr#d1 Node = v30->left;                     @40179e
+  goto L_4017b0;                                             @4017a2
+ L_4017a4:
+  let v38#w112: ptr#d1 Node = v30->right;                    @4017ac
+  goto L_4017b0;                                             @4017ac
+ L_4017b0:
+  let v30#w112: ptr#d1 Node = φ(L_40176e: v33, L_40178e: v37, L_4017a4: v38); @4017b0
+  let v31#w112: ptr#d1 Node = φ(L_40176e: v35, L_40178e: v36, L_4017a4: v31); @4017b0
+  if (v30 == null) goto L_4017b7 else goto L_401783;         @4017b5
+ L_4017b7:
+  return v31;                                                @4017bc
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c14 print_tree(node#w114: ptr#d1 Node, depth#w115: i32) -> void
+{
+  if (node != null) {                                        @4017d4
+    print_tree(node->left, (depth + 1));                     @4017ed
+    let v44#w117: i32 = balance_factor(node);                @401809
+    let v103#w118: u64 = load[8,int](node + 48);             @401834
+    let v104#w119: u64 = load[8,int](node + 40);             @401836
+    let v106#w120: ?T2 = (u64)load[1,int](node + 56);        @401838
+    printf(0x402028, (depth * 2), 0x402020, &node->rec.name); @40184e
+    print_tree(node->right, (depth + 1));                    @40186a
+  }
+  return;                                                    @40187a
+}
+holes: ?T2 :: [1/4,1/4,int]
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c15 is_balanced(node#w124: ptr#d1 Node) -> i32
+{
+  if (node == null) {                                        @40188c
+    let v15#w125: i32 = 1;                                   @40188e
+  } else {
+    let v67#w126: i32 = balance_factor(node);                @4018a1
+    if ((v67 < 0xffffffff)) {                                @4018a8
+      v15 = 0;                                               @4018b0
+    } else {
+      if ((v67 <= 1)) {                                      @4018ae
+        let v42#w127: i32 = is_balanced(node->left);         @4018c2
+        if ((v42 == 0)) {                                    @4018c9
+          v15 = 0;                                           @4018e6
+        } else {
+          let v50#w128: i32 = is_balanced(node->right);      @4018d6
+          if ((v50 == 0)) {                                  @4018dd
+            v15 = 0;                                         @4018e6
+          } else {
+            v15 = 1;                                         @4018df
+          }
+        }
+      } else {
+        v15 = 0;                                             @4018b0
+      }
+    }
+  }
+  return v15;                                                @4018ec
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c16 free_tree(node#w129: ptr#d1 Node) -> void
+{
+  if (node != null) {                                        @4018fe
+    free_tree(node->left);                                   @40190b
+    free_tree(node->right);                                  @40191b
+    free(node);                                              @401927
+  }
+  return;                                                    @401930
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c17 main() -> i32
+{
+  memset(&stack[-56], 0, 32);                                @40194a
+  let v146#w131: i32 = 0;                                    @40194f
+  while ((v146 <= 10)) {                                     @401986
+    tree_insert(&stack[-56], ((v146 * 48) + 0x402140), ((v146 * 48) + 0x402140)); @401979
+    v146 = (v146 + 1);                                       @40197e
+  }
+  puts(0x40205a);                                            @40198d
+  print_tree(load[8,?](&stack[-56] + 0), 0);                 @40199e
+  let v58#w139: i32 = is_balanced(load[8,?](&stack[-56] + 0)); @4019aa
+  printf(0x402078, load[8,?](&stack[-48] + 0), (load[8,?](&stack[-56] + 0) + 12), (u64)load[1,?](load[8,?](&stack[-56] + 0) + 56), v58); @4019dd
+  printf(0x4020a8, load[4,?](&stack[-40] + 0), load[4,?](&stack[-36] + 0), load[4,?](&stack[-32] + 0), load[4,?](&stack[-28] + 0)); @4019fd
+  let v158#w147: ptr#d1 Node = tree_find(load[8,?](&stack[-56] + 0), 0x5b8d80); @401a13
+  if (v158 == null) {                                        @401a1c
+    let v9#w148: i32 = 0;                                    @401a26
+  } else {
+    v9 = v158->key;                                          @401a22
+  }
+  if (v158 == null) {                                        @401a30
+    let v11#w149: ptr#d1 i8 = 0x4020cb;                      @401a3c
+  } else {
+    v11 = &v158->rec.name;                                   @401a36
+  }
+  printf(0x4020d8, v11, v9);                                 @401a50
+  tree_delete(&stack[-56], 0x890df0);                        @401a61
+  tree_delete(&stack[-56], 0x20f968);                        @401a72
+  let v120#w151: i32 = is_balanced(load[8,?](&stack[-56] + 0)); @401a7e
+  printf(0x402100, load[8,?](&stack[-48] + 0), (load[8,?](&stack[-56] + 0) + 12), v120); @401a9e
+  print_tree(load[8,?](&stack[-56] + 0), 0);                 @401aaf
+  free_tree(load[8,?](&stack[-56] + 0));                     @401abb
+  return 0;                                                  @401ac6
+}
+types: struct Node { 0: key: i32; 8: rec: Record; 56: height: v12 of sub_401176; 64: left: ptr Node; 72: right: ptr Node } size 80

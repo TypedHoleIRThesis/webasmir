@@ -1,0 +1,262 @@
+# 02_recursive_struct.stripped re-typed by 02_recursive_struct.stripped-20261219-000502.sqlite
+
+## claims
+a1: declare struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?T6; 88: tag: ptr Node } size 96
+a2: ?T4 = Node
+a3: declare struct Link { 0: node: ptr Node } size 8
+a4: ?T6 = Link
+a5: declare struct Stats { 0: c1: i32; 4: c2: i32; 8: c3: i32; 16: total: i64; 24: max_depth: i32 } size 32
+a6: ?T8 = Stats
+a7: ?T1 = i8
+a8: ?T13 = ptr i8
+a9: ?T14 = i32
+a10: ?T15 = i8
+a11: ?T16 = u64
+a12: ?T17 = i32
+a13: ?T23 = i32
+a14: ?T24 = i32
+a15: ?T26 = i32
+a16: ?T27 = i32
+a17: ?T32 = i32
+a18: ?T33 = i32
+a19: ?T34 = i64
+a20: ?T35 = i32
+a21: ?T36 = i32
+a22: type(ret of c9) = i32
+
+## nogoods
+none
+
+fn#c1 sub_4011b6(a0#w1: ptr#d1 i8, a1#w2: i32, a2#w3: i64) -> ptr#d2 Node
+{
+  let v52#w4: ptr#d2 Node = calloc(1, 96);                   @4011d8
+  if (v52 == null) {                                         @4011e1
+    exit(1);                                                 @4011e8
+  }
+  strncpy(v52, a0, 31);                                      @401200
+  v52->kind = a1;                                            @40120c
+  v52->value = a2;                                           @401217
+  if ((a1 == 2)) {                                           @40121f
+    let v4#w6: i32 = 493;                                    @401221
+  } else {
+    v4 = 420;                                                @401228
+  }
+  v52->flags = v4;                                           @401231
+  return v52;                                                @401239
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c2 sub_40123a(a0#w7: ptr#d2 Node, a1#w8: ptr#d2 Node) -> ptr#d2 Node
+{
+  a1->parent = a0;                                           @40124e
+  if (a0->last_child == null) {                              @40125d
+    a0->first_child = a1;                                    @40128d
+    a1->prev_link = &a0->first_child;                        @40129d
+  } else {
+    store[8](a0->last_child + 72) = a1;                      @40126b
+    a1->prev_link = (a0->last_child + 72);                   @40127f
+  }
+  a0->last_child = a1;                                       @4012a9
+  return a1;                                                 @4012b2
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c3 sub_4012b3(a0#w12: ptr#d2 Node) -> i64
+{
+  let v39#w13: i64 = a0->value;                              @4012c7
+  let v40#w14: ptr#d2 Node = a0->first_child;                @4012d3
+  while (v40 != null) {                                      @4012fa
+    v39 = (v39 + sub_4012b3(v40));                           @4012e5
+    v40 = v40->next_sibling;                                 @4012f1
+  }
+  return v39;                                                @401301
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c4 sub_401302(a0#w16: ptr#d2 Node, a1#w17: i32, a2#w18: ptr#d4 Stats) -> void
+{
+  let v27#w19: i32 = a0->kind;                               @401319
+  if ((v27 == 3)) {                                          @40131f
+    a2->c3 = (a2->c3 + 1);                                   @401364
+  } else {
+    if ((v27 <= 3)) {                                        @401324
+      if ((v27 == 1)) {                                      @401329
+        a2->c1 = (a2->c1 + 1);                               @40133f
+      } else {
+        if ((v27 == 2)) {                                    @40132e
+          a2->c2 = (a2->c2 + 1);                             @401351
+        }
+      }
+    }
+  }
+  a2->total = (a2->total + a0->value);                       @40137f
+  if ((a1 > a2->max_depth)) {                                @40138d
+    a2->max_depth = a1;                                      @401396
+  }
+  let v12#w24: ptr#d2 Node = a0->first_child;                @40139d
+  let v85#w24: ptr#d2 Node = a0->first_child;                @4013a1
+  while (v85 != null) {                                      @4013d0
+    sub_401302(v85, (a1 + 1), a2);                           @4013ba
+    v85 = v85->next_sibling;                                 @4013c3
+    v12 = v85;                                               @4013cb
+  }
+  return;                                                    @4013d5
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+       struct Stats { 0: c1: i32; 4: c2: i32; 8: c3: i32; 16: total: i64; 24: max_depth: i32 } size 32
+
+fn#c5 sub_4013d6(a0#w26: ptr#d2 Node, a1#w27: ptr#d11 i8) -> ptr#d2 Node
+{
+ L_4013d6:
+  let v33#w28: i32 = strcmp(a0, a1);                         @4013f4
+ L_4013f9:
+  if ((v33 == 0)) goto L_4013fd else goto L_401403;          @4013fb
+ L_4013fd:
+  goto L_40144d;                                             @401401
+ L_401403:
+  let v71#w29: ptr#d2 Node = a0->first_child;                @40140b
+  goto L_401441;                                             @40140f
+ L_401411:
+ L_401424:
+  let v73#w26: ptr#d2 Node = sub_4013d6(v62, a1);            @401424
+  if (v73 == null) goto L_401435 else goto L_40142f;         @40142d
+ L_40142f:
+  goto L_40144d;                                             @401433
+ L_401435:
+  let v74#w29: ptr#d2 Node = v62->next_sibling;              @40143d
+  goto L_401441;                                             @40143d
+ L_401441:
+  let v62#w29: ptr#d2 Node = φ(L_401403: v71, L_401435: v74); @401441
+  if (v62 == null) goto L_401448 else goto L_401411;         @401446
+ L_401448:
+  let v55#w26: ptr#d2 Node = 0;                              @401448
+  goto L_40144d;                                             @401448
+ L_40144d:
+  let v15#w26: ptr#d2 Node = φ(L_4013fd: a0, L_401448: v55, L_40142f: v73); @40144d
+  return v15;                                                @40144e
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c6 sub_40144f(a0#w30: ptr#d2 Node, a1#w31: ptr#d5 i8, a2#w32: u64) -> i32
+{
+  if (a0->parent == null) {                                  @40146e
+    let v9#w33: i32 = snprintf(a1, a2, 0x402008, a0);        @40148c
+  } else {
+    let v90#w34: i32 = sub_40144f(a0->parent, a1, a2);       @4014ae
+    if ((v90 < 0)) {                                         @4014b5
+      v9 = v90;                                              @4014c2
+    } else {
+      if ((a2 <= v90)) {                                     @4014c0
+        v9 = v90;                                            @4014c2
+      } else {
+        v9 = (snprintf(&a1[v90], (a2 - v90), 0x40200b, a0) + v90); @4014fe
+      }
+    }
+  }
+  return v9;                                                 @401501
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c7 sub_401502(a0#w41: ptr#d2 Node, a1#w42: i32) -> void
+{
+  let v138#w43: i32 = 0;                                     @401511
+  while ((v138 < a1)) {                                      @401542
+    fwrite(0x40200f, 1, 2, load[8,?](0x404078 + 0));         @401533
+    v138 = (v138 + 1);                                       @401538
+  }
+  if ((a0->kind == 2)) {                                     @401561
+    let v15#w46: i32 = 100;                                  @40157d
+  } else {
+    if ((a0->kind == 3)) {                                   @40156d
+      v15 = 108;                                             @40156f
+    } else {
+      v15 = 45;                                              @401576
+    }
+  }
+  printf(0x402012, v15, a0, a0->flags);                      @401591
+  if ((a0->kind == 3)) {                                     @4015a0
+    if (a0->tag != null) {                                   @4015ad
+      printf(0x40202f, a0->tag);                             @4015c4
+    }
+  }
+  if ((a0->kind == 2)) {                                     @4015d3
+    let v107#w47: i64 = sub_4012b3(a0);                      @4015dc
+    printf(0x402036, v107);                                  @4015ee
+  }
+  putchar(10);                                               @4015f8
+  let v31#w48: ptr#d2 Node = a0->first_child;                @401601
+  let v137#w49: ptr#d2 Node = a0->first_child;               @401605
+  while (v137 != null) {                                     @401630
+    sub_401502(v137, (a1 + 1));                              @40161a
+    v31 = v137->next_sibling;                                @401623
+    v137 = v137->next_sibling;                               @401627
+  }
+  return;                                                    @401635
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c8 sub_401636(a0#w51: ptr#d2 Node) -> void
+{
+  let v38#w52: ptr#d2 Node = a0->first_child;                @40164a
+  while (v38 != null) {                                      @401675
+    let v44#w52: ptr#d2 Node = v38->next_sibling;            @401658
+    sub_401636(v38);                                         @401663
+    v38 = v44;                                               @401670
+  }
+  free(a0);                                                  @40167e
+  return;                                                    @401685
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96
+
+fn#c9 sub_401686() -> i32
+{
+  local local_392: i8;                                       @stack[-392]
+  local local_360: i8;                                       @stack[-360]
+  let v265#w53: ptr#d2 Node = sub_4011b6(0x402048, 2, 0);    @4016a5
+  let v45#w54: ptr#d2 Node = sub_4011b6(0x40204d, 2, 0);     @4016b8
+  let v268#w55: ptr#d2 Node = sub_40123a(v265, v45, v45);    @4016cf
+  let v56#w56: ptr#d2 Node = sub_4011b6(0x402051, 2, 0);     @4016e2
+  let v271#w57: ptr#d2 Node = sub_40123a(v268, v56, v56);    @4016f9
+  let v67#w58: ptr#d2 Node = sub_4011b6(0x402055, 2, 0);     @40170c
+  let v274#w59: ptr#d2 Node = sub_40123a(v268, v67, v67);    @401723
+  let v78#w60: ptr#d2 Node = sub_4011b6(0x402059, 2, 0);     @401736
+  let v277#w61: ptr#d2 Node = sub_40123a(v265, v78, v78);    @40174d
+  let v261#w62: i32 = 0;                                     @401751
+  while ((v261 <= 2)) {                                      @401817
+    snprintf(&local_392, 32, 0x40205d, v261);                @40177b
+    let v109#w67: ptr#d2 Node = sub_4011b6(&local_392, 1, ((v261 + 1) * 0x1000)); @40179e
+    sub_40123a(v271, v109, v109);                            @4017b0
+    snprintf(&local_392, 32, 0x402064, v261);                @4017d3
+    let v135#w71: ptr#d2 Node = sub_4011b6(&local_392, 1, ((v261 * 777) + 0x20000)); @4017f8
+    sub_40123a(v274, v135, v135);                            @40180a
+    v261 = (v261 + 1);                                       @40180f
+  }
+  let v149#w73: ptr#d2 Node = sub_4011b6(0x40206e, 1, 220);  @40182c
+  sub_40123a(v277, v149, v149);                              @40183e
+  let v160#w74: ptr#d2 Node = sub_4011b6(0x402074, 1, 1810); @401852
+  sub_40123a(v277, v160, v160);                              @401864
+  let v171#w75: ptr#d2 Node = sub_4011b6(0x40207b, 3, 12);   @401878
+  let v292#w76: ptr#d2 Node = sub_40123a(v277, v171, v171);  @40188f
+  v292->tag = sub_4013d6(v265, 0x402086);                    @4018a8
+  sub_401502(v265, 0, v292);                                 @4018b8
+  memset(&stack[-104], 0, 32);                               @4018ce
+  sub_401302(v265, 0, &stack[-104]);                         @4018e3
+  printf(0x402090, load[4,?](&stack[-104] + 0), load[4,?](&stack[-100] + 0), load[4,?](&stack[-96] + 0), load[8,?](&stack[-88] + 0), load[4,?](&stack[-80] + 0)); @40190a
+  if (v292->tag != null) {                                   @40191a
+    sub_40144f(v292->tag, &local_360, 256, &local_360);      @401936
+    printf(0x4020bf, &local_360);                            @40194f
+    if (v292->prev_link == null) {                           @40195f
+      let v26#w84: i32 = 0;                                  @401979
+    } else {
+      if ((v292 == load[8,?](v292->prev_link + 0))) {        @401970
+        v26 = 1;                                             @401972
+      } else {
+        v26 = 0;                                             @401979
+      }
+    }
+    printf(0x4020d4, v26);                                   @40198a
+  }
+  sub_401636(v265);                                          @401996
+  return 0;                                                  @4019a1
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: flags: i32; 40: value: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: prev_link: ptr ?*sub_401686.p8@401969; 88: tag: ptr Node } size 96

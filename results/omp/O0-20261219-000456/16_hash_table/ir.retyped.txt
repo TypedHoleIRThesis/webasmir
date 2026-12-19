@@ -1,0 +1,367 @@
+# 16_hash_table.stripped re-typed by 16_hash_table.stripped-20261219-001957.sqlite
+
+## claims
+a1 (retracted): declare struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: u8 } size 40
+a2: declare struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+a3: declare struct Pair { 0: count: i32; 4: index: i32 } size 8
+a4: ?T10 = Table
+a5: ?T13 = ptr Node
+a6 (retracted): ?T15 = Node
+a7: ?T23 = Node
+a8: ?T66 = Node
+a9: ?T83 = Node
+a10: ?T111 = Node
+a11: ?T117 = Node
+a12: ?T75 = Pair
+a13: declare struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: ?T48 } size 40
+a14: ?T15 = Node
+a15: ?T1 = ptr u8
+a16: ?T2 = u64
+a17: ?T3 = u32
+a18: ?T4 = u64
+a19: ?T5 = u32
+a20: ?T14 = u64
+a21: ?T22 = i32
+a22: ?T27 = u32
+a23: ?T42 = u32
+a24: ?T44 = i32
+a25: ?T52 = u32
+a26: ?T73 = i32
+a27: ?T74 = i32
+a28: ?T77 = i32
+a29: ?T78 = i32
+a30: ?T79 = i32
+a31: ?T103 = i32
+a32: ?T110 = i32
+a33: ?T116 = i32
+a34: ?T121 = i32
+a35: ?T122 = u32
+a36: type(ret of c11) = i32
+a37 (retracted): ?T48 = u32
+
+## nogoods
+n1 {a1, a6} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 401b6c: call 0x4014bf
+n2 {a10, a13, a37} [S-Clash] u32 is [4,4,int] but the binary accesses 1 bytes — witness 4015b7: mov byte ptr [rax + 0x20], dl; 4019ce: movzx eax, byte ptr [rax + 0x20]; 401bb3: movzx eax, byte ptr [rax + 0x20]
+
+fn#c1 sub_4011b6(a0#w1: ptr#d25 u8, a1#w2: u64) -> u32
+{
+  let v37#w3: u32 = 0x811c9dc5;                              @4011c2
+  let v38#w4: u64 = 0;                                       @4011c9
+  while ((v38 < a1)) {                                       @401200
+    let v44#w5: u32 = (v37 ^ (u32)a0[v38]);                  @4011e4
+    v37 = (v44 * 0x1000193);                                 @4011f0
+    v38 = (v38 + 1);                                         @4011f3
+  }
+  let v47#w11: u32 = (v37 ^ (v37 >> 15));                    @401208
+  return v47;                                                @40120f
+}
+
+fn#c2 sub_401210(a0#w14: ptr#d2 Table, a1#w15: i32) -> void
+{
+  memset(a0, 0, 32);                                         @401230
+  a0->buckets = calloc(a1, 8);                               @40124c
+  if (a0->buckets == null) {                                 @401259
+    exit(1);                                                 @401260
+  }
+  a0->size = a1;                                             @40126c
+  return;                                                    @401271
+}
+types: struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c3 sub_401272(a0#w18: ptr#d25 u8, a1#w19: u32) -> ptr#d4 Node
+{
+  let v55#w20: u64 = strlen(a0);                             @40128d
+  let v57#w22: ptr#d4 Node = calloc(1, (v55 + 41));          @4012a6
+  if (v57 == null) {                                         @4012af
+    exit(1);                                                 @4012b6
+  }
+  memcpy((v57 + 40), a0, (v55 + 1));                         @4012d5
+  v57->keylen = (u16)((v55 & 0xffffffff) & 0xffffffff);      @4012e4
+  v57->hash = a1;                                            @4012ef
+  return v57;                                                @4012f7
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+
+fn#c4 sub_4012f8(a0#w29: ptr#d2 Table) -> void
+{
+  let v104#w30: i32 = (a0->size * 2);                        @40130d
+  let v106#w32: ptr#d3 ptr#d4 Node = calloc(v104, 8);        @401320
+  if (v106 == null) {                                        @401329
+    exit(1);                                                 @401330
+  }
+  let v98#w35: i32 = 0;                                      @401335
+  while ((v98 < a0->size)) {                                 @4013c7
+    let v95#w36: ptr#d4 Node = load[8,?](((v98 * 8) + a0->buckets) + 0); @401352
+    while (v95 != null) {                                    @4013b7
+      let v110#w36: ptr#d4 Node = v95->next;                 @40135f
+      let v111#w41: u32 = ((v104 - 1) & v95->hash);          @401372
+      v95->next = v106[v111];                                @40138e
+      v106[v111] = v95;                                      @4013a7
+      v95 = v110;                                            @4013b2
+    }
+    v98 = (v98 + 1);                                         @4013b9
+  }
+  free(a0->buckets);                                         @4013d7
+  a0->buckets = v106;                                        @4013e4
+  a0->size = v104;                                           @4013ee
+  a0->resizes = (a0->resizes + 1);                           @4013ff
+  return;                                                    @401404
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c5 sub_401405(a0#w54: ptr#d2 Table, a1#w55: ptr#d25 u8) -> ptr#d4 Node
+{
+ L_401405:
+  let v39#w57: u64 = strlen(a1);                             @40141c
+ L_401421:
+ L_401433:
+  let v104#w58: u32 = sub_4011b6(a1, v39, v39);              @401433
+  let v105#w59: ptr#d4 Node = load[8,?](((((a0->size - 1) & v104) * 8) + a0->buckets) + 0); @401456
+  let v106#w67: u32 = 0;                                     @40145a
+  goto L_401499;                                             @401461
+ L_401463:
+  let v107#w67: u32 = (v95 + 1);                             @401463
+  if ((v104 == v94->hash)) goto L_401473 else goto L_40148e; @401471
+ L_401473:
+  let v73#w70: i32 = strcmp((v94 + 40), a1);                 @401485
+ L_40148a:
+  if ((v73 == 0)) goto L_4014a3 else goto L_40148e;          @40148c
+ L_40148e:
+  let v109#w59: ptr#d4 Node = v94->next;                     @401495
+  goto L_401499;                                             @401495
+ L_401499:
+  let v94#w59: ptr#d4 Node = φ(L_40148e: v109, L_401433: v105); @401499
+  let v95#w67: u32 = φ(L_40148e: v107, L_401433: v106);      @401499
+  if (v94 == null) goto L_4014a3 else goto L_401463;         @40149e
+ L_4014a3:
+  let v98#w67: u32 = φ(L_40148a: v107, L_401499: v95);       @4014a3
+  a0->total = (a0->total + v98);                             @4014b5
+  return v94;                                                @4014be
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c6 sub_4014bf(a0#w73: ptr#d2 Table, a1#w74: ptr#d25 u8, a2#w75: u64, a3#w76: ?T48) -> void
+{
+  let v14#w77: ptr#d4 Node = sub_401405(a0, a1, a1);         @4014eb
+  if (v14 == null) {                                         @4014f4
+    if (((u32)(a0->count * 4) >= (a0->size * 3))) {          @401544
+      sub_4012f8(a0);                                        @40154d
+    }
+    let v69#w83: u64 = strlen(a1);                           @401559
+    let v148#w84: u32 = sub_4011b6(a1, v69, v69);            @401570
+    let v149#w85: u32 = ((a0->size - 1) & v148);             @401580
+    v14 = sub_401272(a1, v148, v148);                        @401594
+    v14->count = 1;                                          @40159c
+    v14->total = a2;                                         @4015ab
+    store[1](v14 + 32) = a3;                                 @4015b7
+    if ((load[8,?](((v149 * 8) + a0->buckets) + 0) != 0)) {  @4015d1
+      a0->collisions = (a0->collisions + 1);                 @4015e1
+    }
+    v14->next = load[8,?](((v149 * 8) + a0->buckets) + 0);   @4015fc
+    store[8]((a0->buckets + (v149 * 8)) + 0) = v14;          @401614
+    a0->count = (a0->count + 1);                             @401625
+  } else {
+    v14->count = (v14->count + 1);                           @401504
+    v14->total = (v14->total + a2);                          @40151a
+  }
+  return;                                                    @40162d
+}
+holes: ?T48 :: [1/4,1/4,int]
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c7 sub_40162e(a0#w103: ptr#d2 Table, a1#w104: ptr#d25 u8) -> i32
+{
+ L_40162e:
+  let v39#w106: u64 = strlen(a1);                            @401645
+ L_40164a:
+ L_40165c:
+  let v110#w107: u32 = sub_4011b6(a1, v39, v39);             @40165c
+  let v111#w108: ptr#d4 Node = ((((a0->size - 1) & v110) * 8) + a0->buckets); @40167c
+  goto L_4016ee;                                             @401680
+ L_401682:
+  let v112#w108: ptr#d4 Node = v103->next;                   @401689
+  if ((v110 == v112->hash)) goto L_401699 else goto L_4016e6; @401697
+ L_401699:
+  let v76#w116: i32 = strcmp((v112 + 40), a1);               @4016ab
+ L_4016b0:
+  if ((v76 == 0)) goto L_4016b4 else goto L_4016e6;          @4016b2
+ L_4016b4:
+  v103->next = v112->next;                                   @4016bf
+  free(v112);                                                @4016c9
+ L_4016ce:
+  a0->count = (a0->count - 1);                               @4016dc
+  let v93#w118: i32 = 1;                                     @4016df
+  goto L_4016ff;                                             @4016e4
+ L_4016e6:
+  let v114#w108: ptr#d4 Node = v112;                         @4016ea
+  goto L_4016ee;                                             @4016ea
+ L_4016ee:
+  let v103#w108: ptr#d4 Node = φ(L_4016e6: v114, L_40165c: v111); @4016ee
+  if (v103->next == null) goto L_4016fa else goto L_401682;  @4016f8
+ L_4016fa:
+  let v88#w118: i32 = 0;                                     @4016fa
+  goto L_4016ff;                                             @4016fa
+ L_4016ff:
+  let v23#w118: i32 = φ(L_4016fa: v88, L_4016ce: v93);       @4016ff
+  return v23;                                                @401700
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c8 sub_40175b(a0#w119: ptr#d2 Table) -> void
+{
+ L_40175b:
+ L_40177d:
+  let v216#w120: ptr#d14 Pair = calloc(a0->size, 8);         @40177d
+  let v217#w123: i32 = 0;                                    @401781
+  let v218#w124: i32 = 0;                                    @401788
+  if (v216 == null) goto L_401796 else goto L_4017a0;        @401794
+ L_401796:
+  exit(1);                                                   @40179b
+ L_4017a0:
+  let v220#w125: i32 = 0;                                    @4017a0
+  goto L_401859;                                             @4017a7
+ L_4017ac:
+  v216[v211].index = v211;                                   @4017c1
+  let v221#w130: ptr#d4 Node = load[8,?](((v211 * 8) + a0->buckets) + 0); @4017d8
+  goto L_401802;                                             @4017dc
+ L_4017de:
+  v216[v211].count = (v216[v211].count + 1);                 @4017f5
+  let v222#w130: ptr#d4 Node = v204->next;                   @4017fe
+  goto L_401802;                                             @4017fe
+ L_401802:
+  let v204#w130: ptr#d4 Node = φ(L_4017de: v222, L_4017ac: v221); @401802
+  if (v204 == null) goto L_401809 else goto L_4017de;        @401807
+ L_401809:
+  if ((v216[v211].count == 0)) goto L_401855 else goto L_401821; @40181f
+ L_401821:
+  let v223#w123: i32 = (v209 + 1);                           @401821
+  if ((v210 < v216[v211].count)) goto L_40183e else goto L_401855; @40183c
+ L_40183e:
+  let v224#w124: i32 = v216[v211].count;                     @401852
+  goto L_401855;                                             @401852
+ L_401855:
+  let v205#w123: i32 = φ(L_401809: v209, L_401821: v223, L_40183e: v223); @401855
+  let v206#w124: i32 = φ(L_401809: v210, L_401821: v210, L_40183e: v224); @401855
+  let v225#w125: i32 = (v211 + 1);                           @401855
+  goto L_401859;                                             @401855
+ L_401859:
+  let v209#w123: i32 = φ(L_4017a0: v217, L_401855: v205);    @401859
+  let v210#w124: i32 = φ(L_4017a0: v218, L_401855: v206);    @401859
+  let v211#w125: i32 = φ(L_4017a0: v220, L_401855: v225);    @401859
+  if ((v211 < a0->size)) goto L_4017ac else goto L_401869;   @401863
+ L_401869:
+  qsort(v216, a0->size, 8, 0x401701);                        @401883
+ L_401888:
+  printf(0x402008, a0->count, a0->size, v209, (⟨(Conv(64->32, ((0x0<32> CONCAT (Load(addr=(vvar_0 + 0xc<64>), size=4, endness=Iend_LE) * 0x3e8<32>)) % Conv(32->64, Load(addr=(vvar_0 + 0x8<64>), size=4, endness=Iend_LE)))) CONCAT Conv(64->32, ((0x0<32> CONCAT (Load(addr=(vvar_0 + 0xc<64>), size=4, endness=Iend_LE) * 0x3e8<32>)) / Conv(32->64, Load(addr=(vvar_0 + 0x8<64>), size=4, endness=Iend_LE)))))⟩ & 0xffffffff), v210, a0->resizes, a0->collisions, a0->total); @4018e8
+ L_4018ed:
+  printf(0x40206b);                                          @4018fb
+ L_401900:
+  let v232#w158: i32 = 0;                                    @401900
+  goto L_401947;                                             @401907
+ L_401909:
+  printf(0x402078, v216[v208].index, v216[v208].count);      @40193e
+ L_401943:
+  let v234#w158: i32 = (v208 + 1);                           @401943
+  goto L_401947;                                             @401943
+ L_401947:
+  let v208#w158: i32 = φ(L_401900: v232, L_401943: v234);    @401947
+  if ((v208 <= 4)) goto L_40194d else goto L_401959;         @40194b
+ L_40194d:
+  if ((v208 < a0->size)) goto L_401909 else goto L_401959;   @401957
+ L_401959:
+  putchar(10);                                               @40195e
+ L_401963:
+  free(v216);                                                @40196a
+ L_40196f:
+  return;                                                    @401971
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Pair { 0: count: i32; 4: index: i32 } size 8
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c9 sub_401972(a0#w168: ptr#d2 Table) -> void
+{
+ L_401972:
+  let v125#w169: i32 = 0;                                    @40197e
+  goto L_401a3d;                                             @401985
+ L_40198a:
+  let v126#w170: ptr#d4 Node = load[8,?](((v118 * 8) + a0->buckets) + 0); @40199e
+  if (v126 == null) goto L_401a39 else goto L_4019ad;        @4019a7
+ L_4019ad:
+  printf(0x402081, v118);                                    @4019bc
+ L_4019c1:
+  goto L_401a25;                                             @4019c1
+ L_4019c3:
+  printf(0x402090, (v115 + 40), (u64)v115->keylen, v115->count, v115->total, (u64)load[1,int](v115 + 32), v115->hash); @401a11
+ L_401a16:
+  let v130#w170: ptr#d4 Node = v115->next;                   @401a21
+  goto L_401a25;                                             @401a21
+ L_401a25:
+  let v115#w170: ptr#d4 Node = φ(L_4019c1: v126, L_401a16: v130); @401a25
+  if (v115 == null) goto L_401a2c else goto L_4019c3;        @401a2a
+ L_401a2c:
+  putchar(10);                                               @401a31
+ L_401a36:
+  goto L_401a39;                                             @401a36
+ L_401a39:
+  let v132#w169: i32 = (v118 + 1);                           @401a39
+  goto L_401a3d;                                             @401a39
+ L_401a3d:
+  let v118#w169: i32 = φ(L_401a39: v132, L_401972: v125);    @401a3d
+  let v45#w177: i32 = a0->size;                              @401a41
+  if ((v118 < v45)) goto L_40198a else goto L_401a4d;        @401a47
+ L_401a4d:
+  return;                                                    @401a50
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c10 sub_401a51(a0#w178: ptr#d2 Table) -> void
+{
+  let v70#w179: i32 = 0;                                     @401a5d
+  while ((v70 < a0->size)) {                                 @401ab4
+    let v67#w180: ptr#d4 Node = load[8,?](((v70 * 8) + a0->buckets) + 0); @401a7a
+    while (v67 != null) {                                    @401aa4
+      let v78#w180: ptr#d4 Node = v67->next;                 @401a87
+      free(v67);                                             @401a92
+      v67 = v78;                                             @401a9f
+    }
+    v70 = (v70 + 1);                                         @401aa6
+  }
+  free(a0->buckets);                                         @401ac0
+  return;                                                    @401add
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32
+
+fn#c11 sub_401ade() -> i32
+{
+  local local_72: Table;                                     @stack[-72]
+  sub_401210(&local_72, 8);                                  @401af2
+  let v148#w187: i32 = 0;                                    @401af7
+  while ((v148 <= 19)) {                                     @401b79
+    let v53#w188: u32 = (u32)(((((v148 * 0xcccccccd) >> 32) & 0xffffffff) & 0xffffffff) >> 2); @401b39
+    sub_4014bf(&local_72, load[8,?]((v148 * 8) + 4210848), (((((v148 - ((((v53 * 4) & 0xffffffff) + v53) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 10) + 15), (v148 - ((u32)(((((v148 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3))); @401b6c
+    v148 = (v148 + 1);                                       @401b71
+  }
+  sub_401972(&local_72);                                     @401b82
+  sub_40175b(&local_72);                                     @401b8e
+  let v158#w206: ptr#d4 Node = sub_401405(&local_72, 0x4020b5); @401ba4
+  if (v158 != null) {                                        @401bad
+    printf(0x4020c0, v158->count, v158->total, (u64)load[1,int](v158 + 32)); @401bd5
+  }
+  let v161#w207: ptr#d4 Node = sub_401405(&local_72, 0x4020ee); @401beb
+  printf(0x4020f7, v161);                                    @401c00
+  let v164#w208: i32 = sub_40162e(&local_72, 0x40210d);      @401c16
+  let v166#w209: i32 = sub_40162e(&local_72, 0x4020ee);      @401c2a
+  printf(0x402118, v164, v166);                              @401c3f
+  sub_40175b(&local_72);                                     @401c4b
+  sub_401a51(&local_72);                                     @401c57
+  return 0;                                                  @401c62
+}
+types: struct Node { 0: next: ptr Node; 8: hash: u32; 12: keylen: u16; 16: count: i32; 24: total: u64; 32: flag: a3 of sub_4014bf } size 40
+       struct Table { 0: buckets: ptr ptr Node; 8: size: i32; 12: count: i32; 16: resizes: i32; 20: collisions: i32; 24: total: u64 } size 32

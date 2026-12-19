@@ -1,0 +1,455 @@
+# 13_vtable_objects.stripped re-typed by 13_vtable_objects.stripped-20261219-010647.sqlite
+
+## claims
+a1: declare struct Point { 0: x: i64; 8: y: i64 } size 16
+a2 (retracted): ?T40 = Point
+a3 (retracted): ?T57 = Point
+a4 (retracted): ?T82 = Point
+a5: declare struct Vtable { 0: type_name: ptr i8; 8: method8: ptr void; 16: method16: ptr void; 24: method24: ptr void; 32: method32: ptr void; 40: method40: ptr void } size 48
+a6: declare struct Shape { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12] } size 24
+a7: ?T133 = Vtable
+a8: ?T127 = Shape
+a9: declare struct Object { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: a: i64; 32: b: i64; 40: c: i64 } size 48
+a10 (retracted): ?T148 = Object
+a11 (retracted): ?T148 = Shape
+a12 (retracted): declare struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: pts: Point[8] } size 160
+a13 (retracted): ?T38 = Polygon
+a14: declare struct Circle { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: r: i64 } size 32
+a15: declare struct Rect { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: w: i64; 32: h: i64 } size 40
+a16: declare struct Box3 { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: a: i64; 32: b: i64; 40: c: i64 } size 48
+a17: ?T1 = Circle
+a18: ?T7 = Circle
+a19: ?T12 = Circle
+a20: ?T95 = Circle
+a21: ?T19 = Rect
+a22: ?T24 = Rect
+a23: ?T27 = Rect
+a24: ?T98 = Rect
+a25: ?T135 = Box3
+a26: ?T105 = Box3
+a27 (retracted): declare struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: coords: i64[16] } size 160
+a28 (retracted): ?T38 = Polygon
+a29: ?T40 = i64
+a30 (retracted): ?T38 = Polygon
+a31: declare struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: c0: i64; 40: c1: i64; 48: c2: i64; 56: c3: i64; 64: c4: i64; 72: c5: i64; 80: c6: i64; 88: c7: i64; 96: c8: i64; 104: c9: i64; 112: c10: i64; 120: c11: i64; 128: c12: i64; 136: c13: i64; 144: c14: i64; 152: c15: i64 } size 160
+a32: ?T38 = Polygon
+a33: ?T43 = Polygon
+a34: ?T55 = Polygon
+a35: ?T57 = i64
+a36: ?T65 = Polygon
+a37: ?T79 = Polygon
+a38: ?T82 = i64
+a39: ?T102 = Polygon
+a40: ?T41 = i32
+a41: ?T42 = i64
+a42: ?T54 = i64
+a43: ?T58 = i32
+a44: ?T59 = i64
+a45: ?T60 = i64
+a46: ?T61 = i64
+a47: ?T78 = i64
+a48: ?T80 = i64
+a49: ?T83 = i64
+a50: ?T86 = i64
+a51: ?T2 = i64
+a52: ?T6 = i64
+a53: ?T8 = i64
+a54: ?T11 = i64
+a55: ?T13 = i64
+a56: ?T14 = i64
+a57: ?T18 = i64
+a58: ?T20 = i64
+a59: ?T23 = i64
+a60: ?T26 = i64
+a61: ?T28 = i64
+a62: ?T29 = i64
+a63: ?T33 = i64
+a64: ?T37 = i64
+a65: ?T136 = i64
+a66: ?T137 = i64
+a67: ?T145 = i64
+a68: ?T94 = ptr void
+a69: ?T96 = ptr i8
+a70: ?T97 = u64
+a71: ?T99 = ptr i8
+a72: ?T100 = u64
+a73: ?T103 = ptr i8
+a74: ?T104 = u64
+a75: ?T106 = ptr i8
+a76: ?T107 = u64
+a77: ?T110 = ptr Vtable
+a78: ?T111 = ptr i8
+a79: ?T112 = i32
+a80: ?T115 = ptr i64
+a81 (retracted): ?T116 = i32
+a82: ?T117 = i64
+a83: ?T118 = i32
+a84: ?T146 = void
+a85: ?T149 = Polygon
+a86: ?T124 = i64
+a87: ?T125 = i64
+a88: ?T126 = i64
+a89: ?T131 = i64
+a90: ?T132 = i64
+a91: type(ret of sub_4016ca) = i32
+a92 (retracted): ?T123 = ptr ?T148
+a93: declare struct ObjSlot { 0: obj: ptr ?T148 } size 8
+a94: ?T123 = ObjSlot
+a95: declare struct DynObject { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: payload: ?T116; 32: p32: i64; 40: p40: i64 } size 48
+a96: ?T148 = DynObject
+a97 (retracted): ?T109 = DynObject
+a98 (retracted): declare struct DynObjCtor { 0: vptr: ptr Vtable; 8: id: i32; 12: name_lo: i64; 20: name_hi: i32; 24: payload: ?T116; 32: p32: i64; 40: p40: i64 } size 48
+a99: declare struct DynObjCtor2 { 0: vptr: ptr Vtable; 8: id: i32; 12: name_lo: i8[8]; 20: name_hi: i32; 24: payload: ?T116; 32: p32: i64; 40: p40: i64 } size 48
+a100: ?T109 = DynObjCtor2
+a101: ?T130 = void
+a102: ?T147 = void
+a103 (retracted): ?T116 = i64
+
+## nogoods
+n1 {a2} [S-Clash] Point is class agg but the binary uses it as int — witness 4012b9: add r10, rcx
+n2 {a2, a3} [S-Clash] Point is class agg but the binary uses it as int — witness 4012b9: add r10, rcx; 401375: add rsi, rax
+n3 {a1, a2, a3, a4} [S-Clash] Point is class agg but the binary uses it as int — witness 4012b9: add r10, rcx; 401375: add rsi, rax; 4013d6: imul rsi, qword ptr [rcx]; 4013eb: mov qword ptr [rcx], rdx
+n4 {a10, a9} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 401879: mov eax, dword ptr [rdx + 0x18]; 401883: add rax, rdx
+n5 {a11, a6} [S-Clash] struct Shape has size 24 but the binary accesses +24..+32 — witness 401837: mov rax, qword ptr [rdx + 0x18]; 401879: mov eax, dword ptr [rdx + 0x18]
+n6 {a11, a6} [S-Clash] struct Shape has size 24 but the binary accesses +32..+40 — witness 401833: mov rcx, qword ptr [rdx + 0x20]; 40188e: mov rcx, qword ptr [rdx + 0x20]
+n7 {a11, a6} [S-Clash] struct Shape has size 24 but the binary accesses +40..+48 — witness 40183f: mov r8, qword ptr [rdx + 0x28]; 40188a: mov r8, qword ptr [rdx + 0x28]
+n8 {a12, a13} [S-Clash] Point[8] is class agg but the binary uses it as int — witness 4012b9: add r10, rcx
+n9 {a27, a28} [S-Clash] i64[16] is class agg but the binary uses it as int — witness 4012b9: add r10, rcx
+n10 {a81} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 4016ed: mov qword ptr [rax + 0x18], 0x9c4; 401723: mov qword ptr [rax + 0x18], 0xbb8; 401794: mov qword ptr [rax + 0x18], 0x1770
+n11 {a95, a97} [S-Clash] struct DynObject: the binary accesses +20, which is inside field name — witness 40151f: mov dword ptr [rdi + 8], 0
+n12 {a98} [K-Struct] struct DynObjCtor: field name_lo at +12 is not 8-aligned — witness 
+n13 {a103, a95, a96} [S-Clash] i64 is [8,8,int] but the binary accesses 4 bytes — witness 401561: cmovbe esi, r12d; 401565: mov dword ptr [rax + 0x18], esi; 401879: mov eax, dword ptr [rdx + 0x18]; 401883: add rax, rdx
+
+fn#c1 sub_401186(a0#w1: ptr#d1 Circle) -> i64
+{
+  let v5#w2: i64 = ((a0->r * a0->r) * 0x2fefd9);             @40118e
+  return ((u64)(⟨(vvar_5{reg 24} Mull (signed) 0x112e0be826d694b3<64>)⟩ >>s 90) - (v5 >>s 63)); @4011b3
+}
+types: struct Circle { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: r: i64 } size 32
+
+fn#c2 sub_4011b4(a0#w8: ptr#d2 Circle) -> i64
+{
+  let v3#w9: i64 = (a0->r * 0x5fdfb2);                       @4011b4
+  return ((u64)(⟨(vvar_3{reg 24} Mull (signed) 0x431bde82d7b634db<64>)⟩ >>s 82) - (v3 >>s 63)); @4011da
+}
+types: struct Circle { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: r: i64 } size 32
+
+fn#c3 sub_4011db(a0#w14: ptr#d3 Circle, a1#w15: i64) -> i64
+{
+  let v4#w16: i64 = (a0->r * a1);                            @4011db
+  a0->r = ((u64)(⟨(vvar_4{reg 64} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v4 >>s 63)); @4011fb
+  return (u64)⟨(vvar_4{reg 64} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩; @4011ff
+}
+types: struct Circle { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: r: i64 } size 32
+
+fn#c4 sub_401200(a0#w22: ptr#d4 Rect) -> i64
+{
+  let v4#w23: i64 = (a0->h * a0->w);                         @401204
+  return ((u64)(⟨(vvar_4{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v4 >>s 63)); @401227
+}
+types: struct Rect { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c5 sub_401228(a0#w28: ptr#d5 Rect) -> i64
+{
+  return ((a0->w + a0->h) * 2);                              @401233
+}
+types: struct Rect { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c6 sub_401234(a0#w31: ptr#d6 Rect, a1#w32: i64) -> i64
+{
+  let v5#w33: i64 = (a0->w * a1);                            @401237
+  a0->w = ((u64)(⟨(vvar_5{reg 80} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v5 >>s 63)); @401257
+  let v13#w38: i64 = (a0->h * a1);                           @40125b
+  a0->h = ((u64)(⟨(vvar_13{reg 64} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v13 >>s 63)); @401271
+  return (u64)⟨(vvar_13{reg 64} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩; @401275
+}
+types: struct Rect { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c7 sub_401276(a0#w44: ptr#d7 Polygon) -> i64
+{
+  let v26#w45: i32 = a0->count;                              @401279
+  if ((v26 == 0)) {                                          @401280
+    let v22#w48: i64 = 0;                                    @4012ee
+  } else {
+    let v5#w46: ptr#d7 i64 = &a0->c0;                        @401282
+    let v6#w47: i32 = 0;                                     @401286
+    let v7#w48: i64 = 0;                                     @40128b
+    do {
+      v6 = (v6 + 1);                                         @401291
+      let v40#w50: ptr#d8 Polygon = ((((⟨(Conv(64->32, ((0x0<32> CONCAT vvar_34{reg 64}) % (vvar_26{reg 88} & 0xffffffff<64>))) CONCAT Conv(64->32, ((0x0<32> CONCAT vvar_34{reg 64}) / (vvar_26{reg 88} & 0xffffffff<64>))))⟩ >> 32) & 0xffffffff) * 16) + a0); @4012a2
+      v7 = (v7 + ((v40->c1 * *v5) - (load[8,int](v5 + 8) * v40->c0))); @4012b9
+      v5 = (v5 + 16);                                        @4012bc
+      v22 = v7;                                              @4012c5
+    } while ((v6 != v26));                                   @4012c3
+  }
+  let v56#w48: i64 = -v22;                                   @4012c8
+  if ((u1)(-v22 >> 63)) {                                    @4012cb
+  } else {
+    v22 = v56;                                               @4012cf
+  }
+  return ((u64)(⟨(vvar_22{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 72) - (v22 >>s 63)); @4012ed
+}
+types: struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: c0: i64; 40: c1: i64; 48: c2: i64; 56: c3: i64; 64: c4: i64; 72: c5: i64; 80: c6: i64; 88: c7: i64; 96: c8: i64; 104: c9: i64; 112: c10: i64; 120: c11: i64; 128: c12: i64; 136: c13: i64; 144: c14: i64; 152: c15: i64 } size 160
+
+fn#c8 sub_4012f6(a0#w65: ptr#d9 Polygon) -> i64
+{
+ L_4012f6:
+  let v28#w66: i32 = a0->count;                              @4012f6
+  if ((v28 == 0)) goto L_4013a0 else goto L_401303;          @4012fd
+ L_401303:
+  let v36#w67: ptr#d9 i64 = &a0->c0;                         @401307
+  let v37#w68: i32 = 0;                                      @40130b
+  let v38#w69: i64 = 0;                                      @401311
+  goto L_401348;                                             @401317
+ L_401319:
+  let v26#w70: i64 = φ(L_401381: v65, L_401319: v79);        @401319
+  let v74#w71: i64 = ((u64)⟨(Conv(128->s64, (((vvar_56{reg 64} >>a 0x3f<8>) CONCAT vvar_56{reg 64}) Mod (signed) Conv(64->s128, vvar_26{reg 24}))) CONCAT Conv(128->s64, (((vvar_56{reg 64} >>a 0x3f<8>) CONCAT vvar_56{reg 64}) Div (signed) Conv(64->s128, vvar_26{reg 24}))))⟩ + v26); @401321
+  let v75#w70: i64 = v26;                                    @401324
+  let v79#w70: i64 = (((v74 >> 63) + v74) >>s 1);            @401331
+  let v97#w70: i64 = v75;                                    @40133b
+  if ((v79 < v75)) goto L_401319 else goto L_40133c;         @40133a
+ L_40133c:
+  let v18#w70: i64 = φ(L_401348: v95, L_401319: v97, L_401381: v95); @40133c
+  let v84#w69: i64 = (v7 + v18);                             @40133c
+  let v85#w67: ptr#d9 i64 = (v5 + 16);                       @40133f
+  let v98#w69: i64 = v84;                                    @401347
+  if ((v43 == v28)) goto L_4013aa else goto L_401348;        @401346
+ L_401348:
+  let v5#w67: ptr#d9 i64 = φ(L_401303: v36, L_40133c: v85);  @401348
+  let v6#w68: i32 = φ(L_401303: v37, L_40133c: v43);         @401348
+  let v99#w69: i64 = φ(L_401303: v38, L_40133c: v98);        @401348
+  let v7#w69: i64 = v99;                                     @401348
+  let v43#w68: i32 = (v6 + 1);                               @401348
+  let v49#w79: ptr#d10 Polygon = ((((⟨(Conv(64->32, ((0x0<32> CONCAT vvar_43{reg 80}) % (vvar_28{reg 96} & 0xffffffff<64>))) CONCAT Conv(64->32, ((0x0<32> CONCAT vvar_43{reg 80}) / (vvar_28{reg 96} & 0xffffffff<64>))))⟩ >> 32) & 0xffffffff) * 16) + a0); @40135b
+  let v56#w70: i64 = (((v49->c0 - *v5) * (v49->c0 - *v5)) + ((v49->c1 - load[8,int](v5 + 8)) * (v49->c1 - load[8,int](v5 + 8)))); @401375
+  let v95#w70: i64 = v56;                                    @401380
+  if ((v56 <= 1)) goto L_40133c else goto L_401381;          @40137f
+ L_401381:
+  let v65#w70: i64 = ((((v56 + 1) >> 63) + (v56 + 1)) >>s 1); @40138f
+  let v96#w70: i64 = v56;                                    @40139d
+  if ((v56 <= v65)) goto L_40133c else goto L_401319;        @401398
+ L_4013a0:
+  return 0;                                                  @4013a9
+ L_4013aa:
+  return (v7 + v18);                                         @4013ae
+}
+types: struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: c0: i64; 40: c1: i64; 48: c2: i64; 56: c3: i64; 64: c4: i64; 72: c5: i64; 80: c6: i64; 88: c7: i64; 96: c8: i64; 104: c9: i64; 112: c10: i64; 120: c11: i64; 128: c12: i64; 136: c13: i64; 144: c14: i64; 152: c15: i64 } size 160
+
+fn#c9 sub_4013af(a0#w96: ptr#d11 Polygon, a1#w97: i64) -> i32
+{
+  let v21#w98: i32 = a0->count;                              @4013b2
+  let v10#w98: i32 = v21;                                    @401414
+  if ((v21 != 0)) {                                          @4013b7
+    let v7#w99: ptr#d11 i64 = &a0->c0;                       @4013b9
+    do {
+      let v34#w100: i64 = (*v7 * a1);                        @4013d6
+      *v7 = ((u64)(⟨(vvar_34{reg 64} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v34 >>s 63)); @4013eb
+      let v43#w105: i64 = (load[8,int](v7 + 8) * a1);        @4013f6
+      v10 = (u64)⟨(vvar_43{reg 16} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩; @4013f9
+      store[8](v7 + 8) = ((u64)(⟨(vvar_43{reg 16} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v43 >>s 63)); @401407
+      v7 = (v7 + 16);                                        @40140b
+    } while ((v7 != ((a0 + (((v21 - 1) & 0xffffffff) * 16)) + 48))); @401412
+  }
+  return v10;                                                @401414
+}
+types: struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: c0: i64; 40: c1: i64; 48: c2: i64; 56: c3: i64; 64: c4: i64; 72: c5: i64; 80: c6: i64; 88: c7: i64; 96: c8: i64; 104: c9: i64; 112: c10: i64; 120: c11: i64; 128: c12: i64; 136: c13: i64; 144: c14: i64; 152: c15: i64 } size 160
+
+fn#c10 sub_401415(a0#w115: ptr#d31 void) -> void
+{
+  free(a0);                                                  @401419
+  return;                                                    @401422
+}
+
+fn#c11 sub_401423(a0#w116: ptr#d12 Circle, a1#w117: ptr#d31 i8, a2#w118: u64) -> void
+{
+  __snprintf_chk(a1, a2, 1, 0xffffffffffffffff, 0x402004, a0->r); @40144b
+  return;                                                    @401454
+}
+types: struct Circle { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: r: i64 } size 32
+
+fn#c12 sub_401455(a0#w119: ptr#d13 Rect, a1#w120: ptr#d31 i8, a2#w121: u64) -> void
+{
+  let v27#w122: i64 = a0->h;                                 @401462
+  __snprintf_chk(a1, a2, 1, 0xffffffffffffffff, 0x402012, a0->w); @401480
+  return;                                                    @401489
+}
+types: struct Rect { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: w: i64; 32: h: i64 } size 40
+
+fn#c13 sub_40148a(a0#w123: ptr#d14 Polygon, a1#w124: ptr#d31 i8, a2#w125: u64) -> void
+{
+  __snprintf_chk(a1, a2, 1, 0xffffffffffffffff, 0x402021, a0->count); @4014b2
+  return;                                                    @4014bb
+}
+types: struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: c0: i64; 40: c1: i64; 48: c2: i64; 56: c3: i64; 64: c4: i64; 72: c5: i64; 80: c6: i64; 88: c7: i64; 96: c8: i64; 104: c9: i64; 112: c10: i64; 120: c11: i64; 128: c12: i64; 136: c13: i64; 144: c14: i64; 152: c15: i64 } size 160
+
+fn#c14 sub_4014bc(a0#w126: ptr#d15 Box3, a1#w127: ptr#d31 i8, a2#w128: u64) -> void
+{
+  let v28#w129: i64 = a0->c;                                 @4014c9
+  __snprintf_chk(a1, a2, 1, 0xffffffffffffffff, 0x40202e, a0->a, a0->b); @4014ea
+  return;                                                    @4014f3
+}
+types: struct Box3 { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: a: i64; 32: b: i64; 40: c: i64 } size 48
+
+fn#c15 sub_4014f4(a0#w130: ptr#d16 DynObjCtor2, a1#w131: ptr#d26 Vtable, a2#w132: ptr#d31 i8) -> ptr#d16 DynObjCtor2
+{
+  a0->vptr = a1;                                             @4014fe
+  let v11#w133: i32 = load[4,?](0x404060 + 0);               @401501
+  store[4](0x404060 + 0) = (v11 + 1);                        @40150a
+  a0->id = v11;                                              @401510
+  store[8](a0 + 12) = 0;                                     @401517
+  a0->name_hi = 0;                                           @40151f
+  strncpy(&a0->name_lo, a2, 11);                             @40152b
+  return a0;                                                 @401534
+}
+types: struct DynObjCtor2 { 0: vptr: ptr Vtable; 8: id: i32; 12: name_lo: i8[8]; 20: name_hi: i32; 24: payload: a1 of sub_401535; 32: p32: i64; 40: p40: i64 } size 48
+       struct Vtable { 0: type_name: ptr i8; 8: method8: ptr void; 16: method16: ptr void; 24: method24: ptr void; 32: method32: ptr void; 40: method40: ptr void } size 48
+
+fn#c16 sub_401535(a0#w137: ptr#d31 i64, a1#w138: ?T116, a2#w139: ptr#d32 i8) -> void
+{
+  let v32#w141: ptr#d16 DynObjCtor2 = calloc(1, 160);        @40154c
+  if (v32 == null) {                                         @401554
+    exit(1);                                                 @4015ac
+  } else {
+    if ((a1 <= 8)) {                                         @401561
+      let v83#w138: ?T116 = a1;                              @401565
+    } else {
+      v83 = 8;                                               @401561
+    }
+    store[4](v32 + 24) = v83;                                @401565
+    if ((a1 != 0)) {                                         @40156b
+      let v14#w142: i64 = 0;                                 @40156d
+      let v15#w143: i32 = 0;                                 @401572
+      do {
+        store[8]((v32 + v14) + 32) = load[8,?]((a0 + v14) + 0); @40157b
+        store[8]((v32 + v14) + 40) = load[8,?]((a0 + v14) + 8); @401585
+        v15 = (v15 + 1);                                     @40158a
+        v14 = (v14 + 16);                                    @40158d
+      } while ((v83 > v15));                                 @401593
+    }
+    sub_4014f4(v32, 0x402220, a2);                           @40159d
+    return;                                                  @4015a6
+  }
+}
+holes: ?T116 :: [4/8,4/8,int]
+types: struct DynObjCtor2 { 0: vptr: ptr Vtable; 8: id: i32; 12: name_lo: i8[8]; 20: name_hi: i32; 24: payload: a1 of sub_401535; 32: p32: i64; 40: p40: i64 } size 48
+
+fn#c17 sub_4015b1(a0#w153: ptr#d22 ObjSlot, a1#w154: i64) -> void
+{
+  if ((a1 == 0)) {                                           @4015c2
+    let v6#w155: i64 = 0;                                    @401669
+  } else {
+    let v21#w155: i64 = 0;                                   @4015ce
+    let v23#w156: i64 = 0;                                   @4015d4
+    do {
+      let v58#w157: ptr#d23 Shape = a0[v23].obj;             @4015d9
+      call#c? *load[8,?](v58->vptr + 32)(v58, &stack[-120], 64); @4015eb
+      let v68#w162: i64 = call#c? *load[8,?](v58->vptr + 16)(v58); @4015f4
+      let v73#w163: i64 = call#c? *load[8,?](v58->vptr + 8)(v58); @401600
+      let v75#w164: ptr#d26 Vtable = v58->vptr;              @401606
+      __printf_chk(1, 0x4020a8, v58->id, &v58->name, v75->type_name, v73); @401625
+      v21 = (v21 + call#c? *load[8,?](v58->vptr + 8)(v58));  @401633
+      v23 = (v23 + 1);                                       @401636
+      v6 = v21;                                              @401643
+    } while ((a1 != v23));                                   @401641
+  }
+  return;                                                    @401668
+}
+types: struct ObjSlot { 0: obj: ptr ?*sub_4016ca.v133 } size 8
+       struct Shape { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12] } size 24
+       struct Vtable { 0: type_name: ptr i8; 8: method8: ptr void; 16: method16: ptr void; 24: method24: ptr void; 32: method32: ptr void; 40: method40: ptr void } size 48
+
+fn#c18 sub_401671(a0#w168: ptr#d27 Box3) -> i64
+{
+  let v5#w169: i64 = (a0->b * a0->a);                        @401679
+  let v16#w171: i64 = ((a0->c * a0->c) * 0xd1927);           @4016a3
+  return (((u64)(⟨(vvar_5{reg 64} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v5 >>s 63)) + ((v16 >>s 63) - (u64)(⟨(vvar_16{reg 24} Mull (signed) 0x112e0be826d694b3<64>)⟩ >>s 90))); @4016c9
+}
+types: struct Box3 { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: a: i64; 32: b: i64; 40: c: i64 } size 48
+
+fn#c19 sub_4016ca() -> i32
+{
+  local local_72: ObjSlot;                                   @stack[-72]
+ L_4016ca:
+  let v54#w182: ptr#d16 DynObjCtor2 = calloc(1, 32);         @4016dc
+ L_4016e1:
+  if (v54 == null) goto L_401815 else goto L_4016ea;         @4016e4
+ L_4016ea:
+  store[8](v54 + 24) = 2500;                                 @4016ed
+ L_401704:
+  let v212#w183: ptr#d16 DynObjCtor2 = sub_4014f4(v54, 0x4022a0, 0x40205a); @401704
+  let v69#w185: ptr#d16 DynObjCtor2 = calloc(1, 40);         @401712
+ L_401717:
+  if (v69 == null) goto L_40181f else goto L_401723;         @40171d
+ L_401723:
+  store[8](v69 + 24) = 3000;                                 @401723
+  v69->p32 = 4000;                                           @40172b
+ L_401742:
+  let v216#w186: ptr#d16 DynObjCtor2 = sub_4014f4(v69, 0x402260, 0x402067); @401742
+ L_40175b:
+  let v218#w187: void = sub_401535(0x4021a0, 3, 0x40205d);   @40175b
+ L_401774:
+  let v220#w188: void = sub_401535(0x402160, 4, 0x402061);   @401774
+  let v94#w190: ptr#d16 DynObjCtor2 = calloc(1, 48);         @401783
+ L_401788:
+  if (v94 == null) goto L_401829 else goto L_401794;         @40178e
+ L_401794:
+  store[8](v94 + 24) = 0x1770;                               @401794
+  v94->p32 = 4000;                                           @40179c
+  v94->p40 = 1000;                                           @4017a4
+ L_4017bb:
+  let v224#w191: ptr#d16 DynObjCtor2 = sub_4014f4(v94, 0x4021e0, 0x402066); @4017bb
+  puts(0x40206a);                                            @4017c5
+ L_4017ca:
+  sub_4015b1(&local_72, 5);                                  @4017d2
+ L_4017d7:
+  let v113#w193: ptr#d22 ObjSlot = &local_72;                @4017d7
+  let v115#w194: ptr#d22 ObjSlot = &local_72;                @4017df
+  goto L_4017e2;                                             @4017df
+ L_4017e2:
+  let v2#w194: ptr#d22 ObjSlot = φ(L_4017d7: v115, L_4017f0: v121); @4017e2
+  call#c? *load[8,?](load[8,?](v2->obj + 0) + 24)(v2->obj, 1500); @4017ed
+ L_4017f0:
+  let v121#w194: ptr#d22 ObjSlot = (v2 + 8);                 @4017f0
+  if ((v121 == &stack[-32])) goto L_4017f9 else goto L_4017e2; @4017f7
+ L_4017f9:
+  puts(0x402073);                                            @4017fe
+ L_401803:
+  sub_4015b1(&local_72, 5);                                  @40180b
+ L_401810:
+  let v132#w196: ptr#d22 ObjSlot = &local_72;                @401810
+  goto L_401863;                                             @401813
+ L_401815:
+  exit(1);                                                   @40181a
+ L_40181f:
+  exit(1);                                                   @401824
+ L_401829:
+  exit(1);                                                   @40182e
+ L_401833:
+  __printf_chk(1, 0x4020d8, load[8,int](v133 + 24), v133->p32, v133->p40, v133->id); @401855
+ L_40185a:
+  let v173#w196: ptr#d22 ObjSlot = (v10 + 8);                @40185a
+  if ((v173 == &stack[-32])) goto L_4018b7 else goto L_401863; @401861
+ L_401863:
+  let v10#w196: ptr#d22 ObjSlot = φ(L_401810: v132, L_40185a: v173); @401863
+  let v133#w197: ptr#d29 DynObject = v10->obj;               @401863
+  if ((v133->vptr == 0x4021e0)) goto L_401833 else goto L_401871; @40186f
+ L_401871:
+  if ((v133->vptr == 0x402220)) goto L_401879 else goto L_40185a; @401877
+ L_401879:
+  let v154#w198: ptr#d30 Polygon = (((load[4,int](v133 + 24) - 1) * 16) + v133); @401883
+  __printf_chk(1, 0x402110, &v133->name, v133->p32, v133->p40, v154->c0, v154->c1); @4018ac
+ L_4018b1:
+  goto L_40185a;                                             @4018b5
+ L_4018b7:
+  let v33#w193: ptr#d22 ObjSlot = φ(L_40185a: v113, L_4018c1: v181); @4018b7
+  call#c? *load[8,?](load[8,?](v33->obj + 0) + 40)(v33->obj); @4018be
+ L_4018c1:
+  let v181#w193: ptr#d22 ObjSlot = (v33 + 8);                @4018c1
+  if ((v181 == &stack[-32])) goto L_4018ca else goto L_4018b7; @4018c8
+ L_4018ca:
+  return 0;                                                  @4018d7
+}
+types: struct DynObjCtor2 { 0: vptr: ptr Vtable; 8: id: i32; 12: name_lo: i8[8]; 20: name_hi: i32; 24: payload: a1 of sub_401535; 32: p32: i64; 40: p40: i64 } size 48
+       struct DynObject { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: payload: a1 of sub_401535; 32: p32: i64; 40: p40: i64 } size 48
+       struct ObjSlot { 0: obj: ptr ?*sub_4016ca.v133 } size 8
+       struct Polygon { 0: vptr: ptr Vtable; 8: id: i32; 12: name: i8[12]; 24: count: i32; 32: c0: i64; 40: c1: i64; 48: c2: i64; 56: c3: i64; 64: c4: i64; 72: c5: i64; 80: c6: i64; 88: c7: i64; 96: c8: i64; 104: c9: i64; 112: c10: i64; 120: c11: i64; 128: c12: i64; 136: c13: i64; 144: c14: i64; 152: c15: i64 } size 160

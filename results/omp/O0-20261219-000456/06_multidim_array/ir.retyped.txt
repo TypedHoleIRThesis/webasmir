@@ -1,0 +1,297 @@
+# 06_multidim_array.stripped re-typed by 06_multidim_array.stripped-20261219-000502.sqlite
+
+## claims
+a1: declare struct Cell { 0: flag: u8; 1: kind: u8; 2: score: i16 } size 4
+a2 (retracted): declare struct State { 0: name: u8[16]; 16: grid: Cell[64]; 272: cube: i32[192]; 1040: kernel: i32[9]; 1076: mask: u8[16] } size 1084
+a3: declare struct State { 0: name: u8[16]; 16: grid: Cell[64]; 272: cube: i32[192]; 1040: kernel: i32[9]; 1076: mask: u8[8] } size 1084
+a4 (retracted): declare struct Scores { 0: dims: u16[4]; 8: data: i64[120] } size 968
+a5: declare struct Labels { 0: text: u8[192]; 192: len: i32[6] } size 216
+a6: ?T5 = Cell
+a7 (retracted): type(param 1 of c1) = ptr u8
+a8: ?T124 = Scores
+a9: type(ret of c2) = i32
+a10 (retracted): type(param 1 of c2) = i32
+a11 (retracted): type(param 0 of c2) = ptr i32
+a12: type(ret of c5) = i64
+a13 (retracted): type(param 1 of c3) = i32
+a14 (retracted): type(param 2 of c3) = ptr i32
+a15: type(ret of c7) = i32
+a16: declare struct Scores { 0: dim0: u16; 2: dim1: u16; 4: dim2: u16; 6: dim3: u16; 8: data: i64[120] } size 968
+a17: type(param 1 of c1) = ptr State
+a18: type(param 2 of c1) = ptr u8
+a19: type(param 1 of c2) = ptr i32
+a20: type(param 2 of c2) = i32
+a21: type(param 1 of c3) = ptr State
+a22: type(param 2 of c3) = i32
+a23: type(param 3 of c3) = ptr i32
+a24: type(param 1 of c4) = ptr Scores
+a25: type(param 1 of c5) = ptr Scores
+a26: type(param 1 of c6) = ptr Labels
+a27: ?T3 = i32
+a28: ?T4 = i32
+a29: ?T50 = i32
+a30: ?T51 = i32
+a31: ?T52 = i32
+a32: ?T67 = i32
+a33: ?T68 = i32
+a34: ?T69 = i32
+a35: ?T80 = i32
+a36: ?T81 = i32
+a37: ?T91 = i32
+a38: ?T92 = i32
+a39: ?T93 = i32
+a40: ?T94 = i32
+a41: ?T95 = i32
+a42: ?T96 = i32
+a43: ?T97 = i32
+a44: ?T125 = i32
+a45: ?T126 = i32
+a46: ?T127 = i32
+a47: ?T128 = i32
+a48: ?T129 = i64
+a49: ?T155 = i32
+a50: ?T159 = i32
+a51: ?T173 = i32
+a52: ?T186 = i32
+a53: ?T187 = i32
+a54: ?T202 = i32
+a55: ?T213 = i32
+a56: ?T194 = i32
+a57: ?T205 = i32
+a58: ?T206 = i32
+a59: ?T207 = i32
+
+## nogoods
+n1 {a2} [K-Struct] struct State: fields end at 1092 > size 1084 — witness 
+n2 {a4, a8} [S-Clash] u16[4] is class agg but the binary uses it as int — witness 401579: mov word ptr [rax], 2
+n3 {a4, a8} [S-Clash] struct Scores: the binary accesses +2, which is inside field dims — witness 401582: mov word ptr [rax + 2], 3
+n4 {a4, a8} [S-Clash] struct Scores: the binary accesses +4, which is inside field dims — witness 40158c: mov word ptr [rax + 4], 4
+n5 {a4, a8} [S-Clash] struct Scores: the binary accesses +6, which is inside field dims — witness 401596: mov word ptr [rax + 6], 5
+n6 {a10} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40141e: mov eax, dword ptr [rdx + rax*4]
+n7 {a10, a13} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40141e: mov eax, dword ptr [rdx + rax*4]; 4014db: mov edx, dword ptr [rdx + rax*4]
+n8 {a14} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 4014db: mov edx, dword ptr [rdx + rax*4]; 401506: mov eax, dword ptr [rax + rcx*4]
+n9 {a14} [S-Clash] ptr is class ptr but the binary uses it as int — witness 401506: mov eax, dword ptr [rax + rcx*4]
+
+fn#c1 sub_401166(a0#w1: ptr#d28 State, a1#w2: ptr#d29 u8) -> void
+{
+  memset(a0, 0, 1084);                                       @401187
+  strncpy(a0, a1, 15);                                       @40119f
+  let v298#w3: i32 = 0;                                      @4011a4
+  while ((v298 <= 7)) {                                      @4012ff
+    let v301#w4: i32 = 0;                                    @4011b0
+    while ((v301 <= 7)) {                                    @4012f1
+      let v310#w5: ptr#d1 Cell = (a0 + ((((v298 * 8) + v301) + 4) * 4)); @4011e1
+      if (((u32)((v301 + v298) - ((((((v301 + v298) / 5) * 4) & 0xffffffff) + ((v301 + v298) / 5)) & 0xffffffff)) == 0)) { @401211
+        let v45#w21: u8 = (u8)(((v298 * v301) - ((u32)((((v298 * v301) / 6) & 0xffffffff) - ((v298 * v301) >>s 31)) * 6)) + 1); @401241
+      } else {
+        v45 = 0;                                             @401246
+      }
+      v310->flag = v45;                                      @40124f
+      if ((v310->flag == 0)) {                               @40125a
+        let v67#w32: u8 = 0;                                 @401270
+      } else {
+        if ((v298 <= 3)) {                                   @401260
+          v67 = 1;                                           @401262
+        } else {
+          v67 = 2;                                           @401269
+        }
+      }
+      v310->kind = v67;                                      @401279
+      let v175#w33: u8 = (u32)v310->flag;                    @401283
+      v310->score = (u16)((v298 - v301) + ((u32)(((v175 * 4) & 0xffffffff) + v175) * 2)); @4012a7
+      if ((v310->flag != 0)) {                               @4012b4
+        a0->mask[v298] = (u8)((u32)a0->mask[v298] | (u32)(1 << ((u8)v301 & 31))); @4012e2
+      }
+      v301 = (v301 + 1);                                     @4012e9
+    }
+    v298 = (v298 + 1);                                       @4012f7
+  }
+  let v294#w57: i32 = 0;                                     @401305
+  while ((v294 <= 2)) {                                      @401379
+    let v295#w58: i32 = 0;                                   @40130e
+    while ((v295 <= 7)) {                                    @40136f
+      let v297#w59: i32 = 0;                                 @401317
+      while ((v297 <= 7)) {                                  @401365
+        store[4]((a0 + ((((((v294 * 8) + v295) * 8) + v297) + 68) * 4)) + 0) = (((v297 * v297) - v295) * (v294 + 1)); @40135a
+        v297 = (v297 + 1);                                   @40135d
+      }
+      v295 = (v295 + 1);                                     @401367
+    }
+    v294 = (v294 + 1);                                       @401371
+  }
+  let v289#w78: i32 = 0;                                     @40137b
+  while ((v289 <= 2)) {                                      @4013dc
+    let v291#w79: i32 = 0;                                   @401384
+    while ((v291 <= 2)) {                                    @4013d2
+      if ((v289 == 1)) {                                     @401391
+        if ((v291 == 1)) {                                   @401397
+          let v81#w80: i32 = 8;                              @401399
+        } else {
+          v81 = 1;                                           @4013a0
+        }
+      } else {
+        v81 = 1;                                             @4013a0
+      }
+      store[4]((a0 + ((((v289 * 3) + v291) + 260) * 4)) + 0) = v81; @4013c7
+      v291 = (v291 + 1);                                     @4013ca
+    }
+    v289 = (v289 + 1);                                       @4013d4
+  }
+  return;                                                    @4013e1
+}
+types: struct Cell { 0: flag: u8; 1: kind: u8; 2: score: i16 } size 4
+       struct State { 0: name: u8[16]; 16: grid: Cell[64]; 272: cube: i32[192]; 1040: kernel: i32[9]; 1076: mask: u8[8] } size 1084
+
+fn#c2 sub_4013e2(a0#w91: ptr#d7 i32, a1#w92: i32) -> i32
+{
+  let v45#w93: i32 = 0;                                      @4013ed
+  let v48#w94: i32 = 0;                                      @4013f4
+  while ((v48 < a1)) {                                       @401438
+    let v46#w95: i32 = 0;                                    @4013fd
+    while ((v46 <= 7)) {                                     @40142c
+      v45 = (v45 + load[4,?]((((v48 * 32) + a0) + (v46 * 4)) + 0)); @401421
+      v46 = (v46 + 1);                                       @401424
+    }
+    v48 = (v48 + 1);                                         @40142e
+  }
+  return v45;                                                @40143e
+}
+
+fn#c3 sub_40143f(a0#w106: ptr#d28 State, a1#w107: i32, a2#w108: ptr#d7 i32) -> void
+{
+  let v146#w109: i32 = 0;                                    @40144e
+  while ((v146 <= 7)) {                                      @401563
+    let v153#w110: i32 = 0;                                  @40145a
+    while ((v153 <= 7)) {                                    @401555
+      let v159#w111: i32 = 0;                                @401466
+      let v138#w112: i32 = 0xffffffff;                       @40146d
+      while ((v138 <= 1)) {                                  @401528
+        let v143#w113: i32 = 0xffffffff;                     @401479
+        while ((v143 <= 1)) {                                @40151a
+          let v169#w114: i32 = (v138 + v146);                @40148d
+          let v170#w116: i32 = (v143 + v153);                @401498
+          if ((v169 < 0)) {                                  @40149f
+          } else {
+            if ((v169 <= 7)) {                               @4014a5
+              if ((v170 < 0)) {                              @4014ab
+              } else {
+                if ((v170 <= 7)) {                           @4014b1
+                  v159 = (v159 + (load[4,?]((a0 + (((((v138 + 1) * 3) + (v143 + 1)) + 260) * 4)) + 0) * load[4,?]((a0 + ((((((a1 * 8) + v169) * 8) + v170) + 68) * 4)) + 0))); @40150c
+                }
+              }
+            }
+          }
+          v143 = (v143 + 1);                                 @401512
+        }
+        v138 = (v138 + 1);                                   @401520
+      }
+      store[4]((((v146 * 32) + a2) + (v153 * 4)) + 0) = v159; @40154a
+      v153 = (v153 + 1);                                     @40154d
+    }
+    v146 = (v146 + 1);                                       @40155b
+  }
+  return;                                                    @40156c
+}
+types: struct State { 0: name: u8[16]; 16: grid: Cell[64]; 272: cube: i32[192]; 1040: kernel: i32[9]; 1076: mask: u8[8] } size 1084
+
+fn#c4 sub_40156d(a0#w152: ptr#d11 Scores) -> void
+{
+  a0->dim0 = 2;                                              @401579
+  a0->dim1 = 3;                                              @401582
+  a0->dim2 = 4;                                              @40158c
+  a0->dim3 = 5;                                              @401596
+  let v130#w153: i32 = 0;                                    @40159c
+  let v32#w152: ptr#d11 Scores = a0;                         @4016a3
+  while ((v130 <= 1)) {                                      @4016a7
+    let v134#w154: i32 = 0;                                  @4015a8
+    while ((v134 <= 2)) {                                    @401699
+      let v137#w155: i32 = 0;                                @4015b4
+      while ((v137 <= 3)) {                                  @40168b
+        let v139#w156: i32 = 0;                              @4015c0
+        while ((v139 <= 4)) {                                @40167d
+          let v79#w157: i64 = ((((v139 + (((((v130 * 100) + (((((((v134 * 4) & 0xffffffff) + v134) & 0xffffffff) & 0xffffffff) * 4) & 0xffffffff)) & 0xffffffff) + ((((v137 * 4) & 0xffffffff) + v137) & 0xffffffff)) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 1000); @4015f5
+          v32 = (((v137 * 5) + ((v134 * 20) + (v130 * 60))) + v139); @40166d
+          a0->data[v32] = ((u64)(⟨(vvar_79{reg 24} Mull (signed) 0x4924924924924925<64>)⟩ >>s 65) - (v79 >>s 63)); @401670
+          v139 = (v139 + 1);                                 @401675
+        }
+        v137 = (v137 + 1);                                   @401683
+      }
+      v134 = (v134 + 1);                                     @401691
+    }
+    v130 = (v130 + 1);                                       @40169f
+  }
+  return;                                                    @4016b0
+}
+types: struct Scores { 0: dim0: u16; 2: dim1: u16; 4: dim2: u16; 6: dim3: u16; 8: data: i64[120] } size 968
+
+fn#c5 sub_4016b1(a0#w188: ptr#d11 Scores) -> i64
+{
+  let v66#w189: i64 = 0;                                     @4016b9
+  let v65#w190: i32 = 0;                                     @4016c1
+  while ((v65 <= 1)) {                                       @4016f0
+    v66 = (v66 + load[8,?](((v65 * 688) + a0) + 8));         @4016e4
+    v65 = (v65 + 1);                                         @4016e8
+  }
+  let v67#w197: i32 = 0;                                     @4016f2
+  while ((v67 <= 2)) {                                       @40174a
+    v66 = (v66 + a0->data[((((v67 * 20) + ((v67 + 1) * 5)) + (v67 + 2)) + 60)]); @40173e
+    v67 = (v67 + 1);                                         @401742
+  }
+  return v66;                                                @401751
+}
+types: struct Scores { 0: dim0: u16; 2: dim1: u16; 4: dim2: u16; 6: dim3: u16; 8: data: i64[120] } size 968
+
+fn#c6 sub_401752(a0#w213: ptr#d28 Labels) -> void
+{
+  let v72#w214: i32 = 0;                                     @40175e
+  while ((v72 <= 5)) {                                       @4017dc
+    snprintf(((v72 * 32) + a0), 32, 0x402015, v72, (v72 * 3)); @4017a1
+    store[4]((a0 + ((v72 + 48) * 4)) + 0) = strlen((a0 + (v72 * 32))); @4017d1
+    v72 = (v72 + 1);                                         @4017d4
+  }
+  return;                                                    @4017e1
+}
+types: struct Labels { 0: text: u8[192]; 192: len: i32[6] } size 216
+
+fn#c7 sub_4017e2() -> i32
+{
+  local local_296: i32;                                      @stack[-296]
+  local local_268: i32;                                      @stack[-268]
+  local local_72: i32;                                       @stack[-72]
+  local local_44: i32;                                       @stack[-44]
+  sub_401166(0x404080, 0x402021);                            @4017f8
+  sub_40156d(0x4044c0);                                      @401802
+  sub_401752(0x4048a0);                                      @40180c
+  printf(0x402027, 0x404080);                                @401820
+  let v213#w229: i32 = 0;                                    @401825
+  while ((v213 <= 7)) {                                      @4018cf
+    let v216#w230: i32 = 0;                                  @401831
+    while ((v216 <= 7)) {                                    @4018a5
+      if ((load[1,?](((((v213 * 8) + v216) + 4) * 4) + 4210817) == 0)) { @40187c
+        let v27#w237: i32 = 46;                              @401885
+      } else {
+        v27 = 80;                                            @40187e
+      }
+      printf(0x402033, v27, (u64)load[1,?](((((v213 * 8) + v216) + 4) * 4) + 4210816)); @401898
+      v216 = (v216 + 1);                                     @40189d
+    }
+    printf(0x402039, (u64)load[1,?]((v213 + 0x4044b4) + 0)); @4018c2
+    v213 = (v213 + 1);                                       @4018c7
+  }
+  let v218#w248: i32 = 0;                                    @4018d5
+  while ((v218 <= 2)) {                                      @40191e
+    let v126#w252: i32 = sub_4013e2(((v218 * 256) + 0x404190), 8); @4018fb
+    printf(0x402045, v218, v126);                            @401911
+    v218 = (v218 + 1);                                       @401916
+  }
+  sub_40143f(0x404080, 1, &local_296);                       @401934
+  printf(0x402060, local_296, local_268, local_72, local_44); @40195a
+  let v156#w258: i64 = sub_4016b1(0x4044c0);                 @40196b
+  printf(0x402088, (u64)load[2,?](0x4044c0 + 0), (u64)load[2,?](0x4044c2 + 0), (u64)load[2,?](0x4044c4 + 0), (u64)load[2,?](0x4044c6 + 0), v156, load[8,?](0x404880 + 0)); @4019b2
+  let v220#w264: i32 = 0;                                    @4019bb
+  while ((v220 <= 5)) {                                      @401a00
+    printf(0x4020c4, v220, load[4,?](((v220 + 48) * 4) + 4212896), ((v220 * 32) + 0x4048a0)); @4019f3
+    v220 = (v220 + 1);                                       @4019f8
+  }
+  return 0;                                                  @401a0c
+}

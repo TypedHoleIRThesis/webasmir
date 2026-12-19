@@ -37,3 +37,12 @@ def test_tool_flow(sess):
     w = sess.why(ls, "a0")
     assert "K-Ptr" in w and "claims: a4" in w
     assert "error" in sess.claim("this is not a claim")
+
+
+def test_view_of_an_address_inside_a_function(sess):
+    """A hex address that is not a function start gets the "no function" error, like an
+    unknown name (O1/18 batch: `view("0x40130f")` raised an AttributeError)."""
+    f = min(sess.ks.prog.functions.values(), key=lambda f: f.addr)
+    assert sess.view(hex(f.addr)) == sess.view(f.name)
+    with pytest.raises(KeyError, match="no function"):
+        sess.view(hex(f.addr + 1))

@@ -70,6 +70,7 @@ def lift_binary(path: str, only: list[int] | None = None, ail: dict[str, str] | 
     call_tables: dict[int, tuple[str, ...]] = {}
     for f in candidates:
         fn = _lift_function(proj, cfg, f, names, call_tables, ail)
+        drop_unused_frame_addresses(fn)
         functions[fn.name] = fn
     for f, stores in block_copy_stores(candidates).items():
         functions[sub_name(f)].copy_chunks = frozenset(stores)
@@ -264,6 +265,26 @@ def drop_unobserved_returns(prog: Program, asm: tuple[dict[int, bool], dict[int,
             b.stmts = [CallStmt(s.call, None, s.at)
                        if isinstance(s, CallStmt) and s.call.target in void and s.ret is not None else s
                        for s in b.stmts]
+
+
+def drop_unused_frame_addresses(fn: Function) -> None:
+    """Drop `let v = &stack[k]` (stack-address arithmetic only) when nothing reads v.
+
+    At -O0 Clinic keeps the frame pointer set up by `mov rbp, rsp` as `let v = &stack[0]`,
+    while every stack access is already rewritten to its own `&stack[-n]`, so v is never
+    read. Its pointee hole has no access, call or value flow to type it and stays open
+    unless an agent guesses. Such a let carries no load, call or variable, so dropping it
+    loses no evidence about any other value.
+    """
+    def frame_address(e) -> bool:
+        terms = _subterms(e)
+        return (any(isinstance(t, StackAddr) for t in terms)
+                and all(isinstance(t, (StackAddr, Const, BinOp, UnOp, Conv)) for t in terms))
+
+    reads = set().union(*(var_refs(s) for s in fn.stmts)) if fn.blocks else set()
+    for b in fn.blocks:
+        b.stmts = [s for s in b.stmts
+                   if not (isinstance(s, Let) and s.var.id not in reads and frame_address(s.expr))]
 
 
 def _consts(node) -> list[Const]:

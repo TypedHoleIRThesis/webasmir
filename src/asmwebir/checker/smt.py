@@ -68,7 +68,8 @@ class Encoder:
             return (z3.SignExt if e.signed else z3.ZeroExt)(e.to_bits - e.from_bits, a)
         if isinstance(e, Load):
             addr = _fit(self.expr(e.addr, env, mem), 64)
-            return z3.Concat(*[z3.Select(mem[0], addr + i) for i in reversed(range(e.size))])
+            parts = [z3.Select(mem[0], addr + i) for i in reversed(range(e.size))]
+            return parts[0] if len(parts) == 1 else z3.Concat(*parts)  # Concat needs >= 2 bytes
         if isinstance(e, StackAddr):
             return z3.BitVecVal((STACK + e.offset) & ((1 << 64) - 1), 64)
         if isinstance(e, Call):

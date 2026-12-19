@@ -1,0 +1,214 @@
+# 01_basic_struct.stripped re-typed by 01_basic_struct.stripped-20261219-000502.sqlite
+
+## claims
+a1 (retracted): arity c1 = 4
+a2 (retracted): arity c1 = 5
+a3: declare struct Vec3 { 0: x: i32; 4: y: i32; 8: z: i32 } size 12
+a4: type(ret of c1) = Vec3
+a5: type(a0 of sub_401156) = i32
+a6: type(a1 of sub_401156) = i32
+a7: type(a2 of sub_401156) = i32
+a8 (retracted): ?T5 = Vec3
+
+## nogoods
+n1 {a3, a4, a5, a8} [S-Clash] Vec3 is class agg but the binary uses it as int — witness 4011d4: mov qword ptr [rbp - 0xc], rax; 4012ac: mov qword ptr [rbp - 0xc], rax; 40184b: mov qword ptr [rbp - 0x20], rax
+
+fn#c1 sub_401156(a0#w1: i32, a1#w2: i32, a2#w3: i32) -> Vec3
+{
+  let v28#w4: Vec3 = load[8,?](&stack[-32] + 0);             @401179
+  return v28;                                                @40118e
+}
+holes: ?T5 :: [?,?,⊤]  :> { 0: Vec3 }
+types: struct Vec3 { 0: x: i32; 4: y: i32; 8: z: i32 } size 12
+
+fn#c2 sub_40118f(a0#w6: Vec3, a1#w7: ?T6, a2#w8: ?T7, a3#w9: ?T8) -> Vec3
+{
+  let v53#w10: Vec3 = sub_401156((load[4,?](&stack[-56] + 0) + load[4,?](&stack[-40] + 0)), (load[4,?](&stack[-36] + 0) + load[4,?](&stack[-52] + 0)), (a1 + a3), (load[4,?](&stack[-36] + 0) + load[4,?](&stack[-52] + 0))); @4011d4
+  return v53;                                                @4011ee
+}
+holes: ?T6 :: [4,4,int]
+       ?T7 :: [8,8,⊤]
+       ?T8 :: [4,4,int]
+       ?T9 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T10 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T11 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T12 :: [?,?,⊤]  :> { 0: [4,4,int] }
+types: struct Vec3 { 0: x: i32; 4: y: i32; 8: z: i32 } size 12
+
+fn#c3 sub_4011ef(a0#w20: Vec3, a1#w21: ?T6, a2#w22: ?T15) -> Vec3
+{
+  let v33#w23: ?T16 = (a2 * load[4,?](&stack[-36] + 0));     @401249
+  let v49#w28: ?T14 = (a2 * load[4,?](&stack[-40] + 0));     @40127e
+  let v86#w33: Vec3 = sub_401156(((((u64)(⟨(vvar_49{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v49 >>s 63)) & 0xffffffff) & 0xffffffff), ((((u64)(⟨(vvar_33{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v33 >>s 63)) & 0xffffffff) & 0xffffffff), ((((u64)(⟨((Conv(32->64, vvar_2) * Conv(32->64, vvar_1)) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((a2 * a1) >>s 63)) & 0xffffffff) & 0xffffffff), v49); @4012ac
+  return v86;                                                @4012c6
+}
+holes: ?T6 :: [4,4,int]
+       ?T14 :: [8,8,int]
+       ?T15 :: [4,4,int]
+       ?T16 :: [8,8,int]
+       ?T18 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T21 :: [?,?,⊤]  :> { 0: [4,4,int] }
+types: struct Vec3 { 0: x: i32; 4: y: i32; 8: z: i32 } size 12
+
+fn#c4 sub_4012c7(a0#w48: ?T34, a1#w49: ?T35, a2#w50: ?T34, a3#w51: ?T35) -> ?T53
+{
+  let v32#w52: ?T36 = (((load[4,?](&stack[-40] + 0) * load[4,?](&stack[-24] + 0)) + (load[4,?](&stack[-20] + 0) * load[4,?](&stack[-36] + 0))) + (a1 * a3)); @40131a
+  return ((u64)(⟨(vvar_32{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v32 >>s 63)); @40133f
+}
+holes: ?T34 :: [4/8,4/8,⊤]
+       ?T35 :: [4,4,int]
+       ?T36 :: [8,8,int]
+       ?T37 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T39 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T42 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T44 :: [?,?,⊤]  :> { 0: [4,4,int] }
+       ?T53 :: [4/8,4/8,int]
+
+fn#c5 sub_401340(a0#w71: ?T54, a1#w72: ?T55, a2#w73: ?T56) -> ?T206
+{
+  let v90#w74: ?T57 = (u8)((((((((((((u64)load[1,?](&stack[-32] + 0) * (u64)a2) & 0xffffffff) + ((((255 - (u64)a2) & 0xffffffff) * (u64)load[1,?](&stack[-28] + 0)) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 0x80808081) >> 32) & 0xffffffff) & 0xffffffff) >> 7) & 0xffffffff); @401388
+  let v91#w89: ?T71 = (u8)((((((((((((u64)load[1,?](&stack[-31] + 0) * (u64)a2) & 0xffffffff) + ((((255 - (u64)a2) & 0xffffffff) * (u64)load[1,?](&stack[-27] + 0)) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 0x80808081) >> 32) & 0xffffffff) & 0xffffffff) >> 7) & 0xffffffff); @4013c4
+  let v92#w104: ?T85 = (u8)((((((((((((u64)load[1,?](&stack[-30] + 0) * (u64)a2) & 0xffffffff) + ((((255 - (u64)a2) & 0xffffffff) * (u64)load[1,?](&stack[-26] + 0)) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 0x80808081) >> 32) & 0xffffffff) & 0xffffffff) >> 7) & 0xffffffff); @401400
+  let v93#w119: ?T99 = (u8)((((((((((((u64)load[1,?](&stack[-29] + 0) * (u64)a2) & 0xffffffff) + ((((255 - (u64)a2) & 0xffffffff) * (u64)load[1,?](&stack[-25] + 0)) & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 0x80808081) >> 32) & 0xffffffff) & 0xffffffff) >> 7) & 0xffffffff); @40143c
+  return load[4,?](&stack[-12] + 0);                         @401443
+}
+holes: ?T54 :: [4,4,⊤]
+       ?T55 :: [4,4,int]
+       ?T56 :: [1,1,int]
+       ?T57 :: [1,1,⊤]
+       ?T58 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T64 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T71 :: [1,1,⊤]
+       ?T72 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T78 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T85 :: [1,1,⊤]
+       ?T86 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T92 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T99 :: [1,1,⊤]
+       ?T100 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T106 :: [?,?,⊤]  :> { 0: [1,1,int] }
+       ?T113 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T206 :: [4,4,⊤]
+
+fn#c6 sub_401444(a0#w135: ptr#d21 ?T114, a1#w136: ptr#d22 ?T115, a2#w137: ?T54, a3#w138: ?T116) -> void
+{
+  memset(a0, 0, 32);                                         @40146e
+  strncpy(a0, a1, 15);                                       @401486
+  store[4](a0 + 16) = a2;                                    @401492
+  store[4](a0 + 20) = sub_401340(a2, (((u32)((((v12 & 0xffffffffffffff00) | 255) & 0xffffffffffff00ff) | 0xff00) | 0xff0000) | 0xff000000), 128); @4014c5
+  store[4](a0 + 24) = a3;                                    @4014d1
+  store[4](a0 + 28) = 5;                                     @4014d8
+  return;                                                    @4014e8
+}
+holes: ?T54 :: [4,4,⊤]
+       ?T114 :: [>=32, 4, agg]  :> { 16: [4,4,⊤], 20: [4,4,⊤], 24: [4,4,int], 28: [4,4,int] }
+       ?T115 :: [?,?,⊤]
+       ?T116 :: [4,4,int]
+       ?T117 :: [?,?,⊤]
+
+fn#c7 sub_4014e9(a0#w147: ptr#d23 ?T124, a1#w148: ?T125, a2#w149: ptr#d22 ?T115, a3#w150: Vec3, a4#w151: ?T126) -> void
+{
+  memset(a0, 0, 112);                                        @40151c
+  store[8](a0 + 0) = a1;                                     @401529
+  strncpy((a0 + 8), a2, 23);                                 @401543
+  store[8](a0 + 32) = a3;                                    @401550
+  store[4](a0 + 40) = a4;                                    @401557
+  store[8](a0 + 44) = sub_401156(0, 0, 0);                   @401572
+  store[4](a0 + 52) = v46;                                   @40157e
+  store[8](a0 + 56) = sub_401156(1000, 1000, 1000);          @401599
+  store[4](a0 + 64) = v59;                                   @4015a5
+  store[2](a0 + 100) = (u16)((u32)a1 & 7);                   @4015b5
+  store[1](a0 + 102) = 1;                                    @4015bd
+  store[8](a0 + 104) = ((((u32)a1 & 3) * 250) + 500);        @4015da
+  return;                                                    @4015e4
+}
+holes: ?T115 :: [?,?,⊤]
+       ?T124 :: [>=112, 8, agg]  :> { 0: [8,8,int], 32: Vec3, 40: [4,4,⊤], 44: Vec3, 52: [4,4,⊤], 56: Vec3, 64: [4,4,⊤], 100: [2,2,⊤], 102: [1,1,int], 104: [8,8,⊤] }
+       ?T125 :: [8,8,int]
+       ?T126 :: [4,4,⊤]
+       ?T128 :: [4,4,⊤]
+       ?T129 :: [4,4,⊤]
+types: struct Vec3 { 0: x: i32; 4: y: i32; 8: z: i32 } size 12
+
+fn#c8 sub_4015e5(a0#w163: ptr#d24 ?T138) -> ?T144
+{
+  let v48#w164: ?T34 = load[8,⊤](a0 + 56);                   @4015f9
+  let v49#w165: ?T35 = load[4,int](a0 + 64);                 @401600
+  let v22#w166: ?T53 = sub_4012c7(v48, v49, v48, v49);       @40161a
+  let v28#w167: ?T139 = (load[4,int](a0 + 92) * v22);        @40162e
+  return ((u64)(⟨(vvar_28{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v28 >>s 63)); @401654
+}
+holes: ?T34 :: [4/8,4/8,⊤]
+       ?T35 :: [4,4,int]
+       ?T53 :: [4/8,4/8,int]
+       ?T138 :: [>=112, 8, agg]  :> { 0: [8,8,⊤], 32: [4,4,⊤], 36: [4,4,⊤], 40: [4,4,⊤], 56: [4/8,4/8,⊤], 60: [4,4,⊤], 64: [4,4,int], 92: [4,4,int], 100: [2,2,⊤], 102: [1,1,⊤], 104: [8,8,⊤] }
+       ?T139 :: [8,8,int]
+       ?T144 :: [8,8,int]
+
+fn#c9 sub_401655(a0#w174: ptr#d24 ?T138) -> void
+{
+  printf(0x402008, load[8,⊤](a0 + 0), (a0 + 8), (u64)load[2,⊤](a0 + 100), (u64)load[1,⊤](a0 + 102), load[8,⊤](a0 + 104)); @4016a6
+  let v35#w176: ?T146 = load[4,⊤](a0 + 60);                  @4016b6
+  let v37#w177: ?T34 = load[4,⊤](a0 + 56);                   @4016be
+  printf(0x402038, load[4,⊤](a0 + 32), load[4,⊤](a0 + 36), load[4,⊤](a0 + 40), v37, v35, load[4,int](a0 + 64)); @4016ed
+  let v63#w178: ?T144 = sub_4015e5(a0);                      @4016fd
+  return;                                                    @40176d
+}
+holes: ?T34 :: [4/8,4/8,⊤]
+       ?T138 :: [>=112, 8, agg]  :> { 0: [8,8,⊤], 32: [4,4,⊤], 36: [4,4,⊤], 40: [4,4,⊤], 56: [4/8,4/8,⊤], 60: [4,4,⊤], 64: [4,4,int], 92: [4,4,int], 100: [2,2,⊤], 102: [1,1,⊤], 104: [8,8,⊤] }
+       ?T144 :: [8,8,int]
+       ?T146 :: [4,4,⊤]
+
+fn#c10 sub_40176e() -> ?T206
+{
+  let v245#w179: Vec3 = sub_401156(0, 0, 0);                 @40178e
+  let v247#w180: ?T147 = 0;                                  @4017a6
+  while ((v247 <= 3)) {                                      @4019b0
+    snprintf(&stack[-536], 24, 0x4020a8, v247);              @4017d0
+    let v263#w182: ?T148 = (u8)(60 * v247);                  @4017e0
+    let v264#w186: ?T151 = (u8)~(u32)((((((v247 * 4) & 0xffffffff) + v247) & 0xffffffff) & 0xffffffff) * 8); @4017f7
+    let v265#w192: ?T156 = (u8)(((((v247 * v247) * 16) & 0xffffffff) + (v247 * v247)) & 0xffffffff); @401815
+    let v266#w198: ?T161 = 255;                              @40181b
+    let v268#w199: Vec3 = sub_401156((v247 * 1000), (v247 * 2000), ((v247 * v247) * 1000), (v247 * 2000)); @40184b
+    sub_4014e9((&stack[-488] + (v247 * 112)), (v247 + 1000), &stack[-536], v268, v93, (v247 + 1000)); @40189b
+    sub_401444((&stack[-420] + (v247 * 112)), &stack[-536], load[4,?](&stack[-540] + 0), ((v247 * 1000) + 0x1f40)); @4018e2
+    let v147#w222: ptr#d28 ?T175 = (&stack[-440] + (v247 * 112)); @40190b
+    store[8](v147 + 8) = sub_4011ef(load[8,?]((&stack[-432] + (v247 * 112)) + 0), load[4,?]((&stack[-424] + (v247 * 112)) + 0), ((v247 * 100) + 1000), load[8,?]((&stack[-432] + (v247 * 112)) + 0)); @401941
+    store[4](v147 + 16) = v167;                              @40194d
+    v245 = sub_40118f(v245, v246, load[8,?]((&stack[-456] + (v247 * 112)) + 0), load[4,?]((&stack[-448] + (v247 * 112)) + 0)); @401990
+    v247 = (v247 + 1);                                       @4019a8
+    let v246#w244: ?T6 = v275;                               @4019ac
+  }
+  let v278#w256: Vec3 = sub_4011ef(v245, v246, 250, v245);   @4019d2
+  let v255#w257: ?T200 = 0;                                  @4019ea
+  while ((v255 <= 3)) {                                      @401a1e
+    sub_401655(((v255 * 112) + &stack[-488]));               @401a11
+    v255 = (v255 + 1);                                       @401a16
+  }
+  printf(0x4020b0, load[4,?](&stack[-500] + 0), load[4,?](&stack[-496] + 0), v279); @401a3e
+  return 0;                                                  @401a4d
+}
+holes: ?T6 :: [4,4,int]
+       ?T115 :: [?,?,⊤]
+       ?T126 :: [4,4,⊤]
+       ?T147 :: [4,4,int]
+       ?T148 :: [1,1,⊤]
+       ?T151 :: [1,1,⊤]
+       ?T156 :: [1,1,⊤]
+       ?T161 :: [?,?,⊤]
+       ?T164 :: [?,?,⊤]
+       ?T170 :: [?,?,⊤]
+       ?T173 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T175 :: [>=20, 8, agg]  :> { 8: Vec3, 16: [4,4,⊤] }
+       ?T176 :: [?,?,⊤]
+       ?T180 :: [?,?,⊤]
+       ?T184 :: [?,?,⊤]
+       ?T191 :: [4,4,⊤]
+       ?T193 :: [?,?,⊤]
+       ?T197 :: [?,?,⊤]
+       ?T200 :: [4,4,int]
+       ?T203 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T204 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T205 :: [?,?,⊤]
+       ?T206 :: [?,?,⊤]
+types: struct Vec3 { 0: x: i32; 4: y: i32; 8: z: i32 } size 12

@@ -1,0 +1,302 @@
+# 18_opaque_generic.stripped re-typed by 18_opaque_generic.stripped-20261219-002621.sqlite
+
+## claims
+a1: declare struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+a2: ?T23 = Arena
+a3: ?T25 = u64
+a4: ?T26 = u64
+a5: ?T27 = u64
+a6 (retracted): declare struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: ptr void; 64: ctx: ptr void } size 72
+a7: ?T3 = Queue
+a8: declare struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+a9: ?T8 = ptr u8
+a10: ?T6 = u64
+a11: ?T5 = u64
+a12: ?T32 = void
+a13: ?T50 = i32
+a14: ?T70 = u16
+a15: ?T21 = void
+a16: ?T9 = void
+a17: ?T17 = i32
+a18: ?T35 = i32
+a19: ?T36 = i32
+a20: ?T38 = i32
+a21: ?T39 = u32
+a22: ?T42 = i32
+a23: ?T43 = i32
+a24: ?T44 = u16
+a25: ?T46 = u8
+a26: ?T48 = u8
+a27: ?T52 = u32
+a28: ?T55 = i32
+a29: ?T56 = u8
+a30: ?T67 = u16
+a31: ?T75 = u32
+a32: ?T83 = u64
+a33: ?T84 = i32
+a34: ?T85 = i32
+a35: type(ret of c11) = i32
+a36: ?T20 = ptr void
+
+## nogoods
+n1 {a6, a7} [S-Clash] ptr is class ptr but the binary uses it as int — witness 401856: mov qword ptr [rax + 0x38], 0x401624
+
+fn#c1 sub_4011b6(a0#w1: u64, a1#w2: u64) -> ptr#d1 Queue
+{
+  let v52#w3: ptr#d1 Queue = calloc(1, 72);                  @4011d5
+  if (v52 == null) {                                         @4011de
+    exit(1);                                                 @4011e5
+  }
+  v52->buf = calloc(a1, a0);                                 @401204
+  if (v52->buf == null) {                                    @401211
+    exit(1);                                                 @401218
+  }
+  v52->elem_size = a0;                                       @401225
+  v52->capacity = a1;                                        @401231
+  return v52;                                                @40123a
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c2 sub_40123b(a0#w6: ptr#d1 Queue, a1#w7: u64) -> ptr#d2 u8
+{
+  let v34#w8: u64 = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_1)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_1)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @401269
+  return ((v34 * a0->elem_size) + a0->buf);                  @401285
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c3 sub_401286(a0#w12: ptr#d1 Queue, a1#w13: ptr#d3 void) -> void
+{
+  a0->total_in = (a0->total_in + 1);                         @4012a6
+  if ((a0->count == a0->capacity)) {                         @4012bd
+    if ((a0->on_overflow != 0)) {                            @4012ce
+      call#c? *a0->on_overflow(((a0->head * a0->elem_size) + a0->buf), a0->ctx, a0->on_overflow, ((a0->head * a0->elem_size) + a0->buf)); @401304
+    }
+    a0->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @401329
+    a0->count = (a0->count - 1);                             @40133d
+    a0->total_evict = (a0->total_evict + 1);                 @401351
+  }
+  let v111#w22: ptr#d2 u8 = sub_40123b(a0, a0->count, a0->count); @40136c
+  memcpy(v111, a1, a0->elem_size);                           @401386
+  a0->count = (a0->count + 1);                               @40139b
+  return;                                                    @4013a1
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c4 sub_4013a2(a0#w24: ptr#d1 Queue, a1#w25: ptr#d3 void) -> i32
+{
+  if ((a0->count == 0)) {                                    @4013bd
+    let v4#w26: i32 = 0;                                     @4013bf
+  } else {
+    memcpy(a1, (a0->buf + (a0->head * a0->elem_size)), a0->elem_size); @4013f7
+    a0->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @40141f
+    a0->count = (a0->count - 1);                             @401433
+    v4 = 1;                                                  @401437
+  }
+  return v4;                                                 @40143d
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c5 sub_40143e(a0#w31: ptr#d1 Queue) -> u64
+{
+  return a0->count;                                          @40144f
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c6 sub_401450(a0#w32: ptr#d1 Queue) -> void
+{
+  free(a0->buf);                                             @401466
+  free(a0);                                                  @401472
+  return;                                                    @401479
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c7 sub_40147a(a0#w33: ptr#d1 Queue, a1#w34: ptr#d8 void, a2#w35: ptr#d4 void) -> void
+{
+  let v48#w36: u64 = 0;                                      @40148e
+  while ((v48 < a0->count)) {                                @4014d0
+    let v32#w37: ptr#d2 u8 = sub_40123b(a0, v48, v48);       @4014a6
+    call#c? *a1(v32, v48, a2, a1);                           @4014bd
+    v48 = (v48 + 1);                                         @4014bf
+  }
+  return;                                                    @4014d5
+}
+types: struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72
+
+fn#c8 sub_4014d6(a0#w38: u64) -> ptr#d5 Arena
+{
+  let v47#w39: ptr#d5 Arena = calloc(1, 40);                 @4014f1
+  if (v47 == null) {                                         @4014fa
+    exit(1);                                                 @401501
+  }
+  v47->buf = calloc(1, a0);                                  @40151e
+  if (v47->buf == null) {                                    @40152b
+    exit(1);                                                 @401532
+  }
+  v47->capacity = a0;                                        @40153f
+  return v47;                                                @401548
+}
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+
+fn#c9 sub_401549(a0#w42: ptr#d5 Arena, a1#w43: u64, a2#w44: u64) -> ptr#d7 void
+{
+  let v65#w45: u64 = (-a2 & ((a2 + a0->used) - 1));          @401576
+  if (((v65 + a1) <= a0->capacity)) {                        @401590
+    let v6#w51: ptr#d7 void = (v65 + a0->buf);               @4015a7
+    a0->used = (v65 + a1);                                   @4015ba
+    if ((a0->used > a0->high_water)) {                       @4015d1
+      a0->high_water = a0->used;                             @4015df
+    }
+    a0->allocs = (a0->allocs + 1);                           @4015f1
+  } else {
+    v6 = 0;                                                  @401592
+  }
+  return v6;                                                 @4015f9
+}
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+
+fn#c10 sub_4015fa(a0#w55: ptr#d5 Arena) -> void
+{
+  free(a0->buf);                                             @401610
+  free(a0);                                                  @40161c
+  return;                                                    @401623
+}
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+
+fn#c11 sub_4017fd() -> i32
+{
+ L_4017fd:
+ L_40181c:
+  let v413#w56: ptr#d1 Queue = sub_4011b6(48, 5);            @40181c
+ L_40182f:
+  let v415#w57: ptr#d1 Queue = sub_4011b6(4, 8);             @40182f
+ L_40183d:
+  let v417#w58: ptr#d5 Arena = sub_4014d6(1024);             @40183d
+  let v418#w59: i32 = 0;                                     @401841
+  let v419#w60: i32 = 10;                                    @401848
+  v413->on_overflow = 0x401624;                              @401856
+  v413->ctx = &stack[-108];                                  @401866
+  let v420#w62: i32 = 0;                                     @40186a
+  goto L_401a3c;                                             @401871
+ L_401876:
+  memset(&stack[-168], 0, 48);                               @40188a
+ L_40188f:
+  let v422#w64: u32 = ((u32)(v382 + ((v382 * 16) & 0xffffffff)) + 0x1388); @4018a0
+  let v94#w68: i32 = (v382 & 3);                             @4018aa
+  if ((v94 == 2)) goto L_401977 else goto L_4018b6;          @4018b0
+ L_4018b6:
+  if ((v94 <= 2)) goto L_4018bf else goto L_4019d9;          @4018b9
+ L_4018bf:
+  if ((v94 == 0)) goto L_4018cd else goto L_4018c3;          @4018c1
+ L_4018c3:
+  if ((v94 == 1)) goto L_401901 else goto L_4019d9;          @4018c6
+ L_4018cd:
+  let v426#w70: i32 = 1;                                     @4018cd
+  let v427#w71: u16 = (u16)(v382 + 64);                      @4018dd
+  let v428#w74: u8 = (u8)(v382 & 7);                         @4018ea
+  let v429#w77: u8 = (u8)(v382 & 1);                         @4018f6
+  goto L_401a22;                                             @4018fc
+ L_401901:
+  let v430#w70: i32 = 2;                                     @401901
+  store[4](&stack[-152] + 0) = (v382 * 30);                  @401911
+  let v431#w82: u32 = (u32)(200 - (((v382 * 3) * 4) & 0xffffffff)); @40192c
+  let v432#w62: i32 = v382;                                  @401935
+  let v433#w86: i32 = -v382;                                 @401940
+  let v434#w88: u8 = (u8)(((1 << ((u8)(v382 - ((u32)(((((v382 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) & 31)) & 0xffffffff) & 0xffffffff); @40196f
+  goto L_401a22;                                             @401972
+ L_401977:
+  let v423#w70: i32 = 3;                                     @401977
+  let v424#w100: u16 = (u16)(((v382 + 50) * 16) & 0xffffffff); @40198a
+  store[2](&stack[-150] + 0) = ((u16)((((v382 * 8) & 0xffffffff) + v382) & 0xffffffff) + 600); @4019a1
+  let v425#w109: u32 = (((v382 - ((u32)(((((v382 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)) * 250) + 1000); @4019d1
+  goto L_401a22;                                             @4019d7
+ L_4019d9:
+  let v435#w70: i32 = 4;                                     @4019d9
+  snprintf(&stack[-150], 24, 0x4020d8, v382);                @401a02
+ L_401a07:
+ L_401a1a:
+  let v438#w118: u64 = strlen(&stack[-150]);                 @401a1a
+  goto L_401a22;                                             @401a21
+ L_401a22:
+  let v396#w70: i32 = φ(L_401a1a: v435, L_4018cd: v426, L_401977: v423, L_401901: v430); @401a22
+  sub_401286(v413, &stack[-168], &stack[-168]);              @401a33
+ L_401a38:
+  let v440#w62: i32 = (v382 + 1);                            @401a38
+  goto L_401a3c;                                             @401a38
+ L_401a3c:
+  let v382#w62: i32 = φ(L_401a38: v440, L_40183d: v420);     @401a3c
+  let v383#w64: u32 = φ(L_401a38: v422);                     @401a3c
+  let v384#w70: i32 = φ(L_401a38: v396);                     @401a3c
+  if ((v382 <= 8)) goto L_401876 else goto L_401a46;         @401a40
+ L_401a46:
+  let v207#w121: u64 = sub_40143e(v413);                     @401a61
+ L_401a66:
+  printf(0x4020e8, v207, v413->total_in, v413->total_evict, v418); @401a7c
+ L_401a81:
+  sub_40147a(v413, 0x40167a, 0x402129);                      @401a92
+ L_401a97:
+  goto L_401abc;                                             @401a97
+ L_401a99:
+  printf(0x40212c, v406, v405);                              @401ab7
+ L_401abc:
+  let v405#w64: u32 = φ(L_401a97: v383, L_401a99: v405);     @401abc
+  let v406#w70: i32 = φ(L_401a97: v384, L_401a99: v406);     @401abc
+  let v227#w122: i32 = sub_4013a2(v413, &stack[-168], &stack[-168]); @401acd
+ L_401ad2:
+  if ((v227 == 0)) goto L_401ad6 else goto L_401a99;         @401ad4
+ L_401ad6:
+  let v446#w123: i32 = 0;                                    @401ad6
+  goto L_401b05;                                             @401add
+ L_401adf:
+  let v447#w124: i32 = (v393 * v393);                        @401ae5
+  sub_401286(v415, &stack[-176], &stack[-176]);              @401afc
+ L_401b01:
+  let v449#w123: i32 = (v393 + 1);                           @401b01
+  goto L_401b05;                                             @401b01
+ L_401b05:
+  let v393#w123: i32 = φ(L_401ad6: v446, L_401b01: v449);    @401b05
+  if ((v393 <= 5)) goto L_401adf else goto L_401b0b;         @401b09
+ L_401b0b:
+  sub_40147a(v415, 0x4017c3, &stack[-172]);                  @401b1e
+ L_401b23:
+  printf(0x402148);                                          @401b2d
+ L_401b32:
+  goto L_401b4b;                                             @401b32
+ L_401b34:
+  printf(0x402152, load[4,?](&stack[-180] + 0));             @401b46
+ L_401b4b:
+  let v272#w130: i32 = sub_4013a2(v415, &stack[-180], &stack[-180]); @401b5c
+ L_401b61:
+  if ((v272 == 0)) goto L_401b65 else goto L_401b34;         @401b63
+ L_401b65:
+  putchar(10);                                               @401b6a
+ L_401b6f:
+ L_401b85:
+  let v456#w131: ptr#d7 void = sub_401549(v417, 4, 4);       @401b85
+ L_401b9f:
+  let v458#w132: ptr#d7 void = sub_401549(v417, 20, 8);      @401b9f
+ L_401bb9:
+  let v460#w133: ptr#d7 void = sub_401549(v417, 8, 8);       @401bb9
+ L_401bd3:
+  let v462#w134: ptr#d7 void = sub_401549(v417, 32, 1);      @401bd3
+  store[2](v456 + 0) = 27;                                   @401bdb
+  store[1](v456 + 3) = 1;                                    @401be4
+  store[4](v458 + 0) = 11;                                   @401bec
+  store[4](v458 + 4) = 22;                                   @401bf6
+  store[1](v458 + 16) = 4;                                   @401c01
+  store[2](v460 + 0) = 1920;                                 @401c09
+  store[2](v460 + 2) = 1080;                                 @401c12
+  store[4](v460 + 4) = 2000;                                 @401c1c
+  snprintf(v462, 32, 0x402156);                              @401c39
+ L_401c3e:
+  printf(0x402168, v417->used, v417->high_water, v417->allocs, (u64)load[2,int](v456 + 0), load[4,int](v458 + 0), load[4,int](v458 + 4), (u64)load[2,int](v460 + 0), (u64)load[2,int](v460 + 2), v462); @401c9b
+ L_401ca0:
+  sub_401450(v413);                                          @401cab
+ L_401cb0:
+  sub_401450(v415);                                          @401cb7
+ L_401cbc:
+  sub_4015fa(v417);                                          @401cc3
+ L_401cc8:
+  return 0;                                                  @401cd7
+}
+types: struct Arena { 0: buf: ptr u8; 8: capacity: u64; 16: used: u64; 24: high_water: u64; 32: allocs: u32 } size 40
+       struct Queue { 0: buf: ptr u8; 8: elem_size: u64; 16: capacity: u64; 24: head: u64; 32: count: u64; 40: total_in: u64; 48: total_evict: u64; 56: on_overflow: u64; 64: ctx: ptr void } size 72

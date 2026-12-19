@@ -104,3 +104,12 @@ def test_S_Access_overlapping_moves_are_not_a_copy(s07):
     """07 list_reverse: `prev = cur; cur = next` moves 8-byte locals by one slot. Source
     and destination overlap, so it is not a block copy."""
     assert not s07.ks.prog.functions["sub_401480"].copy_chunks
+
+
+def test_unused_frame_pointer_is_not_a_hole(s07):
+    """-O0 `mov rbp, rsp` lifts to `let v = &stack[0]`, which nothing reads: its pointee
+    hole had no evidence and stayed open in every function (07: 7 of 44 holes). The let is
+    dropped; stack slots that are used keep their `&stack[-n]` addresses."""
+    views = [s07.view(f) for f in s07.ks.prog.functions]
+    assert not any("= &stack[0];" in v for v in views)
+    assert any("&stack[-" in v for v in views)

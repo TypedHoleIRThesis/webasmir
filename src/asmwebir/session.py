@@ -64,8 +64,9 @@ class Session:
             if pr.fn_name(f.name) == ref or pr.n.code(f.name) == ref or pr.n.code(f.name) == f"#{ref}":
                 return f
         try:
-            addr = int(ref, 16)
-            return prog.by_addr(addr)
+            f = prog.by_addr(int(ref, 16))
+            if f is not None:
+                return f
         except ValueError:
             pass
         raise KeyError(f"no function {ref!r}; call list_functions")

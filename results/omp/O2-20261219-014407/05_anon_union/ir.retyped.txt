@@ -1,0 +1,96 @@
+# 05_anon_union.stripped re-typed by 05_anon_union.stripped-20261219-014413.sqlite
+
+## claims
+a1 (retracted): ?T11 = i32
+a2: type(ret of c1) = i32
+a3: ?T59 = ptr i8
+a4: ?T1 = ptr i32
+a5: ?T13 = i32
+a6: ?T14 = i32
+a7: ?T15 = u8
+a8: ?T27 = u8
+a9: ?T31 = u8
+a10: dead @401156 of sub_401050
+a11: dead @401178 of sub_401050
+a12: dead @401244 of sub_401050
+a13: dead @401250 of sub_401050
+a14: dead @40125a of sub_401050
+a15: dead @40125f of sub_401050
+a16: dead @401264 of sub_401050
+a17: dead @401269 of sub_401050
+a18: dead @40126e of sub_401050
+a19: dead @401273 of sub_401050
+a20: ?T2 = i32[2]
+a21: ?T3 = i32[2]
+a22: ?T4 = i32[2]
+a23: ?T5 = i32[4]
+a24: ?T7 = i8[8]
+a25: ?T8 = i8[12]
+a26: ?T12 = i32
+a27: ?T49 = i32
+a28: ?T6 = i64
+a29: ?T9 = i32
+a30: ?T50 = i32
+a31: ?T51 = i32
+a32: ?T52 = i32
+a33: ?T53 = i32
+a34: ?T54 = i32
+a35: ?T55 = i32
+a36: ?T56 = i32
+a37: ?T57 = i32
+a38: name c1 "main"
+
+## nogoods
+n1 {a1} [S-Clash] i32 is [4,4,int] but the binary accesses 2 bytes — witness 401194: movzx eax, word ptr [rsp + 0xc]; 4011af: mov word ptr [rsp + 0xc], dx; 4011e7: mov byte ptr [rsp + 0x20], al
+n2 {a1} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40110e: mov qword ptr [rsp + 0x40], rax
+
+fn#c1 main() -> i32
+{
+  local local_88: ptr#d12 i32;                               @stack[-88]
+  local local_80: i32[2];                                    @stack[-80]
+  local local_72: i32[2];                                    @stack[-72]
+  __printf_chk(1, 0x402048, 0xf8eded18, 0xf8eded18, 1, 241, 0x6ded18, 248, 237, 237, 24); @40108e
+  __printf_chk(1, 0x402119, 0x796ded18, 0x796ded18);         @4010ad
+  __printf_chk(1, 0x402090, 0xfffee2461895db7d, 0xfffee2461895db7d, 0x1895db7d, 0xfffee246, 255, 254, 226, 70, 24, 149, 219, 125); @4010f6
+  local_88 = 0x2222222211111111;                             @40110e
+  store[8](&local_80 + 0) = 0x4444444433333333;              @401124
+  store[8](&local_72 + 0) = 0x6666666655555555;              @401133
+  store[8](&stack[-64] + 0) = 0x8888888877777777;            @401142
+  store[16](&stack[-56] + 0) = 0;                            @401151
+  store[8](&stack[-40] + 0) = 0;                             @401165
+  store[8](&stack[-44] + 0) = 0x2d65726f632d6d76;            @40116e
+  sub_4013c0(0x402131, 0x11111111);                          @401181
+  sub_4013c0(0x402134, local_80[1]);                         @40118f
+  let v92#w11: ?T11 = (load[4,?](&stack[-60] + 0) + load[4,?](&local_88 + 0)); @4011a7
+  let v209#w14: ?T11 = load[2,?](&local_80[1] + 0);          @4011aa
+  store[2](&local_80[1] + 0) = v208;                         @4011af
+  let v93#w16: ?T11 = local_80[1];                           @4011b4
+  store[4](&local_88 + 0) = v92;                             @4011b8
+  let v94#w17: ?T11 = v93;                                   @4011bb
+  let v95#w18: ?T11 = (v94 * 2);                             @4011bd
+  local_80[1] = v95;                                         @4011c6
+  let v211#w20: i32 = (v210 + 12);                           @4011cc
+  let v216#w23: u8 = (u8)(((((u32)((u64)(v209 & 0xffffffffffffff00) | (u64)((v94 * 2) == 0)) * 2) | (u32)(v93 >> 31)) | (u32)((v95 >> 31) * 4)) | (u32)(v215 & 0xfffffff0)); @4011e7
+  sub_4013c0(0x402137, v92, (u32)(v214 & 0xfffffff0), v95);  @4011eb
+  sub_4013c0(0x40213b, local_80[1]);                         @4011f9
+  __printf_chk(1, 0x4020e0, load[4,?](&stack[-56] + 0), (u64)(v216 & 1), ((u32)(((u64)v216 & 0xffffffffffffff00) | (u64)(v216 >> 1)) & 1), ((u32)(((u64)v216 & 0xffffffffffffff00) | (u64)(v216 >> 2)) & 1), ((u32)(((u64)v216 & 0xffffffffffffff00) | (u64)(v216 >> 3)) & 1), v221, load[4,?](&stack[-48] + 0), &stack[-44]); @40123f
+  __printf_chk(1, 0x40213f);                                 @40127c
+  let v3#w67: ptr#d1 ptr#d12 i32 = &local_88;                @401281
+  do {
+    let v164#w67: ptr#d1 ptr#d12 i32 = (v3 + 4);             @40129e
+    __printf_chk(1, 0x402153, load[4,int](v3 + 0));          @4012a2
+    v3 = v164;                                               @401290
+  } while ((v164 != &stack[-56]));                           @4012aa
+  putc(10, load[8,?](0x404038 + 0));                         @4012b8
+  return 0;                                                  @4012c5
+}
+holes: ?T10 :: [?,?,⊤]  :> { 0: [2/4/8,2/4/8,int] }
+       ?T11 :: [2/4/8,2/4/8,int]
+       ?T48 :: [?,?,⊤]
+
+fn#c2 sub_4013c0(a0#w69: ptr#d12 i8, a1#w70: ?T11) -> void
+{
+  let v7#w71: ?T11 = a1;                                     @4013c6
+  return;                                                    @4013fe
+}
+holes: ?T11 :: [2/4/8,2/4/8,int]

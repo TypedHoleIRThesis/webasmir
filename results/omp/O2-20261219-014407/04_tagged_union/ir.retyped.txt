@@ -1,0 +1,264 @@
+# 04_tagged_union.stripped re-typed by 04_tagged_union.stripped-20261219-014413.sqlite
+
+## claims
+a1: ?T108 = i32
+a2: ?T111 = i32
+a3: type(ret of c3) = u64
+a4: ?T2 = u64
+a5: ?T109 = u64
+a6: ?T110 = i32
+a7: declare struct Record { 0: tag: i32; 4: id: i32; 8: stamp: u64 } size 120
+a8: ?T3 = u32
+a9: ?T5 = u8
+a10: ?T6 = i32
+a11: ?T23 = u64
+a12: ?T27 = i32
+a13: ?T31 = u32
+a14: type(ret of c1) = i32
+a15: ?T1 = Record
+a16: ?T35 = u32
+a17: ?T39 = i32
+a18: ?T44 = i32
+a19: ?T80 = i32
+a20: ?T81 = i32
+a21: ?T54 = u8
+a22: ?T72 = u8
+a23: ?T96 = u8
+a24: ?T25 = u8
+a25: ?T15 = i32
+a26: ?T16 = u64
+a27: ?T17 = u64
+a28: ?T18 = i32
+a29: ?T19 = i32
+a30: ?T20 = i32
+a31: ?T22 = i32
+a32: ?T26 = u64
+a33: ?T32 = i32
+a34: ?T4 = u8[8]
+a35: ?T11 = u8[17]
+a36: ?T21 = u8[24]
+a37: ?T24 = u8[24]
+a38: ?T33 = u8[18]
+a39: ?T36 = Record
+a40: name c1 "main"
+a41: name c2 "record_hash"
+a42: name c3 "record_init"
+a43: name(param 1 of c2) = "rec"
+a44: name(param 1 of c3) = "rec"
+a45: name(param 2 of c3) = "tag"
+
+## nogoods
+none
+
+fn#c1 main() -> i32
+{
+  local local_760: Record;                                   @stack[-760]
+  local local_520: Record;                                   @stack[-520]
+  local local_24: Record;                                    @stack[-24]
+ L_401050:
+  record_init(&local_760, 0);                                @401062
+ L_401067:
+  let v280#w2: u64 = 0xdeadbeefcafe1234;                     @40107b
+  record_init(&stack[-640], 1);                              @401080
+ L_401085:
+  let v65#w4: u32 = 0;                                       @401089
+  strncpy(&stack[-616], 2, 8);                               @401095
+  let v67#w6: u8 = 111;                                      @40109d
+  let v68#w7: i32 = 1;                                       @4010aa
+  goto L_4010da;                                             @4010ca
+ L_4010d0:
+  let v80#w6: u8 = load[1,?]((((u32)v4 & 7) + 0x402068) + 0); @4010d3
+  let v332#w7: i32 = v72;                                    @4010d9
+  let v334#w4: u32 = v70;                                    @4010d9
+  goto L_4010da;                                             @4010d3
+ L_4010da:
+  let v333#w7: i32 = φ(L_401085: v68, L_4010d0: v332);       @4010da
+  let v5#w6: u8 = φ(L_401085: v67, L_4010d0: v80);           @4010da
+  let v6#w4: u32 = φ(L_401085: v65, L_4010d0: v334);         @4010da
+  let v4#w7: i32 = v333;                                     @4010da
+  let v70#w4: u32 = (v6 + 31);                               @4010dc
+  store[1]((&stack[-601] + v4) + 0) = (u8)((u32)v5 ^ v6);    @4010df
+  let v72#w7: i32 = (v4 + 1);                                @4010e8
+  if ((v72 == 17)) goto L_4010f2 else goto L_4010d0;         @4010f0
+ L_4010f2:
+  let v287#w19: i32 = 0x30201;                               @4010ff
+  record_init(&local_520, 2);                                @40110a
+ L_40110f:
+  let v289#w21: u64 = 0xa4100000002a;                        @401123
+  let v290#w22: u64 = 0x13f560000a9ec;                       @40113d
+  let v291#w23: i32 = 330;                                   @401145
+  let v292#w24: i32 = 0x14820;                               @40114d
+  let v293#w25: i32 = 750;                                   @401159
+  record_init(&stack[-400], 3, 330);                         @401164
+ L_401169:
+  strncpy(&stack[-354], 0, 24);                              @40117d
+  let v298#w28: i32 = 7;                                     @4011a3
+ L_4011f2:
+  let v307#w29: u64 = strlen(&stack[-378]);                  @4011ff
+  record_init(&stack[-280], 4);                              @401207
+ L_40120c:
+  let v110#w33: ptr#d8 u8 = &stack[-256];                    @40120c
+  let v309#w35: u64 = 0x1800000063;                          @40121e
+  let v112#w36: i32 = 7;                                     @401226
+  goto L_401230;                                             @40122b
+ L_401230:
+  let v10#w36: i32 = φ(L_40120c: v112, L_401230: v113);      @401230
+  let v11#w33: ptr#d8 u8 = φ(L_40120c: v110, L_401230: v114); @401230
+  *v11 = (u8)v10;                                            @401230
+  let v113#w36: i32 = (v10 + 5);                             @401232
+  let v114#w33: ptr#d8 u8 = (v11 + 1);                       @401235
+  if (((u8)v113 == 127)) goto L_40123d else goto L_401230;   @40123b
+ L_40123d:
+  let v119#w40: ptr#d9 ?T30 = &stack[-744];                  @401242
+  let v123#w42: u32 = 0;                                     @401247
+  record_init(&stack[-160], 5);                              @40125a
+ L_40125f:
+  let v311#w44: i32 = 0xfffffff5;                            @401269
+  strncpy(&stack[-124], 1, 18);                              @401274
+  goto L_4012b0;                                             @4012af
+ L_4012b0:
+  let v14#w42: u32 = φ(L_40125f: v123, L_40131c: v237);      @4012b0
+  let v16#w40: ptr#d9 ?T30 = φ(L_40125f: v119, L_40131c: v234); @4012b0
+  let v134#w46: ptr#d11 ?T34 = (v16 - 16);                   @4012b0
+  let v137#w48: u32 = record_hash(v134);                     @4012b7
+ L_4012bc:
+  __printf_chk(1, 0x402071, load[4,⊤](v16 + -12), load[8,⊤](v16 + -8), v137); @4012d2
+ L_4012d7:
+  if ((load[4,⊤](v16 + -16) <= 5)) goto L_4012dd else goto L_401310; @4012db
+ L_4012dd:
+  goto L_-1;                                                 @4012e0
+ L_4012f0:
+  __printf_chk(1, 0x402130, load[4,⊤](v16 + 0), load[4,⊤](v16 + 4), (u64)load[1,⊤](v16 + 8), (u64)load[1,⊤](v16 + 9)); @40130b
+ L_401310:
+  let v234#w40: ptr#d9 ?T30 = (v16 + 120);                   @401313
+ L_40131c:
+  let v237#w42: u32 = (v14 + record_hash(v134));             @40131c
+  if ((v234 == &local_24)) goto L_401324 else goto L_4012b0; @401322
+ L_401324:
+  __printf_chk(1, 0x4020c7, v237);                           @401333
+ L_401338:
+  return 0;                                                  @401347
+ L_401350:
+  __printf_chk(1, 0x4020a0, load[4,⊤](v16 + 0), (u64)load[2,⊤](v16 + 4), (v16 + 6)); @401366
+ L_40136b:
+  goto L_401310;                                             @40136b
+ L_401370:
+  __printf_chk(1, 0x402100, load[4,⊤](v16 + 0), load[4,⊤](v16 + 4), load[4,⊤](v16 + 8), load[4,⊤](v16 + 12), load[4,⊤](v16 + 16), load[4,⊤](v16 + 20), load[4,⊤](v16 + 24), (u64)load[2,⊤](v16 + 28)); @40139a
+ L_40139f:
+  goto L_401310;                                             @4013a3
+ L_4013b0:
+  __printf_chk(1, 0x4020d8, v16, load[4,⊤](v16 + 40), (u64)load[1,⊤](v16 + 24)); @4013c7
+ L_4013cc:
+  goto L_401310;                                             @4013cc
+ L_4013d8:
+  __printf_chk(1, 0x4020b8, load[4,⊤](v16 + 0), (v16 + 4));  @4013ea
+ L_4013ef:
+  goto L_401310;                                             @4013ef
+ L_4013f8:
+  __printf_chk(1, 0x40208c, load[8,⊤](v16 + 0));             @401407
+ L_40140c:
+  goto L_401310;                                             @40140c
+}
+holes: ?T30 :: [>=44, 8, agg]  :> { -16: [4,4,⊤], -12: [4,4,⊤], -8: [8,8,⊤], 0: [4/8,4/8,⊤], 4: [2/4,2/4,⊤], 8: [1/4,1/4,⊤], 9: [1,1,⊤], 12: [4,4,⊤], 16: [4,4,⊤], 20: [4,4,⊤], 24: [1/4,1/4,⊤], 28: [2,2,⊤], 40: [4,4,⊤] }  stride 120
+       ?T34 :: [>=60, 8, agg]  :> { 0: i32, 4: [4,4,int], 16: [4/8,4/8,int], 20: [1/2/4,1/2/4,int], 32: i32, 36: i32, 44: [2,2,int], 56: [4,4,int] }
+types: struct Record { 0: tag: i32; 4: id: i32; 8: stamp: u64 } size 120
+
+fn#c2 record_hash(rec#w53: ptr#d11 ?T34) -> u32
+{
+ L_401510:
+  let v35#w54: i32 = load[4,int](rec + 0);                   @401510
+  let v38#w55: u32 = ((v35 * 0x9e3779b1) + load[4,int](rec + 4)); @40151b
+  if ((v35 <= 5)) goto L_401523 else goto L_40155b;          @401521
+ L_401523:
+  goto L_-1;                                                 @401523
+ L_401530:
+  let v42#w58: ?T41 = (u64)load[1,int](rec + 20);            @401530
+  let v43#w55: u32 = (v38 ^ load[4,int](rec + 16));          @401534
+  if ((((v42 & 255) & 255) == 0)) goto L_40155b else goto L_40153b; @401539
+ L_40153b:
+  let v95#w62: i32 = 0;                                      @40153b
+  goto L_401540;                                             @40153d
+ L_401540:
+  let v20#w58: ?T41 = φ(L_40153b: v42, L_401540: v122);      @401540
+  let v21#w55: u32 = φ(L_40153b: v43, L_401540: v119);       @401540
+  let v26#w62: i32 = φ(L_40153b: v95, L_401540: v121);       @401540
+  let v119#w55: u32 = ((v20 + ((((v21 * 8) & 0xffffffff) - v21) & 0xffffffff)) & 0xffffffff); @401549
+  let v120#w69: i32 = (v26 + 1);                             @40154c
+  let v121#w62: i32 = v120;                                  @40154f
+  let v122#w58: ?T41 = (u64)load[1,?]((rec + v120) + 20);    @401552
+  if ((((v122 & 255) & 255) == 0)) goto L_40155b else goto L_401540; @401559
+ L_40155b:
+  let v28#w55: u32 = φ(L_401510: v38, L_401620: v88, L_401560: v48, L_401530: v43, L_401540: v119); @40155b
+  return v28;                                                @40155b
+ L_401560:
+  let v48#w55: u32 = (v38 ^ load[4,int](rec + 16));          @401563
+  if ((load[4,int](rec + 20) == 0)) goto L_40155b else goto L_40156a; @401568
+ L_40156a:
+  let v100#w77: ptr#d11 u8 = (rec + 24);                     @40156d
+  goto L_401580;                                             @401576
+ L_401580:
+  let v14#w77: ptr#d11 u8 = φ(L_40156a: v100, L_401580: v127); @401580
+  let v160#w55: u32 = φ(L_40156a: v48, L_401580: v159);      @401580
+  let v15#w55: u32 = v160;                                   @401580
+  let v127#w77: ptr#d11 u8 = (v14 + 1);                      @401582
+  let v131#w55: u32 = (((u64)load[1,int](v127 + -1) + ((((((v15 & 0xffffffff) & 0xffffffff) * 16) & 0xffffffff) + v15) & 0xffffffff)) & 0xffffffff); @40158f
+  let v159#w55: u32 = v131;                                  @401595
+  if ((v127 == ((rec + (load[4,int](rec + 20) - 1)) + 25))) goto L_401596 else goto L_401580; @401594
+ L_401596:
+  return (((u64)load[1,int](v127 + -1) + ((((((v15 & 0xffffffff) & 0xffffffff) * 16) & 0xffffffff) + v15) & 0xffffffff)) & 0xffffffff); @401596
+ L_4015a0:
+  return (((u32)(load[8,int](rec + 16) >> 32) ^ v38) ^ (u32)load[8,int](rec + 16)); @4015b1
+ L_4015b8:
+  let v63#w98: ptr#d11 u8 = (rec + 40);                      @4015b8
+  goto L_4015c0;                                             @4015bc
+ L_4015c0:
+  let v2#w98: ptr#d11 u8 = φ(L_4015b8: v63, L_4015c0: v103); @4015c0
+  let v3#w55: u32 = φ(L_4015b8: v38, L_4015c0: v107);        @4015c0
+  let v103#w98: ptr#d11 u8 = (v2 + 1);                       @4015c2
+  let v107#w55: u32 = (((u64)load[1,int](v103 + -1) + ((((((v3 & 0xffffffff) & 0xffffffff) * 32) & 0xffffffff) - v3) & 0xffffffff)) & 0xffffffff); @4015cf
+  if (((rec + 56) == v103)) goto L_4015d6 else goto L_4015c0; @4015d4
+ L_4015d6:
+  return ((u32)v107 ^ load[4,int](rec + 56));                @4015d9
+ L_4015e0:
+  let v65#w108: i32 = (s64)load[4,int](rec + 32);            @4015e0
+  let v72#w109: i32 = (s64)load[4,int](rec + 36);            @4015fa
+  return (((v38 ^ load[4,int](rec + 16)) + (((((((((v65 * 0x66666667) >>s 34) & 0xffffffff) - ((((v65 & 0xffffffff) & 0xffffffff) >>s 31) & 0xffffffff)) & 0xffffffff) + (((((v72 * 0x66666667) >>s 34) & 0xffffffff) - ((((v72 & 0xffffffff) & 0xffffffff) >>s 31) & 0xffffffff)) & 0xffffffff)) & 0xffffffff) + (u64)load[2,int](rec + 44)) & 0xffffffff)) & 0xffffffff); @40161b
+ L_401620:
+  let v87#w125: ?T41 = (u32)load[2,int](rec + 20);           @401620
+  let v88#w55: u32 = (v38 ^ load[4,int](rec + 16));          @401624
+  if ((v87 == 0)) goto L_40155b else goto L_40162f;          @401629
+ L_40162f:
+  let v115#w127: ptr#d11 u8 = (rec + 22);                    @401632
+  goto L_401640;                                             @40163b
+ L_401640:
+  let v155#w127: ptr#d11 u8 = φ(L_40162f: v115, L_401640: v156); @401640
+  let v158#w55: u32 = φ(L_40162f: v88, L_401640: v157);      @401640
+  let v9#w55: u32 = v158;                                    @401640
+  let v8#w127: ptr#d11 u8 = v155;                            @401640
+  let v143#w127: ptr#d11 u8 = (v8 + 1);                      @401649
+  let v144#w55: u32 = ((((u32)v9 * 131) + (u64)*v8) & 0xffffffff); @40164d
+  let v156#w127: ptr#d11 u8 = v143;                          @401653
+  let v157#w55: u32 = v144;                                  @401653
+  if ((((rec + (v87 - 1)) + 23) == v143)) goto L_401654 else goto L_401640; @401652
+ L_401654:
+  return ((((u32)v9 * 131) + (u64)*v8) & 0xffffffff);        @401654
+}
+holes: ?T34 :: [>=60, 8, agg]  :> { 0: i32, 4: [4,4,int], 16: [4/8,4/8,int], 20: [1/2/4,1/2/4,int], 32: i32, 36: i32, 44: [2,2,int], 56: [4,4,int] }
+       ?T41 :: [1/2/4,1/2/4,int]
+
+fn#c3 record_init(rec#w141: ptr#d1 Record, tag#w142: i32) -> u64
+{
+  let v4#w143: ptr#d1 u64 = (rec + 16);                      @401663
+  let v3#w144: i32 = 13;                                     @40166c
+  if ((v3 == 0)) goto L_401677 else goto L_401674;           @401674
+  v3 = (v3 - 1);                                             @401674
+  *v4 = 0;                                                   @401674
+  v4 = (v4 + 8);                                             @401674
+  let v17#w146: i32 = load[4,?](0x404038 + 0);               @401677
+  rec->tag = tag;                                            @40167d
+  rec->id = v17;                                             @401683
+  store[4](0x404038 + 0) = (u32)(v17 + 1);                   @401686
+  rec->stamp = ((v17 * 37) + 0x5f5e1000);                    @401698
+  return ((v17 * 37) + 0x5f5e1000);                          @40169c
+}
+types: struct Record { 0: tag: i32; 4: id: i32; 8: stamp: u64 } size 120

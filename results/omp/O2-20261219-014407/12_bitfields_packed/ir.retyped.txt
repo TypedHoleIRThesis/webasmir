@@ -1,0 +1,161 @@
+# 12_bitfields_packed.stripped re-typed by 12_bitfields_packed.stripped-20261219-015953.sqlite
+
+## claims
+a1 (retracted): declare struct PackedElem { 0: f0: u16; 2: f1: u16; 8: f8: u8 } size 12
+a2: ?T52 = u8
+a3: ?T5 = u8
+a4: ?T74 = ptr u8
+a5: ?T75 = u8
+a6 (retracted): ?T39 = PackedElem
+a7: ?T1 = u32
+a8: ?T2 = u64
+a9: ?T3 = u64
+a10: ?T4 = u64
+a11: ?T6 = u8
+a12: ?T7 = i32
+a13: ?T8 = u8
+a14: ?T9 = u32
+a15: ?T10 = u32
+a16: ?T13 = u8
+a17: ?T14 = u8
+a18: ?T17 = u32
+a19: ?T18 = u32
+a20: ?T21 = u8
+a21: ?T22 = u8
+a22: ?T25 = u8
+a23: ?T26 = u32
+a24: ?T27 = u32
+a25: ?T30 = u8
+a26: ?T31 = u8
+a27: ?T34 = u32
+a28: ?T35 = i16
+a29: ?T37 = u64
+a30 (retracted): ?T41 = u32
+a31: ?T53 = u32
+a32: ?T54 = u32
+a33: ?T55 = u32
+a34: ?T57 = u64
+a35: ?T58 = u64
+a36: ?T59 = u64
+a37: ?T66 = u8
+a38: ?T65 = u64
+a39: ?T67 = u64
+a40: ?T69 = u32
+a41: ?T70 = u64
+a42 (retracted): ?T41 = u64
+a43: type(ret of c1) = i32
+a44: ?T40 = u64
+a45: name c1 "main"
+a46: name c2 "read_first_byte"
+a47: name(param 1 of c2) = "fmt"
+a48: name(param 2 of c2) = "p"
+
+## nogoods
+n1 {a1, a6} [S-Clash] u16 is [2,2,int] but the binary accesses 1 bytes — witness 401195: movzx r8d, byte ptr [rcx + 2]; 4011b6: and r8d, 0x7f
+n2 {a30} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 4011b1: sar r9w, 0xd
+n3 {a42} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4011a7: shl r9d, 6
+
+fn#c1 main() -> i32
+{
+  local local_120: u8;                                       @stack[-120]
+  local local_112: u8;                                       @stack[-112]
+  local local_103: u8;                                       @stack[-103]
+ L_401050:
+  let v40#w1: u32 = 0;                                       @401061
+  let v250#w2: u64 = 0x123456a03;                            @401067
+  let v251#w3: u64 = 0x80007fff88200a87;                     @401078
+  let v252#w4: u64 = 0x80007fff88200a87;                     @40107d
+  read_first_byte(0x402151, &local_120);                     @401082
+ L_401087:
+  read_first_byte(0x40215d, &local_112);                     @401091
+ L_401096:
+  let v56#w7: u8 = 66;                                       @4010aa
+  let v57#w8: i32 = 0xfffffffe;                              @4010b0
+  let v58#w9: u8 = 3;                                        @4010b6
+  let v256#w10: u32 = (((u32)v255 & 0xf8000000) | 0x6553f13c05a919c3); @4010d2
+  let v258#w15: u8 = (u8)((u32)(v257 & 0xffffffe0) | 12);    @4010e2
+  let v260#w20: u32 = (((u32)v259 & 0xf8000000) | 0x6553f17804630007); @4010fd
+  let v262#w25: u8 = (u8)((u32)(v261 & 0xffffffe0) | 10);    @40110d
+  let v76#w30: u8 = 1;                                       @40111e
+  let v264#w31: u32 = (((u32)v263 & 0xf8000000) | 0x6553f1b4067f800f); @401123
+  let v266#w36: u8 = (u8)((u32)(v265 & 0xffffffe0) | 14);    @401133
+  goto L_40113c;                                             @401137
+ L_40113c:
+  let v4#w1: u32 = φ(L_401096: v40, L_401175: v95);          @40113c
+  let v8#w9: u8 = φ(L_401096: v58, L_401175: v121);          @40113c
+  let v10#w30: u8 = φ(L_401096: v76, L_401175: v131);        @40113c
+  let v11#w7: u8 = φ(L_401096: v56, L_401175: v125);         @40113c
+  let v12#w8: i32 = φ(L_401096: v57, L_401175: v124);        @40113c
+  let v13#w41: u32 = φ();                                    @40113c
+  let v15#w42: i16 = φ(L_401175: v126);                      @40113c
+  let v95#w1: u32 = (v4 + 1);                                @401161
+  __printf_chk(1, 0x402060, v10, (u64)v15, (v11 & 127), v12, (u64)v13, v8); @401167
+ L_40116c:
+  if ((v95 == 4)) goto L_4011d0 else goto L_401175;          @401173
+ L_401175:
+  let v109#w45: u64 = (v95 * 12);                            @40117b
+  let v110#w48: ptr#d2 ?T39 = (&stack[-72] + v109);          @40117f
+  let v120#w51: ?T41 = (((u64)load[2,int](v110 + 2) * 64) & 0xffffffff); @4011a7
+  let v121#w9: u8 = (u32)(load[1,int](v110 + 8) & 31);       @4011ab
+  let v124#w8: i32 = (u32)((v120 & 0xffffffffffff0000) | (((v120 & 0xffff) >>s 13) & 0xffff)); @4011b1
+  let v125#w7: u8 = (u32)(load[1,int](v110 + 2) & 127);      @4011b6
+  let v126#w42: i16 = (u16)((u64)load[2,?]((&stack[-72] + v109) + 0) >>s 4); @4011ba
+  let v131#w30: u8 = (u32)(load[1,?]((&stack[-72] + v109) + 0) & 15); @4011be
+  goto L_40113c;                                             @4011c1
+ L_4011d0:
+  let v133#w70: ptr#d6 u8 = &local_103;                      @4011d5
+  let v271#w72: u32 = 0;                                     @4011da
+  let v137#w73: u32 = 0;                                     @4011df
+  let v272#w74: u32 = 300;                                   @4011e1
+  let v139#w75: ptr#d6 u8 = &local_103;                      @4011eb
+  let v140#w76: u8 = 2;                                      @4011ee
+  let v273#w77: u64 = 0x810007aabbccdd02;                    @4011fd
+  let v274#w78: u64 = 0x17979d0c2e715807;                    @40120c
+  let v275#w79: u64 = 0xc00030029019c;                       @40121b
+  goto L_40122f;                                             @401220
+ L_401228:
+  let v151#w76: u8 = (u32)*v22;                              @401228
+  let v155#w75: ptr#d6 u8 = (v22 + 1);                       @40122b
+  goto L_40122f;                                             @40122b
+ L_40122f:
+  let v20#w76: u8 = φ(L_4011d0: v140, L_401228: v151);       @40122f
+  let v21#w73: u32 = φ(L_4011d0: v137, L_401228: v147);      @40122f
+  let v22#w75: ptr#d6 u8 = φ(L_4011d0: v139, L_401228: v155); @40122f
+  let v147#w73: u32 = ((v20 + ((((((v21 & 0xffffffff) & 0xffffffff) * 32) & 0xffffffff) - v21) & 0xffffffff)) & 0xffffffff); @401236
+  if ((&stack[-78] == v22)) goto L_40123e else goto L_401228; @40123c
+ L_40123e:
+  let v276#w87: u8 = (u8)v147;                               @40123e
+  __printf_chk(1, 0x4020a0, 2, 0xaabbccdd, 7, 129, 0x17979d0c2e715807, (u64)v276); @401273
+ L_401278:
+  __printf_chk(1, 0x402169);                                 @401284
+ L_401289:
+  let v183#w89: u8 = 2;                                      @40128f
+  goto L_4012a7;                                             @401295
+ L_4012a0:
+  let v197#w89: u8 = (u64)*v26;                              @4012a0
+  let v201#w70: ptr#d6 u8 = (v26 + 1);                       @4012a3
+  goto L_4012a7;                                             @4012a3
+ L_4012a7:
+  let v26#w70: ptr#d6 u8 = φ(L_401289: v133, L_4012a0: v201); @4012a7
+  let v31#w89: u8 = φ(L_401289: v183, L_4012a0: v197);       @4012a7
+  __printf_chk(1, 0x402175, v31);                            @4012b3
+ L_4012b8:
+  if ((&stack[-77] == v26)) goto L_4012bd else goto L_4012a0; @4012bb
+ L_4012bd:
+  putc(10, load[8,?](0x404038 + 0));                         @4012c9
+ L_4012ce:
+  __printf_chk(1, 0x4020e8, 0xfeedface4cb11a6b, 0x1a6b, 0x4cb1, 0xface, 0xfeed); @4012fe
+ L_401303:
+  let v285#w92: u32 = 613;                                   @401325
+  __printf_chk(1, 0x402120, 43, 9, 3, 17, ((v286 & 0xffffffff00000000) | v285)); @40132c
+ L_401331:
+  return 0;                                                  @401339
+}
+holes: ?T39 :: [>=9, 2, agg]  :> { 2: [1/2,1/2,int], 8: [1,1,int] }
+       ?T41 :: [4/8,4/8,int]
+
+fn#c2 read_first_byte(fmt#w97: ptr#d10 u8, p#w98: ptr#d1 u8) -> void
+{
+  let v8#w99: u8 = (u32)*p;                                  @40143a
+  return;                                                    @4014a3
+}

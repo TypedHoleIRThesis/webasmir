@@ -1,0 +1,292 @@
+# 02_recursive_struct.stripped re-typed by 02_recursive_struct.stripped-20261219-005310.sqlite
+
+## claims
+a1: declare struct Stats { 0: count1: i32; 4: count2: i32; 8: count3: i32; 16: total: i64; 24: max_depth: i32 } size 32
+a2: declare struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+a3: ?T1 = Node
+a4: ?T6 = Stats
+a5: type(param 2 of c4) = ptr i8
+a6: type(param 3 of c4) = u64
+a7: type(ret of c4) = i32
+a8: type(param 1 of c5) = ptr i8
+a9: type(param 2 of c6) = ptr i8
+a10: type(v30 of c6) = i32
+a11: type(param 2 of c7) = i32
+a12: type(v21 of c7) = i32
+a13: type(v16 of c7) = i32
+a14: type(ret of c7) = i32
+a15: type(v295 of c9) = i64
+a16: type(ret of c9) = i32
+a17: name c1 "append_child"
+a18: name(param 1 of c1) = "parent"
+a19: name(param 2 of c1) = "child"
+a20: name c2 "sum_weights"
+a21: name(param 1 of c2) = "node"
+a22: name c3 "collect_stats"
+a23: name(param 1 of c3) = "node"
+a24: name(param 2 of c3) = "depth"
+a25: name(param 3 of c3) = "stats"
+a26: name c4 "format_path"
+a27: name(param 1 of c4) = "node"
+a28: name(param 2 of c4) = "buf"
+a29: name(param 3 of c4) = "size"
+a30: name c5 "make_node"
+a31: name(param 1 of c5) = "name"
+a32: name(param 2 of c5) = "kind"
+a33: name(param 3 of c5) = "weight"
+a34: name c6 "find_node"
+a35: name(param 1 of c6) = "node"
+a36: name(param 2 of c6) = "name"
+a37: name c7 "print_tree"
+a38: name(param 1 of c7) = "node"
+a39: name(param 2 of c7) = "depth"
+a40: name c8 "free_tree"
+a41: name(param 1 of c8) = "node"
+a42: name c9 "main"
+a43: type(v285 of c9) = i64
+a44: type(v283 of c9) = u64
+a45: type(v284 of c9) = u64
+a46: type(v286 of c9) = u64
+a47: ?T2 = ptr ptr Node
+
+## nogoods
+none
+
+fn#c1 append_child(parent#w1: ptr#d1 Node, child#w2: ptr#d1 Node) -> ptr#d1 Node
+{
+  child->parent = parent;                                    @4011b9
+  if (parent->last_child == null) {                          @4011c4
+    parent->first_child = child;                             @4011db
+    let v3#w6: ptr#d1 ptr#d1 Node = &parent->first_child;    @4011df
+  } else {
+    store[8](parent->last_child + 72) = child;               @4011c6
+    v3 = (parent->last_child + 72);                          @4011ce
+  }
+  child->link = v3;                                          @4011d2
+  parent->last_child = child;                                @4011d6
+  return child;                                              @4011da
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c2 sum_weights(node#w7: ptr#d1 Node) -> i64
+{
+  let v2#w8: i64 = node->weight;                             @4011eb
+  let v55#w9: ptr#d1 Node = node->first_child;               @4011ef
+  let v10#w8: i64 = v2;                                      @40120c
+  if (v55 != null) {                                         @4011f6
+    do {
+      v2 = (v2 + sum_weights(v55));                          @401200
+      v55 = v55->next_sibling;                               @401203
+      v10 = v2;                                              @40120c
+    } while (v55 != null);                                   @40120a
+  }
+  return v10;                                                @401215
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c3 collect_stats(node#w11: ptr#d1 Node, depth#w12: i32, stats#w13: ptr#d2 Stats) -> i64
+{
+  let v35#w14: i32 = node->kind;                             @40121d
+  if ((v35 == 2)) {                                          @401223
+    stats->count2 = (stats->count2 + 1);                     @40126d
+  } else {
+    if ((v35 == 3)) {                                        @401228
+      stats->count3 = (stats->count3 + 1);                   @401273
+    } else {
+      if ((v35 == 1)) {                                      @40122d
+        stats->count1 = (stats->count1 + 1);                 @401268
+      }
+    }
+  }
+  let v19#w15: i64 = node->weight;                           @40122f
+  stats->total = (stats->total + v19);                       @401233
+  if ((stats->max_depth < depth)) {                          @40123a
+    stats->max_depth = depth;                                @40123c
+  }
+  let v8#w17: ptr#d1 Node = node->first_child;               @40123f
+  if (v8 != null) {                                          @401246
+    do {
+      let v19#w15: i64 = collect_stats(v8, (depth + 1), stats); @401255
+      v8 = v8->next_sibling;                                 @40125a
+    } while (v8 != null);                                    @401261
+  }
+  return v19;                                                @401267
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+       struct Stats { 0: count1: i32; 4: count2: i32; 8: count3: i32; 16: total: i64; 24: max_depth: i32 } size 32
+
+fn#c4 format_path(node#w22: ptr#d1 Node, buf#w23: ptr#d3 i8, size#w24: u64) -> i32
+{
+  if (node->parent == null) {                                @401293
+    let v5#w25: i32 = snprintf(buf, size, 0x40202c, node);   @4012c7
+  } else {
+    v5 = format_path(node->parent, buf, size);               @40129a
+    if ((v5 >= 0)) {                                         @40129e
+      let v48#w26: i32 = v5;                                 @4012a0
+      if ((v48 < size)) {                                    @4012a5
+        v5 = (v5 + __snprintf_chk(&buf[v48], (size - v48), 1, 0xffffffffffffffff, 0x402004, node)); @4012f9
+      }
+    }
+  }
+  return v5;                                                 @4012b3
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c5 make_node(name#w33: ptr#d3 i8, kind#w34: i32, weight#w35: i64) -> ptr#d1 Node
+{
+  let v26#w37: ptr#d1 Node = calloc(1, 96);                  @401319
+  if (v26 == null) {                                         @401321
+    exit(1);                                                 @401363
+  } else {
+    strncpy(v26, name, 31);                                  @401331
+    v26->kind = kind;                                        @401336
+    v26->weight = weight;                                    @401339
+    if ((kind != 2)) {                                       @40134a
+      let v4#w38: i32 = 420;                                 @40134a
+    } else {
+      v4 = 493;                                              @40134a
+    }
+    v26->code = v4;                                          @40134d
+    return v26;                                              @40135d
+  }
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c6 find_node(node#w39: ptr#d1 Node, name#w40: ptr#d3 i8) -> ptr#d1 Node
+{
+ L_401368:
+  let v30#w41: i32 = strcmp(node, name);                     @401372
+ L_401377:
+  if ((v30 == 0)) goto L_4013a5 else goto L_40137e;          @40137c
+ L_40137e:
+  let v35#w39: ptr#d1 Node = node->first_child;              @40137e
+  if (v35 == null) goto L_4013a5 else goto L_401392;         @401385
+ L_401389:
+  let v46#w39: ptr#d1 Node = v4->next_sibling;               @401389
+  if (v46 == null) goto L_4013a5 else goto L_401392;         @401390
+ L_401392:
+  let v4#w39: ptr#d1 Node = φ(L_40137e: v35, L_401389: v46); @401392
+  let v42#w39: ptr#d1 Node = find_node(v4, name);            @401398
+ L_40139d:
+  if (v42 == null) goto L_401389 else goto L_4013a2;         @4013a0
+ L_4013a2:
+  goto L_4013a5;                                             @4013a2
+ L_4013a5:
+  let v12#w39: ptr#d1 Node = φ(L_401377: node, L_401389: v46, L_4013a2: v42, L_40137e: v35); @4013a5
+  return v12;                                                @4013ac
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c7 print_tree(node#w42: ptr#d1 Node, depth#w43: i32) -> i32
+{
+  if ((depth != 0)) {                                        @4013b8
+    let v21#w44: i32 = 0;                                    @4013ba
+    do {
+      fwrite(0x402008, 1, 2, load[8,?](0x404078 + 0));       @4013d5
+      v21 = (v21 + 1);                                       @4013da
+    } while ((depth != v21));                                @4013df
+  }
+  let v16#w47: i32 = 100;                                    @4013f0
+  if ((node->kind != 2)) {                                   @4013f8
+    if ((node->kind != 3)) {                                 @401407
+      v16 = 45;                                              @401407
+    } else {
+      v16 = 108;                                             @401407
+    }
+  }
+  __printf_chk(1, 0x40200b, v16, node, node->code);          @40141c
+  if ((node->kind == 3)) {                                   @401427
+    if (node->found != null) {                               @40146f
+      __printf_chk(1, 0x402028, node->found);                @401480
+      if ((node->kind == 2)) {                               @40142f
+        let v129#w51: i64 = sum_weights(node);               @40148a
+        __printf_chk(1, 0x40202f, v129);                     @4014a1
+      }
+    }
+  } else {
+    if ((node->kind == 2)) {                                 @40142f
+      let v129#w51: i64 = sum_weights(node);                 @40148a
+      __printf_chk(1, 0x40202f, v129);                       @4014a1
+    }
+  }
+  let v62#w48: i32 = putc(10, load[8,?](0x404078 + 0));      @40143d
+  let v181#w49: ptr#d1 Node = node->first_child;             @401442
+  if (v181 != null) {                                        @40144a
+    do {
+      let v62#w48: i32 = print_tree(v181, (depth + 1));      @401454
+      v181 = v181->next_sibling;                             @401459
+    } while (v181 != null);                                  @401460
+  }
+  return v62;                                                @401466
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c8 free_tree(node#w52: ptr#d1 Node) -> void
+{
+  let v54#w53: ptr#d1 Node = node->first_child;              @4014b1
+  if (v54 != null) {                                         @4014b8
+    do {
+      let v29#w53: ptr#d1 Node = v54->next_sibling;          @4014bd
+      free_tree(v54);                                        @4014c1
+      v54 = v29;                                             @4014ba
+    } while (v54->next_sibling != null);                     @4014c9
+  }
+  free(node);                                                @4014ce
+  return;                                                    @4014d9
+}
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+
+fn#c9 main() -> i32
+{
+  local local_376: i8;                                       @stack[-376]
+  local local_344: i8;                                       @stack[-344]
+  local local_88: Stats;                                     @stack[-88]
+  let v52#w54: ptr#d1 Node = make_node(0x402041, 2, 0);      @4014ff
+  let v62#w55: ptr#d1 Node = append_child(v52, make_node(0x402046, 2, 0)); @401521
+  let v67#w56: ptr#d1 Node = make_node(0x40204a, 2, 0);      @401533
+  let v71#w57: ptr#d1 Node = append_child(v62, v67);         @40153e
+  let v77#w58: ptr#d1 Node = make_node(0x40204e, 2, 0);      @401555
+  let v81#w59: ptr#d1 Node = append_child(v62, v77);         @401560
+  let v268#w60: ptr#d1 Node = append_child(v52, make_node(0x402052, 2, 0)); @401587
+  let v2#w61: i64 = 0x20000;                                 @40158c
+  let v295#w62: i64 = 0;                                     @401592
+  do {
+    __snprintf_chk(&local_376, 32, 1, 32, 0x402056, (v295 & 0xffffffff)); @4015b9
+    let v103#w62: i64 = (v295 + 1);                          @4015be
+    let v112#w66: ptr#d1 Node = make_node(&local_376, 1, (v103 * 0x1000)); @4015d3
+    append_child(v71, v112);                                 @4015de
+    __snprintf_chk(&local_376, 32, 1, 32, 0x40205d, (v295 & 0xffffffff)); @401605
+    let v130#w68: ptr#d1 Node = make_node(&local_376, 1, v2); @401617
+    append_child(v81, v130);                                 @401622
+    v2 = (v2 + 777);                                         @40162a
+    v295 = v103;                                             @401597
+  } while ((v103 != 3));                                     @401635
+  let v144#w69: ptr#d1 Node = make_node(0x402067, 1, 220);   @40164a
+  append_child(v268, v144);                                  @40165a
+  let v154#w70: ptr#d1 Node = make_node(0x40206d, 1, 1810);  @40166e
+  append_child(v268, v154);                                  @401679
+  let v168#w71: ptr#d1 Node = append_child(v268, make_node(0x402074, 3, 12)); @40169d
+  v168->found = find_node(v52, 0x40207f);                    @4016ad
+  print_tree(v52, 0);                                        @4016b9
+  let v283#w72: u64 = 0;                                     @4016be
+  let v284#w73: u64 = 0;                                     @4016ca
+  let v285#w74: i64 = 0;                                     @4016d6
+  let v286#w75: u64 = 0;                                     @4016e2
+  collect_stats(v52, 0, &local_88);                          @4016fe
+  __printf_chk(1, 0x4020b0, local_88.count1, local_88.count2, local_88.count3, v285, local_88.max_depth); @40173c
+  if (v168->found != null) {                                 @40174c
+    format_path(v168->found, &local_344, 256);               @401758
+    __printf_chk(1, 0x402085, &local_344);                   @401771
+    if (v168->link == null) {                                @40177d
+    }
+    __printf_chk(1, 0x40209a, v28);                          @401797
+  }
+  free_tree(v52);                                            @40179f
+  return 0;                                                  @4017ba
+}
+holes: ?T36 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T37 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T38 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T39 :: [?,?,⊤]
+types: struct Node { 0: name: i8[32]; 32: kind: i32; 36: code: i32; 40: weight: i64; 48: parent: ptr Node; 56: first_child: ptr Node; 64: last_child: ptr Node; 72: next_sibling: ptr Node; 80: link: ptr ptr Node; 88: found: ptr Node } size 96
+       struct Stats { 0: count1: i32; 4: count2: i32; 8: count3: i32; 16: total: i64; 24: max_depth: i32 } size 32

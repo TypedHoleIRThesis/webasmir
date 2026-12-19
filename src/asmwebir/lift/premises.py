@@ -36,6 +36,7 @@ def arg_loc(i: int) -> str:
     return SYSV_ARG_REGS[i] if i < len(SYSV_ARG_REGS) else f"stack+{8 * (i - len(SYSV_ARG_REGS))}"
 
 INT_OPS = {"Mul", "And", "Or", "Xor", "Shl", "Shr", "Sar", "Div", "Mod"}
+NARROW = (8, 16, 32)  # widths a value can have inside a 64-bit register
 
 # External references (section 14.1): ABI-level facts about imported functions.
 # Results are polymorphic (fresh per call site) so that two malloc results are
@@ -242,9 +243,11 @@ class _Fn:
             if h is not None:
                 self.out.add(Stride("S-Index", at, self.fn.name, hole(h), step))
 
-    # -- widths: x86 zero-extends 32-bit results into 64-bit registers; Clinic
-    # keeps 64-bit vvars around 32-bit values. A value's effective width is 32
-    # when every definition is a zero-extension of a 32-bit value (or a const).
+    # -- widths: x86 zero-extends 32-bit results into 64-bit registers, `movzx`/`movsx`
+    # load bytes and words into full registers, and 8/16-bit instructions merge into
+    # the low bits of a register. Clinic keeps 64-bit vvars around all of these. A
+    # value's effective width is the number of low bits it actually carries; uses at
+    # a different width are widenings or truncations of the value, not its type.
     def _effective_widths(self) -> None:
         eff: dict[str, int] = {}
         for vid, e in self.defs.items():
@@ -263,8 +266,10 @@ class _Fn:
         self.out.eff_bits.update(eff)
 
     def _width(self, e: Expr, eff) -> int:
-        if isinstance(e, Conv) and e.to_bits == 64 and e.from_bits == 32 and not e.signed:
-            return 32
+        if isinstance(e, Conv):
+            if e.from_bits < e.to_bits and e.from_bits in NARROW:
+                return e.from_bits  # zero/sign extension into a wider register
+            return e.to_bits
         if isinstance(e, Phi):
             ws = {self._width(v, eff) for _, v in e.srcs if not isinstance(v, Const)} - {0}
             return ws.pop() if len(ws) == 1 else (0 if not ws else 64)
@@ -273,10 +278,35 @@ class _Fn:
         if isinstance(e, Load):
             return e.size * 8
         if isinstance(e, BinOp):
-            return e.bits
+            return self._binop_width(e, eff)
         if isinstance(e, Const):
             return 0  # width-agnostic
         return getattr(e, "bits", 64) or 64
+
+    def _binop_width(self, e: BinOp, eff) -> int:
+        """Bitwise ops and logical right shifts never set bits above their operands'.
+        `(x & ~(2^n-1)) | low` is an n-bit instruction merging into a register: when x
+        has at most n bits the first half is zero, so it adds no width (`shr ax, 7` on a
+        word loaded with `movzx` stays a 16-bit value)."""
+        if e.op == "Shr":
+            return min(self._width(e.a, eff) or e.bits, e.bits)
+        if e.op not in ("And", "Or", "Xor"):
+            return e.bits
+        ws = []
+        for x in (e.a, e.b):
+            if e.op == "Or" and self._cleared_by_merge(x, eff):
+                continue
+            ws.append(self._width(x, eff))
+        ws = [w for w in ws if w]
+        return min(max(ws), e.bits) if ws else e.bits
+
+    def _cleared_by_merge(self, x: Expr, eff) -> bool:
+        if not (isinstance(x, BinOp) and x.op == "And" and isinstance(x.b, Const)):
+            return False
+        full = (1 << x.bits) - 1
+        n = next((n for n in NARROW if x.b.value == full ^ ((1 << n) - 1)), None)
+        w = self._width(x.a, eff)
+        return n is not None and 0 < w <= n
 
     # -- the rules
     @rule("S-ABI", "T-Fn")
@@ -580,7 +610,7 @@ class _Fn:
 
     def store(self, s: Store) -> None:
         slot = self.access(s.addr, s.size, s.at, True)
-        data = self.expr(s.data, s.at)
+        data = self.arg(s.data, s.at, s.size * 8)  # a narrower value stored wider is widened
         if slot is not None and data is not None:
             self.out.add(Eq("S-Unify", s.at, self.fn.name, slot, data, "stored value"))
         if slot is not None and isinstance(s.data, Const) and s.data.value != 0:
@@ -614,25 +644,63 @@ class _Fn:
             return 64
         return f.params[i].bits
 
-    def arg(self, a: Expr, at: int, bits: int) -> T | None:
+    def arg(self, a: Expr, at: int, bits: int, narrow: int | None = None) -> T | None:
         """An argument: a 32->64 zero-extension is a register artifact only when
         the callee reads the parameter as 32 bits; otherwise it is a real
-        widening at the ABI boundary and the two values have different types."""
+        widening at the ABI boundary and the two values have different types.
+        Also used for any value read at a width (operands, stored data)."""
         if isinstance(a, Conv) and a.to_bits > a.from_bits and a.from_bits <= 32:
             if bits <= a.from_bits:
-                return self.expr(a.a, at)  # the consumer reads only the original width: an artifact
-            inner = self.expr(a.a, at)
+                return self.arg(a.a, at, bits, narrow)  # the consumer reads only the original width: an artifact
+            inner = self.arg(a.a, at, a.from_bits)  # the extended value, at its own width
             if inner is not None:
                 self.out.add(Kind("K-Int", at, self.fn.name, inner, a.from_bits // 8, "int", f"extended to {bits} bits"))
             t = self.fresh(at, "conv")
             self.out.add(Kind("T-Cast", at, self.fn.name, tv(t), bits // 8, "int", f"{a.from_bits}->{bits} widening"))
             return tv(t)
-        if isinstance(a, VarRef) and bits == 64 and self.eff.get(a.var.id) == 32:
-            self.out.add(Kind("K-Int", at, self.fn.name, tv(self.term(a.var)), 4, "int", "zero-extended to 64 bits"))
-            t = self.fresh(at, "conv")
-            self.out.add(Kind("T-Cast", at, self.fn.name, tv(t), 8, "int", "32->64 widening"))
+        if isinstance(a, VarRef) and self.eff.get(a.var.id) in NARROW and self.eff[a.var.id] < bits:
+            return self.use_var(a.var, at, bits)
+        r = self.expr(a, at, narrow)
+        if r is not None and isinstance(a, BinOp) and not a.op.startswith("Cmp"):
+            w = self._op_bits(a, narrow)
+            if w in NARROW and w < bits:  # a narrow result used wider: widen it, as for a variable
+                c = self.fresh(at, "conv")
+                self.out.add(Kind("T-Cast", at, self.fn.name, tv(c), bits // 8, "int", f"{w}->{bits} widening"))
+                return tv(c)
+        return r
+
+    def _op_bits(self, e: BinOp, narrow: int | None) -> int:
+        """The width an operation works at: its own, cut to `narrow` when its result is
+        truncated, and to its effective width for bitwise ops on a narrow value."""
+        bits = min(e.bits, narrow) if narrow else e.bits
+        w = self._width(e, self.eff)
+        if e.op in ("And", "Or", "Xor", "Shr") and w in NARROW and w < bits:
+            bits = w
+        return bits
+
+    def use_var(self, v: Var, at: int, bits: int) -> T:
+        """`v` used by an instruction that works on `bits` bits. A variable has the type of
+        its effective width; when the use is wider, the value is extended (integer
+        promotion, register zero-extension) and the wider value is a cast of it; when the
+        use is narrower, it reads a truncation. Neither says anything about v's own width
+        beyond its being an integer when it is extended."""
+        t = self.term(v)
+        ev = self.eff.get(v.id, v.bits)
+        if ev not in NARROW + (64,) or ev == bits or bits not in NARROW + (64,):
             return tv(t)
-        return self.expr(a, at)
+        c = self.fresh(at, "conv")
+        if ev < bits:
+            self.out.add(Kind("K-Int", at, self.fn.name, tv(t), ev // 8, "int", f"extended to {bits} bits"))
+            self.out.add(Kind("T-Cast", at, self.fn.name, tv(c), bits // 8, "int", f"{ev}->{bits} widening"))
+        else:
+            self.out.add(Kind("T-Cast", at, self.fn.name, tv(c), bits // 8, "int", f"{ev}->{bits} truncation"))
+        return tv(c)
+
+    def operand(self, x: Expr, at: int, bits: int, narrow: int | None) -> T | None:
+        """An operand of a `bits`-wide integer instruction."""
+        if isinstance(x, VarRef):
+            return self.use_var(x.var, at, bits)
+        return self.arg(x, at, bits, None if bits == 64 else narrow)
 
     def external(self, c: Call, sig) -> T | None:
         at = c.at
@@ -665,13 +733,15 @@ class _Fn:
         if isinstance(e, (BinOp, UnOp)) and e.bits > 64 or isinstance(e, Conv) and max(e.from_bits, e.to_bits) > 64:
             return tv(self.fresh(at, "vec"))
         if isinstance(e, Conv):
-            inner = self.expr(e.a, at) if not (e.from_bits == 64 and e.to_bits == 32 and isinstance(e.a, (BinOp, UnOp))) else None
-            if e.from_bits == 32 and e.to_bits == 64 and not e.signed:
-                return inner  # zero-extension artifact of 32-bit registers
-            if e.from_bits == 64 and e.to_bits == 32 and isinstance(e.a, VarRef) and self.eff.get(e.a.var.id) == 32:
-                return inner  # truncation of a zero-extended value
+            if e.from_bits < e.to_bits and e.from_bits in NARROW:
+                # zero/sign extension into a wider register: the value keeps its width;
+                # a use that needs the wider value casts it (arg, operand, store)
+                return self.expr(e.a, at)
+            if e.from_bits > e.to_bits and isinstance(e.a, VarRef):
+                return self.use_var(e.a.var, at, e.to_bits)  # truncation, unless already that narrow
             if e.from_bits == 64 and e.to_bits == 32 and isinstance(e.a, (BinOp, UnOp)):
                 return self.expr(e.a, at, narrow=32)
+            inner = self.expr(e.a, at)
             t = self.fresh(at, "conv")
             self.out.add(Kind("T-Cast", at, self.fn.name, tv(t), e.to_bits // 8, None, f"{e.from_bits}->{e.to_bits} conversion"))
             return tv(t)
@@ -680,12 +750,16 @@ class _Fn:
         if isinstance(e, Call):
             return self.call(e)
         if isinstance(e, BinOp) and e.op == "And" and e.bits == 64 and isinstance(e.b, Const) and e.b.value == 0xFFFFFFFF:
+            if isinstance(e.a, VarRef):
+                if 0 < self.eff.get(e.a.var.id, 64) <= 32:
+                    return tv(self.term(e.a.var))  # the mask keeps every bit of the value
+                return self.use_var(e.a.var, at, 32)  # the low half of a variable
             return self.expr(e.a, at, narrow=32)
         if isinstance(e, BinOp):
-            bits = min(e.bits, narrow) if narrow else e.bits
+            bits = self._op_bits(e, narrow)
             sub = narrow if e.op not in ("Shl", "Shr", "Sar") else None
-            a = self.arg(e.a, at, 64) if bits == 64 else self.expr(e.a, at, sub)
-            b = self.arg(e.b, at, 64) if bits == 64 else self.expr(e.b, at, sub)
+            a = self.operand(e.a, at, bits, sub)
+            b = self.operand(e.b, at, bits, sub)
             if e.op.startswith("Cmp"):
                 return None
             arith_int = e.op in INT_OPS or bits <= 32 or e.op == "Sub" and a is not None and b is not None
@@ -702,8 +776,8 @@ class _Fn:
         if isinstance(e, VarRef) and narrow:
             return tv(self.term(e.var))
         if isinstance(e, UnOp):
-            a = self.expr(e.a, at, narrow)
             size = (min(e.bits, narrow) if narrow else e.bits) // 8
+            a = self.operand(e.a, at, size * 8, narrow)
             if a is not None:
                 self.out.add(Kind("K-Int", at, self.fn.name, a, size, "int", f"{e.op} operand"))
             t = self.fresh(at, "e")

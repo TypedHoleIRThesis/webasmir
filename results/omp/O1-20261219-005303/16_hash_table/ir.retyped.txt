@@ -1,0 +1,425 @@
+# 16_hash_table.stripped re-typed by 16_hash_table.stripped-20261219-011223.sqlite
+
+## claims
+a1: declare struct Entry { 0: next: ptr Entry; 8: hash: u32; 12: keylen: u16; 16: count: u32; 24: total: u64; 32: bucket: u8 } size 40
+a2: declare struct Bucket { 0: head: ptr Entry } size 8
+a3: declare struct Stat { 0: count: u32; 4: index: u32 } size 8
+a4: declare struct Table { 0: buckets: ptr Bucket; 8: capacity: u32; 12: size: u32; 16: hits: u32; 20: misses: u32; 24: probes: u64 } size 32
+a5: ?T10 = Entry
+a6: ?T22 = Entry
+a7: ?T64 = Entry
+a8: ?T93 = Entry
+a9: ?T106 = Entry
+a10: ?T115 = Entry
+a11: ?T38 = Entry
+a12: ?T9 = Table
+a13: ?T34 = Stat
+a14: ?T75 = Bucket
+a15: ?T94 = Bucket
+a16: ?T54 = Bucket
+a17: ?T1 = i8
+a18: ?T2 = u64
+a19: ?T3 = u32
+a20: ?T17 = u32
+a21: ?T19 = i32
+a22: ?T28 = i32
+a23: ?T30 = i32
+a24: ?T36 = u64
+a25: ?T44 = u64
+a26: ?T55 = u32
+a27: ?T56 = u64
+a28: ?T57 = u32
+a29: ?T60 = u32
+a30: ?T61 = u32
+a31: ?T70 = u32
+a32: ?T78 = u32
+a33: ?T92 = u32
+a34: ?T105 = u32
+a35: ?T114 = u32
+a36 (retracted): ?T51 = u64
+a37 (retracted): ?T52 = u64
+a38: ?T53 = u32
+a39: type(ret of c5) = i32
+a40: ?T51 = u32[2]
+a41: ?T52 = u32[2]
+a42: name c1 "hash_string"
+a43: name(param 1 of c1) = "str"
+a44: name(param 2 of c1) = "len"
+a45: name c2 "table_find"
+a46: name(param 1 of c2) = "table"
+a47: name(param 2 of c2) = "key"
+a48: name c3 "table_delete"
+a49: name(param 1 of c3) = "table"
+a50: name(param 2 of c3) = "key"
+a51: name c4 "table_print_stats"
+a52: name(param 1 of c4) = "table"
+a53: name c5 "main"
+
+## nogoods
+none
+
+fn#c1 hash_string(str#w1: ptr#d1 i8, len#w2: u64) -> u32
+{
+  if ((len == 0)) {                                          @4011a9
+    let v14#w3: u32 = 0x811c9dc5;                            @4011d2
+  } else {
+    let v7#w3: u32 = 0x811c9dc5;                             @4011b1
+    let v6#w1: ptr#d1 i8 = str;                              @4011b6
+    do {
+      v7 = ((v7 ^ (u32)*v6) * 0x1000193);                    @4011bb
+      v6 = (v6 + 1);                                         @4011c1
+      v14 = v7;                                              @4011ca
+    } while ((v6 != &str[len]));                             @4011c8
+  }
+  return ((v14 >> 15) ^ v14);                                @4011d1
+}
+
+fn#c2 table_find(table#w10: ptr#d2 Table, key#w11: ptr#d1 i8) -> ptr#d3 Entry
+{
+ L_4011eb:
+ L_401201:
+ L_40120c:
+  let v49#w12: u32 = hash_string(key, strlen(key));          @40120c
+  let v54#w14: ptr#d3 Entry = load[8,?]((table->buckets + (((table->capacity - 1) & v49) * 8)) + 0); @40121c
+  if (v54 == null) goto L_40125f else goto L_401225;         @401223
+ L_401225:
+  let v58#w22: u32 = 0;                                      @401225
+  goto L_401234;                                             @40122a
+ L_40122c:
+  let v71#w14: ptr#d3 Entry = v5->next;                      @40122c
+  if (v71 == null) goto L_40124d else goto L_401234;         @401232
+ L_401234:
+  let v4#w22: u32 = φ(L_401225: v58, L_40122c: v60);         @401234
+  let v5#w14: ptr#d3 Entry = φ(L_401225: v54, L_40122c: v71); @401234
+  let v60#w22: u32 = (v4 + 1);                               @401234
+  if ((v5->hash == v49)) goto L_40123d else goto L_40122c;   @40123b
+ L_40123d:
+  let v67#w25: i32 = strcmp((v5 + 40), key);                 @401244
+ L_401249:
+  if ((v67 == 0)) goto L_40124d else goto L_40122c;          @40124b
+ L_40124d:
+  let v20#w22: u32 = φ(L_40125f: v59, L_40122c: v60, L_401249: v60); @40124d
+  let v21#w14: ptr#d3 Entry = φ(L_40125f: v54, L_40122c: v71, L_401249: v5); @40124d
+  table->probes = (table->probes + v20);                     @40124f
+  return v21;                                                @40125e
+ L_40125f:
+  let v59#w22: u32 = 0;                                      @40125f
+  goto L_40124d;                                             @401264
+}
+types: struct Entry { 0: next: ptr Entry; 8: hash: u32; 12: keylen: u16; 16: count: u32; 24: total: u64; 32: bucket: u8 } size 40
+       struct Table { 0: buckets: ptr Bucket; 8: capacity: u32; 12: size: u32; 16: hits: u32; 20: misses: u32; 24: probes: u64 } size 32
+
+fn#c3 table_delete(table#w28: ptr#d2 Table, key#w29: ptr#d1 i8) -> i32
+{
+ L_401266:
+ L_40127c:
+ L_401287:
+  let v49#w30: u32 = hash_string(key, strlen(key));          @401287
+  let v54#w32: ptr#d3 Entry = (table->buckets + (((table->capacity - 1) & v49) * 8)); @401295
+  let v55#w32: ptr#d3 Entry = v54->next;                     @401299
+  if (v54->next == null) goto L_4012a2 else goto L_4012b4;   @4012a0
+ L_4012a2:
+  let v59#w39: i32 = 0;                                      @4012a2
+  goto L_4012e9;                                             @4012a7
+ L_4012a9:
+  let v71#w32: ptr#d3 Entry = v5->next;                      @4012ac
+  let v109#w32: ptr#d3 Entry = v5;                           @4012b3
+  let v111#w32: ptr#d3 Entry = v71;                          @4012b3
+  if (v5->next == null) goto L_4012e4 else goto L_4012b4;    @4012b2
+ L_4012b4:
+  let v108#w32: ptr#d3 Entry = φ(L_401287: v54, L_4012a9: v109); @4012b4
+  let v110#w32: ptr#d3 Entry = φ(L_401287: v55, L_4012a9: v111); @4012b4
+  let v5#w32: ptr#d3 Entry = v110;                           @4012b4
+  let v4#w32: ptr#d3 Entry = v108;                           @4012b4
+  if ((v5->hash == v49)) goto L_4012b9 else goto L_4012a9;   @4012b7
+ L_4012b9:
+  let v66#w41: i32 = strcmp((v5 + 40), key);                 @4012c0
+ L_4012c5:
+  if ((v66 == 0)) goto L_4012c9 else goto L_4012a9;          @4012c7
+ L_4012c9:
+  v4->next = v5->next;                                       @4012cc
+  free(v5);                                                  @4012d3
+ L_4012d8:
+  table->size = (table->size - 1);                           @4012d8
+  let v83#w39: i32 = 1;                                      @4012dd
+  goto L_4012e9;                                             @4012e2
+ L_4012e4:
+  let v75#w39: i32 = 0;                                      @4012e4
+  goto L_4012e9;                                             @4012e4
+ L_4012e9:
+  let v23#w39: i32 = φ(L_4012a2: v59, L_4012e4: v75, L_4012d8: v83); @4012e9
+  return v23;                                                @4012f1
+}
+types: struct Entry { 0: next: ptr Entry; 8: hash: u32; 12: keylen: u16; 16: count: u32; 24: total: u64; 32: bucket: u8 } size 40
+       struct Table { 0: buckets: ptr Bucket; 8: capacity: u32; 12: size: u32; 16: hits: u32; 20: misses: u32; 24: probes: u64 } size 32
+
+fn#c4 table_print_stats(table#w43: ptr#d2 Table) -> void
+{
+ L_4012f2:
+  let v76#w44: u32 = table->capacity;                        @4012fd
+  let v77#w45: u32 = v76;                                    @401301
+  let v81#w48: ptr#d6 Stat = calloc(v77, 8);                 @40130c
+ L_401311:
+  if (v81 == null) goto L_40133d else goto L_401316;         @401314
+ L_401316:
+  let v85#w48: ptr#d6 Stat = v81;                            @401316
+  let v86#w49: u32 = v76;                                    @401319
+  let v218#w44: u32 = v76;                                   @401320
+  if ((v76 == 0)) goto L_40137f else goto L_401321;          @40131f
+ L_401321:
+  let v93#w50: ptr#d23 Bucket = table->buckets;              @401321
+  let v94#w48: ptr#d6 Stat = v81;                            @401325
+  let v96#w51: u64 = 0;                                      @40132b
+  let v97#w49: u32 = 0;                                      @401330
+  let v98#w44: u32 = 0;                                      @401335
+  goto L_401354;                                             @40133b
+ L_40133d:
+  exit(1);                                                   @401342
+ L_401347:
+  let v34#w44: u32 = φ(L_40136e: v15, L_40137d: v112);       @401347
+  let v35#w49: u32 = φ(L_40136e: v16, L_40137d: v61);        @401347
+  let v120#w51: u64 = (v22 + 1);                             @401347
+  let v121#w48: ptr#d6 Stat = (v17 + 8);                     @40134b
+  let v217#w44: u32 = v34;                                   @401353
+  if ((v120 == v76)) goto L_40137f else goto L_401354;       @401352
+ L_401354:
+  let v15#w44: u32 = φ(L_401321: v98, L_401347: v34);        @401354
+  let v16#w49: u32 = φ(L_401321: v97, L_401347: v35);        @401354
+  let v17#w48: ptr#d6 Stat = φ(L_401321: v94, L_401347: v121); @401354
+  let v22#w51: u64 = φ(L_401321: v96, L_401347: v120);       @401354
+  let v99#w48: ptr#d6 Stat = v17;                            @401354
+  v17->index = (u32)v22;                                     @401357
+  let v100#w53: ptr#d3 Entry = v93[v22].head;                @40135a
+  if ((v93[v22].head == 0)) goto L_40136e else goto L_401363; @401361
+ L_401363:
+  let v30#w53: ptr#d3 Entry = φ(L_401354: v100, L_401363: v216); @401363
+  v99->count = (v99->count + 1);                             @401363
+  let v104#w53: ptr#d3 Entry = v30->next;                    @401366
+  let v216#w53: ptr#d3 Entry = v104;                         @40136d
+  if (v30->next == null) goto L_40136e else goto L_401363;   @40136c
+ L_40136e:
+  let v108#w61: u32 = v99->count;                            @40136e
+  if ((v108 == 0)) goto L_401347 else goto L_401374;         @401372
+ L_401374:
+  let v112#w44: u32 = (v15 + 1);                             @401374
+  if (((u32)v16 < v108)) goto L_40137b else goto L_40137c;   @40137a
+ L_40137b:
+  let v118#w49: u32 = v108;                                  @40137a
+  goto L_40137d;                                             @40137a
+ L_40137c:
+  let v119#w49: u32 = (v16 & 0xffffffff);                    @40137a
+  goto L_40137d;                                             @40137a
+ L_40137d:
+  let v61#w49: u32 = φ(L_40137b: v118, L_40137c: v119);      @40137d
+  goto L_401347;                                             @40137d
+ L_40137f:
+  let v2#w44: u32 = φ(L_401316: v218, L_401347: v217);       @40137f
+  let v3#w49: u32 = φ(L_401316: v86, L_401347: v35);         @40137f
+  qsort(v85, v77, 8, 0x4011d9);                              @40138f
+ L_401394:
+  let v132#w65: u32 = table->capacity;                       @401398
+  __printf_chk(1, 0x402008, table->size, v132, v2, ((⟨(Conv(64->32, ((0x0<32> CONCAT (Load(addr=(vvar_0 + 0xc<64>), size=4, endness=Iend_LE) * 0x3e8<32>)) % (vvar_132{reg 24} & 0xffffffff<64>))) CONCAT Conv(64->32, ((0x0<32> CONCAT (Load(addr=(vvar_0 + 0xc<64>), size=4, endness=Iend_LE) * 0x3e8<32>)) / (vvar_132{reg 24} & 0xffffffff<64>))))⟩ & 0xffffffff) & 0xffffffff), v3, table->hits, table->misses, table->probes); @4013cf
+ L_4013d4:
+  __printf_chk(1, 0x4020ef);                                 @4013e7
+ L_4013ec:
+  let v163#w66: u64 = 0;                                     @4013ec
+  goto L_4013f1;                                             @4013ec
+ L_4013f1:
+  let v42#w66: u64 = φ(L_4013ec: v163, L_401413: v174);      @4013f1
+  if ((table->capacity <= (u32)v42)) goto L_40141d else goto L_4013f7; @4013f5
+ L_4013f7:
+  __printf_chk(1, 0x4020fc, v85[v42].index, v85[v42].count); @40140e
+ L_401413:
+  let v174#w66: u64 = (v42 + 1);                             @401413
+  if ((v174 == 5)) goto L_40141d else goto L_4013f1;         @40141b
+ L_40141d:
+  putc(10, load[8,?](0x404070 + 0));                         @401429
+ L_40142e:
+  free(v85);                                                 @401431
+ L_401436:
+  return;                                                    @40143e
+}
+types: struct Bucket { 0: head: ptr Entry } size 8
+       struct Entry { 0: next: ptr Entry; 8: hash: u32; 12: keylen: u16; 16: count: u32; 24: total: u64; 32: bucket: u8 } size 40
+       struct Stat { 0: count: u32; 4: index: u32 } size 8
+       struct Table { 0: buckets: ptr Bucket; 8: capacity: u32; 12: size: u32; 16: hits: u32; 20: misses: u32; 24: probes: u64 } size 32
+
+fn#c5 main() -> i32
+{
+ L_40143f:
+  store[8](&stack[-80] + 0) = 0;                             @40144d
+  store[8](&stack[-72] + 0) = 0;                             @401456
+  let v499#w77: u32 = 0;                                     @40145f
+ L_401477:
+  let v501#w78: ptr#d15 Bucket = calloc(8, 8);               @401477
+  if (v501 == null) goto L_401499 else goto L_401481;        @40147f
+ L_401481:
+  let v502#w80: u32 = 8;                                     @401481
+  let v186#w81: u64 = 0;                                     @401489
+  goto L_401576;                                             @401494
+ L_401499:
+  exit(1);                                                   @40149e
+ L_4014a3:
+  let v210#w80: u32 = v484;                                  @4014a3
+  if (((u32)(v485 * 4) < (u32)(v210 * 3))) goto L_4014bb else goto L_4015bc; @4014b5
+ L_4014bb:
+  let v453#w80: u32 = φ(L_4015f4: v510, L_4014a3: v484);     @4014bb
+  let v454#w85: u32 = φ(L_4015f4: v511, L_4014a3: v486);     @4014bb
+  let v456#w78: ptr#d15 Bucket = φ(L_4015f4: v509, L_4014a3: v489); @4014bb
+ L_4014c3:
+  let v264#w86: u64 = strlen(v202);                          @4014c3
+ L_4014d1:
+  let v514#w89: u32 = hash_string(v202, v264);               @4014d3
+  let v515#w90: u32 = ((v453 - 1) & v514);                   @4014e0
+ L_4014f2:
+  let v280#w94: ptr#d3 Entry = calloc(1, (v264 + 41));       @4014f2
+  if (v280 == null) goto L_401650 else goto L_4014fe;        @4014f8
+ L_4014fe:
+  memcpy((v280 + 40), v202, (v264 + 1));                     @401509
+ L_40150e:
+  v280->keylen = (u16)v264;                                  @40150e
+  v280->hash = v514;                                         @401517
+  v280->count = 1;                                           @40151a
+  v280->total = v201;                                        @401521
+  v280->bucket = (u8)((v504 - (((v504 / 3) * 3) & 0xffffffff)) & 0xffffffff); @40153f
+  let v300#w106: ptr#d17 Bucket = &v456[v515];               @40154b
+  if (v300->head == null) goto L_40155a else goto L_401555;  @401553
+ L_401555:
+  let v518#w110: u32 = (v487 + 1);                           @401555
+  goto L_40155a;                                             @401555
+ L_40155a:
+  let v462#w110: u32 = φ(L_401555: v518, L_40150e: v487);    @40155a
+  v280->next = v300->head;                                   @40155d
+  v300->head = v280;                                         @401560
+  let v519#w82: u32 = (v485 + 1);                            @401563
+  goto L_401568;                                             @401563
+ L_401568:
+  let v464#w80: u32 = φ(L_4015b2: v484, L_40155a: v453);     @401568
+  let v465#w82: u32 = φ(L_4015b2: v485, L_40155a: v519);     @401568
+  let v466#w85: u32 = φ(L_4015b2: v486, L_40155a: v454);     @401568
+  let v467#w110: u32 = φ(L_4015b2: v487, L_40155a: v462);    @401568
+  let v469#w78: ptr#d15 Bucket = φ(L_4015b2: v489, L_40155a: v456); @401568
+  let v311#w81: u64 = (v5 + 1);                              @401568
+  if ((v311 == 20)) goto L_40165a else goto L_401576;        @401570
+ L_401576:
+  let v484#w80: u32 = φ(L_401481: v502, L_401568: v464);     @401576
+  let v485#w82: u32 = φ(L_401568: v465);                     @401576
+  let v486#w85: u32 = φ(L_401568: v466);                     @401576
+  let v487#w110: u32 = φ(L_401568: v467);                    @401576
+  let v489#w78: ptr#d15 Bucket = φ(L_401481: v501, L_401568: v469); @401576
+  let v5#w81: u64 = φ(L_401481: v186, L_401568: v311);       @401576
+  let v504#w101: u32 = (u32)v5;                              @401576
+  let v201#w100: u64 = (((((v5 & 0xffffffff) - ((((v5 & 0xffffffff) / 5) * 5) & 0xffffffff)) & 0xffffffff) * 10) + 15); @40158f
+  let v202#w87: ptr#d1 i8 = load[8,?]((v5 * 8) + 4202976);   @401594
+  let v206#w126: ptr#d3 Entry = table_find(&stack[-88], v202, (u32)(((v5 & 0xffffffff) / 5) * 5)); @4015a4
+ L_4015a9:
+  if (v206 == null) goto L_4014a3 else goto L_4015b2;        @4015ac
+ L_4015b2:
+  v206->count = (v206->count + 1);                           @4015b2
+  v206->total = (v206->total + v201);                        @4015b6
+  goto L_401568;                                             @4015ba
+ L_4015bc:
+  let v506#w80: u32 = (u32)(v210 * 2);                       @4015c0
+ L_4015d0:
+  let v225#w78: ptr#d15 Bucket = calloc(v506, 8);            @4015d0
+  if (v225 == null) goto L_40160b else goto L_4015d8;        @4015d6
+ L_4015d8:
+  let v229#w132: u32 = 0;                                    @4015d8
+  if ((v210 == 0)) goto L_4015ea else goto L_40163d;         @4015e8
+ L_4015ea:
+  free(v489);                                                @4015ef
+ L_4015f4:
+  let v509#w78: ptr#d15 Bucket = v225;                       @4015f4
+  let v510#w80: u32 = v506;                                  @4015fd
+  let v511#w85: u32 = (v486 + 1);                            @401601
+  goto L_4014bb;                                             @401606
+ L_40160b:
+  exit(1);                                                   @401610
+ L_401615:
+  let v85#w134: ptr#d3 Entry = φ(L_40163d: v237, L_401615: v242); @401615
+  let v241#w134: ptr#d3 Entry = v85;                         @401615
+  let v242#w134: ptr#d3 Entry = v85->next;                   @401618
+  let v245#w135: ptr#d20 Bucket = &v225[((v506 - 1) & v241->hash)]; @401620
+  v241->next = v245->head;                                   @401627
+  v245->head = v241;                                         @40162a
+  if (v242 == null) goto L_401632 else goto L_401615;        @401630
+ L_401632:
+  let v250#w132: u32 = (v66 + 1);                            @401632
+  if ((v250 < v484)) goto L_40163d else goto L_4015ea;       @40163b
+ L_40163d:
+  let v66#w132: u32 = φ(L_4015d8: v229, L_401632: v250);     @40163d
+  let v236#w78: ptr#d15 Bucket = v489;                       @401640
+  let v237#w134: ptr#d3 Entry = v236[v66].head;              @401645
+  if ((v236[v66].head == 0)) goto L_401632 else goto L_401615; @40164c
+ L_401650:
+  exit(1);                                                   @401655
+ L_40165a:
+  if ((v464 == 0)) goto L_4016e7 else goto L_401665;         @40165f
+ L_401665:
+  let v324#w150: u32 = 0;                                    @401665
+  goto L_401686;                                             @40166a
+ L_40166c:
+  putc(10, load[8,?](0x404070 + 0));                         @401678
+ L_40167d:
+  let v359#w150: u32 = (v69 + 1);                            @40167d
+  if ((v359 < v464)) goto L_401686 else goto L_4016e7;       @401684
+ L_401686:
+  let v69#w150: u32 = φ(L_401665: v324, L_40167d: v359);     @401686
+  let v327#w152: ptr#d3 Entry = v469[v69].head;              @40168d
+  if ((v469[v69].head == 0)) goto L_40167d else goto L_401696; @401694
+ L_401696:
+  __printf_chk(1, 0x402105, v69);                            @4016a7
+ L_4016ac:
+  let v115#w152: ptr#d3 Entry = φ(L_401696: v327, L_4016d9: v350); @4016ac
+  __printf_chk(1, 0x402070, (v115 + 40), (u64)v115->keylen, v115->count, v115->total, (u64)v115->bucket, v115->hash); @4016d4
+ L_4016d9:
+  let v350#w152: ptr#d3 Entry = v115->next;                  @4016d9
+  if (v350 == null) goto L_40166c else goto L_4016ac;        @4016e3
+ L_4016e7:
+  table_print_stats(&stack[-88]);                            @4016ec
+ L_4016f1:
+  let v369#w162: ptr#d3 Entry = table_find(&stack[-88], 0x402113); @4016fb
+ L_401700:
+  if (v369 == null) goto L_401725 else goto L_401705;        @401703
+ L_401705:
+  __printf_chk(1, 0x402098, v369->count, v369->total, (u64)v369->bucket); @401720
+ L_401725:
+  let v384#w163: ptr#d3 Entry = table_find(&stack[-88], 0x40211a); @40172f
+ L_401734:
+  __printf_chk(1, 0x402123, v384);                           @401746
+ L_40174b:
+  let v394#w164: i32 = table_delete(&stack[-88], 0x402139);  @401755
+ L_40175a:
+  let v399#w165: i32 = table_delete(&stack[-88], 0x40211a);  @401766
+ L_40176b:
+  __printf_chk(1, 0x4020c8, v394, v399);                     @40177e
+ L_401783:
+  table_print_stats(&stack[-88]);                            @401788
+ L_40178d:
+  if ((v464 == 0)) goto L_4017c6 else goto L_401794;         @401792
+ L_401794:
+  let v413#w166: u32 = 0;                                    @401794
+  goto L_4017a4;                                             @401799
+ L_40179b:
+  let v427#w166: u32 = (v139 + 1);                           @40179b
+  if ((v427 < v464)) goto L_4017a4 else goto L_4017c6;       @4017a2
+ L_4017a4:
+  let v139#w166: u32 = φ(L_401794: v413, L_40179b: v427);    @4017a4
+  let v415#w78: ptr#d15 Bucket = v469;                       @4017a6
+  let v416#w168: ptr#d3 Entry = v415[v139].head;             @4017ab
+  if ((v415[v139].head == 0)) goto L_40179b else goto L_4017b4; @4017b2
+ L_4017b4:
+  let v538#w168: ptr#d3 Entry = φ(L_4017a4: v416, L_4017bf: v539); @4017b4
+  let v155#w168: ptr#d3 Entry = v538;                        @4017b4
+  let v421#w168: ptr#d3 Entry = v155->next;                  @4017b7
+  free(v155);                                                @4017ba
+ L_4017bf:
+  let v539#w168: ptr#d3 Entry = v421;                        @4017c3
+  if (v155->next == null) goto L_40179b else goto L_4017b4;  @4017c2
+ L_4017c6:
+  free(v469);                                                @4017cb
+ L_4017d0:
+  return 0;                                                  @4017e3
+}
+types: struct Bucket { 0: head: ptr Entry } size 8
+       struct Entry { 0: next: ptr Entry; 8: hash: u32; 12: keylen: u16; 16: count: u32; 24: total: u64; 32: bucket: u8 } size 40

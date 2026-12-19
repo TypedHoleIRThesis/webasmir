@@ -1,0 +1,310 @@
+# 03_flexible_array.stripped re-typed by 03_flexible_array.stripped-20261219-000502.sqlite
+
+## claims
+a1 (retracted): declare struct Blob { 0: magic: u16; 2: ver: u8; 3: flags: u8; 4: len: u32; 8: crc: u32; 12: data: u8[48] } size 60
+a2: declare struct Matrix { 0: rows: u32; 4: cols: u32 } size 8
+a3: declare struct HashEntry { 0: hash: u32; 4: len: u32 } size 8
+a4: declare struct Table { 0: count: u32; 4: cap: u32 } size 8
+a5: ?T16 = Blob
+a6: ?T25 = Matrix
+a7: ?T69 = HashEntry
+a8: ?T80 = Table
+a9: ?T14 = u8
+a10: ?T67 = ptr u8
+a11: ?T40 = i64
+a12: declare struct Blob { 0: magic: u16; 2: ver: u8; 3: flags: u8; 4: len: u32; 8: crc: u32; 12: data0: u8; 59: data_last: u8 } size 60
+a13: ?T1 = ptr u8
+a14: ?T2 = u64
+a15: ?T3 = u32
+a16: ?T4 = u64
+a17: ?T7 = u32
+a18: ?T31 = u32
+a19: ?T32 = u32
+a20: ?T41 = u32
+a21: ?T42 = u32
+a22: ?T43 = i64
+a23: ?T44 = u32
+a24: ?T22 = i32
+a25: ?T68 = u64
+a26: ?T75 = u64
+a27: ?T76 = u32
+a28: ?T84 = u32
+a29: ?T89 = i32
+a30: ?T103 = u32
+a31: ?T118 = u32
+a32: ?T126 = u32
+a33: ?T139 = u32
+a34: type(ret of c10) = i32
+a35: ?T97 = ptr u8
+a36: ?T98 = ptr u8
+a37: ?T99 = ptr u8
+a38: ?T100 = ptr u8
+a39: ?T101 = ptr u8
+a40: ?T102 = ptr u8
+a41: ?T120 = ptr u8
+a42: name c1 "crc32"
+a43: name c2 "make_blob"
+a44: name c3 "verify_blob"
+a45: name c4 "make_matrix"
+a46: name c5 "matrix_at"
+a47: name c6 "matrix_mul"
+a48: name c7 "make_entry"
+a49: name c8 "make_table"
+a50: name c9 "table_insert"
+a51: name c10 "main"
+a52: name(param 1 of c1) = "data"
+a53: name(param 2 of c1) = "len"
+a54: name(param 1 of c2) = "flags"
+a55: name(param 2 of c2) = "data"
+a56: name(param 3 of c2) = "len"
+a57: name(param 1 of c3) = "blob"
+a58: name(param 1 of c4) = "rows"
+a59: name(param 2 of c4) = "cols"
+a60: name(param 1 of c5) = "m"
+a61: name(param 2 of c5) = "row"
+a62: name(param 3 of c5) = "col"
+a63: name(param 1 of c6) = "a"
+a64: name(param 2 of c6) = "b"
+a65: name(param 1 of c7) = "str"
+a66: name(param 1 of c8) = "cap"
+a67: name(param 1 of c9) = "table"
+a68: name(param 2 of c9) = "key"
+
+## nogoods
+n1 {a1, a5} [S-Clash] struct Blob: the binary accesses +59, which is inside field data — witness 4016c9: movzx eax, byte ptr [rax + 0x3b]
+
+fn#c1 crc32(data#w1: ptr#d25 u8, len#w2: u64) -> u32
+{
+  let v55#w3: u32 = 0xffffffff;                              @4011b2
+  let v56#w4: u64 = 0;                                       @4011b9
+  while ((v56 < len)) {                                      @401210
+    v55 = (v55 ^ (u32)data[v56]);                            @4011d4
+    let v54#w9: u32 = 0;                                     @4011d7
+    while ((v54 <= 7)) {                                     @401201
+      v55 = ((-(v55 & 1) & 0xedb88320) ^ (v55 >> 1));        @4011f6
+      v54 = (v54 + 1);                                       @4011f9
+    }
+    v56 = (v56 + 1);                                         @401203
+  }
+  return ~v55;                                               @401218
+}
+
+fn#c2 make_blob(flags#w17: u8, data#w18: ptr#d2 u8, len#w19: u32) -> ptr#d3 Blob
+{
+  let v61#w20: ptr#d3 Blob = malloc((len + 12));             @40123c
+  if (v61 == null) {                                         @401245
+    exit(1);                                                 @40124c
+  }
+  v61->magic = 0xc0de;                                       @401255
+  v61->ver = 3;                                              @40125e
+  v61->flags = flags;                                        @40126a
+  v61->len = len;                                            @401274
+  memcpy(&v61->data0, data, len);                            @40128c
+  v61->crc = crc32(&v61->data0, len, &v61->data0);           @4012ab
+  return v61;                                                @4012b3
+}
+types: struct Blob { 0: magic: u16; 2: ver: u8; 3: flags: u8; 4: len: u32; 8: crc: u32; 12: data0: u8; 59: data_last: u8 } size 60
+
+fn#c3 verify_blob(blob#w29: ptr#d3 Blob) -> i32
+{
+  if ((blob->magic == 0xc0de)) {                             @4012cc
+    let v46#w33: u32 = crc32(&blob->data0, blob->len, blob->len); @4012ec
+    if ((blob->crc == v46)) {                                @4012f3
+      let v13#w34: i32 = 1;                                  @4012f5
+    } else {
+      v13 = 0;                                               @4012fc
+    }
+  } else {
+    v13 = 0;                                                 @4012fc
+  }
+  return v13;                                                @401306
+}
+types: struct Blob { 0: magic: u16; 2: ver: u8; 3: flags: u8; 4: len: u32; 8: crc: u32; 12: data0: u8; 59: data_last: u8 } size 60
+
+fn#c4 make_matrix(rows#w35: u32, cols#w36: u32) -> ptr#d4 Matrix
+{
+  let v41#w37: ptr#d4 Matrix = calloc(1, (((rows * cols) + 1) * 8)); @401334
+  if (v41 == null) {                                         @40133d
+    exit(1);                                                 @401344
+  }
+  v41->rows = rows;                                          @401350
+  v41->cols = cols;                                          @401359
+  return v41;                                                @401361
+}
+types: struct Matrix { 0: rows: u32; 4: cols: u32 } size 8
+
+fn#c5 matrix_at(m#w44: ptr#d4 Matrix, row#w45: u32, col#w46: u32) -> ptr#d5 i64
+{
+  return &m[(col + (m->cols * row)) + 1];                    @40139a
+}
+types: struct Matrix { 0: rows: u32; 4: cols: u32 } size 8
+
+fn#c6 matrix_mul(a#w55: ptr#d4 Matrix, b#w56: ptr#d4 Matrix) -> ptr#d4 Matrix
+{
+  let v109#w57: ptr#d4 Matrix = make_matrix(a->rows, b->cols, b->cols); @4013c1
+  let v96#w58: u32 = 0;                                      @4013c5
+  while ((v96 < a->rows)) {                                  @401489
+    let v100#w59: u32 = 0;                                   @4013d1
+    while ((v100 < b->cols)) {                               @401476
+      let v103#w60: i64 = 0;                                 @4013dd
+      let v104#w61: u32 = 0;                                 @4013e5
+      while ((v104 < a->cols)) {                             @401442
+        v103 = (v103 + (load[8,?](&a[((a->cols * v96) + v104)] + 8) * load[8,?](&b[((b->cols * v104) + v100)] + 8))); @401430
+        v104 = (v104 + 1);                                   @401434
+      }
+      store[8](&v109[((v109->cols * v96) + v100)] + 8) = v103; @401463
+      v100 = (v100 + 1);                                     @401468
+    }
+    v96 = (v96 + 1);                                         @40147c
+  }
+  return v109;                                               @401494
+}
+types: struct Matrix { 0: rows: u32; 4: cols: u32 } size 8
+
+fn#c7 make_entry(str#w91: ptr#d25 u8) -> ptr#d9 HashEntry
+{
+  let v73#w92: u64 = strlen(str);                            @4014ad
+  let v75#w94: ptr#d9 HashEntry = malloc((v73 + 9));         @4014c1
+  let v68#w97: u32 = 0x811c9dc5;                             @4014c5
+  if (v75 == null) {                                         @4014d1
+    exit(1);                                                 @4014d8
+  }
+  memcpy((v75 + 8), str, (v73 + 1));                         @4014f7
+  v75->len = (u32)v73;                                       @401506
+  let v69#w101: u64 = 0;                                     @401509
+  while ((v69 < v73)) {                                      @401540
+    let v80#w102: u32 = (v68 ^ (u32)str[v69]);               @401524
+    v68 = (v80 * 0x1000193);                                 @401530
+    v69 = (v69 + 1);                                         @401533
+  }
+  v75->hash = v68;                                           @401549
+  return v75;                                                @401550
+}
+types: struct HashEntry { 0: hash: u32; 4: len: u32 } size 8
+
+fn#c8 make_table(cap#w108: u32) -> ptr#d11 Table
+{
+  let v35#w109: ptr#d11 Table = calloc(1, ((cap + 1) * 8));  @401574
+  if (v35 == null) {                                         @40157d
+    exit(1);                                                 @401584
+  }
+  v35->cap = cap;                                            @401590
+  return v35;                                                @401598
+}
+types: struct Table { 0: count: u32; 4: cap: u32 } size 8
+
+fn#c9 table_insert(table#w114: ptr#d11 Table, key#w115: ptr#d25 u8) -> void
+{
+ L_401599:
+  let v84#w116: u32 = 0;                                     @4015a9
+  goto L_4015e7;                                             @4015b0
+ L_4015b2:
+  let v42#w122: i32 = strcmp((load[8,?](&table[v79] + 8) + 8), key); @4015cc
+ L_4015d1:
+  if ((v42 == 0)) goto L_4015d5 else goto L_4015e3;          @4015d3
+ L_4015d5:
+  let v51#w123: ptr#d9 HashEntry = load[8,?](&table[v79] + 8); @4015dc
+  goto L_40163c;                                             @4015e1
+ L_4015e3:
+  let v86#w116: u32 = (v79 + 1);                             @4015e3
+  goto L_4015e7;                                             @4015e3
+ L_4015e7:
+  let v79#w116: u32 = φ(L_4015e3: v86, L_401599: v84);       @4015e7
+  if ((v79 < table->count)) goto L_4015b2 else goto L_4015f2; @4015f0
+ L_4015f2:
+  if ((table->count == table->cap)) goto L_401603 else goto L_40160a; @401601
+ L_401603:
+  let v59#w123: ptr#d9 HashEntry = 0;                        @401603
+  goto L_40163c;                                             @401608
+ L_40160a:
+ L_401616:
+  let v88#w123: ptr#d9 HashEntry = make_entry(key);          @401616
+  let v65#w129: u32 = table->count;                          @40161e
+  table->count = (v65 + 1);                                  @401627
+  store[8](&table[v65] + 8) = v88;                           @401633
+  goto L_40163c;                                             @401638
+ L_40163c:
+  let v15#w123: ptr#d9 HashEntry = φ(L_401603: v59, L_4015d5: v51, L_401616: v88); @40163c
+  return;                                                    @40163d
+}
+types: struct HashEntry { 0: hash: u32; 4: len: u32 } size 8
+       struct Table { 0: count: u32; 4: cap: u32 } size 8
+
+fn#c10 main() -> i32
+{
+  local local_168: u8;                                       @stack[-168]
+  local local_120: ptr#d25 u8;                               @stack[-120]
+  let v401#w135: ptr#d25 u8 = 0x402008;                      @40164c
+  let v402#w136: ptr#d25 u8 = 0x40200e;                      @401654
+  let v403#w137: ptr#d25 u8 = 0x402013;                      @40165c
+  let v404#w138: ptr#d25 u8 = 0x40200e;                      @401664
+  let v405#w139: ptr#d25 u8 = 0x402019;                      @40166c
+  let v406#w140: ptr#d25 u8 = 0x402008;                      @401674
+  let v376#w141: u32 = 0;                                    @40167c
+  while ((v376 <= 47)) {                                     @4016a6
+    store[1]((&local_168 + v376) + 0) = (u8)((((((v376 * 8) & 0xffffffff) - v376) & 0xffffffff) + 3) & 0xffffffff); @401697
+    v376 = (v376 + 1);                                       @40169e
+  }
+  let v410#w151: ptr#d3 Blob = make_blob(17, &local_168, 48); @4016c1
+  let v134#w152: i32 = verify_blob(v410);                    @4016e3
+  printf(0x402020, (u64)v410->flags, v410->len, v410->crc, v134, (u64)v410->data0, (u64)v410->data_last); @40171a
+  let v415#w153: ptr#d4 Matrix = make_matrix(3, 4);          @401732
+  let v417#w154: ptr#d4 Matrix = make_matrix(4, 2);          @401745
+  let v393#w155: u32 = 0;                                    @401749
+  while ((v393 < v415->rows)) {                              @4017a7
+    let v397#w156: u32 = 0;                                  @401752
+    while ((v397 < v415->cols)) {                            @401798
+      store[8](matrix_at(v415, v393, v397, v393) + 0) = ((v397 + 2) * (v393 + 1)); @401787
+      v397 = (v397 + 1);                                     @40178a
+    }
+    v393 = (v393 + 1);                                       @40179a
+  }
+  let v379#w166: u32 = 0;                                    @4017a9
+  while ((v379 < v417->rows)) {                              @401800
+    let v383#w167: u32 = 0;                                  @4017b2
+    while ((v383 < v417->cols)) {                            @4017f1
+      store[8](matrix_at(v417, v379, v383, v379) + 0) = ((v379 * 2) - v383); @4017e0
+      v383 = (v383 + 1);                                     @4017e3
+    }
+    v379 = (v379 + 1);                                       @4017f3
+  }
+  let v429#w175: ptr#d4 Matrix = matrix_mul(v415, v417, v417); @401815
+  printf(0x40205e, v429->rows, v429->cols);                  @401832
+  let v384#w176: u32 = 0;                                    @401837
+  while ((v384 < v429->rows)) {                              @401899
+    let v388#w177: u32 = 0;                                  @401840
+    while ((v388 < v429->cols)) {                            @401880
+      let v264#w179: ptr#d5 i64 = matrix_at(v429, v384, v388, v384); @401858
+      printf(0x40206d, *v264);                               @40186d
+      v388 = (v388 + 1);                                     @401872
+    }
+    putchar(10);                                             @401887
+    v384 = (v384 + 1);                                       @40188c
+  }
+  let v439#w182: ptr#d11 Table = make_table(8);              @4018a5
+  let v377#w183: u32 = 0;                                    @4018a9
+  while ((v377 <= 5)) {                                      @4018d1
+    table_insert(v439, load[8,?]((&local_120 + (v377 * 8)) + 0), load[8,?]((&local_120 + (v377 * 8)) + 0)); @4018c4
+    v377 = (v377 + 1);                                       @4018c9
+  }
+  printf(0x402074, v439->count, v439->cap);                  @4018ec
+  let v389#w194: u32 = 0;                                    @4018f1
+  while ((v389 < v439->count)) {                             @40194b
+    printf(0x402086, v389, load[4,?](load[8,?](&v439[v389] + 8) + 0), load[4,?](load[8,?](&v439[v389] + 8) + 4), (load[8,?](&v439[v389] + 8) + 8)); @401939
+    v389 = (v389 + 1);                                       @40193e
+  }
+  let v391#w211: u32 = 0;                                    @40194d
+  while ((v391 < v439->count)) {                             @401977
+    free(load[8,?](&v439[v391] + 8));                        @401965
+    v391 = (v391 + 1);                                       @40196a
+  }
+  free(v439);                                                @401980
+  free(v429);                                                @40198c
+  free(v417);                                                @401998
+  free(v415);                                                @4019a4
+  free(v410);                                                @4019b0
+  return 0;                                                  @4019c2
+}
+types: struct Blob { 0: magic: u16; 2: ver: u8; 3: flags: u8; 4: len: u32; 8: crc: u32; 12: data0: u8; 59: data_last: u8 } size 60
+       struct Matrix { 0: rows: u32; 4: cols: u32 } size 8
+       struct Table { 0: count: u32; 4: cap: u32 } size 8

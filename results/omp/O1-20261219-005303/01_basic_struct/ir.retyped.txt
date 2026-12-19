@@ -1,0 +1,154 @@
+# 01_basic_struct.stripped re-typed by 01_basic_struct.stripped-20261219-005310.sqlite
+
+## claims
+a1 (retracted): declare struct Record { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: i8[16]; 84: color1: u8[4]; 88: color2: u8[4]; 92: x: i32; 96: y: i32; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a2 (retracted): ?T1 = Record
+a3: type(v3 of c1) = i64
+a4: type(ret of c1) = i32
+a5 (retracted): dead @401264 of sub_401146
+a6 (retracted): dead @40126c of sub_401146
+a7: declare struct PairI32 { 0: lo: i32; 4: hi: i32 } size 8
+a8: declare struct Colors { 0: r: u8; 1: g: u8; 2: b: u8; 3: a: u8; 4: r2: u8; 5: g2: u8; 6: b2: u8; 7: a2: u8 } size 8
+a9: declare struct Code16 { 0: lo: i8[8]; 8: hi: i8[8] } size 16
+a10 (retracted): declare struct Record { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: colors: Colors; 92: xy: PairI32; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a11 (retracted): ?T1 = Record
+a12 (retracted): declare struct Rec { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: colors: Colors; 92: x: i64; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a13 (retracted): declare struct Rec2 { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: colors: Colors; 92: xy: i32[2]; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a14 (retracted): ?T1 = Rec2
+a15 (retracted): declare struct Rec5 { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: colors: Colors; 92: x: u64; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a16 (retracted): declare struct Exp { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: colors: Colors; 92: x: i32; 96: y: i32; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a17 (retracted): ?T1 = Exp
+a18 (retracted): dead @40126c#1 of sub_401146
+a19 (retracted): declare struct Overlap { 0: x: i32; 4: y: i32; 0: xy: PairI32 } size 8
+a20: declare struct Top { 0: colors: Colors; 8: xy: PairI32 } size 16
+a21: declare struct RecTop { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: top: Top; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
+a22: ?T1 = RecTop
+a23: type(v1 of c1) = u32
+a24: type(v301 of c1) = u32
+a25: type(v6 of c1) = i32
+a26: type(v302 of c1) = i32
+a27: type(v303 of c1) = i32
+a28: type(v304 of c1) = i32
+a29: type(v72 of c1) = i32
+a30: type(v19 of c1) = i32
+a31: type(v121 of c1) = i64
+a32: type(v130 of c1) = i64
+a33: type(v139 of c1) = i64
+a34: type(v222 of c1) = i32
+a35: type(v230 of c1) = i64
+a36: type(v239 of c1) = i64
+a37 (retracted): ?T72 = RecTop
+a38 (retracted): type(v22 of c1) = ptr RecTop
+a39: type(v22 of c1) = ptr i8
+a40: ?T10 = i32
+a41: ?T95 = i32
+
+## nogoods
+n1 {a1, a2} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40126c: mov qword ptr [rbx + 0x5c], 0
+n2 {a1, a2} [S-Clash] struct Record: the binary accesses +76, which is inside field code — witness 40125c: mov qword ptr [rbx + 0x4c], 0
+n3 {a1, a2} [S-Clash] struct Record: the binary accesses +85, which is inside field color1 — witness 401297: mov byte ptr [rbx + 0x55], al
+n4 {a1, a2} [S-Clash] struct Record: the binary accesses +86, which is inside field color1 — witness 40129a: mov byte ptr [rbx + 0x56], r12b
+n5 {a1, a2} [S-Clash] struct Record: the binary accesses +87, which is inside field color1 — witness 40129e: mov byte ptr [rbx + 0x57], 0xff
+n6 {a1, a2} [S-Clash] struct Record: the binary accesses +89, which is inside field color2 — witness 4012c0: mov byte ptr [rbx + 0x59], al
+n7 {a1, a2} [S-Clash] struct Record: the binary accesses +90, which is inside field color2 — witness 4012de: mov byte ptr [rbx + 0x5a], al
+n8 {a1, a2} [S-Clash] struct Record: the binary accesses +91, which is inside field color2 — witness 4012e1: mov byte ptr [rbx + 0x5b], 0xff
+n9 {a5} [E-Dead] dead @401264#1 of sub_401146: no proof (a loop (only acyclic code is encoded)); E-Dead needs premise-level or proved evidence — witness 401264: mov qword ptr [rbx + 0x54], 0
+n10 {a6} [E-Dead] dead @40126c#1 of sub_401146: no proof (a loop (only acyclic code is encoded)); E-Dead needs premise-level or proved evidence — witness 40126c: mov qword ptr [rbx + 0x5c], 0
+n11 {a10, a11} [S-Clash] PairI32 is class agg but the binary uses it as int — witness 4012ec: mov dword ptr [rbx + 0x5c], eax
+n12 {a12} [K-Struct] struct Rec: field x at +92 is not 8-aligned — witness 
+n13 {a13, a14} [S-Clash] i32[2] is class agg but the binary uses it as int — witness 4012ec: mov dword ptr [rbx + 0x5c], eax
+n14 {a13, a14} [S-Clash] struct Rec2: the binary accesses +96, which is inside field xy — witness 4012ef: mov dword ptr [rbx + 0x60], 5
+n15 {a15} [K-Struct] struct Rec5: field x at +92 is not 8-aligned — witness 
+n16 {a16, a17} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 40126c: mov qword ptr [rbx + 0x5c], 0
+n17 {a18} [E-Dead] dead @40126c#1 of sub_401146: no proof (a loop (only acyclic code is encoded)); E-Dead needs premise-level or proved evidence — witness 40126c: mov qword ptr [rbx + 0x5c], 0
+n18 {a19, a7} [K-Struct] struct Overlap: fields x and xy overlap — witness 
+n19 {a19, a7} [K-Struct] struct Overlap: fields xy and y overlap — witness 
+n20 {a21, a22, a26, a29, a34, a37} [S-Clash] Top is class agg but the binary uses it as int — witness 4011c5: add r12d, eax; 4011fe: mov dword ptr [rbx + 0x24], eax; 40120c: mov dword ptr [rbx + 0x28], eax; 401224: mov dword ptr [rbx + 0x38], 0x3e8
+n21 {a21, a37} [S-Clash] struct RecTop: the binary accesses +-8, which is padding (no field) — witness 401429: mov rdx, qword ptr [rbx - 8]
+n22 {a21, a37} [S-Clash] struct RecTop: the binary accesses +24, which is inside field name — witness 401458: mov edx, dword ptr [rbx + 0x18]
+n23 {a21, a37} [S-Clash] struct RecTop: the binary accesses +28, which is inside field name — witness 401455: mov ecx, dword ptr [rbx + 0x1c]
+n24 {a21, a22, a26, a29, a34, a38} [S-Clash] Top is class agg but the binary uses it as int — witness 4011c5: add r12d, eax; 4011fe: mov dword ptr [rbx + 0x24], eax; 40120c: mov dword ptr [rbx + 0x28], eax; 401224: mov dword ptr [rbx + 0x38], 0x3e8
+n25 {a21, a38} [S-Clash] struct RecTop: the binary accesses +-8, which is padding (no field) — witness 401429: mov rdx, qword ptr [rbx - 8]
+n26 {a21, a38} [S-Clash] struct RecTop: the binary accesses +24, which is inside field name — witness 401458: mov edx, dword ptr [rbx + 0x18]
+n27 {a21, a38} [S-Clash] struct RecTop: the binary accesses +28, which is inside field name — witness 401455: mov ecx, dword ptr [rbx + 0x1c]
+
+fn#c1 sub_401146() -> i32
+{
+  local local_536: i32;                                      @stack[-536]
+  local local_48: i32;                                       @stack[-48]
+  let v7#w1: ptr#d1 RecTop = &stack[-504];                   @401157
+  let v3#w3: i64 = 1000;                                     @40115c
+  let v1#w4: u32 = 0xfe01;                                   @401162
+  let v301#w5: u32 = 0x7f80;                                 @401168
+  let v4#w6: i32 = 0;                                        @40116f
+  let v6#w7: i32 = 0;                                        @401175
+  let v302#w8: i32 = 0;                                      @40117a
+  let v303#w9: i32 = 0;                                      @401182
+  let v304#w10: i32 = 0;                                     @40118a
+  do {
+    __snprintf_chk(&local_536, 24, 1, 24, 0x402004, (v6 & 0xffffffff)); @4011b4
+    let v72#w13: i32 = (((((((v6 * (v6 & 0xffffffff)) & 0xffffffff) & 0xffffffff) * 16) & 0xffffffff) + ((v6 * (v6 & 0xffffffff)) & 0xffffffff)) & 0xffffffff); @4011c5
+    let v19#w22: i32 = 14;                                   @4011c8
+    let v20#w1: ptr#d1 RecTop = v7;                          @4011d5
+    if ((v19 == 0)) goto L_4011d8 else goto L_4011d5;        @4011d5
+    v19 = (v19 - 1);                                         @4011d5
+    v20->id = 0;                                             @4011d5
+    v20 = &v20->name;                                        @4011d5
+    v7->id = (v6 + 1000);                                    @4011df
+    strncpy(&v7->name, &local_536, 23);                      @4011f0
+    v7->a = v4;                                              @4011f5
+    v7->b = (u32)(v4 * 2);                                   @4011fe
+    v7->c = ((u32)(v6 * (v6 & 0xffffffff)) * 1000);          @40120c
+    v7->d = 0;                                               @40120f
+    v7->e = 0;                                               @401216
+    v7->f = 0;                                               @40121d
+    v7->g = 1000;                                            @401224
+    v7->h = 1000;                                            @40122b
+    v7->k = 1000;                                            @401232
+    v7->flags = (u16)v6;                                     @401239
+    v7->active = 1;                                          @40123d
+    v7->ts = ((((u32)v6 & 3) * 250) + 500);                  @401254
+    store[8](v7 + 76) = 0;                                   @40125c
+    store[8](v7 + 84) = 0;                                   @401264
+    store[8](v7 + 92) = 0;                                   @40126c
+    strncpy(&v7->code, &local_536, 15);                      @40127e
+    v7->top.colors.r = (u8)(0xffffff80 - v301);              @40128f
+    v7->top.colors.g = (u8)-v1;                              @401297
+    v7->top.colors.b = (u8)v72;                              @40129a
+    v7->top.colors.a = 255;                                  @40129e
+    v7->top.colors.r2 = (u8)(v301 / 255);                    @4012b2
+    v7->top.colors.g2 = (u8)(v1 / 255);                      @4012c0
+    v7->top.colors.b2 = (u8)(((((((((v72 & 0xffffffff) & 0xffffffff) * 128) & 0xffffffff) - (v72 & 0xffffffff)) & 0xffffffff) + 0x7f80) & 0xffffffff) / 255); @4012de
+    v7->top.colors.a2 = 255;                                 @4012e1
+    v7->top.xy.lo = (v4 + 0x1f40);                           @4012ec
+    v7->top.xy.hi = 5;                                       @4012ef
+    let v121#w57: i64 = (v3 * (s64)v7->k);                   @4012fa
+    let v130#w60: i64 = (v3 * (s64)v7->h);                   @40131d
+    let v139#w63: i64 = (v3 * (s64)v7->g);                   @401340
+    v7->g = (u32)((u64)(⟨(0x20c49ba5e353f7cf<64> Mull (signed) vvar_139{reg 24})⟩ >>s 71) - (v139 >>s 63)); @40135c
+    v7->h = (u32)((u64)(⟨(0x20c49ba5e353f7cf<64> Mull (signed) vvar_130{reg 24})⟩ >>s 71) - (v130 >>s 63)); @40135f
+    v7->k = (u32)((u64)(⟨(0x20c49ba5e353f7cf<64> Mull (signed) vvar_121{reg 24})⟩ >>s 71) - (v121 >>s 63)); @401362
+    v302 = (v302 + v7->c);                                   @401368
+    v303 = (v303 + v7->b);                                   @40136f
+    v304 = (v304 + v7->a);                                   @401376
+    v6 = (v6 + 1);                                           @40137a
+    v7 = (v7 + 112);                                         @40137e
+    v4 = (v4 + 1000);                                        @401382
+    v301 = (v301 + 0x1dc4);                                  @401390
+    v1 = (v1 - 0x13d8);                                      @401394
+    v3 = (v3 + 100);                                         @40139b
+  } while ((v6 != 4));                                       @4013a3
+  let v22#w84: ptr#d3 i8 = &stack[-496];                     @401412
+  do {
+    __printf_chk(1, 0x402028, load[8,⊤](v22 + -8), v22, (u64)load[2,⊤](v22 + 92), (u64)load[1,⊤](v22 + 94), load[8,⊤](v22 + 96)); @401450
+    __printf_chk(1, 0x402058, load[4,⊤](v22 + 24), load[4,⊤](v22 + 28), load[4,⊤](v22 + 32), load[4,int](v22 + 48), load[4,int](v22 + 52), load[4,int](v22 + 56)); @40147a
+    let v222#w86: i32 = load[4,int](v22 + 84);               @40148b
+    let v230#w87: i64 = ((((s64)load[4,int](v22 + 48) * (s64)load[4,int](v22 + 48)) + ((s64)load[4,int](v22 + 52) * (s64)load[4,int](v22 + 52))) + ((s64)load[4,int](v22 + 56) * (s64)load[4,int](v22 + 56))); @4014aa
+    let v239#w99: i64 = ((v222 & 0xffffffff) * ((((u64)(⟨(vvar_230{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v230 >>s 63)) & 0xffffffff) & 0xffffffff)); @4014c4
+    __printf_chk(1, 0x402080, (v22 + 60), (u64)load[1,⊤](v22 + 76), (u64)load[1,⊤](v22 + 77), (u64)load[1,⊤](v22 + 78), (u64)load[1,⊤](v22 + 79), v222, load[4,⊤](v22 + 88), ((u64)(⟨(vvar_239{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v239 >>s 63))); @401503
+    v22 = (v22 + 112);                                       @401508
+  } while ((v22 != &local_48));                              @401513
+  __printf_chk(1, 0x40200c, ((((u64)(⟨((Conv(32->s64, vvar_321{stack -540}) * 0xfa<64>) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((((s64)v304 * 250) >>s 63) & 0xffffffff)) & 0xffffffff) & 0xffffffff), ((((u64)(⟨((Conv(32->s64, vvar_320{stack -544}) * 0xfa<64>) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((((s64)v303 * 250) >>s 63) & 0xffffffff)) & 0xffffffff) & 0xffffffff), ((((u64)(⟨((Conv(32->s64, vvar_319{stack -548}) * 0xfa<64>) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (((s64)v302 * 250) >>s 63)) & 0xffffffff) & 0xffffffff)); @401530
+  return 0;                                                  @40154b
+}
+types: struct RecTop { 0: id: i64; 8: name: i8[24]; 32: a: i32; 36: b: i32; 40: c: i32; 44: d: i32; 48: e: i32; 52: f: i32; 56: g: i32; 60: h: i32; 64: k: i32; 68: code: Code16; 84: top: Top; 100: flags: u16; 102: active: u8; 104: ts: i64 } size 112
