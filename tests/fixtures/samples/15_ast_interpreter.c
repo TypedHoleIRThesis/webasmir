@@ -20,7 +20,7 @@ typedef enum ValueTag {
 typedef struct Value {
     ValueTag tag;
     union {
-        double num;
+        int64_t num;
         int    boolean;
         struct {
             char  *chars;
@@ -108,7 +108,7 @@ static Node *node_new(NodeKind k)
     return n;
 }
 
-static Node *lit_num(double v)
+static Node *lit_num(int64_t v)
 {
     Node *n = node_new(N_LITERAL);
     n->u.literal.tag = V_NUM;
@@ -186,7 +186,7 @@ static Node *seq_of(Node **items, unsigned count)
     return n;
 }
 
-static Value mk_num(double d)  { Value v; v.tag = V_NUM;  v.as.num = d;    return v; }
+static Value mk_num(int64_t d) { Value v; v.tag = V_NUM;  v.as.num = d;    return v; }
 static Value mk_bool(int b)    { Value v; v.tag = V_BOOL; v.as.boolean = b; return v; }
 static Value mk_nil(void)      { Value v; memset(&v, 0, sizeof(v)); v.tag = V_NIL; return v; }
 
@@ -206,7 +206,7 @@ static Value *env_slot(Env *e, const char *name)
 static int truthy(const Value *v)
 {
     switch (v->tag) {
-    case V_NUM:  return v->as.num != 0.0;
+    case V_NUM:  return v->as.num != 0;
     case V_BOOL: return v->as.boolean;
     case V_STR:  return v->as.str.len != 0;
     case V_NIL:  return 0;
@@ -234,7 +234,7 @@ static Value apply_binary(OpCode op, Value a, Value b)
     case OP_ADD: return mk_num(a.as.num + b.as.num);
     case OP_SUB: return mk_num(a.as.num - b.as.num);
     case OP_MUL: return mk_num(a.as.num * b.as.num);
-    case OP_DIV: return mk_num(b.as.num == 0.0 ? 0.0 : a.as.num / b.as.num);
+    case OP_DIV: return mk_num(b.as.num == 0 ? 0 : a.as.num / b.as.num);
     case OP_LT:  return mk_bool(a.as.num < b.as.num);
     case OP_GT:  return mk_bool(a.as.num > b.as.num);
     case OP_EQ:  return mk_bool(a.as.num == b.as.num);
@@ -251,7 +251,7 @@ static Value builtin(const char *name, Value arg)
     if (strcmp(name, "sqr") == 0)
         return mk_num(arg.as.num * arg.as.num);
     if (strcmp(name, "len") == 0)
-        return mk_num(arg.tag == V_STR ? (double)arg.as.str.len : 0.0);
+        return mk_num(arg.tag == V_STR ? (int64_t)arg.as.str.len : 0);
     return mk_nil();
 }
 
@@ -307,7 +307,7 @@ static Value eval(Node *n, Env *env)
 static void value_print(const Value *v)
 {
     switch (v->tag) {
-    case V_NUM:  printf("%.4f", v->as.num); break;
+    case V_NUM:  printf("%lld", (long long)v->as.num); break;
     case V_BOOL: printf("%s", v->as.boolean ? "true" : "false"); break;
     case V_STR:  printf("\"%s\"(%zu)", v->as.str.chars, v->as.str.len); break;
     case V_NIL:  printf("nil"); break;
@@ -425,9 +425,9 @@ int main(void)
     uint32_t i;
 
     /* x = 12; y = x*3 - 4; z = if (y > 20) sqr(x) else abs(0-y); msg = "val:"++"ok"; z + len(msg) */
-    stmts[0] = assign("x", lit_num(12.0));
-    stmts[1] = assign("y", binary(OP_SUB, binary(OP_MUL, var_ref("x"), lit_num(3.0)), lit_num(4.0)));
-    stmts[2] = assign("z", if_expr(binary(OP_GT, var_ref("y"), lit_num(20.0)),
+    stmts[0] = assign("x", lit_num(12));
+    stmts[1] = assign("y", binary(OP_SUB, binary(OP_MUL, var_ref("x"), lit_num(3)), lit_num(4)));
+    stmts[2] = assign("z", if_expr(binary(OP_GT, var_ref("y"), lit_num(20)),
                                    call1("sqr", var_ref("x")),
                                    call1("abs", unary(OP_NEG, var_ref("y")))));
     stmts[3] = assign("msg", binary(OP_CONCAT, lit_str("val:"), lit_str("ok")));

@@ -1,0 +1,254 @@
+# 12_bitfields_packed.stripped re-typed by 12_bitfields_packed.stripped-20261219-014435.sqlite
+
+## claims
+a1 (retracted): type(v7 of sub_401136) = u64
+a2 (retracted): declare struct Packed64 { 0: lo: u8; 0: all: u64 } size 8
+a3 (retracted): declare struct Packed64 { 0: lo: u8 } size 8
+a4 (retracted): ?T2 = Packed64
+a5: ?T2 = u8[8]
+a6: type(v7 of sub_401136) = u8[8]
+a7: type(param 1 of c1) = ptr i8
+a8: ?T4 = u64
+a9: ?T44 = u16
+a10: ?T61 = u32
+a11: ?T167 = u16
+a12: ?T176 = u32
+a13: ?T174 = u64
+a14: ?T6 = u64
+a15: ?T8 = u8
+a16: ?T14 = u64
+a17: ?T15 = u8
+a18: ?T19 = u8
+a19: ?T29 = u8
+a20: ?T30 = u8
+a21: ?T33 = u16
+a22: ?T34 = u16
+a23: ?T37 = u16
+a24: ?T39 = u8
+a25: ?T40 = u8
+a26: ?T43 = u16
+a27: ?T45 = u16
+a28: ?T56 = u8
+a29: ?T62 = u8
+a30: ?T63 = u8
+a31: ?T66 = u8
+a32: ?T67 = u8
+a33: ?T70 = u16
+a34: ?T71 = u16
+a35: ?T74 = u16
+a36: ?T76 = u8
+a37: ?T77 = u8
+a38: ?T80 = u16
+a39: ?T81 = u16
+a40: ?T82 = u16
+a41: ?T83 = u8
+a42: ?T90 = u32
+a43: ?T91 = u8
+a44: ?T92 = u8
+a45: ?T95 = u8
+a46: ?T96 = u8
+a47: ?T99 = u16
+a48: ?T100 = u16
+a49: ?T103 = u16
+a50: ?T104 = u8
+a51: ?T105 = u8
+a52: ?T108 = u16
+a53: ?T109 = u16
+a54: ?T110 = u8
+a55: ?T115 = u32
+a56: ?T116 = u8
+a57: ?T117 = u8
+a58: ?T120 = u8
+a59: ?T121 = u8
+a60: ?T122 = u16
+a61: ?T123 = u16
+a62: ?T126 = u16
+a63: ?T128 = u8
+a64: ?T129 = u8
+a65: ?T130 = u16
+a66: ?T131 = u16
+a67: ?T132 = u16
+a68: ?T143 = u8
+a69: ?T148 = u32
+a70: ?T149 = u8
+a71: ?T150 = u8
+a72: ?T153 = i32
+a73: ?T154 = u64
+a74: ?T156 = u64
+a75 (retracted): ?T158 = u32
+a76: ?T162 = u8
+a77: ?T165 = i16
+a78 (retracted): ?T158 = u64
+a79: ?T169 = u64
+a80: ?T171 = u8
+a81: ?T179 = u8
+a82: ?T181 = u8
+a83: ?T216 = u8
+a84: ?T217 = u32
+a85: ?T218 = u32
+a86: ?T220 = u8
+a87: type(ret of c2) = i32
+a88: ?T226 = u32
+a89: ?T210 = u64
+a90: ?T207 = u32
+a91: ?T206 = u32
+a92: ?T208 = u32
+a93: ?T209 = u32
+a94: ?T205 = u32
+a95: ?T211 = u32
+a96: ?T212 = u32
+a97: ?T213 = u32
+a98: ?T214 = u32
+a99: ?T215 = u32
+a100: ?T5 = u32
+a101: ?T13 = u32
+a102 (retracted): ?T200 = u64
+a103 (retracted): ?T225 = ptr void
+a104 (retracted): ?T227 = i32
+a105 (retracted): ?T200 = f32
+a106 (retracted): ?T225 = f32
+a107 (retracted): ?T227 = f32
+a108: ?T225 = u8
+a109: ?T200 = u8
+a110: ?T227 = u8
+a111: name c2 "main"
+a112: name c1 "show_packed"
+a113: declare struct PackedRecord { 0: w0: u16; 2: w2: u16; 4: stamp: u32; 8: flags: u8 } size 12
+a114: name(param 1 of c1) = "label"
+a115: name(param 2 of c1) = "data"
+
+## nogoods
+n1 {a1} [S-Clash] u64 is [8,8,int] but the binary accesses 1 bytes — witness 401154: movzx r8d, byte ptr [rsi]
+n2 {a2} [K-Struct] struct Packed64: fields all and lo overlap — witness 
+n3 {a3, a4} [S-Clash] u8 is [1,1,int] but the binary accesses 8 bytes — witness 40113d: mov rdi, qword ptr [rsi]
+n4 {a75} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 40144c: call 0x401040
+n5 {a78} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4013e7: shl r9d, 6
+
+fn#c1 show_packed(label#w1: ptr#d23 i8, data#w2: ptr#d1 u8[8]) -> void
+{
+  let v7#w3: u8[8] = load[8,⊤](data + 0);                    @40113d
+  let v12#w4: u8[8] = (u32)(*data)[0];                       @401154
+  return;                                                    @4011ac
+}
+
+fn#c2 main() -> i32
+{
+  local local_152: u64;                                      @stack[-152]
+  local local_128: u64;                                      @stack[-128]
+  local local_120: u8;                                       @stack[-120]
+  local local_94: u8;                                        @stack[-94]
+  local local_93: u8;                                        @stack[-93]
+  local local_88: u16;                                       @stack[-88]
+  local local_84: u32;                                       @stack[-84]
+  local local_80: u8;                                        @stack[-80]
+  local local_74: u16;                                       @stack[-74]
+  local local_62: u16;                                       @stack[-62]
+  local local_50: u16;                                       @stack[-50]
+  local local_40: u8[8];                                     @stack[-40]
+  local local_32: u8[8];                                     @stack[-32]
+  local_128 = 0;                                             @4011b3
+  let v286#w6: u32 = 3;                                      @4011bc
+  let v43#w7: u64 = ((0xfff0000000000fff & local_128) | 0x123456000); @4011dd
+  local_128 = v43;                                           @4011e3
+  let v287#w10: u8 = (u8)(((u32)(v43 >> 8) & 0xfffffff1) | 10); @4011ee
+  let v288#w16: u64 = local_128;                             @4011f7
+  local_128 = 0;                                             @4011fc
+  let v289#w17: u32 = 135;                                   @401205
+  let v48#w18: u64 = (0xfff0000000000fff & local_128);       @40120a
+  local_128 = (0x7fff88200000 | v48);                        @401229
+  let v290#w21: u8 = (u8)((u32)(v48 >> 56) | 0xffffff80);    @401231
+  let v291#w26: u8 = (u8)(((u32)(v48 >> 8) & 0xfffffff1) | 10); @40123b
+  let v292#w32: u64 = local_128;                             @401244
+  show_packed(0x402151, &local_32, (u8)((u32)(v48 >> 56) | 0xffffff80), (0x7fff88200000 | v48)); @401253
+  show_packed(0x40215d, &local_40);                          @401262
+  let v296#w40: u8 = (u8)((u32)(v295 & 0xfffffff0) | 1);     @401272
+  let v298#w45: u16 = ((v297 & 0xff00) | (u16)v296);         @401272
+  let v299#w50: u16 = ((v298 & 15) | 0xf030);                @401282
+  let v301#w53: u8 = (u8)((u32)(v300 & 0xffffff80) | 66);    @401292
+  let v80#w58: u16 = (u64)load[2,?](&stack[-86] + 0);        @401296
+  let v82#w60: u16 = ((v80 & 0xffffffffffff0000) | (u64)((u16)v80 & 0xfc7f)); @40129b
+  store[2](&stack[-86] + 0) = (u16)((v82 & 0xffffffffffff00ff) | ((u64)((u8)(v82 >> 8) | 3) * 256)); @4012a5
+  let v302#w73: u8 = (u8)((u32)((u8)(v82 >> 8) | 3) | 4);    @4012af
+  let v303#w79: u32 = 0x6553f100;                            @4012b3
+  let v305#w80: u8 = (u8)((u32)(v304 & 0xffffffe0) | 3);     @4012c6
+  let v307#w85: u8 = (u8)((u32)(v306 & 0xfffffff0) | 3);     @4012d5
+  let v309#w90: u16 = ((v308 & 0xff00) | (u16)v307);         @4012d5
+  let v310#w95: u16 = ((v309 & 15) | 0x19c0);                @4012e5
+  let v312#w98: u8 = (u8)((u32)(v311 & 0xffffff80) | 41);    @4012f5
+  let v101#w103: u16 = (u64)local_74;                        @4012f9
+  let v102#w105: u16 = ((u16)v101 & 0xfc7f);                 @4012fe
+  let v104#w107: u16 = (v102 | 384);                         @401302
+  local_74 = v104;                                           @401309
+  let v313#w109: u8 = (u8)((u32)(((((v101 & 0xffffffffffff0000) | (u64)v102) & 0xffffffffffff0000) | (u64)v104) >> 8) | 4); @401313
+  let v314#w117: u32 = 0x6553f13c;                           @401317
+  let v316#w118: u8 = (u8)((u32)(v315 & 0xffffffe0) | 12);   @40132a
+  let v318#w123: u8 = (u8)((u32)(v317 & 0xfffffff0) | 7);    @401339
+  let v320#w128: u16 = ((v319 & 0xff00) | (u16)v318);        @401339
+  let v321#w133: u16 = (v320 & 15);                          @40133d
+  let v323#w135: u8 = (u8)((u32)(v322 & 0xffffff80) | 99);   @40134e
+  let v118#w140: u16 = (u64)local_62;                        @401352
+  let v119#w142: u16 = ((u16)v118 & 0xfc7f);                 @401357
+  local_62 = v119;                                           @40135e
+  let v324#w144: u8 = (u8)((u32)(((v118 & 0xffffffffffff0000) | (u64)v119) >> 8) | 4); @401368
+  let v325#w150: u32 = 0x6553f178;                           @40136c
+  let v327#w151: u8 = (u8)((u32)(v326 & 0xffffffe0) | 10);   @40137f
+  let v329#w156: u8 = (v328 | 15);                           @401383
+  let v331#w159: u16 = ((v330 & 0xff00) | (u16)v329);        @401383
+  let v332#w164: u16 = ((v331 & 15) | 0x8000);               @401394
+  let v334#w167: u8 = (v333 | 127);                          @401399
+  let v131#w170: u16 = (u64)local_50;                        @40139e
+  let v133#w172: u16 = ((v131 & 0xffffffffffff0000) | (u64)((u16)v131 & 0xfc7f)); @4013a3
+  local_50 = (u16)((v133 & 0xffffffffffff00ff) | ((u64)((u8)(v133 >> 8) | 2) * 256)); @4013ad
+  let v335#w185: u8 = (u8)((u32)((u8)(v133 >> 8) | 2) | 4);  @4013b7
+  let v336#w191: u32 = 0x6553f1b4;                           @4013bb
+  let v338#w192: u8 = (u8)((u32)(v337 & 0xffffffe0) | 14);   @4013ce
+  let v2#w197: i32 = 0;                                      @4013d2
+  do {
+    let v146#w198: i32 = v2;                                 @4013d7
+    let v147#w199: u64 = (v146 * 2);                         @4013d9
+    let v148#w202: u64 = (v147 + v146);                      @4013dd
+    let v150#w205: ?T158 = (((u64)load[2,?]((&stack[-86] + (v148 * 4)) + 0) * 64) & 0xffffffff); @4013e7
+    let v156#w211: u8 = (u32)load[1,?]((&stack[-86] + (v148 * 4)) + 0); @4013f0
+    let v160#w215: i16 = (u64)(load[2,?]((&local_88 + (v148 * 4)) + 0) >>s 4); @4013ff
+    let v161#w221: u64 = (v147 + v146);                      @401402
+    let v162#w224: u8 = (u32)load[1,?]((&local_88 + (v161 * 4)) + 0); @401406
+    local_152 = load[4,?]((&local_84 + (v161 * 4)) + 0);     @401416
+    let v172#w234: u8 = (u64)load[1,?]((&stack[-85] + ((v147 + v146) * 4)) + 0); @401427
+    __printf_chk(1, 0x402060, (v162 & 15), v160, (v156 & 127), ((((v150 & 0xffffffffffff0000) | (((v150 & 0xffff) >>s 13) & 0xffff)) & 0xffffffff) & 0xffffffff), ((u32)((v172 & 0xffffffffffffff00) | (((v172 & 255) >> 2) & 255)) & 1), (u64)(load[1,?]((&local_80 + ((v147 + v146) * 4)) + 0) & 31)); @40144c
+    v2 = (v2 + 1);                                           @401451
+  } while ((v2 != 4));                                       @40145b
+  let v342#w263: u32 = 0;                                    @401461
+  let v343#w264: u32 = 2;                                    @401466
+  let v344#w265: u32 = 0xaabbccdd;                           @40146b
+  let v345#w266: u32 = 7;                                    @401473
+  let v346#w267: u32 = 129;                                  @40147a
+  let v347#w268: u64 = 0x17979d0c2e715807;                   @401489
+  let v348#w269: u32 = 412;                                  @40148e
+  let v349#w270: u32 = 41;                                   @401495
+  let v350#w271: u32 = 3;                                    @40149c
+  let v351#w272: u32 = 12;                                   @4014a3
+  let v352#w273: u32 = 300;                                  @4014aa
+  let v24#w274: ptr#d19 u8 = &local_120;                     @4014b1
+  let v16#w276: ptr#d19 u8 = &local_120;                     @4014bb
+  let v17#w277: u32 = 0;                                     @4014be
+  do {
+    let v201#w278: u32 = (((((v17 * 32) & 0xffffffff) - v17) & 0xffffffff) & 0xffffffff); @4014ca
+    let v202#w281: u8 = ((u8)v201 + *v16);                   @4014cc
+    v17 = (u32)((v201 & 0xffffffffffffff00) | (u64)v202);    @4014cc
+    v16 = (v16 + 1);                                         @4014ce
+  } while ((v16 != &local_94));                              @4014d5
+  local_152 = 0x2e715807;                                    @4014df
+  let v355#w289: u32 = 0x17979d0c;                           @4014e4
+  __printf_chk(1, 0x4020a0, 2, 0xaabbccdd, 7, 129, local_152, (u64)v202); @401511
+  __printf_chk(1, 0x402169);                                 @401525
+  do {
+    __printf_chk(1, 0x402175, (u64)*v24);                    @401544
+    v24 = (v24 + 1);                                         @401549
+  } while ((v24 != &local_93));                              @401550
+  putc(10, load[8,?](0x404038 + 0));                         @40155e
+  local_152 = 0xfeed;                                        @401567
+  __printf_chk(1, 0x4020e8, 0xfeedface4cb11a6b, 0x1a6b, 0x4cb1, 0xface, local_152); @401596
+  __printf_chk(1, 0x402120, 43, 9, 3, 17, local_152);        @4015c7
+  return 0;                                                  @4015da
+}
+holes: ?T158 :: [4/8,4/8,int]

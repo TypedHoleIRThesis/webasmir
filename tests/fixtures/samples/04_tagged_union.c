@@ -24,17 +24,18 @@ typedef struct LoginBody {
     uint32_t client_ver;
 } LoginBody;
 
+/* Coordinates are fixed-point milli-units (x1000). */
 typedef struct MoveBody {
     int32_t entity;
     struct {
-        float x;
-        float y;
-        float z;
+        int32_t x;
+        int32_t y;
+        int32_t z;
     } from;
     struct {
-        float x;
-        float y;
-        float z;
+        int32_t x;
+        int32_t y;
+        int32_t z;
     } to;
     uint16_t duration_ms;
 } MoveBody;
@@ -96,13 +97,14 @@ static void make_login(Message *m, const char *user, uint32_t ver)
     m->body.login.client_ver = ver;
 }
 
-static void make_move(Message *m, int32_t ent, float dx, float dy, float dz)
+/* dx, dy, dz are in milli-units. */
+static void make_move(Message *m, int32_t ent, int32_t dx, int32_t dy, int32_t dz)
 {
     msg_init(m, MSG_MOVE);
     m->body.move.entity      = ent;
-    m->body.move.from.x      = (float)ent;
-    m->body.move.from.y      = (float)ent * 2.0f;
-    m->body.move.from.z      = 0.0f;
+    m->body.move.from.x      = ent * 1000;
+    m->body.move.from.y      = ent * 2000;
+    m->body.move.from.z      = 0;
     m->body.move.to.x        = m->body.move.from.x + dx;
     m->body.move.to.y        = m->body.move.from.y + dy;
     m->body.move.to.z        = m->body.move.from.z + dz;
@@ -153,8 +155,8 @@ static uint32_t msg_checksum(const Message *m)
         break;
     case MSG_MOVE:
         sum ^= (uint32_t)m->body.move.entity;
-        sum += (uint32_t)(m->body.move.to.x * 100.0f);
-        sum += (uint32_t)(m->body.move.to.y * 100.0f);
+        sum += (uint32_t)(m->body.move.to.x / 10);    /* centi-units */
+        sum += (uint32_t)(m->body.move.to.y / 10);
         sum += m->body.move.duration_ms;
         break;
     case MSG_CHAT:
@@ -197,11 +199,11 @@ static void msg_print(const Message *m)
         break;
     case MSG_MOVE:
         BENCH_OUTPUT(
-            printf("MOVE ent=%d (%.1f,%.1f,%.1f)->(%.1f,%.1f,%.1f) %ums\n",
+            printf("MOVE ent=%d (%d,%d,%d)->(%d,%d,%d) %ums\n",
                    m->body.move.entity, m->body.move.from.x, m->body.move.from.y,
                    m->body.move.from.z, m->body.move.to.x, m->body.move.to.y,
                    m->body.move.to.z, m->body.move.duration_ms),
-            printf("%d %.1f %.1f %.1f %.1f %.1f %.1f %u\n",
+            printf("%d %d %d %d %d %d %d %u\n",
                    m->body.move.entity, m->body.move.from.x, m->body.move.from.y,
                    m->body.move.from.z, m->body.move.to.x, m->body.move.to.y,
                    m->body.move.to.z, m->body.move.duration_ms));
@@ -235,7 +237,7 @@ int main(void)
 
     make_ping(&queue[0], 0xdeadbeefcafe1234ull);
     make_login(&queue[1], "operator", 0x00030201u);
-    make_move(&queue[2], 42, 1.5f, -2.25f, 0.75f);
+    make_move(&queue[2], 42, 1500, -2250, 750);
     make_chat(&queue[3], 7, "type recovery under test");
     make_blob(&queue[4], 99, 24);
     make_error(&queue[5], -11, "unsupported opcode");

@@ -1,0 +1,13 @@
+{
+ "mcpServers": {
+  "asmwebir": {
+   "type": "stdio",
+   "command": "/Users/khanh.cao/Documents/Personal/thesis/webasmir/.venv/bin/asmwebir-mcp",
+   "cwd": "/Users/khanh.cao/Documents/Personal/thesis/webasmir",
+   "env": {
+    "ASMWEBIR_LOG_DIR": "/Users/khanh.cao/Documents/Personal/thesis/webasmir/results/omp/O1-20261219-005303/05_anon_union/log"
+   },
+   "timeout": 600000
+  }
+ }
+}

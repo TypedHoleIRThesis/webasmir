@@ -32,7 +32,7 @@ typedef struct EventMouse {
 typedef struct EventResize {
     uint16_t width;
     uint16_t height;
-    float    dpi_scale;
+    int32_t  dpi_scale;                 /* milli-units: 1000 = 1x */
 } EventResize;
 
 typedef struct EventText {
@@ -210,9 +210,9 @@ static void event_print(void *elem, size_t i, void *user)
         break;
     case EV_RESIZE:
         BENCH_OUTPUT(
-            printf("RESIZE %ux%u dpi=%.2f\n", e->data.resize.width,
+            printf("RESIZE %ux%u dpi_milli=%d\n", e->data.resize.width,
                    e->data.resize.height, e->data.resize.dpi_scale),
-            printf("%u %u %.2f\n", e->data.resize.width,
+            printf("%u %u %d\n", e->data.resize.width,
                    e->data.resize.height, e->data.resize.dpi_scale));
         break;
     case EV_TEXT:
@@ -268,7 +268,7 @@ int main(void)
             ev.kind = EV_RESIZE;
             ev.data.resize.width = (uint16_t)(800 + i * 16);
             ev.data.resize.height = (uint16_t)(600 + i * 9);
-            ev.data.resize.dpi_scale = 1.0f + 0.25f * (float)(i % 3);
+            ev.data.resize.dpi_scale = 1000 + 250 * (int32_t)(i % 3);
             break;
         default:
             ev.kind = EV_TEXT;
@@ -315,7 +315,7 @@ int main(void)
 
         k->code = 0x1b; k->pressed = 1;
         m->x = 11; m->y = 22; m->buttons = 4;
-        r->width = 1920; r->height = 1080; r->dpi_scale = 2.0f;
+        r->width = 1920; r->height = 1080; r->dpi_scale = 2000;
         snprintf(s, 32, "arena string");
         BENCH_OUTPUT(
             printf("arena: used=%zu high=%zu allocs=%u key=%u mouse=(%d,%d) res=%ux%u '%s'\n",

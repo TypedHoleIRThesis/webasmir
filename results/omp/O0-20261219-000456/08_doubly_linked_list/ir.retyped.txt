@@ -1,0 +1,278 @@
+# 08_doubly_linked_list.stripped re-typed by 08_doubly_linked_list.stripped-20261219-000502.sqlite
+
+## claims
+a1 (retracted): declare struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: u64; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a2 (retracted): ?T1 = Node
+a3: declare struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: ?T11; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+a4: ?T1 = Node
+a5: type(param 3 of c6) = ptr i8
+a6: type(param 2 of c7) = ptr i8
+a7: type(v141 of c10) = i32
+a8: type(v142 of c10) = i32
+a9: type(v143 of c10) = i32
+a10: type(v144 of c10) = i32
+a11: type(v145 of c10) = i32
+a12: type(v146 of c10) = i32
+a13: type(v147 of c10) = i32
+a14: type(v148 of c10) = i32
+a15: type(v149 of c10) = i32
+a16: type(v150 of c10) = i32
+a17: type(v151 of c10) = i32
+a18: type(v152 of c10) = i32
+a19: type(v139 of c10) = i32
+a20: type(v10 of c10) = ptr i8
+a21: type(v11 of c10) = ptr i8
+a22: type(ret of c10) = i32
+a23: type(v97 of c7) = i32
+a24: type(v100 of c7) = i32
+a25: ?T32 = i32
+a26: ?T46 = u64
+a27: ?T47 = u64
+a28: ?T48 = u64
+a29 (retracted): dead @4015e9 of sub_401592
+a30 (retracted): dead @4015df of sub_401592
+a31 (retracted): dead @4015e9#0 of sub_401592
+a32 (retracted): dead @4015e9#1 of sub_401592
+a33 (retracted): dead @4015df#1 of sub_401592
+a34: name c1 "list_init"
+a35: name(param 2 of c1) = "capacity"
+a36: name c2 "unlink_node"
+a37: name c3 "append_node"
+a38: name c4 "push_front"
+a39: name c5 "list_find"
+a40: name(param 2 of c5) = "key"
+a41: name c6 "list_insert"
+a42: name(param 3 of c6) = "name"
+a43: name c7 "list_dump"
+a44: name(param 2 of c7) = "title"
+a45: name c8 "list_remove_tail"
+a46: name(param 2 of c8) = "n"
+a47: name c9 "list_clear"
+a48: name c10 "main"
+a49: name(param 1 of c1) = "list"
+a50: name(param 1 of c2) = "node"
+a51: name(param 1 of c3) = "list"
+a52: name(param 2 of c3) = "node"
+a53: name(param 1 of c4) = "list"
+a54: name(param 2 of c4) = "node"
+a55: name(param 1 of c5) = "list"
+a56: name(param 1 of c6) = "list"
+a57: name(param 2 of c6) = "key"
+a58: name(param 1 of c7) = "list"
+a59: name(param 1 of c8) = "list"
+a60: name(param 1 of c9) = "list"
+
+## nogoods
+n1 {a1, a2} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 40159e: mov dword ptr [rbp - 0x1c], esi; 4015d4: mov dword ptr [rbp - 0x1c], edx
+n2 {a29} [E-Dead] dead @4015e9#1 of sub_401592: no statement @4015e9#1 in sub_401592 — witness 
+n3 {a30} [E-Dead] dead @4015df#1 of sub_401592: its value is read at @4015e9 — witness 4015e9: nop
+n4 {a31} [E-Dead] dead @4015e9#0 of sub_401592: no statement @4015e9#0 in sub_401592 — witness 
+n5 {a32} [E-Dead] dead @4015e9#1 of sub_401592: no statement @4015e9#1 in sub_401592 — witness 
+n6 {a33} [E-Dead] dead @4015df#1 of sub_401592: its value is read at @4015e9 — witness 4015e9: nop
+
+fn#c1 list_init(list#w1: ptr#d1 Node, capacity#w2: u64) -> void
+{
+  memset(list, 0, 88);                                       @4011b7
+  list->next = list;                                         @4011c4
+  list->prev = list;                                         @4011cf
+  list->cap = capacity;                                      @4011db
+  return;                                                    @4011e1
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c2 unlink_node(node#w3: ptr#d1 Node) -> void
+{
+  store[8](node->next + 8) = node->prev;                     @4011f9
+  store[8](node->prev + 0) = node->next;                     @40120c
+  node->next = 0;                                            @401213
+  node->prev = 0;                                            @40121e
+  return;                                                    @401228
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c3 append_node(list#w6: ptr#d1 Node, node#w7: ptr#d1 Node) -> void
+{
+  node->next = list;                                         @40123d
+  node->prev = list->prev;                                   @40124c
+  store[8](list->prev + 0) = node;                           @40125c
+  list->prev = node;                                         @401267
+  return;                                                    @40126d
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c4 push_front(list#w9: ptr#d1 Node, node#w10: ptr#d1 Node) -> void
+{
+  append_node(list->next, node, node);                       @40128f
+  return;                                                    @401296
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c5 list_find(list#w11: ptr#d1 Node, key#w12: i32) -> ptr#d1 Node
+{
+ L_401297:
+  list->lookups = (list->lookups + 1);                       @4012b6
+  let v71#w14: ptr#d1 Node = list->prev;                     @4012c2
+  goto L_401316;                                             @4012c6
+ L_4012c8:
+  if ((key == v67->id)) goto L_4012d4 else goto L_40130a;    @4012d2
+ L_4012d4:
+  v67->hits = (v67->hits + 1);                               @4012e2
+  unlink_node(v67);                                          @4012ec
+ L_4012f1:
+  append_node(list, v67, v67);                               @4012ff
+ L_401304:
+  let v60#w14: ptr#d1 Node = v67;                            @401304
+  goto L_401339;                                             @401308
+ L_40130a:
+  let v72#w14: ptr#d1 Node = v67->prev;                      @401312
+  goto L_401316;                                             @401312
+ L_401316:
+  let v67#w14: ptr#d1 Node = φ(L_40130a: v72, L_401297: v71); @401316
+  if ((v67 == list)) goto L_401320 else goto L_4012c8;       @40131e
+ L_401320:
+  list->misses = (list->misses + 1);                         @401330
+  let v53#w14: ptr#d1 Node = 0;                              @401334
+  goto L_401339;                                             @401334
+ L_401339:
+  let v11#w14: ptr#d1 Node = φ(L_401320: v53, L_401304: v60); @401339
+  return v11;                                                @40133a
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c6 list_insert(list#w17: ptr#d1 Node, key#w18: i32, name#w19: ptr#d2 i8) -> void
+{
+  let v128#w20: ptr#d1 Node = list_find(list, key, key);     @40135f
+  if (v128 == null) {                                        @401368
+    if ((load[8,int](list + 48) == list->cap)) {             @40139e
+      let v130#w23: ptr#d1 Node = list->next;                @4013a7
+      printf(0x402008, v130->id, &v130->name, v130->hits);   @4013d2
+      unlink_node(v130);                                     @4013de
+      free(v130);                                            @4013ea
+      store[8](list + 48) = (load[8,int](list + 48) - 1);    @4013ff
+      list->evictions = (list->evictions + 1);               @401413
+    }
+    let v135#w27: ptr#d1 Node = calloc(1, 48);               @401426
+    if (v135 == null) {                                      @40142f
+      exit(1);                                               @401436
+    }
+    v135->id = key;                                          @401442
+    strncpy(&v135->name, name, 23);                          @40145c
+    append_node(list, v135, v135);                           @40146f
+    store[8](list + 48) = (load[8,int](list + 48) + 1);      @401484
+  } else {
+    let list#w17: ptr#d1 Node = strncpy(&v128->name, name, 23); @401381
+  }
+  return;                                                    @401489
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c7 list_dump(list#w31: ptr#d1 Node, title#w32: ptr#d2 i8) -> void
+{
+  let v97#w33: i32 = 0;                                      @40149a
+  let v100#w34: i32 = 0;                                     @4014a2
+  printf(0x402028, title);                                   @4014bb
+  let v99#w35: ptr#d1 Node = list->prev;                     @4014c8
+  while ((v99 != list)) {                                    @401513
+    printf(0x402034, v99->id, &v99->name, v99->hits);        @4014f5
+    v99 = v99->prev;                                         @401502
+    v97 = (v97 + 1);                                         @401506
+  }
+  puts(0x402040);                                            @40151a
+  printf(0x402047);                                          @401529
+  let v102#w37: ptr#d1 Node = list->next;                    @401535
+  while ((v102 != list)) {                                   @40156b
+    printf(0x402058, v102->id);                              @40154e
+    v102 = v102->next;                                       @40155a
+    v100 = (v100 + 1);                                       @40155e
+  }
+  return;                                                    @401591
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c8 list_remove_tail(list#w38: ptr#d1 Node, n#w39: ?T11) -> void
+{
+ L_401592:
+  let v56#w39: ?T11 = n;                                     @40159e
+  goto L_4015ce;                                             @4015a1
+ L_4015a3:
+  let v58#w40: ptr#d1 Node = list->prev;                     @4015ab
+  unlink_node(v58);                                          @4015b6
+ L_4015bb:
+  push_front(list, v58, v58);                                @4015c9
+ L_4015ce:
+  let v51#w39: ?T11 = φ(L_4015bb: v57, L_401592: v56);       @4015ce
+  let v24#w41: ?T11 = v51;                                   @4015ce
+  let v57#w39: ?T11 = (u32)(v24 - 1);                        @4015d4
+  if ((v24 <= 0)) goto L_4015e9 else goto L_4015db;          @4015d9
+ L_4015db:
+  let v30#w41: ?T11 = load[8,int](list + 48);                @4015df
+  if ((load[8,int](list + 48) <= 1)) goto L_4015e9 else goto L_4015a3; @4015e7
+ L_4015e9:
+  let v14#w41: ?T11 = φ(L_4015ce: v24, L_4015db: v30);       @4015e9
+  return;                                                    @4015eb
+}
+holes: ?T11 :: [4/8,4/8,int]
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c9 list_clear(list#w43: ptr#d1 Node) -> void
+{
+  let v40#w44: ptr#d1 Node = list->prev;                     @401600
+  while ((v40 != list)) {                                    @40162e
+    let v46#w44: ptr#d1 Node = v40->prev;                    @40160e
+    free(v40);                                               @401619
+    v40 = v46;                                               @401626
+  }
+  list->prev = list;                                         @401638
+  list->next = list;                                         @401644
+  store[8](list + 48) = 0;                                   @40164b
+  return;                                                    @401655
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88
+
+fn#c10 main() -> i32
+{
+  local local_184: i8;                                       @stack[-184]
+  local local_152: i32;                                      @stack[-152]
+  let v141#w45: i32 = 1;                                     @401661
+  let v142#w46: i32 = 2;                                     @40166b
+  let v143#w47: i32 = 3;                                     @401675
+  let v144#w48: i32 = 2;                                     @40167f
+  let v145#w49: i32 = 4;                                     @401689
+  let v146#w50: i32 = 1;                                     @401690
+  let v147#w51: i32 = 5;                                     @401697
+  let v148#w52: i32 = 3;                                     @40169e
+  let v149#w53: i32 = 6;                                     @4016a5
+  let v150#w54: i32 = 2;                                     @4016ac
+  let v151#w55: i32 = 2;                                     @4016b3
+  let v152#w56: i32 = 7;                                     @4016ba
+  list_init(&stack[-104], 4);                                @4016cd
+  let v139#w58: i32 = 0;                                     @4016d2
+  while ((v139 <= 11)) {                                     @401747
+    snprintf(&local_184, 24, 0x402078, load[4,?]((&local_152 + (v139 * 4)) + 0)); @401700
+    printf(0x402082, load[4,?]((&local_152 + (v139 * 4)) + 0)); @40171b
+    list_insert(&stack[-104], load[4,?]((&local_152 + (v139 * 4)) + 0), &local_184, load[4,?]((&local_152 + (v139 * 4)) + 0)); @40173a
+    v139 = (v139 + 1);                                       @40173f
+  }
+  list_dump(&stack[-104], 0x40208e);                         @401755
+  let v66#w78: ptr#d1 Node = list_find(&stack[-104], 2);     @401766
+  if (v66 == null) {                                         @40176e
+    let v10#w79: ptr#d2 i8 = 0x4020a1;                       @401777
+  } else {
+    v10 = 0x40209d;                                          @401770
+  }
+  printf(0x4020a6, v10);                                     @401789
+  let v81#w80: ptr#d1 Node = list_find(&stack[-104], 99);    @40179a
+  if (v81 == null) {                                         @4017a2
+    let v11#w81: ptr#d2 i8 = 0x4020a1;                       @4017ab
+  } else {
+    v11 = 0x40209d;                                          @4017a4
+  }
+  printf(0x4020b6, v11);                                     @4017bd
+  list_dump(&stack[-104], 0x4020c7);                         @4017ce
+  list_remove_tail(&stack[-104], 2);                         @4017df
+  list_dump(&stack[-104], 0x4020d5);                         @4017f0
+  printf(0x4020e8, load[8,?](&stack[-40] + 0), load[8,?](&stack[-32] + 0), load[8,?](&stack[-24] + 0), (u64)⟨(Conv(128->64, ((0x0<64> CONCAT ((Load(addr=stack_base-40, size=8, endness=Iend_LE) - Load(addr=stack_base-32, size=8, endness=Iend_LE)) * 0x3e8<64>)) % Conv(64->128, Load(addr=stack_base-40, size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT ((Load(addr=stack_base-40, size=8, endness=Iend_LE) - Load(addr=stack_base-32, size=8, endness=Iend_LE)) * 0x3e8<64>)) / Conv(64->128, Load(addr=stack_base-40, size=8, endness=Iend_LE)))))⟩); @401832
+  list_clear(&stack[-104]);                                  @40183e
+  return 0;                                                  @401849
+}
+types: struct Node { 0: next: ptr Node; 8: prev: ptr Node; 16: id: i32; 20: name: i8[24]; 44: hits: i32; 48: count: e4@4013ff of sub_40133b; 56: cap: u64; 64: lookups: u64; 72: misses: u64; 80: evictions: u64 } size 88

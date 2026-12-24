@@ -1,0 +1,436 @@
+# 03_flexible_array.stripped re-typed by 03_flexible_array.stripped-20261219-014413.sqlite
+
+## claims
+a1: name c1 "main"
+a2: type(ret of c1) = i32
+a3: name c2 "crc32"
+a4: type(param 2 of c2) = u64
+a5: type(ret of c2) = u32
+a6: name c3 "grid_create"
+a7: type(param 1 of c3) = u32
+a8: type(param 2 of c3) = u32
+a9: declare struct Grid { 0: rows: u32; 4: cols: u32; 8: data: ?T23 } size 16
+a10 (retracted): declare struct Packet { 0: magic: u64; 8: crc: u32; 12: data: u8[48] } size 60
+a11: declare struct Entry { 0: hash: u32; 4: len: u32 } size 8
+a12 (retracted): declare struct Dict { 0: count: u32; 4: capacity: u32; 8: slots: ptr Entry[8] } size 72
+a13: ?T20 = Grid
+a14 (retracted): ?T10 = Packet
+a15: ?T87 = Entry
+a16: ?T102 = Entry
+a17 (retracted): ?T72 = Dict
+a18: ?T3 = u8
+a19: ?T16 = u8
+a20: ?T74 = u8
+a21: ?T48 = u64
+a22: ?T75 = ptr u8
+a23: ?T114 = u32
+a24: ?T116 = i32
+a25: ?T2 = ptr u8
+a26: ?T4 = ptr u8
+a27: ?T5 = ptr u8
+a28: ?T6 = ptr u8
+a29: ?T7 = ptr u8
+a30: ?T23 = u64
+a31 (retracted): declare struct PacketU8 { 0: magic: u64; 8: crc: u32; 12: data: u8 } size 60
+a32: declare struct Packet47 { 0: magic: u64; 8: crc: u32; 12: data: u8[47]; 59: last: u8 } size 60
+a33 (retracted): declare struct PacketHole { 0: magic: u64; 8: crc: u32; 12: data: ?T18 } size 60
+a34 (retracted): ?T10 = PacketU8
+a35 (retracted): ?T10 = PacketHole
+a36: ?T10 = Packet47
+a37: ?T18 = u32
+a38: ?T41 = ptr u64
+a39 (retracted): ?T25 = ptr u64
+a40: ?T34 = ptr u64
+a41 (retracted): ?T73 = u32
+a42: ?T86 = u64
+a43: ?T99 = u64
+a44: ?T43 = u64
+a45: ?T46 = u64
+a46: ?T51 = u64
+a47: ?T11 = u8[16]
+a48: ?T77 = ptr Entry
+a49: ?T12 = u8[16]
+a50: ?T14 = u8[16]
+a51: ?T24 = u64
+a52: ?T42 = u64
+a53: ?T45 = u64
+a54: ?T25 = ptr u64
+a55 (retracted): ?T73 = u64
+a56: ?T84 = i32
+a57: ?T1 = i32
+a58: ?T26 = i32
+a59: ?T33 = i32
+a60: ?T62 = i32
+a61: ?T63 = i32
+a62 (retracted): declare struct Dict { 0: count: u32; 4: capacity: u32; 8: slots: ptr Entry } size 72
+a63 (retracted): ?T72 = Dict
+a64 (retracted): declare struct Dict { 0: count: u32; 4: capacity: u32; 8: slots: ?T77 } size 72
+a65 (retracted): ?T72 = Dict
+a66 (retracted): declare struct Dict { 0: count: u32; 4: capacity: u32 } size 8
+a67 (retracted): ?T72 = Dict
+a68 (retracted): declare struct DictHeader { 0: count: u32; 4: capacity: u32 } size 8
+a69 (retracted): declare struct DictNested { 0: hdr: DictHeader; 8: slots: ptr Entry } size 72
+a70 (retracted): ?T72 = DictNested
+a71 (retracted): ?T13 = u64
+a72: ?T15 = u8[16]
+a73: ?T13 = u8[16]
+a74: name(param 1 of c2) = "data"
+a75: name(param 2 of c2) = "len"
+a76: name(param 1 of c3) = "rows"
+a77: name(param 2 of c3) = "cols"
+
+## nogoods
+n1 {a10, a14} [S-Clash] struct Packet: the binary accesses +59, which is inside field data — witness 4011a1: movzx eax, byte ptr [rbx + 0x3b]
+n2 {a12, a17} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 401500: mov qword ptr [r13 + r14*8 + 8], r12
+n3 {a12, a17} [S-Clash] ptr[8] is class agg but the binary uses it as ptr — witness 401587: call 0x401030
+n4 {a31, a34} [S-Clash] struct PacketU8: the binary accesses +59, which is padding (no field) — witness 4011a1: movzx eax, byte ptr [rbx + 0x3b]
+n5 {a33, a35} [S-Clash] struct PacketHole: the binary accesses +59, which is padding (no field) — witness 4011a1: movzx eax, byte ptr [rbx + 0x3b]
+n6 {a30, a39} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 401275: lea eax, [rsi + rsi]
+n7 {a41} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 401500: mov qword ptr [r13 + r14*8 + 8], r12
+n8 {a30, a40, a55} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 401275: lea eax, [rsi + rsi]; 401427: mov r14d, dword ptr [rax]; 4014f8: lea eax, [r14 + 1]; 4014fc: mov dword ptr [r13], eax
+n9 {a62, a63} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 401500: mov qword ptr [r13 + r14*8 + 8], r12
+n10 {a64, a65} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 401500: mov qword ptr [r13 + r14*8 + 8], r12
+n11 {a66, a67} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 401500: mov qword ptr [r13 + r14*8 + 8], r12
+n12 {a69, a70} [S-Clash] DictHeader is class agg but the binary uses it as int — witness 4014f8: lea eax, [r14 + 1]; 401500: mov qword ptr [r13 + r14*8 + 8], r12
+
+fn#c1 main() -> i32
+{
+  local local_144: ptr#d18 u8;                               @stack[-144]
+  local local_104: u8;                                       @stack[-104]
+  local local_88: u8[16];                                    @stack[-88]
+  local local_72: u8[16];                                    @stack[-72]
+ L_4010c0:
+  let v315#w1: i32 = 3;                                      @4010c2
+  let v770#w2: ptr#d18 u8 = 0x40200a;                        @4010d6
+  let v330#w3: ptr#d1 u8 = &local_104;                       @4010df
+  let v771#w5: ptr#d18 u8 = 0x40200f;                        @4010e4
+  let v772#w6: ptr#d18 u8 = 0x40200a;                        @4010ed
+  let v773#w7: ptr#d18 u8 = 0x402015;                        @4010f6
+  let v774#w8: ptr#d18 u8 = 0x402004;                        @4010ff
+  goto L_401110;                                             @401108
+ L_401110:
+  let v1#w1: i32 = φ(L_4010c0: v315, L_401110: v331);        @401110
+  let v5#w3: ptr#d1 u8 = φ(L_4010c0: v330, L_401110: v332);  @401110
+  *v5 = (u8)v1;                                              @401110
+  let v331#w1: i32 = (v1 + 7);                               @401112
+  let v332#w3: ptr#d1 u8 = (v5 + 1);                         @401115
+  if (((u8)v331 == 83)) goto L_40111d else goto L_401110;    @40111b
+ L_40111d:
+ L_401127:
+  let v776#w12: ptr#d2 Packet47 = malloc(60);                @401127
+  if (v776 == null) goto L_4015e8 else goto L_401135;        @40112f
+ L_401135:
+  let v342#w12: ptr#d2 Packet47 = v776;                      @401135
+  let v343#w14: u8[16] = load[16,?](&local_104 + 0);         @40113a
+  let v348#w15: u8[16] = load[16,?](&local_88 + 0);          @40114f
+  let v351#w17: u8[16] = load[16,?](&local_72 + 0);          @401158
+  v342->magic = 0x301103c0de;                                @401161
+  store[16](v342 + 12) = v343;                               @401168
+  store[16](v342 + 28) = v348;                               @40116f
+  store[16](v342 + 44) = v351;                               @401173
+ L_40117c:
+  v342->crc = crc32(&v342->data, 48);                        @401184
+  let v363#w21: u32 = crc32(v358, 48);                       @40118a
+ L_40118f:
+  __printf_chk(1, 0x402068, 17, 48, ⟨r8<8>⟩, (u64)(v363 == v367), (u64)v342->data[0], (u64)v342->last); @4011ba
+ L_4011bf:
+ L_4011ce:
+  let v389#w24: ptr#d6 Grid = grid_create(3, 4);             @4011d8
+  let v783#w24: ptr#d6 Grid = v389;                          @4011db
+  let v391#w25: ptr#d6 Grid = grid_create(4, 2);             @4011e0
+ L_4011e5:
+  let v392#w26: u32 = v389->rows;                            @4011e5
+  let v785#w25: ptr#d6 Grid = v391;                          @4011e7
+  if ((v392 == 0)) goto L_40124a else goto L_4011f5;         @4011f3
+ L_4011f5:
+  let v401#w27: u32 = v389->cols;                            @4011f5
+  let v403#w28: ptr#d6 u64 = &v389->data;                    @4011fc
+  let v404#w29: u64 = 1;                                     @401200
+  let v406#w30: u32 = v401;                                  @401209
+  goto L_401218;                                             @401214
+ L_401218:
+  let v60#w29: u64 = φ(L_4011f5: v404, L_40123e: v424);      @401218
+  let v61#w28: ptr#d6 u64 = φ(L_4011f5: v403, L_40123e: v425); @401218
+  let v413#w32: i32 = 2;                                     @40121b
+  let v824#w28: ptr#d6 u64 = v61;                            @401224
+  if ((v406 == 0)) goto L_40123e else goto L_401228;         @401223
+ L_401228:
+  let v85#w32: i32 = φ(L_401228: v822, L_401218: v413);      @401228
+  let v90#w28: ptr#d6 u64 = φ(L_401228: v823, L_401218: v824); @401228
+  let v418#w32: i32 = (v85 + 1);                             @40122a
+  let v419#w28: ptr#d6 u64 = (v90 + 8);                      @40122d
+  store[8](v419 + -8) = (v60 * v85);                         @401235
+  let v822#w32: i32 = v418;                                  @40123d
+  let v823#w28: ptr#d6 u64 = v419;                           @40123d
+  if ((v418 == (v406 + 2))) goto L_40123e else goto L_401228; @40123c
+ L_40123e:
+  let v424#w29: u64 = (v60 + 1);                             @40123e
+  let v425#w31: ptr#d6 u64 = &v61[v401];                     @401242
+  if ((v424 == (v392 + 1))) goto L_40124a else goto L_401218; @401248
+ L_40124a:
+  let v429#w25: ptr#d6 Grid = v785;                          @40124a
+  let v430#w41: u32 = v429->rows;                            @40124e
+  let v431#w42: u32 = v429->cols;                            @401251
+  if ((v430 == 0)) goto L_4012a6 else goto L_40125a;         @401258
+ L_40125a:
+  let v436#w43: ptr#d6 u64 = &v429->data;                    @40125d
+  let v438#w44: i32 = 0;                                     @401265
+  goto L_401270;                                             @40126b
+ L_401270:
+  let v69#w44: i32 = φ(L_40125a: v438, L_40129b: v459);      @401270
+  let v70#w43: ptr#d6 u64 = φ(L_40125a: v436, L_40129b: v460); @401270
+  if ((v431 == 0)) goto L_40129b else goto L_401275;         @401273
+ L_401275:
+  let v446#w46: u64 = ((v69 * 2) & 0xffffffff);              @401275
+  let v815#w46: u64 = v446;                                  @401287
+  let v817#w43: ptr#d6 u64 = v70;                            @401287
+  goto L_401288;                                             @401281
+ L_401288:
+  let v123#w46: u64 = φ(L_401275: v815, L_401288: v816);     @401288
+  let v127#w43: ptr#d6 u64 = φ(L_401275: v817, L_401288: v818); @401288
+  *v127 = v123;                                              @40128b
+  let v454#w46: u64 = (v123 - 1);                            @40128e
+  let v455#w43: ptr#d6 u64 = (v127 + 8);                     @401292
+  let v816#w46: u64 = v454;                                  @40129a
+  let v818#w43: ptr#d6 u64 = v455;                           @40129a
+  if (((v446 - (v431 - 1)) == v123)) goto L_40129b else goto L_401288; @401299
+ L_40129b:
+  let v459#w44: i32 = (v69 + 1);                             @40129b
+  let v460#w45: ptr#d6 u64 = &v70[v431];                     @40129e
+  if ((v459 == v430)) goto L_4012a6 else goto L_401270;      @4012a4
+ L_4012a6:
+ L_4012ae:
+  let v467#w24: ptr#d6 Grid = v783;                          @4012ae
+  let v468#w56: ptr#d6 Grid = grid_create();                 @4012b3
+  if ((v787 == 0)) goto L_4015dc else goto L_4012c0;         @4012ba
+ L_4012c0:
+  let v787#w57: u32 = v467->rows;                            @4012c7
+  let v788#w58: ptr#d6 u64 = (v467 + 16);                    @4012d0
+  let v479#w59: u64 = 0;                                     @4012d5
+  let v480#w24: ptr#d6 Grid = v467;                          @4012d8
+  let v481#w60: u32 = v785->cols;                            @4012db
+  let v789#w61: u32 = v468->cols;                            @4012df
+  let v790#w56: ptr#d6 Grid = v468;                          @4012eb
+  let v791#w62: u64 = (v789 * 8);                            @4012f0
+  let v484#w56: ptr#d6 Grid = v468;                          @4012f8
+  goto L_401308;                                             @401303
+ L_401308:
+  let v110#w59: u64 = φ(L_4012c0: v479, L_401371: v522);     @401308
+  let v112#w56: ptr#d6 Grid = φ(L_4012c0: v484, L_401371: v523); @401308
+  if ((v481 == 0)) goto L_401371 else goto L_40130d;         @40130b
+ L_40130d:
+  let v490#w65: u32 = v480->cols;                            @40130d
+  let v491#w25: ptr#d6 Grid = v785;                          @401312
+  let v492#w66: u64 = 0;                                     @401316
+  let v493#w67: u32 = v490;                                  @401319
+  let v494#w68: u64 = (v110 * v490);                         @40131c
+  let v500#w71: ptr#d7 u64 = ((v480 + (v494 * 8)) + 8);      @401327
+  goto L_401338;                                             @401335
+ L_401338:
+  let v158#w66: u64 = φ(L_40130d: v492, L_40135f: v517);     @401338
+  let v160#w25: ptr#d6 Grid = φ(L_40130d: v491, L_40135f: v518); @401338
+  let v505#w75: u64 = 0;                                     @40133e
+  let v811#w71: ptr#d7 u64 = v500;                           @401344
+  let v813#w25: ptr#d6 Grid = v160;                          @401344
+  if ((v493 == 0)) goto L_40135f else goto L_401348;         @401343
+ L_401348:
+  let v188#w71: ptr#d7 u64 = φ(L_401348: v812, L_401338: v811); @401348
+  let v193#w75: u64 = φ(L_401348: v513, L_401338: v505);     @401348
+  let v194#w25: ptr#d6 Grid = φ(L_401348: v814, L_401338: v813); @401348
+  let v511#w71: ptr#d7 u64 = (v188 + 8);                     @401350
+  let v512#w25: ptr#d6 Grid = (v194 + (v481 * 8));           @401354
+  let v513#w75: u64 = (v193 + (load[8,int](v194 + 8) * *v188)); @401357
+  let v812#w71: ptr#d7 u64 = v511;                           @40135e
+  let v814#w25: ptr#d6 Grid = v512;                          @40135e
+  if ((v511 == &v788[((v493 - 1) + v494)])) goto L_40135f else goto L_401348; @40135d
+ L_40135f:
+  let v177#w75: u64 = φ(L_401338: v505, L_401348: v513);     @40135f
+  store[8]((v112 + (v158 * 8)) + 8) = v177;                  @40135f
+  let v517#w66: u64 = (v158 + 1);                            @401364
+  let v518#w25: ptr#d6 Grid = &v160->data;                   @401368
+  if ((v517 == v481)) goto L_401371 else goto L_401338;      @40136f
+ L_401371:
+  let v522#w59: u64 = (v110 + 1);                            @401371
+  let v523#w56: ptr#d6 Grid = (v112 + v791);                 @401375
+  if ((v522 == v787)) goto L_401381 else goto L_401308;      @40137f
+ L_401381:
+  let v527#w56: ptr#d6 Grid = v790;                          @401381
+  goto L_401386;                                             @401381
+ L_401386:
+  let v756#w61: u32 = φ(L_401381: v789, L_4015dc: v792);     @401386
+  let v96#w56: ptr#d6 Grid = φ(L_4015dc: v468, L_401381: v527); @401386
+  let v536#w90: i32 = 0;                                     @401399
+  __printf_chk(1, 0x40201b, v96->rows, v756);                @40139c
+ L_4013a1:
+  if ((v96->rows == 0)) goto L_401407 else goto L_4013b0;    @4013a6
+ L_4013b0:
+  let v164#w90: i32 = φ(L_401401: v571, L_4013a1: v536);     @4013b0
+  let v543#w91: u32 = v96->cols;                             @4013b0
+  let v545#w92: i32 = 0;                                     @4013b6
+  if ((v543 == 0)) goto L_4013ec else goto L_4013c0;         @4013bb
+ L_4013c0:
+  let v210#w91: u32 = φ(L_4013e4: v562, L_4013b0: v543);     @4013c0
+  let v211#w92: i32 = φ(L_4013e4: v821, L_4013b0: v545);     @4013c0
+  let v553#w92: i32 = (v211 + 1);                            @4013d1
+  __printf_chk(1, 0x40202a, load[8,?]((v96 + (((v164 * v210) + v211) * 8)) + 8)); @4013df
+ L_4013e4:
+  let v562#w91: u32 = v96->cols;                             @4013e4
+  let v821#w92: i32 = v553;                                  @4013eb
+  if ((v562 <= v553)) goto L_4013ec else goto L_4013c0;      @4013ea
+ L_4013ec:
+  let v571#w90: i32 = (v164 + 1);                            @4013f8
+  putc(10, load[8,?](0x404070 + 0));                         @4013fc
+ L_401401:
+  if ((v96->rows <= v571)) goto L_401407 else goto L_4013b0; @401405
+ L_401407:
+ L_401416:
+  let v581#w104: ptr#d11 ?T72 = calloc(1, 72);               @401416
+  if (v581 == null) goto L_4015e8 else goto L_401422;        @40141c
+ L_401422:
+  let v797#w56: ptr#d6 Grid = v96;                           @401422
+  let v585#w106: ?T73 = load[4,int](v581 + 0);               @401427
+  let v586#w107: ptr#d12 u8 = 0x402004;                      @40142a
+  store[4](v581 + 4) = 8;                                    @40142f
+  let v588#w108: ptr#d13 ptr#d18 u8 = &local_144;            @40143b
+  goto L_401440;                                             @40143e
+ L_401440:
+  let v195#w108: ptr#d13 ptr#d18 u8 = φ(L_401422: v588, L_401483: v653); @401440
+  let v198#w106: ?T73 = φ(L_401422: v585, L_401483: v254);   @401440
+  let v201#w107: ptr#d12 u8 = φ(L_401422: v586, L_401483: v649); @401440
+  if (((u32)v198 == 0)) goto L_401492 else goto L_401445;    @401443
+ L_401445:
+  let v593#w111: ptr#d11 ptr#d19 Entry = (v581 + 8);         @401449
+  goto L_401461;                                             @401452
+ L_401458:
+  let v603#w111: ptr#d11 ptr#d19 Entry = (v229 + 8);         @401458
+  if ((((v581 + (((v198 - 1) & 0xffffffff) * 8)) + 16) == v603)) goto L_40148c else goto L_401461; @40145f
+ L_401461:
+  let v229#w111: ptr#d11 ptr#d19 Entry = φ(L_401445: v593, L_401458: v603); @401461
+  let v599#w118: i32 = strcmp((*v229 + 8), v201);            @40146c
+ L_401471:
+  if ((v599 == 0)) goto L_401475 else goto L_401458;         @401473
+ L_401475:
+  if ((v195 == &local_104)) goto L_401516 else goto L_401483; @40147d
+ L_401483:
+  let v254#w106: ?T73 = φ(L_401475: v198, L_4014f4: v644);   @401483
+  let v649#w107: ptr#d12 u8 = *v195;                         @401483
+  let v653#w108: ptr#d13 ptr#d18 u8 = (v195 + 8);            @401486
+  goto L_401440;                                             @40148a
+ L_40148c:
+  if (((u32)v198 == 8)) goto L_401475 else goto L_401492;    @401490
+ L_401492:
+ L_40149a:
+  let v618#w120: u64 = strlen(v201);                         @40149e
+ L_4014a6:
+  let v621#w122: ptr#d14 Entry = malloc((v618 + 9));         @4014a6
+  if (v621 == null) goto L_4015e8 else goto L_4014b2;        @4014ac
+ L_4014b2:
+  memcpy((v621 + 8), v201, (v618 + 1));                      @4014bd
+ L_4014c2:
+  v621->len = (u32)v618;                                     @4014c2
+  if ((v618 == 0)) goto L_4015d2 else goto L_4014d0;         @4014ca
+ L_4014d0:
+  let v634#w128: u32 = 0x811c9dc5;                           @4014d4
+  let v825#w107: ptr#d12 u8 = v201;                          @4014df
+  goto L_4014e0;                                             @4014d9
+ L_4014e0:
+  let v272#w128: u32 = φ(L_4014d0: v634, L_4014e0: v639);    @4014e0
+  let v273#w107: ptr#d12 u8 = φ(L_4014d0: v825, L_4014e0: v826); @4014e0
+  let v637#w107: ptr#d12 u8 = (v273 + 1);                    @4014e3
+  let v639#w128: u32 = ((v272 ^ (u32)*v273) * 0x1000193);    @4014e9
+  let v826#w107: ptr#d12 u8 = v637;                          @4014f3
+  if ((&v201[v618] == v637)) goto L_4014f4 else goto L_4014e0; @4014f2
+ L_4014f4:
+  let v265#w128: u32 = φ(L_4015d2: v635, L_4014e0: v639);    @4014f4
+  v621->hash = v265;                                         @4014f4
+  let v643#w133: ?T73 = (u32)(v198 + 1);                     @4014f8
+  store[4](v581 + 0) = v643;                                 @4014fc
+  store[8]((v581 + (v198 * 8)) + 8) = v621;                  @401500
+  let v644#w106: ?T73 = v643;                                @401505
+  if ((v195 == &local_104)) goto L_401516 else goto L_401483; @401510
+ L_401516:
+  let v241#w106: ?T73 = φ(L_401475: v198, L_4014f4: v644);   @401516
+  let v664#w139: u64 = 0;                                    @401532
+  __printf_chk(1, 0x402031, (v241 & 0xffffffff), 8);         @401535
+ L_40153a:
+  if (((u32)v241 == 0)) goto L_401591 else goto L_401548;    @401541
+ L_401548:
+  let v292#w139: u64 = φ(L_40156f: v819, L_40153a: v664);    @401548
+  let v674#w142: ptr#d16 Entry = load[8,?]((v581 + (v292 * 8)) + 8); @401548
+  let v678#w139: u64 = (v292 + 1);                           @40155a
+  __printf_chk(1, 0x402043, (v292 & 0xffffffff), v674->hash, v674->len, (v674 + 8)); @40156a
+ L_40156f:
+  let v819#w139: u64 = v678;                                 @401573
+  if (((v241 & 0xffffffff) == v678)) goto L_401574 else goto L_401548; @401572
+ L_401574:
+  let v691#w149: ptr#d11 ptr#d19 Entry = (v581 + 8);         @401574
+  goto L_401580;                                             @40157d
+ L_401580:
+  let v306#w149: ptr#d11 ptr#d19 Entry = φ(L_401574: v691, L_40158c: v820); @401580
+  let v697#w149: ptr#d11 ptr#d19 Entry = (v306 + 8);         @401583
+  free(*v306);                                               @401587
+ L_40158c:
+  let v820#w149: ptr#d11 ptr#d19 Entry = v697;               @401590
+  if ((((v581 + (((v241 - 1) & 0xffffffff) * 8)) + 16) == v697)) goto L_401591 else goto L_401580; @40158f
+ L_401591:
+  free(v581);                                                @401594
+ L_401599:
+  free(v797);                                                @40159c
+ L_4015a1:
+  free(v785);                                                @4015a5
+ L_4015aa:
+  free(v783);                                                @4015af
+ L_4015b4:
+  free(v776);                                                @4015b9
+ L_4015be:
+  return 0;                                                  @4015d1
+ L_4015d2:
+  let v635#w128: u32 = 0x811c9dc5;                           @4015d2
+  goto L_4014f4;                                             @4015d7
+ L_4015dc:
+  let v792#w61: u32 = v468->cols;                            @4015df
+  goto L_401386;                                             @4015e3
+ L_4015e8:
+  exit(1);                                                   @4015ed
+}
+holes: ?T72 :: [>=8, 4, agg]  :> { 0: [4/8,4/8,int], 4: [4,4,int] }
+       ?T73 :: [4/8,4/8,int]
+types: struct Entry { 0: hash: u32; 4: len: u32 } size 8
+       struct Grid { 0: rows: u32; 4: cols: u32; 8: data: ?*sub_4010c0.v419 } size 16
+       struct Packet47 { 0: magic: u64; 8: crc: u32; 12: data: u8[47]; 59: last: u8 } size 60
+
+fn#c2 crc32(data#w155: ptr#d5 u8, len#w156: u64) -> u32
+{
+  if ((len == 0)) {                                          @4016f3
+    let v20#w157: u32 = 0xffffffff;                          @401731
+  } else {
+    let v13#w157: u32 = 0xffffffff;                          @4016f8
+    let v62#w155: ptr#d5 u8 = data;                          @401700
+    do {
+      v13 = (v13 ^ (u32)*v62);                               @401703
+      let v14#w160: i32 = 8;                                 @401705
+      do {
+        v13 = ((-(v13 & 1) & 0xedb88320) ^ (v13 >> 1));      @40171e
+        v14 = (v14 - 1);                                     @401720
+      } while ((v14 != 1));                                  @401723
+      v62 = (v62 + 1);                                       @401725
+      v20 = v13;                                             @40172e
+    } while ((&data[len] != v62));                           @40172c
+  }
+  return ~v20;                                               @401730
+}
+
+fn#c3 grid_create(rows#w169: u32, cols#w170: u32) -> ptr#d6 Grid
+{
+  let v4#w171: u32 = rows;                                   @401740
+  let v5#w172: u32 = cols;                                   @401742
+  let v21#w179: ptr#d6 Grid = calloc(1, (((v5 * v4) * 8) + 8)); @401761
+  if (v21 == null) {                                         @401769
+    exit(1);                                                 @40177c
+  } else {
+    v21->rows = v4;                                          @40176b
+    v21->cols = v5;                                          @40176d
+    return v21;                                              @401776
+  }
+}
+types: struct Grid { 0: rows: u32; 4: cols: u32; 8: data: ?*sub_4010c0.v419 } size 16

@@ -162,6 +162,19 @@ def test_E_Raise_tested(s):
     assert obligation(s).status.startswith("tested(")
 
 
+def test_E_Raise_one_byte_load():
+    """Rules: E-Raise.
+
+    A 1-byte load is one memory byte, not a concatenation (z3.Concat needs two): O1/12
+    bitfields reads the low byte of the u64 at a1+0 with `movzx r8d, byte ptr [rsi]`."""
+    from asmwebir.session import Session
+
+    s = Session(str(FIX / "samples/bin/O1/12_bitfields_packed.stripped"))
+    out = s.claim("raise @401154#1 of sub_401136 = (u8)v7")
+    assert "NOGOOD" not in out
+    assert obligation(s).status == "proved"
+
+
 def test_S_Refute(s):
     """Rules: S-Refute.
 

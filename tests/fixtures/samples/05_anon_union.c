@@ -1,30 +1,32 @@
 /*
  * 05_anon_union.c
  * Target feature: anonymous unions and anonymous structs nested inside a
- * named struct, plus a union used purely for type punning (float/uint32,
- * double/uint64) and an overlapped register-file view.
+ * named struct, plus unions used purely for type punning (byte arrays and
+ * bit-fields overlaid on int32/uint32, int halves and bytes overlaid on
+ * long/uint64) and an overlapped register-file view.
  */
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>
 #include "output_mode.h"
 
-typedef union FloatBits {
-    float    f;
+typedef union Word32Bits {
+    int32_t  i;
     uint32_t u;
     struct {
-        uint32_t mantissa : 23;
-        uint32_t exponent : 8;
-        uint32_t sign     : 1;
+        uint32_t low  : 23;
+        uint32_t high : 8;
+        uint32_t sign : 1;
     } parts;
     uint8_t bytes[4];
-} FloatBits;
+} Word32Bits;
 
-typedef union DoubleBits {
-    double   d;
+typedef union Word64Bits {
+    long     l;
     uint64_t u;
-    uint32_t halves[2];
-} DoubleBits;
+    int      halves[2];
+    uint8_t  bytes[8];
+} Word64Bits;
 
 /* A 4-byte register that can be read as 32/16/8 bit pieces. */
 typedef union Reg32 {
@@ -96,31 +98,35 @@ static void cpu_swap_halves(CpuState *st, unsigned r)
 
 int main(void)
 {
-    FloatBits fb;
-    DoubleBits db;
+    Word32Bits wb;
+    Word64Bits qb;
     CpuState cpu;
     unsigned i;
 
-    fb.f = -118.625f;
+    wb.i = -118625000;
     BENCH_OUTPUT(
-        printf("float %.4f -> u=%08x sign=%u exp=%u mant=%06x bytes=%02x%02x%02x%02x\n",
-               fb.f, fb.u, fb.parts.sign, fb.parts.exponent, fb.parts.mantissa,
-               fb.bytes[3], fb.bytes[2], fb.bytes[1], fb.bytes[0]),
-        printf("%.4f %08x %u %u %06x %02x %02x %02x %02x\n", fb.f, fb.u,
-               fb.parts.sign, fb.parts.exponent, fb.parts.mantissa,
-               fb.bytes[3], fb.bytes[2], fb.bytes[1], fb.bytes[0]));
+        printf("int32 %d -> u=%08x sign=%u high=%02x low=%06x bytes=%02x%02x%02x%02x\n",
+               wb.i, wb.u, wb.parts.sign, wb.parts.high, wb.parts.low,
+               wb.bytes[3], wb.bytes[2], wb.bytes[1], wb.bytes[0]),
+        printf("%d %08x %u %02x %06x %02x %02x %02x %02x\n", wb.i, wb.u,
+               wb.parts.sign, wb.parts.high, wb.parts.low,
+               wb.bytes[3], wb.bytes[2], wb.bytes[1], wb.bytes[0]));
 
-    fb.parts.sign = 0;
-    fb.parts.exponent += 1;
-    BENCH_OUTPUT(printf("patched -> %.4f (u=%08x)\n", fb.f, fb.u),
-                 printf("%.4f %08x\n", fb.f, fb.u));
+    wb.parts.sign = 0;
+    wb.parts.high += 1;
+    BENCH_OUTPUT(printf("patched -> %d (u=%08x)\n", wb.i, wb.u),
+                 printf("%d %08x\n", wb.i, wb.u));
 
-    db.d = 3.14159265358979;
+    qb.l = -314159265358979L;
     BENCH_OUTPUT(
-        printf("double %.14f -> u=%016llx halves=%08x/%08x\n", db.d,
-               (unsigned long long)db.u, db.halves[0], db.halves[1]),
-        printf("%.14f %016llx %08x %08x\n", db.d,
-               (unsigned long long)db.u, db.halves[0], db.halves[1]));
+        printf("long %ld -> u=%016llx halves=%d/%d bytes=%02x%02x%02x%02x%02x%02x%02x%02x\n",
+               qb.l, (unsigned long long)qb.u, qb.halves[0], qb.halves[1],
+               qb.bytes[7], qb.bytes[6], qb.bytes[5], qb.bytes[4],
+               qb.bytes[3], qb.bytes[2], qb.bytes[1], qb.bytes[0]),
+        printf("%ld %016llx %d %d %02x %02x %02x %02x %02x %02x %02x %02x\n",
+               qb.l, (unsigned long long)qb.u, qb.halves[0], qb.halves[1],
+               qb.bytes[7], qb.bytes[6], qb.bytes[5], qb.bytes[4],
+               qb.bytes[3], qb.bytes[2], qb.bytes[1], qb.bytes[0]));
 
     cpu_reset(&cpu, "vm-core-0");
     reg_show("r0", cpu.gpr[0]);

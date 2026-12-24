@@ -1,0 +1,341 @@
+# 19_state_machine.stripped re-typed by 19_state_machine.stripped-20261219-011839.sqlite
+
+## claims
+a1: declare struct Transition { 0: next: i32; 8: action: ptr void } size 24
+a2: ?T108 = Transition
+a3: ?T64 = ptr void
+a4: ?T40 = ptr u8
+a5: ?T43 = i32
+a6: ?T49 = i32
+a7: ?T44 = u64
+a8: ?T57 = u64
+a9: ?T72 = i32
+a10 (retracted): declare struct ProbeOverlap { 0: a: i32; 0: b: i64 } size 8
+a11 (retracted): declare struct CtxTry { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: counts: u32[7]; 72: payload: u8[32] } size 104
+a12 (retracted): ?T39 = CtxTry
+a13 (retracted): declare struct C4Try { 72: a: u64; 80: b: i16; 88: c: u64; 96: d: u64 } size 104
+a14 (retracted): ?T27 = C4Try
+a15 (retracted): declare struct CtxVariantC { 72: a: u64; 80: b: u64; 88: c: u64; 96: d: u64 } size 104
+a16 (retracted): ?T27 = CtxVariantC
+a17 (retracted): declare struct Slot16 { 0: v: u16 } size 8
+a18 (retracted): declare struct C4N { 72: a: u64; 80: b: Slot16; 88: c: u64; 96: d: u64 } size 104
+a19 (retracted): ?T27 = C4N
+a20: declare struct Ctx0 { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: a: i32; 76: b: i32; 82: flag: u8 } size 84
+a21: ?T1 = Ctx0
+a22: ?T25 = Ctx0
+a23: ?T2 = i32
+a24: ?T13 = i32
+a25: declare struct Ctx2 { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: acc: u64; 80: total: u64; 88: count: u32 } size 96
+a26 (retracted): declare struct Ctx7 { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: code: i32; 76: text_lo: u64; 84: text_hi: u64; 92: a: i32; 96: b: i16; 98: c: i8; 99: d: i32; 103: e: i8 } size 104
+a27 (retracted): declare struct Ctx7b { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: code: i32; 76: text_lo: u8[8]; 84: text_hi: u8[8]; 92: a: i32; 96: b: i16; 98: c: u8; 99: d: u8[4]; 103: e: u8 } size 104
+a28 (retracted): ?T36 = Ctx7b
+a29: ?T14 = Ctx2
+a30: ?T15 = i32
+a31: ?T16 = u64
+a32: ?T24 = u32
+a33 (retracted): ?T29 = i32
+a34: ?T31 = i32
+a35: ?T33 = i32
+a36: ?T34 = u64
+a37: ?T37 = i32
+a38: declare struct Ctx6 { 72: code: i32; 80: a: u64; 88: b: u64; 96: c: u64 } size 104
+a39: ?T32 = Ctx6
+a40: ?T104 = i32[8]
+a41: ?T105 = i32[8]
+a42: ?T106 = ptr Transition
+a43: ?T107 = i32
+a44: type(ret of c10) = i32
+a45: ?T78 = i32
+a46: ?T79 = i32
+a47: ?T80 = i32
+a48: ?T81 = i32
+a49: ?T82 = i32
+a50: ?T83 = i32
+a51: ?T84 = i32
+a52: ?T85 = i32
+a53: ?T86 = i32
+a54: ?T87 = i32
+a55: ?T88 = i32
+a56: ?T90 = i32
+a57: ?T91 = i32
+a58: ?T92 = i32
+a59: ?T93 = i32
+a60: ?T94 = i32
+a61: ?T95 = i32
+a62: ?T96 = i32
+a63: ?T97 = i32
+a64: ?T98 = i32
+a65: ?T99 = i32
+a66: ?T100 = i32
+a67: ?T101 = i32
+a68: ?T103 = i32
+a69: ?T89 = ptr u8
+a70: ?T102 = ptr u8
+a71: name c10 "main"
+a72: name c8 "print_state"
+a73: name c9 "step"
+a74: name(param 1 of c8) = "ctx"
+a75: name(param 1 of c9) = "ctx"
+a76: name(param 2 of c9) = "symbol"
+a77: name(param 1 of c1) = "ctx"
+a78: name(param 1 of c2) = "ctx"
+a79: name(param 1 of c3) = "ctx"
+a80: name(param 1 of c4) = "ctx"
+a81: name(param 1 of c5) = "ctx"
+a82: name(param 1 of c6) = "ctx"
+a83: name(param 1 of c7) = "ctx"
+a84: name(param 2 of c6) = "symbol"
+a85: name(param 2 of c7) = "symbol"
+
+## nogoods
+n1 {a10} [K-Struct] struct ProbeOverlap: fields a and b overlap — witness 
+n2 {a11, a12} [S-Clash] struct CtxTry: the binary accesses +76, which is inside field payload — witness 401313: mov ecx, dword ptr [rbp + 0x4c]
+n3 {a11, a12} [S-Clash] struct CtxTry: the binary accesses +80, which is inside field payload — witness 40131e: movzx r8d, word ptr [rbp + 0x50]; 4013b4: mov rcx, qword ptr [rbp + 0x50]
+n4 {a11, a12} [S-Clash] struct CtxTry: the binary accesses +82, which is inside field payload — witness 401319: movzx r9d, byte ptr [rbp + 0x52]
+n5 {a11, a12} [S-Clash] struct CtxTry: the binary accesses +88, which is inside field payload — witness 4013ca: mov r8d, dword ptr [rbp + 0x58]
+n6 {a11, a12} [S-Clash] struct CtxTry: the binary accesses +92, which is inside field payload — witness 4013c5: movzx r9d, word ptr [rbp + 0x5c]
+n7 {a11, a12} [S-Clash] struct CtxTry: the binary accesses +94, which is inside field payload — witness 4013c0: movzx eax, byte ptr [rbp + 0x5e]
+n8 {a13, a14} [S-Clash] i16 is [2,2,int] but the binary accesses 8 bytes — witness 4011af: mov qword ptr [rdi + 0x50], 0
+n9 {a15, a16} [S-Clash] u64 is [8,8,int] but the binary accesses 2 bytes — witness 4011c7: mov word ptr [rdi + 0x50], 0x2000
+n10 {a18, a19} [S-Clash] Slot16 is class agg but the binary uses it as int — witness 4011c7: mov word ptr [rdi + 0x50], 0x2000
+n11 {a26} [K-Struct] struct Ctx7: field text_lo at +76 is not 8-aligned — witness 
+n12 {a26} [K-Struct] struct Ctx7: field text_hi at +84 is not 8-aligned — witness 
+n13 {a26} [K-Struct] struct Ctx7: field d at +99 is not 4-aligned — witness 
+n14 {a27, a28} [S-Clash] u8[8] is class agg but the binary uses it as int — witness 40127c: mov qword ptr [rdi + 0x4c], rdx; 401280: mov qword ptr [rdi + 0x54], rcx
+n15 {a33} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 4011d1: mov qword ptr [rdi + 0x48], 0
+n16 {a33, a35} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 4011d1: mov qword ptr [rdi + 0x48], 0; 40120a: add r9, qword ptr [rdi + 0x48]; 40120e: mov qword ptr [rdi + 0x48], 0
+
+fn#c1 sub_401156(ctx#w1: ptr#d1 Ctx0) -> i32
+{
+  let v3#w2: i32 = ctx->id;                                  @401156
+  ctx->a = ((u32)(((v3 * 8) & 0xffffffff) - v3) + 0x1000);   @401167
+  ctx->b = (u32)((v3 + (((v3 * 3) & 0xffffffff) * 4)) + 0x9000); @401174
+  ctx->flag = 0;                                             @401177
+  return (((v3 + (((v3 * 3) & 0xffffffff) * 4)) + 0x9000) & 0xffffffff); @40117b
+}
+types: struct Ctx0 { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: a: i32; 76: b: i32; 82: flag: u8 } size 84
+
+fn#c2 sub_40117c(ctx#w14: ptr#d2 Ctx2) -> u32
+{
+  let v3#w15: i32 = ctx->transitions;                        @40117c
+  let v6#w16: u64 = (((((v3 * 8) + 512) & 0xffffffff) & 0xffffffff) + ctx->acc); @401188
+  ctx->acc = v6;                                             @40118c
+  ctx->total = (ctx->total + (((v3 * 3) + 128) & 0xffffffff)); @401197
+  ctx->count = (ctx->count + (u32)v6);                       @40119e
+  return (v6 & 0xffffffff);                                  @4011a1
+}
+types: struct Ctx2 { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: acc: u64; 80: total: u64; 88: count: u32 } size 96
+
+fn#c3 sub_4011a2(ctx#w26: ptr#d3 Ctx0) -> void
+{
+  ctx->flag = (ctx->flag + 1);                               @4011a2
+  return;                                                    @4011a6
+}
+types: struct Ctx0 { 0: id: i32; 4: name: u8[24]; 28: state: i32; 32: prev_state: i32; 36: transitions: i32; 40: rejected: i32; 44: input_counts: u32[7]; 72: a: i32; 76: b: i32; 82: flag: u8 } size 84
+
+fn#c4 sub_4011a7(ctx#w28: ptr#d4 ?T27) -> void
+{
+  store[8](ctx + 72) = 0;                                    @4011a7
+  store[8](ctx + 80) = 0;                                    @4011af
+  store[8](ctx + 88) = 0;                                    @4011b7
+  store[8](ctx + 96) = 0;                                    @4011bf
+  store[2](ctx + 80) = 0x2000;                               @4011c7
+  return;                                                    @4011cd
+}
+holes: ?T27 :: [>=104, 8, agg]  :> { 72: [8,8,⊤], 80: [2/8,2/8,int], 88: [8,8,⊤], 96: [8,8,⊤] }
+
+fn#c5 sub_4011ce(ctx#w29: ptr#d5 ?T28) -> i32
+{
+  let v3#w30: ?T29 = load[4,int](ctx + 72);                  @4011ce
+  store[8](ctx + 72) = 0;                                    @4011d1
+  store[8](ctx + 80) = 0;                                    @4011d9
+  store[8](ctx + 88) = 0;                                    @4011e1
+  store[8](ctx + 96) = 0;                                    @4011e9
+  store[4](ctx + 88) = (v3 + 1);                             @4011f4
+  store[2](ctx + 92) = 1460;                                 @4011f7
+  store[1](ctx + 94) = 1;                                    @4011fd
+  return (v3 + 1);                                           @401201
+}
+holes: ?T28 :: [>=104, 8, agg]  :> { 72: [4/8,4/8,int], 80: [8,8,⊤], 88: [4/8,4/8,int], 92: [2,2,int], 94: [1,1,int], 96: [8,8,⊤] }
+       ?T29 :: [4/8,4/8,int]
+
+fn#c6 sub_401202(ctx#w33: ptr#d6 Ctx6, symbol#w34: i32) -> void
+{
+  let v7#w35: u64 = (ctx->a + load[8,int](ctx + 72));        @40120a
+  store[8](ctx + 72) = 0;                                    @40120e
+  ctx->a = 0;                                                @401216
+  ctx->b = 0;                                                @40121e
+  ctx->c = 0;                                                @401226
+  ctx->code = symbol;                                        @40122e
+  __snprintf_chk((ctx + 76), 24, 1, 24, 0x402004, v7);       @40124f
+  return;                                                    @401258
+}
+types: struct Ctx6 { 72: code: i32; 80: a: u64; 88: b: u64; 96: c: u64 } size 104
+
+fn#c7 sub_401259(ctx#w38: ptr#d7 ?T36, symbol#w39: i32) -> void
+{
+  store[4](ctx + 99) = 0;                                    @401259
+  store[1](ctx + 103) = 0;                                   @401260
+  store[4](ctx + 72) = (symbol | 0x8000);                    @40126a
+  store[8](ctx + 76) = 0x7365722072656570;                   @40127c
+  store[8](ctx + 84) = 0x7465;                               @401280
+  store[4](ctx + 92) = 0;                                    @401284
+  store[2](ctx + 96) = 0;                                    @40128b
+  store[1](ctx + 98) = 0;                                    @401291
+  return;                                                    @401295
+}
+holes: ?T36 :: [>=104, 8, agg]  :> { 72: [4,4,int], 76: [8,8,int], 84: [8,8,int], 92: [4,4,⊤], 96: [2,2,⊤], 98: [1,1,⊤], 99: [4,4,⊤], 103: [1,1,⊤] }
+
+fn#c8 print_state(ctx#w41: ptr#d8 ?T39) -> void
+{
+  let v3#w42: ptr#d21 u8 = 0x402014;                         @4012a8
+  if ((load[4,int](ctx + 32) <= 5)) {                        @4012b1
+    v3 = load[8,?]((load[4,int](ctx + 32) * 8) + 4203424);   @4012b5
+  }
+  let v5#w44: ptr#d21 u8 = 0x402014;                         @4012c0
+  if ((load[4,int](ctx + 28) <= 5)) {                        @4012c9
+    v5 = load[8,?]((load[4,int](ctx + 28) * 8) + 4203424);   @4012cd
+  }
+  __printf_chk(1, 0x4022b8, load[4,⊤](ctx + 0), (ctx + 4), v5, v3, load[4,int](ctx + 36), load[4,int](ctx + 40)); @4012ed
+  let v63#w46: i32 = load[4,int](ctx + 28);                  @4012f2
+  if ((v63 <= 4)) {                                          @4012fc
+    if ((v63 <= 2)) {                                        @401305
+      if ((v63 == 0)) {                                      @40130d
+        __printf_chk(1, 0x402016, load[4,⊤](ctx + 72), (ctx + 76)); @4013ad
+      } else {
+        __printf_chk(1, 0x4022f8, load[4,⊤](ctx + 72), load[4,⊤](ctx + 76), (u64)load[2,⊤](ctx + 80), (u64)load[1,⊤](ctx + 82)); @401332
+      }
+    } else {
+      __printf_chk(1, 0x402330, load[8,⊤](ctx + 72), load[8,⊤](ctx + 80), load[4,⊤](ctx + 88), (u64)load[2,⊤](ctx + 92), (u64)load[1,⊤](ctx + 94)); @4013dd
+    }
+  } else {
+    if ((v63 == 5)) {                                        @401395
+      __printf_chk(1, 0x402016, load[4,⊤](ctx + 72), (ctx + 76)); @4013ad
+    }
+  }
+  __printf_chk(1, 0x402032);                                 @401346
+  let v21#w47: u64 = 0;                                      @40134b
+  do {
+    __printf_chk(1, 0x40203c, load[8,?]((v21 * 8) + 4203488), load[4,?]((ctx + (v21 * 4)) + 44)); @40136b
+    v21 = (v21 + 1);                                         @401370
+  } while ((v21 != 7));                                      @401378
+  return;                                                    @401391
+}
+holes: ?T39 :: [>=95, 8, agg]  :> { 0: [4,4,⊤], 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }
+
+fn#c9 step(ctx#w53: ptr#d8 ?T39, symbol#w54: i32) -> void
+{
+  let v55#w55: i32 = load[4,int](ctx + 28);                  @4013fa
+  let v56#w56: i32 = symbol;                                 @4013fe
+  store[4]((ctx + (v56 * 4)) + 44) = (load[4,?]((ctx + (v56 * 4)) + 44) + 1); @401400
+  let v58#w66: u64 = (v56 * 3);                              @401408
+  let v62#w69: i32 = load[4,?](((v55 * 168) + (v58 * 8)) + 4203616); @401418
+  if ((v55 == v62)) {                                        @401423
+    let v3#w75: ptr#d21 void = load[8,?](((v55 * 168) + (v58 * 8)) + 4203624); @4014f0
+    if (v3 == null) {                                        @4014fb
+      store[4](ctx + 40) = (load[4,int](ctx + 40) + 1);      @401501
+      if ((symbol <= 6)) {                                   @401526
+      }
+      let v23#w91: ptr#d22 u8 = 0x402014;                    @401532
+      if ((v55 <= 5)) {                                      @40153b
+        v23 = load[8,?]((v55 * 8) + 4203424);                @401540
+      }
+      let v32#w85: i32 = __printf_chk(1, 0x402043, v23);     @401557
+    } else {
+      call#c? *v3(ctx, symbol);                              @401450
+      let v99#w82: i32 = load[4,int](ctx + 28);              @401452
+      store[4](ctx + 32) = v99;                              @401455
+      store[4](ctx + 28) = v62;                              @401458
+      store[4](ctx + 36) = (load[4,int](ctx + 36) + 1);      @40145c
+      if ((v62 <= 5)) {                                      @401487
+      }
+      if ((symbol <= 6)) {                                   @40149c
+      }
+      let v26#w84: ptr#d22 u8 = 0x402014;                    @4014a8
+      if ((v99 <= 5)) {                                      @4014b0
+        v26 = load[8,?]((v99 * 8) + 4203424);                @4014b4
+      }
+      let v32#w85: i32 = __printf_chk(1, 0x402061, v26);     @4014ce
+    }
+  } else {
+    v3 = load[8,?](((v55 * 168) + (symbol * 24)) + 4203624); @40143e
+    if (v3 != null) {                                        @401449
+      call#c? *v3(ctx, symbol);                              @401450
+    }
+    v99 = load[4,int](ctx + 28);                             @401452
+    store[4](ctx + 32) = v99;                                @401455
+    store[4](ctx + 28) = v62;                                @401458
+    store[4](ctx + 36) = (load[4,int](ctx + 36) + 1);        @40145c
+    if ((v62 <= 5)) {                                        @401487
+    }
+    if ((symbol <= 6)) {                                     @40149c
+    }
+    v26 = 0x402014;                                          @4014a8
+    if ((v99 <= 5)) {                                        @4014b0
+      v26 = load[8,?]((v99 * 8) + 4203424);                  @4014b4
+    }
+    let v32#w85: i32 = __printf_chk(1, 0x402061, v26);       @4014ce
+  }
+  return;                                                    @4014dd
+}
+holes: ?T39 :: [>=95, 8, agg]  :> { 0: [4,4,⊤], 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }
+
+fn#c10 main() -> i32
+{
+  local local_244: ptr#d21 u8;                               @stack[-244]
+  local local_132: ptr#d21 u8;                               @stack[-132]
+  let v111#w92: i32 = 0;                                     @40156a
+  let v112#w93: i32 = 0;                                     @401576
+  let v113#w94: i32 = 0;                                     @401582
+  let v114#w95: i32 = 0;                                     @40158e
+  let v115#w96: i32 = 0;                                     @40159a
+  let v116#w97: i32 = 0;                                     @4015a6
+  let v117#w98: i32 = 0;                                     @4015b2
+  let v118#w99: i32 = 0;                                     @4015be
+  let v119#w100: i32 = 0;                                    @4015ca
+  let v120#w101: i32 = 0;                                    @4015d6
+  let v121#w102: i32 = 1;                                    @4015e2
+  strncpy(&local_132, 4, 12);                                @4015fe
+  let v124#w104: i32 = 0;                                    @401603
+  let v125#w105: i32 = 0;                                    @40160e
+  let v126#w106: i32 = 0;                                    @401617
+  let v127#w107: i32 = 0;                                    @401620
+  let v128#w108: i32 = 0;                                    @401629
+  let v129#w109: i32 = 0;                                    @401632
+  let v130#w110: i32 = 0;                                    @40163b
+  let v131#w111: i32 = 0;                                    @401644
+  let v132#w112: i32 = 0;                                    @40164d
+  let v133#w113: i32 = 0;                                    @401656
+  let v134#w114: i32 = 0;                                    @40165f
+  let v135#w115: i32 = 2;                                    @401668
+  strncpy(&local_244, 5, 14);                                @401688
+  let v138#w117: i32 = 0;                                    @40168d
+  puts(0x40207f);                                            @40169a
+  let v2#w118: ptr#d18 i32[8] = 0x402440;                    @40169f
+  do {
+    step(&stack[-136], (*v2)[0]);                            @4016b0
+    v2 = &(*v2)[1];                                          @4016b5
+  } while ((v2 != 0x402460));                                @4016bc
+  print_state(&stack[-136]);                                 @4016c3
+  puts(0x40208a);                                            @4016cd
+  let v10#w120: ptr#d19 i32[8] = 0x402420;                   @4016d2
+  do {
+    step(&stack[-248], (*v10)[0]);                           @4016e1
+    v10 = &(*v10)[1];                                        @4016e6
+  } while ((v10 != 0x402440));                               @4016ed
+  print_state(&stack[-248]);                                 @4016f2
+  let v21#w122: ptr#d22 Transition = 0x402508;               @4016f7
+  let v28#w123: i32 = 0;                                     @401701
+  do {
+    let v27#w124: ptr#d20 Transition = (v21 - 168);          @401706
+    do {
+      v28 = ((v28 - 0xffffffff) - (u32)(v27->action < 1));   @401712
+      v27 = (v27 + 24);                                      @401715
+    } while ((v27 != v21));                                  @40171c
+    v21 = (v21 + 168);                                       @40171e
+  } while ((v21 != 0x4028f8));                               @401728
+  __printf_chk(1, 0x402368, 42, v28);                        @40173e
+  return 0;                                                  @401751
+}
+holes: ?T39 :: [>=95, 8, agg]  :> { 0: [4,4,⊤], 28: i32, 32: i32, 36: [4,4,int], 40: [4,4,int], 72: [4/8,4/8,⊤], 76: [4,4,⊤], 80: [2/8,2/8,⊤], 82: [1,1,⊤], 88: [4,4,⊤], 92: [2,2,⊤], 94: [1,1,⊤] }
+types: struct Transition { 0: next: i32; 8: action: ptr void } size 24

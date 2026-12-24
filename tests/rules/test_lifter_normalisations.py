@@ -61,15 +61,15 @@ def test_L_Nest_offset_zero_field_pointer(s07):
 
 def test_S_Access_block_copy_chunks_are_not_fields(s10):
     """P4: `node->value = *city` (a 48-byte struct with char[20]) is copied in 8-byte
-    chunks; the chunks must not become 8-byte fields at +8..+40 of the node or at
-    +0..+40 of the source. The real double at node+48 (value.location.longitude,
-    read elsewhere) stays."""
+    chunks; the chunks must not become 8-byte fields at +8..+32 of the node. The real
+    int64 fields at node+40 and node+48 (value.location.latitude/longitude, read
+    elsewhere) stay."""
     v = s10.view("sub_4013d7")
     holes = v.split("holes:", 1)[1]
     node = next(line for line in holes.splitlines() if "64: ptr#" in line)
-    for off in (8, 16, 24, 32, 40):
+    for off in (8, 16, 24, 32):
         assert f" {off}: " not in node, node
-    assert " 48: [8,8," in node
+    assert " 40: [8,8," in node and " 48: [8,8," in node
 
 
 @pytest.fixture(scope="module")
@@ -83,9 +83,9 @@ def test_S_Access_interleaved_register_copy_is_not_fields(s14):
     `mov rcx,[rbp-0xc0]; mov rbx,[rbp-0xb8]; mov [rax],rcx; mov [rax+8],rbx`. There is no
     load in the IR to pair with, so the copy is read from the machine code; its chunks
     give no layout to the hidden return pointer's pointee."""
-    f = s14.ks.prog.functions["sub_401814"]
-    assert {0x401bf6, 0x401bf9, 0x401c0b, 0x401c0f} <= f.copy_chunks
-    v = s14.view("sub_401814")
+    f = s14.ks.prog.functions["sub_4016ce"]
+    assert {0x401a78, 0x401a7b, 0x401a8d, 0x401a91} <= f.copy_chunks
+    v = s14.view("sub_4016ce")
     m = re.match(r"fn#c\d+ \S+\(a0#w\d+: ptr#d\d+ (\?T\d+)", header(v))
     lay = next(line for line in v.split("holes:", 1)[1].splitlines() if f"{m.group(1)} ::" in line)
     assert ":>" not in lay, lay
@@ -94,8 +94,8 @@ def test_S_Access_interleaved_register_copy_is_not_fields(s14):
 def test_S_Access_rep_movs_is_not_an_array_of_units(s14):
     """`rep movsq` (14 main, a 480-byte copy) is lifted as a loop of 8-byte loads and
     stores; it gives neither an 8-byte access nor an 8-byte stride."""
-    at = 0x402539
-    assert at in s14.ks.prog.functions["sub_402122"].copy_chunks
+    at = 0x40237f
+    assert at in s14.ks.prog.functions["sub_401fa5"].copy_chunks
     assert not [p for p in s14.ks.premises.items
                 if getattr(p, "at", None) == at and type(p).__name__ in ("Access", "Stride")]
 
@@ -104,3 +104,12 @@ def test_S_Access_overlapping_moves_are_not_a_copy(s07):
     """07 list_reverse: `prev = cur; cur = next` moves 8-byte locals by one slot. Source
     and destination overlap, so it is not a block copy."""
     assert not s07.ks.prog.functions["sub_401480"].copy_chunks
+
+
+def test_unused_frame_pointer_is_not_a_hole(s07):
+    """-O0 `mov rbp, rsp` lifts to `let v = &stack[0]`, which nothing reads: its pointee
+    hole had no evidence and stayed open in every function (07: 7 of 44 holes). The let is
+    dropped; stack slots that are used keep their `&stack[-n]` addresses."""
+    views = [s07.view(f) for f in s07.ks.prog.functions]
+    assert not any("= &stack[0];" in v for v in views)
+    assert any("&stack[-" in v for v in views)

@@ -1,0 +1,340 @@
+# 14_array_of_structs.stripped re-typed by 14_array_of_structs.stripped-20261219-020258.sqlite
+
+## claims
+a1 (retracted): declare struct Record { 0: a: i32; 4: b: i32; 8: c: i32; 12: d: i32; 16: e: i32; 20: f: i32; 24: g: i32; 28: h: i32; 32: i: i32; 36: tag: u16; 38: group: u8; 39: active: u8 } size 40
+a2 (retracted): ?T3 = Record
+a3: declare struct Stats { 0: q0: i64; 8: q1: i64; 16: q2: i64; 24: q3: i64; 32: q4: i64; 40: q5: i64; 48: q6: i64; 56: min: i32; 60: max: i32; 64: count: i32; 68: h0: i32; 72: h1: i32; 76: h2: i32; 80: h3: i32; 84: msg: u8[48] } size 136
+a4: ?T158 = Stats
+a5: declare struct Record { 0: a: i32; 4: b: i32; 8: c: i32; 12: d: i32; 16: e: i32; 20: f: i32; 24: g: i32; 28: h: i32; 32: i: i32; 36: tag: u16; 38: group: u8; 39: active: u8 } size 40
+a6: ?T3 = Record[12]
+a7: ?T1 = i32
+a8: ?T2 = i64
+a9: ?T4 = i32
+a10: ?T10 = u64
+a11: ?T29 = i32
+a12: ?T37 = i32
+a13: ?T41 = i32
+a14: ?T48 = i32
+a15: ?T94 = i64
+a16: ?T68 = i64
+a17: ?T69 = i64
+a18: ?T70 = i64
+a19: ?T73 = i32
+a20: ?T74 = i32
+a21: ?T75 = i64
+a22: ?T76 = i64
+a23: ?T77 = i64
+a24: ?T78 = i64
+a25: ?T79 = i32
+a26: ?T81 = i64
+a27: ?T82 = i32
+a28: ?T159 = i64
+a29: ?T160 = i64
+a30: ?T163 = i64
+a31: ?T164 = i64
+a32: ?T181 = i32
+a33: ?T182 = i32
+a34: ?T184 = i32
+a35: ?T178 = i32
+a36: ?T179 = u8[12]
+a37: ?T180 = i32
+a38: ?T190 = i32
+a39: ?T191 = ptr u8
+a40: ?T193 = ptr u8
+a41: ?T194 = ptr u8
+a42: ?T195 = i32
+a43: type(ret of c1) = i32
+a44: type(ret of c2) = i32
+a45: name c1 "main"
+a46: name c2 "print_stats"
+a47: name c3 "print_records"
+a48: name(param 1 of c2) = "s"
+a49: name(param 2 of c2) = "label"
+a50: name(param 1 of c3) = "arr"
+a51: name(param 2 of c3) = "label"
+a52: ?T143 = u8[16]
+a53 (retracted): ?T144 = u8[16]
+a54: ?T145 = u8[16]
+a55: ?T146 = u8[16]
+a56: ?T147 = u8[16]
+a57: ?T148 = u8[16]
+a58: ?T149 = u8[16]
+a59: ?T150 = u8[16]
+a60: ?T151 = u8[16]
+a61: ?T152 = u8[16]
+a62: ?T153 = u8[16]
+a63: ?T154 = u8[16]
+a64: ?T155 = u8[16]
+a65: ?T156 = u8[16]
+a66: ?T157 = u8[16]
+a67: ?T171 = u8[16]
+a68: ?T172 = u8[16]
+a69: ?T173 = u8[16]
+a70: ?T174 = u8[16]
+a71: ?T175 = u8[16]
+a72: ?T176 = u8[16]
+a73: ?T177 = u8[16]
+a74 (retracted): ?T72 = i32[100]
+a75: ?T71 = i32
+a76 (retracted): ?T137 = u64
+a77 (retracted): ?T138 = i64
+a78: ?T139 = i64
+a79: ?T140 = i64
+a80: ?T141 = i64
+a81 (retracted): ?T142 = i64
+a82 (retracted): ?T170 = i64
+a83: ?T80 = i64
+a84 (retracted): ?T84 = i64
+a85 (retracted): ?T144 = i32
+a86 (retracted): ?T144 = i32[4]
+a87 (retracted): ?T144 = i128
+a88 (retracted): ?T72 = i32[100]
+a89 (retracted): type(v689 of c1) = u8[16]
+
+## nogoods
+n1 {a1, a2} [S-Clash] struct Record: the binary accesses +-40, which is padding (no field) — witness 401bac: mov eax, dword ptr [rbx - 0x28]
+n2 {a1, a2} [S-Clash] struct Record: the binary accesses +-36, which is padding (no field) — witness 401811: mov ecx, dword ptr [rbx - 0x24]; 401ba8: mov eax, dword ptr [rbx - 0x24]
+n3 {a1, a2} [S-Clash] struct Record: the binary accesses +-32, which is padding (no field) — witness 401817: mov ecx, dword ptr [rbx - 0x20]; 401ba4: mov eax, dword ptr [rbx - 0x20]
+n4 {a1, a2} [S-Clash] struct Record: the binary accesses +-28, which is padding (no field) — witness 40181d: mov ecx, dword ptr [rbx - 0x1c]
+n5 {a1, a2} [S-Clash] struct Record: the binary accesses +-24, which is padding (no field) — witness 401826: mov ecx, dword ptr [rbx - 0x18]
+n6 {a1, a2} [S-Clash] struct Record: the binary accesses +-20, which is padding (no field) — witness 40182f: mov ecx, dword ptr [rbx - 0x14]
+n7 {a1, a2} [S-Clash] struct Record: the binary accesses +-16, which is padding (no field) — witness 401838: mov ecx, dword ptr [rbx - 0x10]
+n8 {a1, a2} [S-Clash] struct Record: the binary accesses +-8, which is padding (no field) — witness 401841: mov ecx, dword ptr [rbx - 8]
+n9 {a1, a2} [S-Clash] struct Record: the binary accesses +-4, which is padding (no field) — witness 401b9f: movzx eax, word ptr [rbx - 4]
+n10 {a1, a2} [S-Clash] struct Record: the binary accesses +-2, which is padding (no field) — witness 40184a: movzx ecx, byte ptr [rbx - 2]
+n11 {a53} [S-Clash] u8[16] is class agg but the binary uses it as int — witness 401692: mov qword ptr [rcx], rdx; 4018a3: add dword ptr [rcx], eax
+n12 {a85} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 401692: mov qword ptr [rcx], rdx
+n13 {a85} [S-Clash] i32 is [4,4,int] but the binary accesses 16 bytes — witness 4014bc: movdqa xmm7, xmmword ptr [rsp + 0x170]; 4016f3: movdqa xmm7, xmmword ptr [rsp + 0x170]
+n14 {a86} [S-Clash] i32[4] is class agg but the binary uses it as int — witness 401692: mov qword ptr [rcx], rdx; 4018a3: add dword ptr [rcx], eax
+n15 {a87} [S-Clash] i128 is class agg but the binary uses it as int — witness 401692: mov qword ptr [rcx], rdx; 4018a3: add dword ptr [rcx], eax
+n16 {a89} [S-Clash] u8[16] is class agg but the binary uses it as int — witness 401692: mov qword ptr [rcx], rdx; 4018a3: add dword ptr [rcx], eax
+
+fn#c1 main() -> i32
+{
+  local local_1704: Stats;                                   @stack[-1704]
+  local local_1560: Stats;                                   @stack[-1560]
+  local local_1400: u8[16];                                  @stack[-1400]
+  local local_1384: u8[16];                                  @stack[-1384]
+  local local_1032: u8[12];                                  @stack[-1032]
+  local local_1016: Record[12];                              @stack[-1016]
+  local local_536: Record[12];                               @stack[-536]
+  let v1#w1: i32 = 0;                                        @401072
+  let v2#w2: i64 = 0;                                        @401075
+  let v6#w3: ptr#d1 Record[12] = &local_1016;                @4010ca
+  do {
+    (*v6)[0].a = v1;                                         @4010dc
+    let v129#w5: i32 = ((u32)v2 & 3);                        @4010df
+    (*v6)[0].i = (u32)(v2 + 500);                            @4010e7
+    (*v6)[0].group = (u8)v129;                               @4010f1
+    (*v6)[0].b = (v129 * 2000);                              @4010f5
+    let v143#w12: u64 = (u64)(⟨(vvar_2{reg 24} Mull 0xaaaaaaaaaaaaaaab<64>)⟩ >> 64); @40111c
+    (*v6)[0].c = ((u32)((v2 * v2) - (((u64)(⟨((vvar_2{reg 24} * vvar_2{reg 24}) Mull (signed) 0x4924924924924925<64>)⟩ >>s 65) - ((v2 * v2) >>s 63)) * 7)) * 1000); @40112b
+    (*v6)[0].d = (((u32)(v2 - ((v143 & 0xfffffffffffffffe) + (v143 >> 1))) * 0xfffffc18) + 500); @40114d
+    (*v6)[0].e = ((u32)(v2 - (((u64)(⟨(vvar_2{reg 24} Mull 0xcccccccccccccccd<64>)⟩ >> 64) & 0xfffffffffffffffc) + (v2 / 5))) * 250); @401177
+    (*v6)[0].f = ((((u32)v2 & 1) * 1000) - 750);             @40118a
+    (*v6)[0].g = (((u32)(v2 - ((v143 >> 2) * 6)) * 500) + 1000); @40119e
+    (*v6)[0].h = ((-(u32)(((u32)v2 & 1) < 1) & 0xfffff830) + 1000); @4011b7
+    (*v6)[0].tag = (u16)(((v2 & 0xffffffff) & 0xffffffffffff00ff) | ((u64)((u8)((v2 & 0xffffffff) >> 8) | 1) * 256)); @4011bf
+    (*v6)[0].active = (u8)(((0x6db6db6db6db6db7 * v2) + 0x6db6db6db6db6db6) > 0x2492492492492491); @4011d0
+    v2 = (v2 + 1);                                           @4011d4
+    v6 = &(*v6)[1];                                          @4011d8
+    v1 = (v1 + 1500);                                        @4011dc
+  } while ((v2 != 12));                                      @4011e7
+  let v15#w72: i64 = 0;                                      @4011f2
+  let v20#w73: i64 = 0;                                      @4011f5
+  let v21#w74: i64 = 0;                                      @4011f8
+  print_records(&local_1016, 0x40210c);                      @401215
+  let v13#w75: i32 = 17;                                     @40121c
+  let v14#w76: ptr#d2 ?T72 = &stack[-1416];                  @401221
+  if ((v13 == 0)) goto L_40122c else goto L_401229;          @401229
+  v13 = (v13 - 1);                                           @401229
+  store[8](v14 + 0) = 0;                                     @401229
+  v14 = (v14 + 8);                                           @401229
+  let v607#w79: i32 = 0;                                     @40122c
+  let v608#w80: i32 = 0x80000000;                            @40123d
+  let v618#w81: i32 = 0;                                     @401245
+  let v619#w82: i32 = 0x7fffffff;                            @40124a
+  let v613#w83: i64 = 0;                                     @401252
+  let v625#w84: i64 = 0;                                     @40125b
+  let v626#w85: i64 = 0;                                     @401264
+  let v616#w86: i64 = 0;                                     @40126d
+  let v617#w87: i32 = 0;                                     @401276
+  store[8](&stack[-1360] + 0) = 0x800000007fffffff;          @40127e
+  let v61#w89: ptr#d1 Record[12] = &local_1016;              @40128e
+  let v17#w90: ptr#d1 Record[12] = &local_1016;              @401293
+  let v624#w91: i64 = 0;                                     @401296
+  let v28#w92: i32 = 0;                                      @401299
+  do {
+    if (((*v17)[0].active != 0)) {                           @4012a4
+      let v227#w93: i32 = (s64)(*v17)[0].d;                  @4012ae
+      let v228#w94: i32 = (s64)(*v17)[0].e;                  @4012b2
+      let v229#w95: i32 = (s64)(*v17)[0].f;                  @4012b6
+      let v232#w96: i32 = (s64)(*v17)[0].g;                  @4012c0
+      v617 = (v617 + 1);                                     @4012c4
+      store[4]((&stack[-1348] + ((u64)((*v17)[0].group & 3) * 4)) + 0) = (load[4,?]((&stack[-1348] + ((u64)((*v17)[0].group & 3) * 4)) + 0) + 1); @4012c9
+      v21 = (v21 + v232);                                    @4012dc
+      let v237#w80: i32 = v232;                              @4012df
+      let v245#w112: i64 = (v232 * (((v227 * v227) + (v228 * v228)) + (v229 * v229))); @401301
+      v626 = (v626 + (v232 * (s64)(*v17)[0].a));             @401313
+      v625 = (v625 + (v232 * (s64)(*v17)[0].b));             @401324
+      v616 = (v616 + ((u64)(⟨(0x431bde82d7b634db<64> Mull (signed) vvar_245{reg 64})⟩ >>s 83) - (v245 >>s 63))); @401330
+      v624 = (v624 + (v232 * (s64)(*v17)[0].c));             @401339
+      v613 = (v613 + ((u64)(⟨((vvar_232{reg 80} * vvar_227{reg 96}) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((v232 * v227) >>s 63))); @401354
+      v20 = (v20 + ((u64)(⟨((vvar_232{reg 80} * vvar_228{reg 88}) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((v232 * v228) >>s 63))); @401363
+      v15 = (v15 + ((u64)(⟨((vvar_232{reg 80} * vvar_229{reg 72}) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((v232 * v229) >>s 63))); @40137b
+      if ((v232 < v619)) {                                   @401383
+        v619 = v232;                                         @401385
+        v618 = 1;                                            @40138a
+      }
+      if ((v237 > v608)) {                                   @401394
+        v607 = 1;                                            @40139b
+        v608 = v237;                                         @4013a0
+      }
+      v28 = 1;                                               @4013a0
+    }
+    v17 = &(*v17)[1];                                        @4013a5
+  } while ((v17 != &local_536));                             @4013ac
+  if ((v607 != 0)) {                                         @4013bf
+  }
+  if ((v618 != 0)) {                                         @4013d1
+  }
+  if ((v28 != 0)) {                                          @4013e0
+    let v628#w164: ?T137 = ((v678 & 0xffffffffffffffffffffffff00000000) | (u128)v617); @401432
+  }
+  if ((v21 > 0)) {                                           @40143c
+    let v680#w167: i64 = (u64)⟨(Conv(128->s64, (((vvar_626{stack -1408} >>a 0x3f<8>) CONCAT vvar_626{stack -1408}) Mod (signed) Conv(64->s128, vvar_36{reg 112}))) CONCAT Conv(128->s64, (((vvar_626{stack -1408} >>a 0x3f<8>) CONCAT vvar_626{stack -1408}) Div (signed) Conv(64->s128, vvar_36{reg 112}))))⟩; @40144b
+    let v681#w169: i64 = (u64)⟨(Conv(128->s64, (((vvar_625{stack -1400} >>a 0x3f<8>) CONCAT vvar_625{stack -1400}) Mod (signed) Conv(64->s128, vvar_36{reg 112}))) CONCAT Conv(128->s64, (((vvar_625{stack -1400} >>a 0x3f<8>) CONCAT vvar_625{stack -1400}) Div (signed) Conv(64->s128, vvar_36{reg 112}))))⟩; @401460
+    let v682#w171: i64 = (u64)⟨(Conv(128->s64, (((vvar_624{stack -1392} >>a 0x3f<8>) CONCAT vvar_624{stack -1392}) Mod (signed) Conv(64->s128, vvar_36{reg 112}))) CONCAT Conv(128->s64, (((vvar_624{stack -1392} >>a 0x3f<8>) CONCAT vvar_624{stack -1392}) Div (signed) Conv(64->s128, vvar_36{reg 112}))))⟩; @401475
+  }
+  __snprintf_chk(&stack[-1332], 48, 1, 48, 0x402119, v629, v21); @4014ad
+  let v686#w174: u8[16] = load[16,?](&stack[-1416] + 0);     @4014e0
+  let v689#w175: ?T144 = load[16,?](&stack[-1416] + 0);      @4014ff
+  let v691#w176: u8[16] = load[16,?](&local_1400 + 0);       @401510
+  let v694#w178: u8[16] = v693;                              @401529
+  let v695#w179: u8[16] = load[16,?](&local_1384 + 0);       @401531
+  let v696#w181: u8[16] = load[16,?](&stack[-1368] + 0);     @401539
+  let v701#w183: u8[16] = load[16,?](&local_1400 + 0);       @401561
+  let v702#w184: u8[16] = load[16,?](&local_1384 + 0);       @401566
+  let v703#w185: u8[16] = load[16,?](&stack[-1368] + 0);     @40156b
+  let v705#w186: u8[16] = v698;                              @40157b
+  let v706#w187: u8[16] = v699;                              @401583
+  let v707#w188: u8[16] = v700;                              @40158b
+  print_stats(&local_1704, 0x402134);                        @401593
+  let v377#w190: i64 = (local_1704.q0 * 2500);               @4015c3
+  store[16](&stack[-1416] + 0) = v686;                       @4015ea
+  store[16](&local_1400 + 0) = v701;                         @4015fb
+  store[16](&local_1384 + 0) = v702;                         @40161c
+  store[16](&stack[-1368] + 0) = v703;                       @401627
+  let v51#w192: ptr#d2 ?T72 = &stack[-1416];                 @401659
+  let v714#w193: i64 = ((u64)(⟨(vvar_377{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v377 >>s 63)); @401661
+  do {
+    let v414#w197: i64 = (load[8,int](v51 + 8) * 2500);      @40166d
+    v51 = (v51 + 8);                                         @401675
+    let v422#w199: i64 = (load[8,?](v51 + 24) * 2500);       @40168a
+    store[8](v51 + 0) = ((u64)(⟨(vvar_414{reg 88} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v414 >>s 63)); @401692
+    store[8](v51 + 24) = ((u64)(⟨(vvar_422{reg 88} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v422 >>s 63)); @4016a6
+  } while ((&local_1400[8] != v51));                         @4016ad
+  let v85#w208: ptr#d2 ?T72 = &stack[-1416];                 @4016d9
+  __snprintf_chk(&stack[-1332], 48, 1, 48, 0x40213a, 2500);  @4016e1
+  let v719#w209: u8[16] = load[16,?](&stack[-1416] + 0);     @40174a
+  let v720#w210: u8[16] = load[16,?](&local_1400 + 0);       @40175b
+  let v721#w211: u8[16] = load[16,?](&local_1384 + 0);       @401763
+  let v722#w212: u8[16] = load[16,?](&stack[-1368] + 0);     @40176b
+  let v727#w213: ?T144 = load[16,?](&stack[-1416] + 0);      @401793
+  let v728#w214: u8[16] = load[16,?](&local_1400 + 0);       @40179b
+  let v729#w215: u8[16] = load[16,?](&local_1384 + 0);       @4017a3
+  let v730#w216: u8[16] = load[16,?](&stack[-1368] + 0);     @4017ab
+  print_stats(&local_1560, 0x40214f);                        @4017d3
+  let v59#w218: ptr#d2 ?T72 = &stack[-1416];                 @4017da
+  let v58#w219: i32 = 50;                                    @4017e2
+  if ((v58 == 0)) goto L_4017ea else goto L_4017e7;          @4017e7
+  v58 = (v58 - 1);                                           @4017e7
+  store[8](v59 + 0) = 0;                                     @4017e7
+  v59 = (v59 + 8);                                           @4017e7
+  let v66#w221: ptr#d13 u8[12] = &local_1032;                @4017ea
+  let v65#w208: ptr#d2 ?T72 = v85;                           @401800
+  do {
+    let v483#w89: ptr#d1 Record[12] = &(*v61)[1];            @401802
+    v65 = (v65 + 4);                                         @401806
+    v66 = &(*v66)[1];                                        @40180a
+    store[4](v65 + -4) = (*v61)[0].a;                        @40180e
+    store[4](v65 + 44) = load[4,⊤](v483 + -36);              @401814
+    store[4](v65 + 92) = load[4,⊤](v483 + -32);              @40181a
+    store[4](v65 + 140) = load[4,⊤](v483 + -28);             @401820
+    store[4](v65 + 188) = load[4,int](v483 + -24);           @401829
+    store[4](v65 + 236) = load[4,⊤](v483 + -20);             @401832
+    store[4](v65 + 284) = load[4,⊤](v483 + -16);             @40183b
+    store[4](v65 + 332) = load[4,⊤](v483 + -8);              @401844
+    store[1](v66 + -1) = load[1,⊤](v483 + -2);               @40184e
+    v61 = v483;                                              @401800
+  } while ((v483 != &local_536));                            @401854
+  let v736#w223: i32 = 12;                                   @401856
+  let v743#w224: i32 = 3;                                    @401861
+  do {
+    let v75#w225: ptr#d2 ?T72 = &stack[-1416];               @401874
+    do {
+      let v502#w226: i32 = load[4,int](v75 + 192);           @401887
+      store[4](v75 + 0) = (load[4,int](v75 + 0) + (load[4,int](v75 + 144) / 10)); @4018a3
+      let v514#w229: i32 = (load[4,int](v75 + 240) * 100);   @4018b8
+      store[4](v75 + 48) = (load[4,int](v75 + 48) + (v502 / 10)); @4018bf
+      store[4](v75 + 96) = (load[4,int](v75 + 96) + (v514 / 1000)); @4018d5
+      v75 = (v75 + 4);                                       @4018e1
+      store[4](v75 + 188) = (u32)(v502 - (⟨(Conv(64->s32, ((0x0<32> CONCAT 0xef808<32>) Mod (signed) Conv(32->s64, Load(addr=(vvar_75{reg 24} + 0x120<64>), size=4, endness=Iend_LE)))) CONCAT Conv(64->s32, ((0x0<32> CONCAT 0xef808<32>) Div (signed) Conv(32->s64, Load(addr=(vvar_75{reg 24} + 0x120<64>), size=4, endness=Iend_LE)))))⟩ & 0xffffffff)); @4018e7
+    } while ((&stack[-1368] != v75));                        @4018f0
+    v743 = (v743 - 1);                                       @4018f2
+  } while ((v743 != 1));                                     @4018f6
+  __printf_chk(1, 0x4020b8, 12);                             @40190d
+  let v86#w237: ptr#d2 ?T72 = &stack[-1416];                 @401912
+  do {
+    let v547#w237: ptr#d2 ?T72 = (v86 + 12);                 @401933
+    let v548#w208: ptr#d2 ?T72 = (v85 + 3);                  @401937
+    __printf_chk(1, 0x4020d8, load[4,⊤](v86 + 336), load[4,⊤](v547 + -12), load[4,⊤](v547 + 36), load[4,⊤](v547 + 84), load[4,⊤](v547 + 180), (u64)load[1,⊤](v85 + 384)); @401950
+    v85 = v548;                                              @40191a
+    v86 = v547;                                              @40191a
+  } while ((&stack[-1368] != v547));                         @40195a
+  let v97#w238: ptr#d1 Record[12] = &local_536;              @40195c
+  let v95#w239: i32 = 60;                                    @401964
+  let v96#w240: ptr#d1 Record[12] = &local_1016;             @40196e
+  if ((v95 == 0)) goto L_401979 else goto L_401976;          @401976
+  v95 = (v95 - 1);                                           @401976
+  store[8](v97 + 0) = load[8,?](v96 + 0);                    @401976
+  v97 = &(*v97)[0].c;                                        @401976
+  v96 = &(*v96)[0].c;                                        @401976
+  qsort(&local_536, 12);                                     @40198b
+  print_records(&local_536, 0x402158);                       @40199d
+  return 0;                                                  @4019b5
+}
+holes: ?T72 :: [>=385, 8, agg]  :> { -12: [4,4,⊤], -4: i32, 0: [4/8/16,4/8/16,int], 8: [8,8,int], 24: [8,8,int], 36: [4,4,⊤], 44: [4,4,⊤], 48: [4,4,int], 84: [4,4,⊤], 92: [4,4,⊤], 96: [4,4,int], 140: [4,4,⊤], 144: [4,4,int], 180: [4,4,⊤], 188: [4,4,int], 192: i32, 236: [4,4,⊤], 240: [4,4,int], 284: [4,4,⊤], 332: [4,4,⊤], 336: [4,4,⊤], 384: [1,1,⊤] }  stride 3,4,8,12
+       ?T84 :: [?,?,⊤]
+       ?T137 :: [?,?,⊤]
+       ?T138 :: [?,?,⊤]
+       ?T142 :: [?,?,⊤]
+       ?T144 :: [4/8/16,4/8/16,int]
+       ?T170 :: [?,?,⊤]
+types: struct Record { 0: a: i32; 4: b: i32; 8: c: i32; 12: d: i32; 16: e: i32; 20: f: i32; 24: g: i32; 28: h: i32; 32: i: i32; 36: tag: u16; 38: group: u8; 39: active: u8 } size 40
+       struct Stats { 0: q0: i64; 8: q1: i64; 16: q2: i64; 24: q3: i64; 32: q4: i64; 40: q5: i64; 48: q6: i64; 56: min: i32; 60: max: i32; 64: count: i32; 68: h0: i32; 72: h1: i32; 76: h2: i32; 80: h3: i32; 84: msg: u8[48] } size 136
+
+fn#c2 print_stats(s#w242: ptr#d11 Stats, label#w243: ptr#d14 u8) -> i32
+{
+  __printf_chk(1, 0x402008, label, s->q0, s->q1, s->q2, s->q3, s->q4, s->q5, s->q6); @401ada
+  return __printf_chk(1, 0x402040, s->min, s->max, s->count, s->h0, s->h1, s->h2, s->h3, &s->msg); @401b18
+}
+types: struct Stats { 0: q0: i64; 8: q1: i64; 16: q2: i64; 24: q3: i64; 32: q4: i64; 40: q5: i64; 48: q6: i64; 56: min: i32; 60: max: i32; 64: count: i32; 68: h0: i32; 72: h1: i32; 76: h2: i32; 80: h3: i32; 84: msg: u8[48] } size 136
+
+fn#c3 print_records(arr#w245: ptr#d1 Record[12], label#w246: ptr#d14 u8) -> i32
+{
+  puts(label);                                               @401b66
+  let v111#w245: ptr#d1 Record[12] = arr;                    @401b70
+  do {
+    if (((*v111)[0].active != 0)) {                          @401b81
+      let v3#w247: ptr#d14 u8 = 0x40210b;                    @401b81
+    } else {
+      v3 = 0x402105;                                         @401b81
+    }
+    let v55#w245: ptr#d1 Record[12] = &(*v111)[1];           @401b9a
+    let v81#w248: i32 = __printf_chk(1, 0x402078, (*v111)[0].i, (u64)(*v111)[0].group, (*v111)[0].g, (*v111)[0].h, load[4,⊤](v55 + -40), load[4,⊤](v55 + -36), load[4,⊤](v55 + -32), (u64)load[2,⊤](v55 + -4)); @401bb2
+    v111 = v55;                                              @401b70
+  } while ((v55 != (arr + 480)));                            @401bbe
+  return v81;                                                @401bc4
+}
+types: struct Record { 0: a: i32; 4: b: i32; 8: c: i32; 12: d: i32; 16: e: i32; 20: f: i32; 24: g: i32; 28: h: i32; 32: i: i32; 36: tag: u16; 38: group: u8; 39: active: u8 } size 40

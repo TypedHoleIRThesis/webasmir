@@ -1,0 +1,268 @@
+# 04_tagged_union.stripped re-typed by 04_tagged_union.stripped-20261219-000502.sqlite
+
+## claims
+a1 (retracted): declare struct Tagged { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: payload: u8[104] } size 120
+a2 (retracted): type(a0 of sub_401156) = ptr Tagged
+a3: declare struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+a4: type(a0 of sub_401156) = ptr Item
+a5: ?T49 = Item
+a6: ?T9 = ptr u8
+a7: ?T12 = i32
+a8: ?T13 = u64
+a9: ?T23 = i32
+a10: ?T24 = i32
+a11: ?T25 = i32
+a12: ?T35 = ptr u8
+a13: ?T38 = i32
+a14: ?T48 = ptr u8
+a15: ?T50 = u32
+a16: ?T55 = i32
+a17: ?T61 = u32
+a18: ?T62 = u32
+a19: ?T69 = u32
+a20: ?T77 = i32
+a21: ?T82 = i32
+a22: ?T88 = i32
+a23: ?T96 = u32
+a24: ?T100 = u32
+a25: ?T101 = i32
+a26: type(ret of c10) = i32
+a27: name c1 "item_init"
+a28: name c8 "item_hash"
+a29: name c9 "item_print"
+a30: name c10 "main"
+
+## nogoods
+n1 {a1, a2} [S-Clash] u8[104] is class agg but the binary uses it as int — witness 4012d7: mov dword ptr [rax + 0x14], edx; 4012e7: mov dword ptr [rax + 0x18], edx; 401341: mov word ptr [rax + 0x2c], dx; 401422: mov byte ptr [rdx + rax + 0x18], cl
+n2 {a1, a2} [S-Clash] struct Tagged: the binary accesses +20, which is inside field payload — witness 4012d7: mov dword ptr [rax + 0x14], edx; 4012f9: mov edx, dword ptr [rax + 0x14]; 4013a8: mov word ptr [rax + 0x14], dx; 4013f0: mov dword ptr [rax + 0x14], edx
+n3 {a1, a2} [S-Clash] struct Tagged: the binary accesses +24, which is inside field payload — witness 4012e7: mov dword ptr [rax + 0x18], edx; 40130c: mov edx, dword ptr [rax + 0x18]
+n4 {a1, a2} [S-Clash] struct Tagged: the binary accesses +28, which is inside field payload — witness 4012ee: mov dword ptr [rax + 0x1c], 0; 40131f: mov edx, dword ptr [rax + 0x1c]
+n5 {a1, a2} [S-Clash] struct Tagged: the binary accesses +32, which is inside field payload — witness 401305: mov dword ptr [rax + 0x20], edx
+n6 {a1, a2} [S-Clash] struct Tagged: the binary accesses +36, which is inside field payload — witness 401318: mov dword ptr [rax + 0x24], edx
+n7 {a1, a2} [S-Clash] struct Tagged: the binary accesses +40, which is inside field payload — witness 40132b: mov dword ptr [rax + 0x28], edx
+n8 {a1, a2} [S-Clash] struct Tagged: the binary accesses +44, which is inside field payload — witness 401341: mov word ptr [rax + 0x2c], dx
+n9 {a1, a2} [S-Clash] struct Tagged: the binary accesses +56, which is inside field payload — witness 401290: mov dword ptr [rax + 0x38], edx
+
+fn#c1 item_init(a0#w1: ptr#d1 Item, a1#w2: u32) -> void
+{
+  memset(a0, 0, 120);                                        @401176
+  a0->tag = a1;                                              @401182
+  let v20#w3: u32 = load[4,?](0x404048 + 0);                 @401184
+  store[4](0x404048 + 0) = (v20 + 1);                        @40118d
+  a0->id = v20;                                              @401197
+  a0->hash = ((a0->id * 37) + 0x5f5e1000);                   @4011bf
+  return;                                                    @4011c5
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c2 sub_4011c6(a0#w9: ptr#d1 Item, a1#w10: void) -> void
+{
+  item_init(a0, 0);                                          @4011e2
+  store[8](a0 + 16) = a1;                                    @4011ef
+  return;                                                    @4011f5
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c3 sub_4011f6(a0#w11: ptr#d1 Item, a1#w12: ptr#d12 u8, a2#w13: u32) -> void
+{
+  item_init(a0, 1);                                          @401215
+  strncpy(&a0->value, a1, 23);                               @401231
+  let v72#w15: i32 = 0;                                      @401236
+  while ((v72 <= 15)) {                                      @401287
+    let v40#w17: u64 = strlen(a1);                           @401246
+    store[1]((a0 + v72) + 40) = (u8)((u32)(((v72 * 32) & 0xffffffff) - v72) ^ (u32)a1[(((⟨(Conv(64->s32, (((vvar_72{stack -12} >>a 0x1f<8>) CONCAT vvar_72{stack -12}) Mod (signed) Conv(32->64, vvar_40{reg 16}))) CONCAT Conv(64->s32, (((vvar_72{stack -12} >>a 0x1f<8>) CONCAT vvar_72{stack -12}) Div (signed) Conv(32->64, vvar_40{reg 16}))))⟩ >> 32) & 0xffffffff) & 0xffffffff)]); @40127b
+    v72 = (v72 + 1);                                         @40127f
+  }
+  a0->f56 = a2;                                              @401290
+  return;                                                    @401295
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c4 sub_401296(a0#w30: ptr#d1 Item, a1#w31: void, a2#w32: i32, a3#w33: i32, a4#w34: i32) -> void
+{
+  item_init(a0, 2);                                          @4012bb
+  store[4](a0 + 16) = a1;                                    @4012c7
+  store[4](a0 + 20) = (a1 * 1000);                           @4012d7
+  store[4](a0 + 24) = (a1 * 2000);                           @4012e7
+  a0->f28 = 0;                                               @4012ee
+  a0->f32 = (load[4,int](a0 + 20) + a2);                     @401305
+  a0->f36 = (load[4,int](a0 + 24) + a3);                     @401318
+  store[4](a0 + 40) = (a0->f28 + a4);                        @40132b
+  a0->f44 = (u16)((((((a1 * 4) & 0xffffffff) + a1) & 0xffffffff) + 120) & 0xffffffff); @401341
+  return;                                                    @401347
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c5 sub_401348(a0#w44: ptr#d1 Item, a1#w45: void, a2#w46: ptr#d12 u8) -> void
+{
+  item_init(a0, 3);                                          @401367
+  store[4](a0 + 16) = a1;                                    @401373
+  strncpy((a0 + 22), a2, 95);                                @40138d
+  store[2](a0 + 20) = strlen((a0 + 22));                     @4013a8
+  return;                                                    @4013ae
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c6 sub_4013af(a0#w50: ptr#d1 Item, a1#w51: void, a2#w52: void) -> void
+{
+  item_init(a0, 4);                                          @4013cd
+  if ((a2 > 64)) {                                           @4013d6
+    a2 = 64;                                                 @4013d8
+  }
+  store[4](a0 + 16) = a1;                                    @4013e6
+  store[4](a0 + 20) = a2;                                    @4013f0
+  let v58#w53: i32 = 0;                                      @4013f3
+  while ((v58 < a2)) {                                       @401430
+    store[1]((a0 + v58) + 24) = (u8)((((a1 + (((a1 * 3) * 4) & 0xffffffff)) & 0xffffffff) + ((((v58 * 4) & 0xffffffff) + v58) & 0xffffffff)) & 0xffffffff); @401422
+    v58 = (v58 + 1);                                         @401426
+  }
+  return;                                                    @401435
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c7 sub_401436(a0#w65: ptr#d1 Item, a1#w66: void, a2#w67: ptr#d12 u8) -> void
+{
+  item_init(a0, 5);                                          @401455
+  store[4](a0 + 16) = a1;                                    @401461
+  return;                                                    @401482
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c8 item_hash(a0#w68: ptr#d6 Item) -> u32
+{
+ L_401483:
+  let v193#w69: u32 = (a0->id + (a0->tag * 0x9e3779b1));     @4014a0
+  if ((a0->tag <= 5)) goto L_4014b2 else goto L_40165a;      @4014ac
+ L_4014b2:
+  goto L_-1;                                                 @4014bc
+ L_4014be:
+  let v194#w69: u32 = (v193 ^ ((u32)load[8,int](a0 + 16) ^ (u32)(load[8,int](a0 + 16) >> 32))); @4014d6
+  goto L_40165a;                                             @4014d9
+ L_4014de:
+  let v195#w76: i32 = 0;                                     @4014de
+  goto L_40150b;                                             @4014e5
+ L_4014e7:
+  let v206#w69: u32 = (u32)((u64)load[1,?]((a0 + v182) + 40) + ((((v181 * 32) & 0xffffffff) - v181) & 0xffffffff)); @401504
+  let v207#w76: i32 = (v182 + 1);                            @401507
+  goto L_40150b;                                             @401507
+ L_40150b:
+  let v181#w69: u32 = φ(L_4014de: v193, L_4014e7: v206);     @40150b
+  let v182#w76: i32 = φ(L_4014de: v195, L_4014e7: v207);     @40150b
+  if ((v182 <= 15)) goto L_4014e7 else goto L_401511;        @40150f
+ L_401511:
+  let v214#w69: u32 = (v181 ^ a0->f56);                      @401518
+  goto L_40165a;                                             @40151b
+ L_401520:
+  let v196#w86: u32 = (v193 ^ load[4,int](a0 + 16));         @401527
+  let v197#w88: u32 = (v196 + (u32)(((((((a0->f32 * 0x66666667) >> 32) & 0xffffffff) & 0xffffffff) >>s 2) & 0xffffffff) - (a0->f32 >>s 31))); @40154b
+  let v198#w96: u32 = (v197 + (u32)(((((((a0->f36 * 0x66666667) >> 32) & 0xffffffff) & 0xffffffff) >>s 2) & 0xffffffff) - (a0->f36 >>s 31))); @40156f
+  let v199#w69: u32 = (v198 + (u32)a0->f44);                 @40157d
+  goto L_40165a;                                             @401580
+ L_401585:
+  let v200#w69: u32 = (v193 ^ load[4,int](a0 + 16));         @40158c
+  let v201#w107: i32 = 0;                                    @40158f
+  goto L_4015b9;                                             @401596
+ L_401598:
+  let v208#w69: u32 = (u32)((u64)load[1,?]((a0 + v186) + 22) + (v185 * 131)); @4015b2
+  let v209#w107: i32 = (v186 + 1);                           @4015b5
+  goto L_4015b9;                                             @4015b5
+ L_4015b9:
+  let v185#w69: u32 = φ(L_401585: v200, L_401598: v208);     @4015b9
+  let v186#w107: i32 = φ(L_401585: v201, L_401598: v209);    @4015b9
+  if ((v186 < (u32)load[2,int](a0 + 20))) goto L_401598 else goto L_40165a; @4015c7
+ L_4015ce:
+  let v202#w69: u32 = (v193 ^ load[4,int](a0 + 16));         @4015d5
+  let v203#w116: i32 = 0;                                    @4015d8
+  goto L_401604;                                             @4015df
+ L_4015e1:
+  let v210#w69: u32 = (u32)((u64)load[1,?]((a0 + v188) + 24) + ((((v187 * 16) & 0xffffffff) + v187) & 0xffffffff)); @4015fd
+  let v211#w116: i32 = (v188 + 1);                           @401600
+  goto L_401604;                                             @401600
+ L_401604:
+  let v187#w69: u32 = φ(L_4015ce: v202, L_4015e1: v210);     @401604
+  let v188#w116: i32 = φ(L_4015ce: v203, L_4015e1: v211);    @401604
+  if ((v188 < load[4,int](a0 + 20))) goto L_4015e1 else goto L_40165a; @40160e
+ L_401612:
+  let v204#w69: u32 = (v193 ^ load[4,int](a0 + 16));         @401619
+  let v205#w126: i32 = 0;                                    @40161c
+  goto L_401649;                                             @401623
+ L_401625:
+  let v212#w69: u32 = (u32)((u64)load[1,?]((a0 + v190) + 20) + ((((v189 * 8) & 0xffffffff) - v189) & 0xffffffff)); @401642
+  let v213#w126: i32 = (v190 + 1);                           @401645
+  goto L_401649;                                             @401645
+ L_401649:
+  let v189#w69: u32 = φ(L_401612: v204, L_401625: v212);     @401649
+  let v190#w126: i32 = φ(L_401612: v205, L_401625: v213);    @401649
+  if ((load[1,?]((a0 + v190) + 20) == 0)) goto L_40165a else goto L_401625; @401657
+ L_40165a:
+  let v183#w69: u32 = φ(L_4015b9: v185, L_401604: v187, L_401649: v189, L_401511: v214, L_401483: v193, L_401520: v199, L_4014be: v194); @40165a
+  return v183;                                               @40165e
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c9 item_print(a0#w138: ptr#d6 Item) -> void
+{
+ L_40165f:
+  let v26#w139: u32 = item_hash(a0);                         @401672
+ L_401677:
+  printf(0x402038, a0->id, a0->hash, v26);                   @401694
+ L_401699:
+  let v38#w140: u32 = a0->tag;                               @40169d
+  if ((v38 <= 5)) goto L_4016a8 else goto L_4017f1;          @4016a2
+ L_4016a8:
+  goto L_-1;                                                 @4016b2
+ L_4016b4:
+  let v50#w140: u32 = printf(0x402053, load[8,int](a0 + 16)); @4016c9
+ L_4016ce:
+  goto L_4017f1;                                             @4016ce
+ L_4016d3:
+  let v63#w140: u32 = printf(0x402068, &a0->value, a0->f56, (u64)load[1,int](a0 + 40)); @4016fb
+ L_401700:
+  goto L_4017f1;                                             @401700
+ L_401705:
+  let v93#w140: u32 = printf(0x402090, load[4,int](a0 + 16), load[4,int](a0 + 20), load[4,int](a0 + 24), a0->f28, a0->f32, a0->f36, load[4,int](a0 + 40), (u64)a0->f44); @40175b
+ L_401760:
+  goto L_4017f1;                                             @401764
+ L_401769:
+  let v105#w140: u32 = printf(0x4020b9, load[4,int](a0 + 16), (u64)load[2,int](a0 + 20), (a0 + 22)); @40178f
+ L_401794:
+  goto L_4017f1;                                             @401794
+ L_401796:
+  let v121#w140: u32 = printf(0x4020d8, load[4,int](a0 + 16), load[4,int](a0 + 20), (u64)load[1,int](a0 + 24), (u64)a0->f25); @4017c9
+ L_4017ce:
+  goto L_4017f1;                                             @4017ce
+ L_4017d0:
+  let v130#w140: u32 = printf(0x4020f9, load[4,int](a0 + 16), &a0->f20); @4017eb
+ L_4017f0:
+  goto L_4017f1;                                             @4017f0
+ L_4017f1:
+  let v6#w140: u32 = φ(L_401699: v38, L_401760: v93, L_401794: v105, L_4017f0: v130, L_401700: v63, L_4016ce: v50, L_4017ce: v121); @4017f1
+  return;                                                    @4017f3
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120
+
+fn#c10 main() -> i32
+{
+  local local_744: Item;                                     @stack[-744]
+  local local_624: Item;                                     @stack[-624]
+  local local_504: Item;                                     @stack[-504]
+  local local_384: Item;                                     @stack[-384]
+  local local_264: Item;                                     @stack[-264]
+  local local_144: Item;                                     @stack[-144]
+  let v120#w144: u32 = 0;                                    @4017ff
+  sub_4011c6(&local_744, 0xdeadbeefcafe1234, 0xdeadbeefcafe1234); @40181d
+  sub_4011f6(&local_624, 0x402138, 0x30201);                 @40183a
+  sub_401296(&local_504, 42, 1500, 0xfffff736, 750);         @401864
+  sub_401348(&local_384, 7, 0x402141);                       @401883
+  sub_4013af(&local_264, 99, 24);                            @4018a2
+  sub_401436(&local_144, 0xfffffff5, 0x40215a);              @4018c1
+  let v122#w151: i32 = 0;                                    @4018c6
+  while ((v122 <= 5)) {                                      @401920
+    item_print(((v122 * 120) + &local_744));                 @4018ed
+    v120 = (v120 + item_hash(((v122 * 120) + &local_744)));  @401915
+    v122 = (v122 + 1);                                       @401918
+  }
+  printf(0x40216d, v120);                                    @401931
+  return 0;                                                  @40193c
+}
+types: struct Item { 0: tag: u32; 4: id: u32; 8: hash: u64; 16: value: void; 20: f20: void; 24: f24: void; 25: f25: u8; 28: f28: u32; 32: f32: u32; 36: f36: u32; 40: f40: void; 44: f44: u16; 56: f56: u32 } size 120

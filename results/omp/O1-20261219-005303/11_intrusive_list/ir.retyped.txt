@@ -1,0 +1,337 @@
+# 11_intrusive_list.stripped re-typed by 11_intrusive_list.stripped-20261219-010112.sqlite
+
+## claims
+a1: declare struct Node { 0: next: ptr Node; 8: prev: ptr Node } size 16
+a2: ?T7 = Node
+a3: declare struct Element { 0: key: i32; 4: name: i8[16]; 20: state: i32; 24: link1: Node; 40: link2: Node; 56: prio: i32; 64: total: i64 } size 72
+a4 (retracted): declare struct Item { 0: data: i8[32]; 32: len: i32; 36: id: i32; 40: link: Node } size 56
+a5: ?T5 = Element
+a6: ?T33 = Element
+a7 (retracted): ?T24 = Item
+a8: declare struct Item { 0: f0: i64; 8: f1: i64; 16: f2: i64; 24: f3: i64; 32: len: i32; 36: id: i32; 40: link: Node } size 56
+a9: ?T24 = Item
+a10 (retracted): ?T16 = i64
+a11: type(param 3 of c3) = ptr i8
+a12: type(ret of c2) = i32
+a13: ?T16 = i8[16]
+a14 (retracted): ?T17 = i8[16]
+a15 (retracted): ?T10 = i32
+a16: ?T23 = i8[16]
+a17 (retracted): dead @401385 of c4
+a18 (retracted): dead @4013b5 of c4
+a19: type(v520 of c4) = ptr Node
+a20: type(v521 of c4) = ptr Node
+a21: type(v522 of c4) = i64
+a22: type(v523 of c4) = i64
+a23: type(v524 of c4) = i64
+a24: type(v525 of c4) = ptr i8
+a25: type(v530 of c4) = ptr Node
+a26: type(v531 of c4) = ptr Node
+a27: type(v532 of c4) = i64
+a28: type(v533 of c4) = i64
+a29: type(v534 of c4) = i64
+a30: type(v535 of c4) = ptr i8
+a31: type(v514 of c4) = i64
+a32: type(v515 of c4) = i32
+a33: type(v228 of c4) = i64
+a34: type(v243 of c4) = i32
+a35: type(v273 of c4) = i32
+a36: type(ret of c4) = i32
+a37: declare struct List { 0: head1: Node; 16: head2: Node } size 32
+a38: declare struct Task { 0: deadline: i64; 8: link: Node; 24: cb: ptr i8; 32: name: i8[16] } size 48
+a39: type(param 1 of c1) = ptr Node
+a40: type(param 1 of c2) = ptr Node
+a41: name c1 "list_unlink"
+a42: name c2 "list_count"
+a43: name c3 "list_push_element"
+a44: name c4 "main"
+a45: type(param 1 of c3) = ptr List
+
+## nogoods
+n1 {a4, a7} [S-Clash] struct Item: the binary accesses +8, which is inside field data — witness 4014d4: mov qword ptr [rbx + 8], 0
+n2 {a4, a7} [S-Clash] struct Item: the binary accesses +16, which is inside field data — witness 4014dc: mov qword ptr [rbx + 0x10], 0
+n3 {a4, a7} [S-Clash] struct Item: the binary accesses +24, which is inside field data — witness 4014e4: mov qword ptr [rbx + 0x18], 0
+
+fn#c1 list_unlink(a0#w1: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …) -> void
+{
+  let v4#w2: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = *a0;     @40118a
+  store[8](load[8,ptr](a0 + 8) + 0) = v4;                    @40118d
+  store[8](v4 + 8) = load[8,ptr](a0 + 8);                    @401194
+  *a0 = a0;                                                  @401198
+  store[8](a0 + 8) = a0;                                     @40119b
+  return;                                                    @40119f
+}
+
+fn#c2 list_count(a0#w4: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …) -> i32
+{
+  let v2#w5: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = *a0;     @4011a0
+  if ((a0 == v2)) {                                          @4011a6
+    let v11#w6: i32 = 0;                                     @4011bd
+  } else {
+    let v6#w6: i32 = 0;                                      @4011a8
+    do {
+      v6 = (v6 + 1);                                         @4011ad
+      v2 = *v2;                                              @4011b1
+      v11 = v6;                                              @4011b9
+    } while ((a0 != v2));                                    @4011b7
+  }
+  return v11;                                                @4011bc
+}
+
+fn#c3 list_push_element(a0#w7: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …, a1#w8: i32, a2#w9: ptr#d4 i8, a3#w10: i32) -> void
+{
+  let v24#w12: ptr#d1 Element = calloc(1, 72);               @401211
+  if (v24 == null) {                                         @401219
+    exit(1);                                                 @401280
+  } else {
+    v24->key = a1;                                           @40121e
+    strncpy(&v24->name, a2, 15);                             @40122d
+    v24->prio = a3;                                          @401232
+    v24->state = 1;                                          @401236
+    let v37#w14: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &v24->link1; @40123d
+    let v38#w15: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &v24->link2; @401241
+    let v39#w16: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = load[8,ptr](a0 + 24); @401245
+    v24->link2.prev = v39;                                   @401249
+    v24->link2.next = (a0 + 16);                             @401251
+    *v39 = v38;                                              @401255
+    store[8](a0 + 24) = v38;                                 @401258
+    let v41#w18: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = load[8,ptr](a0 + 8); @40125c
+    v24->link1.prev = v41;                                   @401260
+    v24->link1.next = a0;                                    @401264
+    *v41 = v37;                                              @401268
+    store[8](a0 + 8) = v37;                                  @40126b
+    return;                                                  @40127a
+  }
+}
+types: struct Element { 0: key: i32; 4: name: i8[16]; 20: state: i32; 24: link1: Node; 40: link2: Node; 56: prio: i32; 64: total: i64 } size 72
+
+fn#c4 main() -> i32
+{
+  local local_408: Item;                                     @stack[-408]
+  local local_224: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …;     @stack[-224]
+  local local_200: i8[16];                                   @stack[-200]
+  local local_176: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …;     @stack[-176]
+  local local_152: i8[16];                                   @stack[-152]
+  local local_136: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …;     @stack[-136]
+  local local_120: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …;     @stack[-120]
+  local local_104: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …;     @stack[-104]
+  local local_88: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 …;      @stack[-88]
+ L_401285:
+  let v506#w19: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_136; @40129e
+  let v507#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_136; @4012a6
+  let v508#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_120; @4012b6
+  let v510#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_104; @4012ce
+  let v511#w26: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_104; @4012d6
+  let v512#w27: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_88; @4012e6
+  let v513#w29: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_88; @4012ee
+  let v514#w30: i64 = 1000;                                  @4012f6
+  let v515#w31: i32 = 0;                                     @401302
+  list_push_element(&local_136, 1, 0x4020e5, 1);             @401324
+ L_401329:
+  list_push_element(&local_136, 7, 0x4020ea, 5);             @401340
+ L_401345:
+  list_push_element(&local_136, 9, 0x4020f1, 3);             @40135c
+ L_401361:
+  list_push_element(&local_136, 12, 0x4020f8, 9);            @401378
+ L_40137d:
+  let v520#w32: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = 0;    @401385
+  let v521#w33: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = 0;    @401391
+  let v522#w34: i64 = 0;                                     @40139d
+  let v523#w35: i64 = 0;                                     @4013a9
+  let v524#w36: i64 = 1030;                                  @4013b5
+  let v525#w37: ptr#d4 i8 = 0x4011c4;                        @4013c1
+  __snprintf_chk(&local_200, 12, 1, 12, 0x4020fb, 0);        @4013f5
+ L_4013fa:
+  let v527#w26: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v511; @401402
+  *v527 = &local_224;                                        @401412
+  let v529#w40: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_224; @401415
+  let v530#w41: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = 0;    @401425
+  let v531#w42: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = 0;    @401431
+  let v532#w43: i64 = 0;                                     @40143d
+  let v533#w44: i64 = 0;                                     @401449
+  let v534#w45: i64 = 1055;                                  @401455
+  let v535#w46: ptr#d4 i8 = 0x4011c4;                        @401461
+  __snprintf_chk(&local_152, 12, 1, 12, 0x4020fb, 1);        @401495
+ L_40149a:
+  let v537#w40: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v529; @4014a2
+  *v537 = &local_176;                                        @4014b2
+  let v539#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &local_176; @4014b5
+  let v227#w49: ptr#d1 Item = &local_408;                    @4014bd
+  let v228#w51: i64 = 1;                                     @4014c0
+  goto L_4014cd;                                             @4014c5
+ L_4014cd:
+  let v497#w29: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40151c: v541, L_40149a: v513); @4014cd
+  let v2#w51: i64 = φ(L_40149a: v228, L_40151c: v238);       @4014cd
+  let v3#w49: ptr#d1 Item = φ(L_40149a: v227, L_40151c: v239); @4014cd
+  v3->f0 = 0;                                                @4014cd
+  v3->f1 = 0;                                                @4014d4
+  v3->f2 = 0;                                                @4014dc
+  v3->f3 = 0;                                                @4014e4
+  v3->link.next = 0;                                         @4014ec
+  v3->link.prev = 0;                                         @4014f4
+  v3->id = (u32)v2;                                          @4014fc
+  v3->len = (u32)(v2 * 8);                                   @401506
+  memset(v3, (u32)(v2 + 63), (v2 * 8));                      @401517
+ L_40151c:
+  let v236#w29: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &v3->link; @40151c
+  let v237#w29: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v497; @401520
+  v3->link.prev = v237;                                      @401528
+  v3->link.next = &local_88;                                 @40152c
+  *v237 = v236;                                              @401530
+  let v541#w29: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v236; @401533
+  let v238#w51: i64 = (v2 + 1);                              @40153b
+  let v239#w49: ptr#d1 Item = (v3 + 56);                     @40153f
+  if ((v238 == 4)) goto L_401549 else goto L_4014cd;         @401547
+ L_401549:
+  let v243#w58: i32 = 0;                                     @401549
+  goto L_40164d;                                             @40155f
+ L_401564:
+  let v258#w59: ptr#d1 Element = (v45 - 24);                 @401564
+  goto L_401568;                                             @401564
+ L_401568:
+  let v75#w59: ptr#d1 Element = φ(L_401575: v41, L_401564: v258); @401568
+  let v259#w19: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = *v45; @401568
+  let v568#w19: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v259; @40156f
+  if ((v259 == &local_136)) goto L_40157f else goto L_401570; @40156e
+ L_401570:
+  let v41#w59: ptr#d1 Element = φ(L_40165e: v250, L_401568: v75); @401570
+  let v569#w19: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40165e: v567, L_401568: v568); @401570
+  let v45#w19: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v569;  @401570
+  if (v41 == null) goto L_401564 else goto L_401575;         @401573
+ L_401575:
+  if ((load[4,⊤](v45 + 32) <= v41->prio)) goto L_401568 else goto L_401564; @40157b
+ L_40157f:
+  let v575#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v478; @401587
+  if (v75 == null) goto L_40163f else goto L_401588;         @401582
+ L_401588:
+  let v273#w61: i32 = (((((v11 - (((v11 / 3) * 3) & 0xffffffff)) & 0xffffffff) * 5) + 15) & 0xffffffff); @4015a0
+  v75->state = 2;                                            @4015a4
+  v75->total = (v75->total + v273);                          @4015ab
+  let v542#w30: i64 = (v273 + v480);                         @4015b7
+  let v543#w31: i32 = (v481 + 1);                            @4015bf
+  __printf_chk(1, 0x402038, v75->key, &v75->name, v75->prio, v75->total, v542); @4015e9
+ L_4015ee:
+  let v289#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v510; @4015ee
+  if ((v289 == &local_104)) goto L_401603 else goto L_4016a4; @4015fd
+ L_401603:
+  let v466#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40169b: v475, L_4015ee: v479); @401603
+  if ((v75->total <= 59)) goto L_4016d2 else goto L_40160e;  @401608
+ L_40160e:
+  v75->state = 4;                                            @40160e
+  list_unlink(&v75->link1);                                  @401619
+ L_40161e:
+  let v332#w72: i32 = list_count(&local_136);                @401621
+ L_401626:
+  __printf_chk(1, 0x402068, v75->key, v332);                 @40163a
+  let v576#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v478; @40163e
+ L_40163f:
+  let v574#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40157f: v575, L_401626: v576, L_4016e5: v573); @40163f
+  let v469#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40157f: v479, L_401626: v466, L_4016e5: v466); @40163f
+  let v470#w30: i64 = φ(L_40157f: v480, L_401626: v542, L_4016e5: v542); @40163f
+  let v471#w31: i32 = φ(L_40157f: v481, L_401626: v543, L_4016e5: v543); @40163f
+  let v468#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v574; @40163f
+  let v341#w58: i32 = (v11 + 1);                             @40163f
+  if ((v341 == 8)) goto L_401705 else goto L_40164d;         @401647
+ L_40164d:
+  let v478#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40163f: v468, L_401549: v507); @40164d
+  let v479#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40163f: v469, L_401549: v539); @40164d
+  let v480#w30: i64 = φ(L_40163f: v470, L_401549: v514);     @40164d
+  let v481#w31: i32 = φ(L_40163f: v471, L_401549: v515);     @40164d
+  let v11#w58: i32 = φ(L_401549: v243, L_40163f: v341);      @40164d
+  if ((v506 == &local_136)) goto L_401705 else goto L_40165e; @401658
+ L_40165e:
+  let v250#w59: ptr#d1 Element = 0;                          @40165e
+  let v567#w19: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v506; @401667
+  goto L_401570;                                             @401663
+ L_401668:
+  store[8](v294 + -8) = (v542 + 40);                         @401674
+  store[8](v294 + 8) = v495;                                 @401680
+  *v294 = &local_104;                                        @401684
+  *v495 = v294;                                              @401690
+  let v548#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v294; @401693
+  goto L_40169b;                                             @401693
+ L_40169b:
+  let v475#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_4016a4: v495, L_401668: v548); @40169b
+  if ((v295 == &local_104)) goto L_401603 else goto L_4016a4; @40169e
+ L_4016a4:
+  let v495#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40169b: v475, L_4015ee: v479); @4016a4
+  let v124#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_4015ee: v289, L_40169b: v295); @4016a4
+  let v294#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v124; @4016a4
+  let v295#w24: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = *v124; @4016a7
+  if ((load[8,⊤](v294 + -8) <= v542)) goto L_4016b9 else goto L_40169b; @4016b7
+ L_4016b9:
+  list_unlink(v294);                                         @4016bc
+ L_4016c1:
+  if (load[8,ptr](v294 + 16) == null) goto L_401668 else goto L_4016ca; @4016c8
+ L_4016ca:
+  call#c? *load[8,ptr](v294 + 16)((v294 - 8));               @4016ce
+ L_4016d0:
+  goto L_401668;                                             @4016d0
+ L_4016d2:
+  v75->state = 1;                                            @4016d2
+  let v326#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = &v75->link1; @4016d9
+  list_unlink(v552);                                         @4016e0
+ L_4016e5:
+  let v333#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v478; @4016e5
+  v75->link1.prev = v333;                                    @4016ed
+  v75->link1.next = &local_136;                              @4016f1
+  *v333 = v326;                                              @4016f5
+  let v552#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v326; @4016f8
+  let v573#w21: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v552; @401704
+  goto L_40163f;                                             @401700
+ L_401705:
+  let v488#w31: i32 = φ(L_40163f: v471, L_40164d: v481);     @401705
+  let v348#w76: i32 = list_count(&local_120);                @401710
+ L_401715:
+  __printf_chk(1, 0x402101, v348);                           @401727
+ L_40172c:
+  let v571#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v508; @401738
+  if ((v508 == &local_120)) goto L_40176f else goto L_401739; @401737
+ L_401739:
+  let v570#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40172c: v571, L_401763: v572); @401739
+  let v64#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v570;  @401739
+  __printf_chk(1, 0x402090, load[4,⊤](v64 + -40), (v64 - 36), load[4,⊤](v64 + -20)); @40175e
+ L_401763:
+  let v373#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = *v64; @401763
+  let v572#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v373; @40176e
+  if ((v373 == &local_120)) goto L_40176f else goto L_401739; @40176d
+ L_40176f:
+  let v381#w78: i32 = list_count(&local_88);                 @40177a
+ L_40177f:
+  __printf_chk(1, 0x402113, v381);                           @401791
+ L_401796:
+  if ((v512 == &local_88)) goto L_4017ca else goto L_4017a3; @4017a1
+ L_4017a3:
+  let v105#w27: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_401796: v512, L_4017c2: v400); @4017a3
+  __printf_chk(1, 0x402128, load[4,⊤](v105 + -4), load[4,⊤](v105 + -8), (u64)load[1,⊤](v105 + -40)); @4017bd
+ L_4017c2:
+  let v400#w27: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = *v105; @4017c2
+  if ((v400 == &local_88)) goto L_4017ca else goto L_4017a3; @4017c8
+ L_4017ca:
+  let v406#w79: i32 = list_count(&local_104);                @4017d2
+ L_4017d7:
+  let v410#w80: i32 = list_count(&local_136);                @4017e2
+ L_4017e7:
+  __printf_chk(1, 0x4020c0, v488, v410, v406);               @401803
+ L_401808:
+  let v419#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v508; @401808
+  if ((v419 == &local_120)) goto L_401854 else goto L_40181d; @40181b
+ L_40181d:
+  goto L_40183c;                                             @401820
+ L_401822:
+  list_unlink((v142 - 16));                                  @401822
+ L_401827:
+  free((v142 - 40));                                         @40182a
+ L_40182f:
+  let v438#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = v508; @40182f
+  if ((v438 == &local_120)) goto L_401854 else goto L_40183c; @40183a
+ L_40183c:
+  let v142#w22: ptr#d1 ptr#d1 ptr#d1 ptr#d1 ptr#d1 … = φ(L_40181d: v419, L_40182f: v438); @40183c
+  list_unlink(v142);                                         @401843
+ L_401848:
+  if ((load[8,⊤](v142 + -16) == (v142 - 16))) goto L_401827 else goto L_401822; @401850
+ L_401854:
+  return 0;                                                  @40186a
+}
+types: struct Element { 0: key: i32; 4: name: i8[16]; 20: state: i32; 24: link1: Node; 40: link2: Node; 56: prio: i32; 64: total: i64 } size 72
+       struct Item { 0: f0: i64; 8: f1: i64; 16: f2: i64; 24: f3: i64; 32: len: i32; 36: id: i32; 40: link: Node } size 56

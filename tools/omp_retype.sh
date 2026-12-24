@@ -49,7 +49,8 @@ export OMP_MCP_REQUIRE_READY=1          # fail instead of running without the to
 omp -p --mode json \
   --model "$MODEL" \
   --thinking "${OMP_THINKING:-medium}" \
-  --no-tools --no-skills --no-rules --no-context-files \
+  --tools '' --only-mcp asmwebir --no-lsp \
+  --no-skills --no-rules --no-context-files \
   --auto-approve \
   --max-time "${OMP_MAX_TIME:-30m}" \
   --system-prompt "$(cat "$ROOT/tools/retype_prompt.md")" \

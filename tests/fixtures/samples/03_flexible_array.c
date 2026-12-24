@@ -1,8 +1,8 @@
 /*
  * 03_flexible_array.c
  * Target feature: flexible array members (C99 T x[]) of three different
- * element kinds - bytes, doubles and pointers - with the allocation size
- * computed from a runtime count. Also a "struct hack" trailing string.
+ * element kinds - bytes, 64-bit integers and pointers - with the allocation
+ * size computed from a runtime count. Also a "struct hack" trailing string.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,11 +24,11 @@ typedef struct Packet {
     uint8_t      payload[];
 } Packet;
 
-/* FAM of doubles, 2-D indexed by hand */
+/* FAM of 64-bit integers, 2-D indexed by hand */
 typedef struct Matrix {
     uint32_t rows;
     uint32_t cols;
-    double   data[];
+    int64_t  data[];
 } Matrix;
 
 /* FAM of pointers to another FAM struct */
@@ -80,7 +80,7 @@ static int packet_verify(const Packet *p)
 
 static Matrix *matrix_new(uint32_t rows, uint32_t cols)
 {
-    Matrix *m = (Matrix *)calloc(1, sizeof(Matrix) + (size_t)rows * cols * sizeof(double));
+    Matrix *m = (Matrix *)calloc(1, sizeof(Matrix) + (size_t)rows * cols * sizeof(int64_t));
     if (!m)
         exit(1);
     m->rows = rows;
@@ -88,7 +88,7 @@ static Matrix *matrix_new(uint32_t rows, uint32_t cols)
     return m;
 }
 
-static double *matrix_at(Matrix *m, uint32_t r, uint32_t c)
+static int64_t *matrix_at(Matrix *m, uint32_t r, uint32_t c)
 {
     return &m->data[(size_t)r * m->cols + c];
 }
@@ -100,7 +100,7 @@ static Matrix *matrix_mul(const Matrix *a, const Matrix *b)
 
     for (i = 0; i < a->rows; i++)
         for (j = 0; j < b->cols; j++) {
-            double acc = 0.0;
+            int64_t acc = 0;
             for (k = 0; k < a->cols; k++)
                 acc += a->data[(size_t)i * a->cols + k] * b->data[(size_t)k * b->cols + j];
             out->data[(size_t)i * out->cols + j] = acc;
@@ -176,17 +176,17 @@ int main(void)
     b = matrix_new(4, 2);
     for (i = 0; i < a->rows; i++)
         for (j = 0; j < a->cols; j++)
-            *matrix_at(a, i, j) = (double)(i + 1) * (double)(j + 2);
+            *matrix_at(a, i, j) = (int64_t)(i + 1) * (int64_t)(j + 2);
     for (i = 0; i < b->rows; i++)
         for (j = 0; j < b->cols; j++)
-            *matrix_at(b, i, j) = (double)(i * 2) - (double)j;
+            *matrix_at(b, i, j) = (int64_t)(i * 2) - (int64_t)j;
     c = matrix_mul(a, b);
 
     BENCH_OUTPUT(printf("matrix %ux%u:\n", c->rows, c->cols),
                  printf("%u %u\n", c->rows, c->cols));
     for (i = 0; i < c->rows; i++) {
         for (j = 0; j < c->cols; j++)
-            printf(" %8.2f", *matrix_at(c, i, j));
+            printf(" %8lld", (long long)*matrix_at(c, i, j));
         putchar('\n');
     }
 

@@ -44,7 +44,9 @@ def sub_name(addr: int) -> str:
     return f"sub_{addr:x}"
 
 
-def lift_binary(path: str, only: list[int] | None = None) -> Program:
+def lift_binary(path: str, only: list[int] | None = None, ail: dict[str, str] | None = None) -> Program:
+    """Lift the user functions of an ELF binary. If `ail` is given, it receives each
+    function's AIL (Clinic's output, the input of our lifter) as text, by function name."""
     angr = _angr()
     proj = angr.Project(path, auto_load_libs=False)
     cfg = proj.analyses.CFGFast(normalize=True, data_references=True)
@@ -67,7 +69,8 @@ def lift_binary(path: str, only: list[int] | None = None) -> Program:
     functions: dict[str, Function] = {}
     call_tables: dict[int, tuple[str, ...]] = {}
     for f in candidates:
-        fn = _lift_function(proj, cfg, f, names, call_tables)
+        fn = _lift_function(proj, cfg, f, names, call_tables, ail)
+        drop_unused_frame_addresses(fn)
         functions[fn.name] = fn
     for f, stores in block_copy_stores(candidates).items():
         functions[sub_name(f)].copy_chunks = frozenset(stores)
@@ -264,6 +267,26 @@ def drop_unobserved_returns(prog: Program, asm: tuple[dict[int, bool], dict[int,
                        for s in b.stmts]
 
 
+def drop_unused_frame_addresses(fn: Function) -> None:
+    """Drop `let v = &stack[k]` (stack-address arithmetic only) when nothing reads v.
+
+    At -O0 Clinic keeps the frame pointer set up by `mov rbp, rsp` as `let v = &stack[0]`,
+    while every stack access is already rewritten to its own `&stack[-n]`, so v is never
+    read. Its pointee hole has no access, call or value flow to type it and stays open
+    unless an agent guesses. Such a let carries no load, call or variable, so dropping it
+    loses no evidence about any other value.
+    """
+    def frame_address(e) -> bool:
+        terms = _subterms(e)
+        return (any(isinstance(t, StackAddr) for t in terms)
+                and all(isinstance(t, (StackAddr, Const, BinOp, UnOp, Conv)) for t in terms))
+
+    reads = set().union(*(var_refs(s) for s in fn.stmts)) if fn.blocks else set()
+    for b in fn.blocks:
+        b.stmts = [s for s in b.stmts
+                   if not (isinstance(s, Let) and s.var.id not in reads and frame_address(s.expr))]
+
+
 def _consts(node) -> list[Const]:
     return [n for n in _subterms(node) if isinstance(n, Const)]
 
@@ -331,7 +354,7 @@ def user_code(proj, code: dict[int, object]) -> set[int]:
     return seen
 
 
-def _lift_function(proj, cfg, f, names: dict[int, str], call_tables) -> Function:
+def _lift_function(proj, cfg, f, names: dict[int, str], call_tables, ail: dict[str, str] | None = None) -> Function:
     angr = _angr()
     name = names[f.addr]
     # Clinic consults callee prototypes recovered by earlier Clinic runs, which
@@ -357,6 +380,9 @@ def _lift_function(proj, cfg, f, names: dict[int, str], call_tables) -> Function
     lifter.param_by_reg = {arg.reg: params[i] for i, arg in enumerate(clinic.arg_list) if hasattr(arg, "reg")}
 
     nodes = sorted(clinic.graph.nodes(), key=lambda n: (n.addr, n.idx or 0))
+    if ail is not None:
+        args = ", ".join(f"{a} (size {a.size})" for a in clinic.arg_list)
+        ail[name] = f"args: {args or 'none'}\n" + "\n".join(n.dbg_repr() for n in nodes)
     defined = _defined_vvars(nodes)
     lifter.defined = defined
     blocks = []

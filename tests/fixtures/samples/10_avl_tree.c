@@ -11,8 +11,8 @@
 #include "output_mode.h"
 
 typedef struct GeoPoint {
-    double latitude;
-    double longitude;
+    int64_t latitude;     /* micro-degrees */
+    int64_t longitude;    /* micro-degrees */
 } GeoPoint;
 
 typedef struct City {
@@ -183,13 +183,15 @@ static void avl_print(const AvlNode *n, int depth)
         return;
     avl_print(n->child[0], depth + 1);
     BENCH_OUTPUT(
-        printf("  %*s%-16s %-3s pop=%-9u h=%d bf=%+d (%.2f,%.2f)\n",
+        printf("  %*s%-16s %-3s pop=%-9u h=%d bf=%+d (%lld,%lld)\n",
                depth * 2, "", n->value.name, n->value.country, n->key,
-               n->height, balance_factor(n), n->value.location.latitude,
-               n->value.location.longitude),
-        printf("%d %s %s %u %d %d %.2f %.2f\n", depth, n->value.name,
+               n->height, balance_factor(n),
+               (long long)n->value.location.latitude,
+               (long long)n->value.location.longitude),
+        printf("%d %s %s %u %d %d %lld %lld\n", depth, n->value.name,
                n->value.country, n->key, n->height, balance_factor(n),
-               n->value.location.latitude, n->value.location.longitude));
+               (long long)n->value.location.latitude,
+               (long long)n->value.location.longitude));
     avl_print(n->child[1], depth + 1);
 }
 
@@ -216,17 +218,18 @@ static void avl_free(AvlNode *n)
 int main(void)
 {
     static const City data[] = {
-        { 8336817u, "New York",  "US", { 40.71, -74.01 } },
-        { 3979576u, "Los Angeles","US", { 34.05, -118.24 } },
-        { 9540000u, "Hanoi",     "VN", { 21.03, 105.85 } },
-        { 8982000u, "London",    "GB", { 51.51, -0.13 } },
-        { 2161000u, "Paris",     "FR", { 48.86, 2.35 } },
-        {13960000u, "Tokyo",     "JP", { 35.68, 139.69 } },
-        { 5638000u, "Singapore", "SG", { 1.35, 103.82 } },
-        { 1780000u, "Vienna",    "AT", { 48.21, 16.37 } },
-        {21540000u, "Shanghai",  "CN", { 31.23, 121.47 } },
-        { 3645000u, "Berlin",    "DE", { 52.52, 13.40 } },
-        { 9276000u, "Ho Chi Minh","VN",{ 10.82, 106.63 } }
+        /* coordinates in micro-degrees */
+        { 8336817u, "New York",  "US", { 40710000,  -74010000 } },
+        { 3979576u, "Los Angeles","US", { 34050000, -118240000 } },
+        { 9540000u, "Hanoi",     "VN", { 21030000,  105850000 } },
+        { 8982000u, "London",    "GB", { 51510000,    -130000 } },
+        { 2161000u, "Paris",     "FR", { 48860000,    2350000 } },
+        {13960000u, "Tokyo",     "JP", { 35680000,  139690000 } },
+        { 5638000u, "Singapore", "SG", {  1350000,  103820000 } },
+        { 1780000u, "Vienna",    "AT", { 48210000,   16370000 } },
+        {21540000u, "Shanghai",  "CN", { 31230000,  121470000 } },
+        { 3645000u, "Berlin",    "DE", { 52520000,   13400000 } },
+        { 9276000u, "Ho Chi Minh","VN",{ 10820000,  106630000 } }
     };
     AvlTree tree;
     const AvlNode *q;

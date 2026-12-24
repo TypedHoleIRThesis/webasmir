@@ -1,0 +1,386 @@
+# 19_state_machine.stripped re-typed by 19_state_machine.stripped-20261219-021751.sqlite
+
+## claims
+a1: declare struct Transition { 0: next: i32; 8: callback: ptr void } size 24
+a2: ?T75 = ptr i8
+a3: ?T80 = ptr i8
+a4: ?T20 = ptr void
+a5: ?T72 = ptr void
+a6 (retracted): declare struct StateEntry { 0: transitions: Transition[7] } size 168
+a7: ?T22 = Transition
+a8: type(ret of c1) = i32
+a9: type(ret of c10) = i32
+a10 (retracted): ?T19 = StateEntry
+a11: ?T1 = ptr i32
+a12: ?T18 = ptr i32
+a13: ?T57 = i32
+a14: ?T58 = i32
+a15: ?T21 = i32
+a16 (retracted): declare struct StateEntryB { 8: cb0: ptr void } size 168
+a17 (retracted): ?T19 = StateEntryB
+a18 (retracted): declare struct OverlapTest { 0: a: i64; 4: b: i32 } size 8
+a19 (retracted): declare struct Machine { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7] } size 104
+a20 (retracted): ?T17 = Machine
+a21 (retracted): declare struct Machine { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7]; 72: f72: i32; 76: f76: i32; 80: f80: u16; 82: f82: u8; 88: f88: i32; 92: f92: u16; 94: f94: u8 } size 104
+a22 (retracted): ?T17 = Machine
+a23: declare struct HalfA { 0: a: i32; 4: b: i32 } size 8
+a24: declare struct HalfB { 0: c: u16; 2: d: u8; 3: pad: u8[5] } size 8
+a25: declare struct MachineN { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7]; 72: lo: HalfA; 80: hi: HalfB; 88: f88: i32; 92: f92: u16; 94: f94: u8 } size 104
+a26: ?T17 = MachineN
+a27: ?T79 = u64
+a28: ?T66 = i64
+a29 (retracted): ?T25 = MachineN
+a30: ?T34 = MachineN
+a31: ?T44 = MachineN
+a32: declare struct MachineViewA { 0: id: i32; 72: a: i32; 76: b: i32; 82: c: u8 } size 104
+a33: ?T25 = MachineViewA
+a34: declare struct P16 { 0: lo: HalfA; 8: hi: HalfB } size 16
+a35: declare struct Dword92 { 0: v: u16; 2: b: u8; 3: pad: u8 } size 4
+a36 (retracted): declare struct Tail16 { 0: a: i32; 4: d92: Dword92; 8: e96: u16; 10: f98: u8; 11: g99: i32; 15: h103: u8 } size 16
+a37 (retracted): declare struct MachineView5 { 72: p: P16; 88: tail: Tail16 } size 104
+a38: declare struct Unaligned4 { 0: b: u8[4] } size 4
+a39: declare struct Tail16 { 0: a: i32; 4: d92: Dword92; 8: e96: u16; 10: f98: u8; 11: g99: Unaligned4; 15: h103: u8 } size 16
+a40: declare struct MachineView5 { 72: p: P16; 88: tail: Tail16 } size 104
+a41: ?T46 = MachineView5
+a42 (retracted): ?T47 = MachineView5
+a43 (retracted): ?T48 = i32
+a44 (retracted): ?T48 = P16
+a45 (retracted): ?T48 = u8[16]
+a46: ?T51 = i32
+a47: ?T55 = i32
+a48: ?T50 = MachineView5
+a49: ?T52 = u64
+a50: ?T53 = i32
+a51 (retracted): declare struct Msg16 { 0: lo: u64; 8: hi: u64 } size 16
+a52 (retracted): declare struct Tail12 { 0: a92: i32; 4: e96: u16; 6: f98: u8; 7: g99: Unaligned4; 11: h103: u8 } size 12
+a53 (retracted): declare struct MachineView8 { 72: a72: i32; 76: msg: Msg16; 92: tail: Tail12 } size 104
+a54 (retracted): declare struct Msg16B { 0: a: u32; 4: b: u32; 8: c: u32; 12: d: u32 } size 16
+a55 (retracted): declare struct MachineView8B { 72: a72: i32; 76: msg: Msg16B; 92: tail: Tail12 } size 104
+a56 (retracted): ?T54 = MachineView8B
+a57 (retracted): declare struct Msg16I { 0: v: i128 } size 16
+a58 (retracted): declare struct MachineView8C { 72: a72: i32; 76: msg: i128; 92: tail: Tail12 } size 104
+a59 (retracted): ?T54 = MachineView8C
+a60: ?T15 = i32
+a61: ?T16 = i32
+a62 (retracted): declare struct Msg16U { 0: v: u128 } size 16
+a63 (retracted): declare struct MachineView8U { 72: a72: i32; 76: msg: Msg16U; 92: a92: i32; 96: e96: u16; 98: f98: u8; 99: g99: Unaligned4; 103: h103: u8 } size 104
+a64 (retracted): ?T54 = MachineView8U
+
+## nogoods
+n1 {a10, a6} [S-Clash] struct StateEntry: the binary accesses +-160, which is padding (no field) — witness 4011b4: mov rdx, qword ptr [rsi - 0xa0]
+n2 {a16, a17} [S-Clash] struct StateEntryB: the binary accesses +-160, which is padding (no field) — witness 4011b4: mov rdx, qword ptr [rsi - 0xa0]
+n3 {a18} [K-Struct] struct OverlapTest: fields a and b overlap — witness 
+n4 {a19, a20} [S-Clash] struct Machine: the binary accesses +72, which is padding (no field) — witness 4015d7: mov edx, dword ptr [rbp + 0x48]; 401655: mov edx, dword ptr [rbp + 0x48]; 401682: mov rdx, qword ptr [rbp + 0x48]
+n5 {a19, a20} [S-Clash] struct Machine: the binary accesses +76, which is padding (no field) — witness 4015d4: mov ecx, dword ptr [rbp + 0x4c]
+n6 {a19, a20} [S-Clash] struct Machine: the binary accesses +80, which is padding (no field) — witness 4015e9: movzx r8d, word ptr [rbp + 0x50]; 40167e: mov rcx, qword ptr [rbp + 0x50]
+n7 {a19, a20} [S-Clash] struct Machine: the binary accesses +82, which is padding (no field) — witness 4015e4: movzx r9d, byte ptr [rbp + 0x52]
+n8 {a19, a20} [S-Clash] struct Machine: the binary accesses +88, which is padding (no field) — witness 40168b: mov r8d, dword ptr [rbp + 0x58]
+n9 {a19, a20} [S-Clash] struct Machine: the binary accesses +92, which is padding (no field) — witness 401686: movzx r9d, word ptr [rbp + 0x5c]
+n10 {a19, a20} [S-Clash] struct Machine: the binary accesses +94, which is padding (no field) — witness 401670: movzx eax, byte ptr [rbp + 0x5e]
+n11 {a21, a22} [S-Clash] i32 is [4,4,int] but the binary accesses 8 bytes — witness 401682: mov rdx, qword ptr [rbp + 0x48]
+n12 {a21, a22} [S-Clash] u16 is [2,2,int] but the binary accesses 8 bytes — witness 40167e: mov rcx, qword ptr [rbp + 0x50]
+n13 {a25, a29} [S-Clash] HalfA is class agg but the binary uses it as int — witness 4012f5: mov dword ptr [rdi + 0x48], edx
+n14 {a36} [K-Struct] struct Tail16: field g99 at +11 is not 4-aligned — witness 
+n15 {a40, a42} [S-Clash] P16 is class agg but the binary uses it as int — witness 401382: mov dword ptr [rdi + 0x58], eax
+n16 {a40, a42} [S-Clash] Tail16 is class agg but the binary uses it as int — witness 401382: mov dword ptr [rdi + 0x58], eax
+n17 {a43} [S-Clash] i32 is [4,4,int] but the binary accesses 16 bytes — witness 40138e: movups xmmword ptr [rdi + 0x48], xmm0
+n18 {a44} [S-Clash] P16 is class agg but the binary uses it as int — witness 401382: mov dword ptr [rdi + 0x58], eax
+n19 {a45} [S-Clash] u8[16] is class agg but the binary uses it as int — witness 401382: mov dword ptr [rdi + 0x58], eax
+n20 {a51, a53} [K-Struct] struct MachineView8: field msg at +76 is not 8-aligned — witness 
+n21 {a55, a56} [S-Clash] Msg16B is class agg but the binary uses it as int — witness 40140d: movups xmmword ptr [rdi + 0x4c], xmm0
+n22 {a58, a59} [S-Clash] i128 is class agg but the binary uses it as int — witness 40140d: movups xmmword ptr [rdi + 0x4c], xmm0
+n23 {a63, a64} [S-Clash] Msg16U is class agg but the binary uses it as int — witness 40140d: movups xmmword ptr [rdi + 0x4c], xmm0
+
+fn#c1 sub_401070() -> i32
+{
+ L_401070:
+  let v40#w1: ptr#d21 i32 = 0x402444;                        @40107a
+  let v132#w2: ?T2 = 0;                                      @40108e
+  let v133#w3: ?T3 = 0;                                      @401093
+  let v134#w4: ?T4 = 0;                                      @401098
+  let v135#w5: ?T5 = 0;                                      @40109d
+  let v136#w6: ?T6 = 0;                                      @4010a2
+  let v137#w7: ?T7 = 0;                                      @4010a7
+  let v138#w8: ?T8 = 0;                                      @4010af
+  let v139#w9: ?T9 = 0;                                      @4010b7
+  let v140#w10: ?T10 = 0;                                    @4010bf
+  let v141#w11: ?T11 = 0;                                    @4010c7
+  let v142#w12: ?T12 = 1;                                    @4010d7
+  let v143#w13: ?T13 = 0;                                    @4010de
+  let v144#w14: ?T14 = 2;                                    @4010e6
+  strncpy(&stack[-100], 0, 14);                              @4010ee
+  strncpy(&stack[-228], 1, 12);                              @4010f9
+  puts(0x402084);                                            @401103
+ L_401108:
+  goto L_401116;                                             @40110a
+ L_401110:
+  let v66#w1: ptr#d21 i32 = (v1 + 4);                        @401112
+  goto L_401116;                                             @401112
+ L_401116:
+  let v1#w1: ptr#d21 i32 = φ(L_401108: v40, L_401110: v66);  @401116
+  sub_401420(&stack[-232]);                                  @401119
+ L_40111e:
+  if ((v1 == 0x402460)) goto L_401127 else goto L_401110;    @401125
+ L_401127:
+  let v68#w18: ptr#d21 i32 = 0x402424;                       @40112a
+  sub_401560(&stack[-232]);                                  @40112f
+ L_401134:
+  puts(0x40208f);                                            @401139
+ L_40113e:
+  goto L_40114e;                                             @401140
+ L_401148:
+  let v88#w18: ptr#d21 i32 = (v9 + 4);                       @40114a
+  goto L_40114e;                                             @40114a
+ L_40114e:
+  let v9#w18: ptr#d21 i32 = φ(L_40113e: v68, L_401148: v88); @40114e
+  sub_401420(&stack[-120]);                                  @401153
+ L_401158:
+  if ((v9 == 0x402440)) goto L_401161 else goto L_401148;    @40115f
+ L_401161:
+  sub_401560(&stack[-120]);                                  @401166
+ L_40116b:
+  let v92#w20: ptr#d4 ?T19 = 0x402508;                       @40116b
+  let v93#w21: ptr#d22 void = 0x401350;                      @401170
+  let v97#w22: i32 = 0;                                      @401175
+  goto L_401180;                                             @401177
+ L_401180:
+  let v21#w20: ptr#d4 ?T19 = φ(L_40116b: v92, L_4011b4: v106); @401180
+  let v22#w21: ptr#d22 void = φ(L_40116b: v93, L_4011b4: v110); @401180
+  let v23#w22: i32 = φ(L_40116b: v97, L_4011b4: v100);       @401180
+  let v98#w23: ptr#d5 Transition = (v21 - 168);              @401180
+  goto L_401194;                                             @401187
+ L_401190:
+  let v105#w21: ptr#d22 void = v101->callback;               @401190
+  goto L_401194;                                             @401190
+ L_401194:
+  let v28#w23: ptr#d5 Transition = φ(L_401180: v98, L_401190: v101); @401194
+  let v29#w21: ptr#d22 void = φ(L_401180: v22, L_401190: v105); @401194
+  let v30#w22: i32 = φ(L_401180: v23, L_401190: v100);       @401194
+  let v100#w22: i32 = ((v30 - 0xffffffff) - (u32)(v29 < 1)); @401198
+  let v101#w23: ptr#d5 Transition = (v28 + 24);              @40119b
+  if ((v101 == v21)) goto L_4011a4 else goto L_401190;       @4011a2
+ L_4011a4:
+  let v106#w20: ptr#d4 ?T19 = (v21 + 168);                   @4011a4
+  if ((v106 == 0x4028f8)) goto L_4011c0 else goto L_4011b4;  @4011b2
+ L_4011b4:
+  let v110#w21: ptr#d22 void = load[8,ptr](v106 + -160);     @4011b4
+  goto L_401180;                                             @4011bb
+ L_4011c0:
+  __printf_chk(1, 0x402368, 42, v100);                       @4011d1
+ L_4011d6:
+  return 0;                                                  @4011e0
+}
+holes: ?T2 :: [?,?,⊤]
+       ?T3 :: [?,?,⊤]
+       ?T4 :: [?,?,⊤]
+       ?T5 :: [?,?,⊤]
+       ?T6 :: [?,?,⊤]
+       ?T7 :: [?,?,⊤]
+       ?T8 :: [?,?,⊤]
+       ?T9 :: [?,?,⊤]
+       ?T10 :: [?,?,⊤]
+       ?T11 :: [?,?,⊤]
+       ?T12 :: [?,?,⊤]
+       ?T13 :: [?,?,⊤]
+       ?T14 :: [?,?,⊤]
+       ?T19 :: [>=-152, 8, agg]  :> { -160: ptr#d22 void }  stride 168
+types: struct Transition { 0: next: i32; 8: callback: ptr void } size 24
+
+fn#c2 sub_4012e0(a0#w28: ptr#d6 MachineViewA) -> void
+{
+  let v3#w29: i32 = a0->id;                                  @4012e0
+  a0->c = 0;                                                 @4012e2
+  a0->a = ((u32)(((v3 * 8) & 0xffffffff) - v3) + 0x1000);    @4012f5
+  a0->b = (u32)((v3 + (((v3 * 3) & 0xffffffff) * 4)) + 0x9000); @401302
+  return;                                                    @401305
+}
+types: struct MachineViewA { 0: id: i32; 72: a: i32; 76: b: i32; 82: c: u8 } size 104
+
+fn#c3 sub_401310(a0#w37: ptr#d7 MachineN) -> void
+{
+  let v3#w38: i32 = a0->steps;                               @401310
+  let v5#w39: HalfA = ((((v3 * 8) + 512) & 0xffffffff) + load[8,⊤](a0 + 72)); @40131a
+  store[8](a0 + 80) = (load[8,⊤](a0 + 80) + (((v3 * 3) + 128) & 0xffffffff)); @401325
+  store[8](a0 + 72) = v5;                                    @401329
+  a0->f88 = (a0->f88 + (u32)v5);                             @401330
+  return;                                                    @401333
+}
+types: struct HalfA { 0: a: i32; 4: b: i32 } size 8
+       struct MachineN { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7]; 72: lo: HalfA; 80: hi: HalfB; 88: f88: i32; 92: f92: u16; 94: f94: u8 } size 104
+
+fn#c4 sub_401340(a0#w48: ptr#d8 MachineN) -> void
+{
+  a0->hi.d = (a0->hi.d + 1);                                 @401340
+  return;                                                    @401344
+}
+types: struct MachineN { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7]; 72: lo: HalfA; 80: hi: HalfB; 88: f88: i32; 92: f92: u16; 94: f94: u8 } size 104
+
+fn#c5 sub_401350(a0#w50: ptr#d9 MachineView5) -> void
+{
+  store[16](a0 + 72) = 0;                                    @401359
+  store[16](a0 + 88) = 0;                                    @40135d
+  a0->p.hi.c = 0x2000;                                       @401361
+  return;                                                    @401365
+}
+types: struct MachineView5 { 72: p: P16; 88: tail: Tail16 } size 104
+
+fn#c6 sub_401370(a0#w51: ptr#d10 ?T47) -> void
+{
+  let v3#w52: ?T48 = load[4,int](a0 + 72);                   @401370
+  store[16](a0 + 88) = 0;                                    @401377
+  store[1](a0 + 94) = 1;                                     @40137e
+  store[4](a0 + 88) = (v3 + 1);                              @401382
+  store[2](a0 + 92) = 1460;                                  @40138a
+  store[16](a0 + 72) = 0;                                    @40138e
+  return;                                                    @401392
+}
+holes: ?T47 :: [>=104, 8, agg]  :> { 72: [4/16,4/16,int], 88: [4/16,4/16,int], 92: [2,2,int], 94: [1,1,int] }
+       ?T48 :: [4/16,4/16,int]
+
+fn#c7 sub_4013a0(a0#w54: ptr#d11 MachineView5, a1#w55: i32) -> void
+{
+  let v8#w56: u64 = (load[8,int](a0 + 80) + load[8,⊤](a0 + 72)); @4013a8
+  store[16](a0 + 72) = 0;                                    @4013ae
+  let v14#w58: ptr#d11 i32 = &a0->p.lo.b;                    @4013b8
+  store[4](v14 + -4) = a1;                                   @4013c1
+  store[16](v14 + 12) = 0;                                   @4013ce
+  __snprintf_chk(v14, 24, 1, 24, 0x402004, v8);              @4013d2
+  return;                                                    @4013d2
+}
+types: struct MachineView5 { 72: p: P16; 88: tail: Tail16 } size 104
+
+fn#c8 sub_4013e0(a0#w59: ptr#d12 ?T54, a1#w60: i32) -> void
+{
+  store[4](a0 + 99) = 0;                                     @4013f0
+  store[1](a0 + 103) = 0;                                    @4013f7
+  store[4](a0 + 72) = (a1 | 0x8000);                         @4013fb
+  store[4](a0 + 92) = 0;                                     @4013fe
+  store[2](a0 + 96) = 0;                                     @401405
+  store[1](a0 + 98) = 0;                                     @401409
+  store[16](a0 + 76) = 0x74657365722072656570;               @40140d
+  return;                                                    @401411
+}
+holes: ?T54 :: [>=104, 8, agg]  :> { 72: [4,4,int], 76: [16,16,int], 92: [4,4,⊤], 96: [2,2,⊤], 98: [1,1,⊤], 99: [4,4,⊤], 103: [1,1,⊤] }
+
+fn#c9 sub_401420(a0#w62: ptr#d3 MachineN, a1#w63: i32) -> void
+{
+ L_401420:
+  let v31#w64: i32 = a1;                                     @401427
+  let v34#w65: i32 = a0->state;                              @40142a
+  a0->counts[v31] = (a0->counts[v31] + 1);                   @401436
+  let v37#w75: i32 = v31;                                    @40143b
+  let v42#w76: i64 = ((v34 * 168) + (v31 * 24));             @40144f
+  let v43#w82: i32 = load[4,?](v42 + 4203616);               @401453
+  let v44#w84: ptr#d21 void = load[8,?](v42 + 4203624);      @40145a
+  if ((v34 == v43)) goto L_401508 else goto L_401471;        @40146b
+ L_401471:
+  let v49#w86: i32 = v34;                                    @401471
+  if (v44 == null) goto L_401484 else goto L_401479;         @401477
+ L_401479:
+  call#c? *v44(a0, v37);                                     @40147f
+ L_401481:
+  let v65#w86: i32 = a0->state;                              @401481
+  goto L_401484;                                             @401481
+ L_401484:
+  let v12#w86: i32 = φ(L_401471: v49, L_401481: v65);        @401484
+  a0->prev_state = v12;                                      @40148e
+  a0->steps = (a0->steps + 1);                               @40149c
+  a0->state = v43;                                           @4014a4
+  if ((v43 <= 5)) goto L_4014b6 else goto L_4014c1;          @4014b4
+ L_4014b6:
+  goto L_4014c1;                                             @4014b9
+ L_4014c1:
+  if ((v37 <= 6)) goto L_4014cc else goto L_4014d4;          @4014ca
+ L_4014cc:
+  goto L_4014d4;                                             @4014cc
+ L_4014d4:
+  let v105#w88: ptr#d22 i8 = 0x402014;                       @4014d4
+  if ((v12 <= 5)) goto L_4014de else goto L_4014e8;          @4014dc
+ L_4014de:
+  let v110#w88: ptr#d22 i8 = load[8,?]((v12 * 8) + 4203424); @4014e0
+  goto L_4014e8;                                             @4014e0
+ L_4014e8:
+  let v19#w88: ptr#d22 i8 = φ(L_4014d4: v105, L_4014de: v110); @4014e8
+ L_401508:
+  if (v44 == null) goto L_401511 else goto L_401479;         @40150b
+ L_401511:
+  a0->skipped = (a0->skipped + 1);                           @401511
+  if ((v31 <= 6)) goto L_401523 else goto L_40152b;          @401521
+ L_401523:
+  goto L_40152b;                                             @401523
+ L_40152b:
+  let v76#w91: ptr#d22 i8 = 0x402014;                        @40152b
+  if ((v34 <= 5)) goto L_401535 else goto L_40153d;          @401533
+ L_401535:
+  let v82#w91: ptr#d22 i8 = load[8,?]((v34 * 8) + 4203424);  @401535
+  goto L_40153d;                                             @401535
+ L_40153d:
+  let v17#w91: ptr#d22 i8 = φ(L_40152b: v76, L_401535: v82); @40153d
+ L_401d3d:
+  return;                                                    @401551
+ L_401d3e:
+  return;                                                    @4014fc
+}
+types: struct MachineN { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7]; 72: lo: HalfA; 80: hi: HalfB; 88: f88: i32; 92: f92: u16; 94: f94: u8 } size 104
+
+fn#c10 sub_401560(a0#w92: ptr#d3 MachineN) -> i32
+{
+ L_401560:
+  let v32#w93: ptr#d21 i8 = 0x402014;                        @401561
+  let v37#w94: i32 = a0->prev_state;                         @40156f
+  if ((v37 <= 5)) goto L_40157d else goto L_401585;          @40157b
+ L_40157d:
+  let v43#w93: ptr#d21 i8 = load[8,?]((v37 * 8) + 4203424);  @40157d
+  goto L_401585;                                             @40157d
+ L_401585:
+  let v2#w93: ptr#d21 i8 = φ(L_401560: v32, L_40157d: v43);  @401585
+  let v44#w95: i32 = a0->state;                              @401585
+  let v45#w96: ptr#d21 i8 = 0x402014;                        @401588
+  if ((v44 <= 5)) goto L_401593 else goto L_40159b;          @401591
+ L_401593:
+  let v49#w96: ptr#d21 i8 = load[8,?]((v44 * 8) + 4203424);  @401593
+  goto L_40159b;                                             @401593
+ L_40159b:
+  let v3#w96: ptr#d21 i8 = φ(L_401585: v45, L_401593: v49);  @40159b
+  __printf_chk(1, 0x4022b8, a0->id, (a0 + 4), v3, v2, a0->steps, a0->skipped); @4015b0
+ L_4015b5:
+  let v62#w98: i32 = a0->state;                              @4015b5
+  if ((v62 <= 4)) goto L_4015c3 else goto L_401650;          @4015bd
+ L_4015c3:
+  if ((v62 <= 2)) goto L_4015cc else goto L_40166f;          @4015c6
+ L_4015cc:
+  if ((v62 == 0)) goto L_401655 else goto L_4015d4;          @4015ce
+ L_4015d4:
+  __printf_chk(1, 0x4022f8, a0->lo.a, a0->lo.b, (u64)a0->hi.c, (u64)a0->hi.d); @4015f0
+ L_4015f5:
+  let v126#w99: u64 = 0;                                     @401601
+  __printf_chk(1, 0x402073);                                 @401603
+ L_401608:
+  let v129#w100: ptr#d21 i8 = 0x402052;                      @401608
+  goto L_401618;                                             @40160d
+ L_401610:
+  let v143#w100: ptr#d21 i8 = load[8,?]((v137 * 8) + 4203488); @401610
+  let v172#w99: u64 = v137;                                  @401617
+  goto L_401618;                                             @401610
+ L_401618:
+  let v19#w99: u64 = φ(L_401608: v126, L_401610: v172);      @401618
+  let v22#w100: ptr#d21 i8 = φ(L_401608: v129, L_401610: v143); @401618
+  let v137#w99: u64 = (v19 + 1);                             @401628
+  __printf_chk(1, 0x40207d, v22, a0->counts[v19]);           @40162c
+ L_401631:
+  if ((v137 == 7)) goto L_401637 else goto L_401610;         @401635
+ L_401637:
+ L_401650:
+  if ((v62 == 5)) goto L_401655 else goto L_4015f5;          @401653
+ L_401655:
+  __printf_chk(1, 0x402057, a0->lo.a, &a0->lo.b);            @401668
+ L_40166d:
+  goto L_4015f5;                                             @40166d
+ L_40166f:
+  __printf_chk(1, 0x402330, load[8,⊤](a0 + 72), load[8,⊤](a0 + 80), a0->f88, (u64)a0->f92, (u64)a0->f94); @401692
+ L_401697:
+  goto L_4015f5;                                             @401699
+ L_401e97:
+  return putc(10, load[8,?](0x404048 + 0));                  @401649
+}
+types: struct MachineN { 0: id: i32; 28: state: i32; 32: prev_state: i32; 36: steps: i32; 40: skipped: i32; 44: counts: i32[7]; 72: lo: HalfA; 80: hi: HalfB; 88: f88: i32; 92: f92: u16; 94: f94: u8 } size 104

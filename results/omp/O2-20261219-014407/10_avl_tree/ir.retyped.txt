@@ -1,0 +1,1232 @@
+# 10_avl_tree.stripped re-typed by 10_avl_tree.stripped-20261219-015155.sqlite
+
+## claims
+a1: declare struct Record { 0: id: i32; 4: name: i8[28]; 32: a: i64; 40: b: i64 } size 48
+a2 (retracted): declare struct Node { 0: key: i32; 8: data: Record; 56: height: i8; 64: left: ptr Node; 72: right: ptr Node } size 80
+a3 (retracted): ?T6 = Node
+a4 (retracted): declare struct Node { 0: key: i32; 8: data: Record; 56: height: i32; 64: left: ptr Node; 72: right: ptr Node } size 80
+a5 (retracted): ?T6 = Node
+a6 (retracted): ?T20 = i8
+a7 (retracted): ?T20 = i32
+a8 (retracted): declare struct Node { 0: key: i32; 8: data: Record; 56: height: i32; 64: left: ptr Node; 72: right: ptr Node } size 80
+a9 (retracted): ?T6 = Node
+a10 (retracted): ?T28 = i32
+a11 (retracted): declare struct Node { 0: key: i32; 8: data: Record; 56: height: i8; 64: left: ptr Node; 72: right: ptr Node } size 80
+a12 (retracted): ?T6 = Node
+a13 (retracted): ?T28 = i32
+a14 (retracted): ?T20 = i32
+a15 (retracted): ?T7 = Node
+a16 (retracted): ?T7 = Node
+a17 (retracted): ?T28 = i8
+a18 (retracted): type(v5 of sub_401390) = i32
+a19: ?T18 = i32
+a20: ?T19 = i32
+a21: ?T23 = i64
+a22: ?T24 = i64
+a23: ?T27 = i32
+a24 (retracted): ?T7 = Node
+a25 (retracted): ?T28 = char
+a26 (retracted): raise @4013a3 of sub_401390 = (int)x
+a27 (retracted): raise @4013a3 of sub_401390 = 0
+a28 (retracted): raise @4013a3 of sub_401390 = (int)x + 1
+a29 (retracted): raise @4013a3 of sub_401390 = (int)v30
+a30 (retracted): declare struct Node { 0: key: i32; 8: data: Record; 56: height: i32; 64: left: ptr Node; 72: right: ptr Node } size 80
+a31 (retracted): ?T6 = Node
+a32 (retracted): ?T20 = i8
+a33 (retracted): declare struct Node { 0: key: i32; 8: data: Record; 56: height: u8; 64: left: ptr Node; 72: right: ptr Node } size 80
+a34 (retracted): ?T6 = Node
+a35 (retracted): raise @4013a3 of sub_401390 = (int)y
+a36: declare struct Node { 0: key: i32; 8: data: Record; 56: height: ?T28; 64: left: ptr Node; 72: right: ptr Node } size 80
+a37: ?T6 = Node
+a38 (retracted): ?T20 = i32
+a39 (retracted): ?T20 = i8
+a40: ?T7 = Node
+a41: ?T31 = i32
+a42: ?T4 = Node
+a43: declare struct Stats { 8: count: i64; 16: c1: i32; 20: c2: i32; 24: c3: i32; 28: c4: i32 } size 32
+a44: ?T5 = Stats
+a45: ?T97 = Stats
+a46: ?T131 = i32
+a47: ?T132 = i64
+a48: ?T146 = i64
+a49: ?T141 = Record
+a50: ?T138 = Record
+a51: ?T140 = i8[16]
+a52: ?T142 = i8[16]
+a53: ?T143 = i8[16]
+a54: ?T145 = i8[16]
+a55 (retracted): ?T98 = Node
+a56: ?T104 = u8
+a57: ?T112 = u8
+a58: ?T119 = u8
+a59: ?T126 = u8
+a60 (retracted): ?T98 = Node
+
+## nogoods
+n1 {a2, a3} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx
+n2 {a4, a5} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n3 {a6} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx
+n4 {a10, a7} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n5 {a13, a7} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n6 {a11, a12, a13, a14} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 401364: mov eax, dword ptr [rbx]; 4013b1: sub eax, edx
+n7 {a11, a12, a13, a15} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 401364: mov eax, dword ptr [rbx]; 4013b1: sub eax, edx; 401e54: cmp dword ptr [rsi], edx
+n8 {a11, a12, a16} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 4013b1: sub eax, edx
+n9 {a11, a12, a17} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 4013b1: sub eax, edx
+n10 {a18} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 4013a3: movsx eax, byte ptr [r8 + 0x38]; 4013ad: movsx edx, byte ptr [rbp + 0x38]; 4013b1: sub eax, edx
+n11 {a11, a12, a24} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 4013b1: sub eax, edx
+n12 {a25} [S-Clash] char is class agg but the binary uses it as int — witness 4013b1: sub eax, edx
+n13 {a27} [S-Refute] raise refuted: counter-example a0 = 0xfffffffffffffffd: the C expression gives 0x0, the binary 0xff — witness 4013a3: movsx eax, byte ptr [r8 + 0x38]
+n14 {a29} [S-Refute] raise refuted: counter-example v30 = 18446744073709549552: the C expression gives 0xf0, the binary 0xff — witness 4013a3: movsx eax, byte ptr [r8 + 0x38]
+n15 {a30, a31} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n16 {a32} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx
+n17 {a33, a34} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx
+n18 {a36, a37, a38} [S-Clash] i32 is [4,4,int] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n19 {a36, a37, a39} [S-Clash] i8 is [1,1,int] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 4013b1: sub eax, edx
+n20 {a36, a37, a42, a55} [S-Clash] ptr is [8,8,ptr] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n21 {a36, a37, a55} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 4013b1: sub eax, edx; 401b17: sub edx, esi; 401b67: sub esi, r9d
+n22 {a36, a37, a42, a55} [S-Clash] ptr is class ptr but the binary uses it as int — witness 40133a: sub eax, edx; 4013b1: sub eax, edx; 401b0b: mov byte ptr [rax + 0x38], dl; 401b17: sub edx, esi
+n23 {a36, a37, a42, a60} [S-Clash] ptr is [8,8,ptr] but the binary accesses 1 bytes — witness 401329: movsx eax, byte ptr [rdx + 0x38]; 401336: movsx edx, byte ptr [rdx + 0x38]; 40133a: sub eax, edx; 40135f: movsx eax, byte ptr [rbx + 0x38]
+n24 {a36, a37, a60} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 40133a: sub eax, edx; 4013b1: sub eax, edx; 401b17: sub edx, esi; 401b67: sub esi, r9d
+n25 {a36, a37, a42, a60} [S-Clash] ptr is class ptr but the binary uses it as int — witness 40133a: sub eax, edx; 4013b1: sub eax, edx; 401b0b: mov byte ptr [rax + 0x38], dl; 401b17: sub edx, esi
+
+fn#c1 sub_401080() -> ?T152
+{
+  local local_40: Stats;                                     @stack[-40]
+ L_401080:
+  let v39#w1: ?T1 = 0x402120;                                @401085
+  let v190#w2: ?T2 = 0;                                      @401095
+  let v191#w3: ?T3 = 0;                                      @401099
+  goto L_4010a2;                                             @40109e
+ L_4010a0:
+  goto L_4010a2;                                             @4010a0
+ L_4010a2:
+  let v1#w1: ?T1 = φ(L_401080: v39, L_4010a0: v51);          @4010a2
+  let v51#w1: ?T1 = (v1 + 48);                               @4010a8
+ L_4010b1:
+  let v193#w4: ptr#d1 Node = sub_401d70(&local_40);          @4010b1
+  if ((v51 == 0x402330)) goto L_4010c1 else goto L_4010a0;   @4010bf
+ L_4010c1:
+  puts(0x40200b);                                            @4010c6
+ L_4010cb:
+  sub_4012f0(v197, 0);                                       @4010d1
+ L_4010d6:
+  sub_401390(v200, 0x402060);                                @4010e6
+ L_4010eb:
+  __printf_chk(1, ⟨rsi<8>⟩);                                 @401102
+ L_401107:
+  __printf_chk(1, 0x402090, local_40.c1, local_40.c2, local_40.c3, local_40.c4); @401125
+ L_40112a:
+  if ((v205 == 0)) goto L_4011e6 else goto L_401137;         @401131
+ L_401137:
+  let v107#w13: ptr#d9 ?T13 = 0;                             @401137
+  goto L_40114c;                                             @401139
+ L_401140:
+  let v111#w13: ptr#d9 ?T13 = v26;                           @401140
+  let v112#w13: ptr#d9 ?T13 = load[8,ptr](v26 + 64);         @401143
+  let v219#w13: ptr#d9 ?T13 = v112;                          @40114b
+  if (load[8,ptr](v26 + 64) == null) goto L_40115d else goto L_40114c; @40114a
+ L_40114c:
+  let v22#w13: ptr#d9 ?T13 = φ(L_401137: v107, L_401154: v22, L_401140: v111); @40114c
+  let v220#w13: ptr#d9 ?T13 = φ(L_401137: v204, L_401154: v221, L_401140: v219); @40114c
+  let v26#w13: ptr#d9 ?T13 = v220;                           @40114c
+  if ((load[4,⊤](v26 + 0) <= 0x5b8d7f)) goto L_401154 else goto L_401140; @401152
+ L_401154:
+  let v116#w13: ptr#d9 ?T13 = load[8,ptr](v26 + 72);         @401154
+  let v221#w13: ptr#d9 ?T13 = v116;                          @40115c
+  if (load[8,ptr](v26 + 72) == null) goto L_40115d else goto L_40114c; @40115b
+ L_40115d:
+  let v27#w13: ptr#d9 ?T13 = φ(L_401154: v22, L_401140: v111); @40115d
+  if (v27 == null) goto L_4011e6 else goto L_401166;         @401160
+ L_401166:
+  let v123#w14: ?T14 = load[4,⊤](v27 + 0);                   @401166
+  let v127#w15: ?T15 = (v27 + 12);                           @401168
+  goto L_40116c;                                             @401168
+ L_40116c:
+  let v16#w15: ?T15 = φ(L_4011e6: v132, L_401166: v127);     @40116c
+  let v20#w14: ?T14 = φ(L_4011e6: v131, L_401166: v123);     @40116c
+  __printf_chk(1, 0x4020b8, v16, v20);                       @401178
+ L_40117d:
+ L_40118e:
+ L_40119e:
+  let v210#w17: ptr#d3 Node = sub_401e40(&local_40, sub_401e40(&local_40, v207, 0x890df0), 0x20f968); @4011a6
+  sub_401390(v210, 0x4020e0);                                @4011ad
+ L_4011b2:
+  __printf_chk(1, ⟨rsi<8>⟩);                                 @4011c5
+ L_4011ca:
+  sub_4012f0(v215, 0);                                       @4011d0
+ L_4011d5:
+  sub_401400(v217);                                          @4011d9
+ L_4011de:
+  return 0;                                                  @4011e5
+ L_4011e6:
+  let v131#w14: ?T14 = 0;                                    @4011e6
+  let v132#w16: ?T16 = 0x402004;                             @4011e8
+  goto L_40116c;                                             @4011ed
+}
+holes: ?T1 :: [?,?,⊤]
+       ?T2 :: [?,?,⊤]
+       ?T3 :: [?,?,⊤]
+       ?T8 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T9 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T10 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T11 :: [?,?,⊤]  :> { 0: [4,4,⊤] }
+       ?T12 :: [?,?,⊤]
+       ?T13 :: [>=80, 8, agg]  :> { 0: [4,4,⊤], 64: ptr#d9 ?T13, 72: ptr#d9 ?T13 }
+       ?T14 :: [4,4,⊤]
+       ?T15 :: [?,?,⊤]
+       ?T16 :: [?,?,⊤]
+       ?T17 :: [>=80, 8, agg]  :> { 64: ptr#d11 ?T35, 72: ptr#d42 ?T66 }
+       ?T35 :: [>=80, 8, agg]  :> { 64: ptr#d12 ?T36, 72: ptr#d27 ?T51 }
+       ?T36 :: [>=80, 8, agg]  :> { 64: ptr#d13 ?T37, 72: ptr#d20 ?T44 }
+       ?T51 :: [>=80, 8, agg]  :> { 64: ptr#d28 ?T52, 72: ptr#d35 ?T59 }
+       ?T66 :: [>=80, 8, agg]  :> { 64: ptr#d43 ?T67, 72: ptr#d58 ?T82 }
+       ?T67 :: [>=80, 8, agg]  :> { 64: ptr#d44 ?T68, 72: ptr#d51 ?T75 }
+       ?T82 :: [>=80, 8, agg]  :> { 64: ptr#d59 ?T83, 72: ptr#d66 ?T90 }
+       ?T152 :: [?,?,⊤]
+types: struct Node { 0: key: i32; 8: data: Record; 56: height: v38 of sub_401390; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Stats { 8: count: i64; 16: c1: i32; 20: c2: i32; 24: c3: i32; 28: c4: i32 } size 32
+
+fn#c2 sub_4012f0(a0#w21: ptr#d3 Node, a1#w22: i32) -> i32
+{
+  if (a0 == null) {                                          @4012f3
+    return v39;                                              @401380
+  }
+  let v116#w23: i32 = (u32)(a1 * 2);                         @4012ff
+  do {
+    a1 = (a1 + 1);                                           @40130a
+    sub_4012f0(a0->left, a1);                                @401311
+    let v21#w26: ?T20 = 0;                                   @40131e
+    if (a0->left != null) {                                  @401327
+      v21 = (u64)load[1,?](a0->left + 56);                   @401329
+    }
+    if (a0->right != null) {                                 @401334
+      v21 = ((v21 - (u64)load[1,?](a0->right + 56)) & 0xffffffff); @40133a
+    }
+    let v110#w32: i64 = a0->data.b;                          @40134a
+    let v72#w23: i32 = (v116 + 2);                           @401355
+    let v111#w34: i64 = a0->data.a;                          @401358
+    let v113#w35: ?T20 = (u64)load[1,int](a0 + 56);          @401363
+    let v114#w36: i32 = a0->key;                             @401366
+    let v85#w38: i32 = __printf_chk(1, 0x402028, v116, 0x40200a, &a0->data.name); @401369
+    a0 = a0->right;                                          @40136e
+    v116 = v72;                                              @401306
+  } while (a0 != null);                                      @401379
+  return v85;                                                @40137f
+}
+holes: ?T20 :: [1/4,1/4,int]
+types: struct Node { 0: key: i32; 8: data: Record; 56: height: v38 of sub_401390; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c3 sub_401390(a0#w40: ptr#d3 Node) -> i32
+{
+  if (a0 == null) {                                          @401393
+    return 1;                                                @4013f5
+  }
+  let v30#w41: ptr#d3 Node = a0->left;                       @401396
+  let v31#w42: ptr#d3 Node = a0->right;                      @40139a
+  if (v30 == null) {                                         @4013a1
+    let v5#w43: ?T20 = 0;                                    @4013c0
+    if (v31 == null) {                                       @4013c5
+      let v20#w47: i32 = sub_401390(v30);                    @4013d3
+      if (((u32)v20 == 0)) {                                 @4013da
+        return v20;                                          @4013be
+      }
+      return (u64)(sub_401390(v31) != 0);                    @4013ed
+    }
+    let v9#w43: ?T20 = (u32)(v5 - (u64)load[1,int](v31 + 56)); @4013b1
+    v20 = 0;                                                 @4013b6
+    if (((v9 + 1) <= 2)) {                                   @4013bb
+      let v20#w47: i32 = sub_401390(v30);                    @4013d3
+      if (((u32)v20 == 0)) {                                 @4013da
+        return v20;                                          @4013be
+      }
+      return (u64)(sub_401390(v31) != 0);                    @4013ed
+    }
+    return v20;                                              @4013be
+  }
+  v5 = (u32)load[1,int](v30 + 56);                           @4013a3
+  v9 = v5;                                                   @4013b3
+  if (v31 != null) {                                         @4013ab
+    v9 = (u32)(v5 - (u64)load[1,int](v31 + 56));             @4013b1
+  }
+  v20 = 0;                                                   @4013b6
+  if (((v9 + 1) <= 2)) {                                     @4013bb
+    let v20#w47: i32 = sub_401390(v30);                      @4013d3
+    if (((u32)v20 == 0)) {                                   @4013da
+      return v20;                                            @4013be
+    }
+    return (u64)(sub_401390(v31) != 0);                      @4013ed
+  }
+  return v20;                                                @4013be
+}
+holes: ?T20 :: [1/4,1/4,int]
+types: struct Node { 0: key: i32; 8: data: Record; 56: height: v38 of sub_401390; 64: left: ptr Node; 72: right: ptr Node } size 80
+
+fn#c4 sub_401400(a0#w51: ptr#d10 ?T17) -> void
+{
+  if (a0 != null) {                                          @401403
+    let v349#w52: ptr#d11 ?T35 = load[8,ptr](a0 + 64);       @40141a
+    if (v349 != null) {                                      @401421
+      let v355#w53: ptr#d12 ?T36 = load[8,ptr](v349 + 64);   @401427
+      if (v355 != null) {                                    @40142f
+        let v359#w54: ptr#d13 ?T37 = load[8,ptr](v355 + 64); @401435
+        if (v359 != null) {                                  @40143c
+          let v363#w55: ptr#d14 ?T38 = load[8,ptr](v359 + 64); @401442
+          if (v363 != null) {                                @401449
+            let v367#w56: ptr#d15 ?T39 = load[8,ptr](v363 + 64); @40144b
+            if (v367 != null) {                              @401452
+              sub_401400(load[8,ptr](v367 + 64));            @401458
+              sub_401400(load[8,ptr](v367 + 72));            @401461
+              free(v367);                                    @401469
+            }
+            let v380#w57: ptr#d16 ?T40 = load[8,ptr](v363 + 72); @40146e
+            if (v380 != null) {                              @401475
+              sub_401400(load[8,ptr](v380 + 64));            @40147b
+              sub_401400(load[8,ptr](v380 + 72));            @401484
+              free(v380);                                    @40148c
+            }
+            free(v363);                                      @401494
+          }
+          let v396#w58: ptr#d17 ?T41 = load[8,ptr](v359 + 72); @401499
+          if (v396 != null) {                                @4014a0
+            let v400#w59: ptr#d18 ?T42 = load[8,ptr](v396 + 64); @4014a2
+            if (v400 != null) {                              @4014a9
+              sub_401400(load[8,ptr](v400 + 64));            @4014af
+              sub_401400(load[8,ptr](v400 + 72));            @4014b8
+              free(v400);                                    @4014c0
+            }
+            let v413#w60: ptr#d19 ?T43 = load[8,ptr](v396 + 72); @4014c5
+            if (v413 != null) {                              @4014cc
+              sub_401400(load[8,ptr](v413 + 64));            @4014d2
+              sub_401400(load[8,ptr](v413 + 72));            @4014db
+              free(v413);                                    @4014e3
+            }
+            free(v396);                                      @4014eb
+          }
+          free(v359);                                        @4014f3
+        }
+        let v432#w61: ptr#d20 ?T44 = load[8,ptr](v355 + 72); @4014f8
+        if (v432 != null) {                                  @4014ff
+          let v436#w62: ptr#d21 ?T45 = load[8,ptr](v432 + 64); @401505
+          if (v436 != null) {                                @40150c
+            let v440#w63: ptr#d22 ?T46 = load[8,ptr](v436 + 64); @40150e
+            if (v440 != null) {                              @401515
+              sub_401400(load[8,ptr](v440 + 64));            @40151b
+              sub_401400(load[8,ptr](v440 + 72));            @401524
+              free(v440);                                    @40152c
+            }
+            let v453#w64: ptr#d23 ?T47 = load[8,ptr](v436 + 72); @401531
+            if (v453 != null) {                              @401538
+              sub_401400(load[8,ptr](v453 + 64));            @40153e
+              sub_401400(load[8,ptr](v453 + 72));            @401547
+              free(v453);                                    @40154f
+            }
+            free(v436);                                      @401557
+          }
+          let v469#w65: ptr#d24 ?T48 = load[8,ptr](v432 + 72); @40155c
+          if (v469 != null) {                                @401563
+            let v473#w66: ptr#d25 ?T49 = load[8,ptr](v469 + 64); @401565
+            if (v473 != null) {                              @40156c
+              sub_401400(load[8,ptr](v473 + 64));            @401572
+              sub_401400(load[8,ptr](v473 + 72));            @40157b
+              free(v473);                                    @401583
+            }
+            let v486#w67: ptr#d26 ?T50 = load[8,ptr](v469 + 72); @401588
+            if (v486 != null) {                              @40158f
+              sub_401400(load[8,ptr](v486 + 64));            @401595
+              sub_401400(load[8,ptr](v486 + 72));            @40159e
+              free(v486);                                    @4015a6
+            }
+            free(v469);                                      @4015ae
+          }
+          free(v432);                                        @4015b6
+        }
+        free(v355);                                          @4015be
+      }
+      let v508#w68: ptr#d27 ?T51 = load[8,ptr](v349 + 72);   @4015c3
+      if (v508 != null) {                                    @4015cb
+        let v512#w69: ptr#d28 ?T52 = load[8,ptr](v508 + 64); @4015d1
+        if (v512 != null) {                                  @4015d8
+          let v516#w70: ptr#d29 ?T53 = load[8,ptr](v512 + 64); @4015de
+          if (v516 != null) {                                @4015e5
+            let v520#w71: ptr#d30 ?T54 = load[8,ptr](v516 + 64); @4015e7
+            if (v520 != null) {                              @4015ee
+              sub_401400(load[8,ptr](v520 + 64));            @4015f4
+              sub_401400(load[8,ptr](v520 + 72));            @4015fd
+              free(v520);                                    @401605
+            }
+            let v533#w72: ptr#d31 ?T55 = load[8,ptr](v516 + 72); @40160a
+            if (v533 != null) {                              @401611
+              sub_401400(load[8,ptr](v533 + 64));            @401617
+              sub_401400(load[8,ptr](v533 + 72));            @401620
+              free(v533);                                    @401628
+            }
+            free(v516);                                      @401630
+          }
+          let v549#w73: ptr#d32 ?T56 = load[8,ptr](v512 + 72); @401635
+          if (v549 != null) {                                @40163c
+            let v553#w74: ptr#d33 ?T57 = load[8,ptr](v549 + 64); @40163e
+            if (v553 != null) {                              @401645
+              sub_401400(load[8,ptr](v553 + 64));            @40164b
+              sub_401400(load[8,ptr](v553 + 72));            @401654
+              free(v553);                                    @40165c
+            }
+            let v566#w75: ptr#d34 ?T58 = load[8,ptr](v549 + 72); @401661
+            if (v566 != null) {                              @401668
+              sub_401400(load[8,ptr](v566 + 64));            @40166e
+              sub_401400(load[8,ptr](v566 + 72));            @401677
+              free(v566);                                    @40167f
+            }
+            free(v549);                                      @401687
+          }
+          free(v512);                                        @40168f
+        }
+        let v585#w76: ptr#d35 ?T59 = load[8,ptr](v508 + 72); @401694
+        if (v585 != null) {                                  @40169b
+          let v589#w77: ptr#d36 ?T60 = load[8,ptr](v585 + 64); @4016a1
+          if (v589 != null) {                                @4016a8
+            let v593#w78: ptr#d37 ?T61 = load[8,ptr](v589 + 64); @4016aa
+            if (v593 != null) {                              @4016b1
+              sub_401400(load[8,ptr](v593 + 64));            @4016b7
+              sub_401400(load[8,ptr](v593 + 72));            @4016c0
+              free(v593);                                    @4016c8
+            }
+            let v606#w79: ptr#d38 ?T62 = load[8,ptr](v589 + 72); @4016cd
+            if (v606 != null) {                              @4016d4
+              sub_401400(load[8,ptr](v606 + 64));            @4016da
+              sub_401400(load[8,ptr](v606 + 72));            @4016e3
+              free(v606);                                    @4016eb
+            }
+            free(v589);                                      @4016f3
+          }
+          let v622#w80: ptr#d39 ?T63 = load[8,ptr](v585 + 72); @4016f8
+          if (v622 != null) {                                @4016ff
+            let v626#w81: ptr#d40 ?T64 = load[8,ptr](v622 + 64); @401701
+            if (v626 != null) {                              @401708
+              sub_401400(load[8,ptr](v626 + 64));            @40170e
+              sub_401400(load[8,ptr](v626 + 72));            @401717
+              free(v626);                                    @40171f
+            }
+            let v639#w82: ptr#d41 ?T65 = load[8,ptr](v622 + 72); @401724
+            if (v639 != null) {                              @40172b
+              sub_401400(load[8,ptr](v639 + 64));            @401731
+              sub_401400(load[8,ptr](v639 + 72));            @40173a
+              free(v639);                                    @401742
+            }
+            free(v622);                                      @40174a
+          }
+          free(v585);                                        @401752
+        }
+        free(v508);                                          @40175a
+      }
+      free(v349);                                            @401762
+    }
+    let v664#w83: ptr#d42 ?T66 = load[8,ptr](a0 + 72);       @401767
+    if (v664 != null) {                                      @40176e
+      let v668#w84: ptr#d43 ?T67 = load[8,ptr](v664 + 64);   @401774
+      if (v668 != null) {                                    @40177c
+        let v672#w85: ptr#d44 ?T68 = load[8,ptr](v668 + 64); @401782
+        if (v672 != null) {                                  @401789
+          let v676#w86: ptr#d45 ?T69 = load[8,ptr](v672 + 64); @40178f
+          if (v676 != null) {                                @401796
+            let v680#w87: ptr#d46 ?T70 = load[8,ptr](v676 + 64); @401798
+            if (v680 != null) {                              @40179f
+              sub_401400(load[8,ptr](v680 + 64));            @4017a5
+              sub_401400(load[8,ptr](v680 + 72));            @4017ae
+              free(v680);                                    @4017b6
+            }
+            let v693#w88: ptr#d47 ?T71 = load[8,ptr](v676 + 72); @4017bb
+            if (v693 != null) {                              @4017c2
+              sub_401400(load[8,ptr](v693 + 64));            @4017c8
+              sub_401400(load[8,ptr](v693 + 72));            @4017d1
+              free(v693);                                    @4017d9
+            }
+            free(v676);                                      @4017e1
+          }
+          let v709#w89: ptr#d48 ?T72 = load[8,ptr](v672 + 72); @4017e6
+          if (v709 != null) {                                @4017ed
+            let v713#w90: ptr#d49 ?T73 = load[8,ptr](v709 + 64); @4017ef
+            if (v713 != null) {                              @4017f6
+              sub_401400(load[8,ptr](v713 + 64));            @4017fc
+              sub_401400(load[8,ptr](v713 + 72));            @401805
+              free(v713);                                    @40180d
+            }
+            let v726#w91: ptr#d50 ?T74 = load[8,ptr](v709 + 72); @401812
+            if (v726 != null) {                              @401819
+              sub_401400(load[8,ptr](v726 + 64));            @40181f
+              sub_401400(load[8,ptr](v726 + 72));            @401828
+              free(v726);                                    @401830
+            }
+            free(v709);                                      @401838
+          }
+          free(v672);                                        @401840
+        }
+        let v745#w92: ptr#d51 ?T75 = load[8,ptr](v668 + 72); @401845
+        if (v745 != null) {                                  @40184c
+          let v749#w93: ptr#d52 ?T76 = load[8,ptr](v745 + 64); @401852
+          if (v749 != null) {                                @401859
+            let v753#w94: ptr#d53 ?T77 = load[8,ptr](v749 + 64); @40185b
+            if (v753 != null) {                              @401862
+              sub_401400(load[8,ptr](v753 + 64));            @401868
+              sub_401400(load[8,ptr](v753 + 72));            @401871
+              free(v753);                                    @401879
+            }
+            let v766#w95: ptr#d54 ?T78 = load[8,ptr](v749 + 72); @40187e
+            if (v766 != null) {                              @401885
+              sub_401400(load[8,ptr](v766 + 64));            @40188b
+              sub_401400(load[8,ptr](v766 + 72));            @401894
+              free(v766);                                    @40189c
+            }
+            free(v749);                                      @4018a4
+          }
+          let v782#w96: ptr#d55 ?T79 = load[8,ptr](v745 + 72); @4018a9
+          if (v782 != null) {                                @4018b0
+            let v786#w97: ptr#d56 ?T80 = load[8,ptr](v782 + 64); @4018b2
+            if (v786 != null) {                              @4018b9
+              sub_401400(load[8,ptr](v786 + 64));            @4018bf
+              sub_401400(load[8,ptr](v786 + 72));            @4018c8
+              free(v786);                                    @4018d0
+            }
+            let v799#w98: ptr#d57 ?T81 = load[8,ptr](v782 + 72); @4018d5
+            if (v799 != null) {                              @4018dc
+              sub_401400(load[8,ptr](v799 + 64));            @4018e2
+              sub_401400(load[8,ptr](v799 + 72));            @4018eb
+              free(v799);                                    @4018f3
+            }
+            free(v782);                                      @4018fb
+          }
+          free(v745);                                        @401903
+        }
+        free(v668);                                          @40190b
+      }
+      let v821#w99: ptr#d58 ?T82 = load[8,ptr](v664 + 72);   @401910
+      if (v821 != null) {                                    @401918
+        let v825#w100: ptr#d59 ?T83 = load[8,ptr](v821 + 64); @40191e
+        if (v825 != null) {                                  @401925
+          let v829#w101: ptr#d60 ?T84 = load[8,ptr](v825 + 64); @40192b
+          if (v829 != null) {                                @401932
+            let v833#w102: ptr#d61 ?T85 = load[8,ptr](v829 + 64); @401934
+            if (v833 != null) {                              @40193b
+              sub_401400(load[8,ptr](v833 + 64));            @401941
+              sub_401400(load[8,ptr](v833 + 72));            @40194a
+              free(v833);                                    @401952
+            }
+            let v846#w103: ptr#d62 ?T86 = load[8,ptr](v829 + 72); @401957
+            if (v846 != null) {                              @40195e
+              sub_401400(load[8,ptr](v846 + 64));            @401964
+              sub_401400(load[8,ptr](v846 + 72));            @40196d
+              free(v846);                                    @401975
+            }
+            free(v829);                                      @40197d
+          }
+          let v862#w104: ptr#d63 ?T87 = load[8,ptr](v825 + 72); @401982
+          if (v862 != null) {                                @401989
+            let v866#w105: ptr#d64 ?T88 = load[8,ptr](v862 + 64); @40198b
+            if (v866 != null) {                              @401992
+              sub_401400(load[8,ptr](v866 + 64));            @401998
+              sub_401400(load[8,ptr](v866 + 72));            @4019a1
+              free(v866);                                    @4019a9
+            }
+            let v879#w106: ptr#d65 ?T89 = load[8,ptr](v862 + 72); @4019ae
+            if (v879 != null) {                              @4019b5
+              sub_401400(load[8,ptr](v879 + 64));            @4019bb
+              sub_401400(load[8,ptr](v879 + 72));            @4019c4
+              free(v879);                                    @4019cc
+            }
+            free(v862);                                      @4019d4
+          }
+          free(v825);                                        @4019dc
+        }
+        let v898#w107: ptr#d66 ?T90 = load[8,ptr](v821 + 72); @4019e1
+        if (v898 != null) {                                  @4019e8
+          let v902#w108: ptr#d67 ?T91 = load[8,ptr](v898 + 64); @4019ee
+          if (v902 != null) {                                @4019f5
+            let v906#w109: ptr#d68 ?T92 = load[8,ptr](v902 + 64); @4019f7
+            if (v906 != null) {                              @4019fe
+              sub_401400(load[8,ptr](v906 + 64));            @401a04
+              sub_401400(load[8,ptr](v906 + 72));            @401a0d
+              free(v906);                                    @401a15
+            }
+            let v919#w110: ptr#d69 ?T93 = load[8,ptr](v902 + 72); @401a1a
+            if (v919 != null) {                              @401a21
+              sub_401400(load[8,ptr](v919 + 64));            @401a27
+              sub_401400(load[8,ptr](v919 + 72));            @401a30
+              free(v919);                                    @401a38
+            }
+            free(v902);                                      @401a40
+          }
+          let v935#w111: ptr#d70 ?T94 = load[8,ptr](v898 + 72); @401a45
+          if (v935 != null) {                                @401a4c
+            let v939#w112: ptr#d71 ?T95 = load[8,ptr](v935 + 64); @401a4e
+            if (v939 != null) {                              @401a55
+              sub_401400(load[8,ptr](v939 + 64));            @401a5b
+              sub_401400(load[8,ptr](v939 + 72));            @401a64
+              free(v939);                                    @401a6c
+            }
+            let v952#w113: ptr#d72 ?T96 = load[8,ptr](v935 + 72); @401a71
+            if (v952 != null) {                              @401a78
+              sub_401400(load[8,ptr](v952 + 64));            @401a7e
+              sub_401400(load[8,ptr](v952 + 72));            @401a87
+              free(v952);                                    @401a8f
+            }
+            free(v935);                                      @401a97
+          }
+          free(v898);                                        @401a9f
+        }
+        free(v821);                                          @401aa7
+      }
+      free(v664);                                            @401aaf
+    }
+    free(a0);                                                @401ac5
+  }
+  return;                                                    @401ad0
+}
+holes: ?T17 :: [>=80, 8, agg]  :> { 64: ptr#d11 ?T35, 72: ptr#d42 ?T66 }
+       ?T35 :: [>=80, 8, agg]  :> { 64: ptr#d12 ?T36, 72: ptr#d27 ?T51 }
+       ?T36 :: [>=80, 8, agg]  :> { 64: ptr#d13 ?T37, 72: ptr#d20 ?T44 }
+       ?T37 :: [>=80, 8, agg]  :> { 64: ptr#d14 ?T38, 72: ptr#d17 ?T41 }
+       ?T38 :: [>=80, 8, agg]  :> { 64: ptr#d15 ?T39, 72: ptr#d16 ?T40 }
+       ?T39 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T40 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T41 :: [>=80, 8, agg]  :> { 64: ptr#d18 ?T42, 72: ptr#d19 ?T43 }
+       ?T42 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T43 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T44 :: [>=80, 8, agg]  :> { 64: ptr#d21 ?T45, 72: ptr#d24 ?T48 }
+       ?T45 :: [>=80, 8, agg]  :> { 64: ptr#d22 ?T46, 72: ptr#d23 ?T47 }
+       ?T46 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T47 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T48 :: [>=80, 8, agg]  :> { 64: ptr#d25 ?T49, 72: ptr#d26 ?T50 }
+       ?T49 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T50 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T51 :: [>=80, 8, agg]  :> { 64: ptr#d28 ?T52, 72: ptr#d35 ?T59 }
+       ?T52 :: [>=80, 8, agg]  :> { 64: ptr#d29 ?T53, 72: ptr#d32 ?T56 }
+       ?T53 :: [>=80, 8, agg]  :> { 64: ptr#d30 ?T54, 72: ptr#d31 ?T55 }
+       ?T54 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T55 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T56 :: [>=80, 8, agg]  :> { 64: ptr#d33 ?T57, 72: ptr#d34 ?T58 }
+       ?T57 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T58 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T59 :: [>=80, 8, agg]  :> { 64: ptr#d36 ?T60, 72: ptr#d39 ?T63 }
+       ?T60 :: [>=80, 8, agg]  :> { 64: ptr#d37 ?T61, 72: ptr#d38 ?T62 }
+       ?T61 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T62 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T63 :: [>=80, 8, agg]  :> { 64: ptr#d40 ?T64, 72: ptr#d41 ?T65 }
+       ?T64 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T65 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T66 :: [>=80, 8, agg]  :> { 64: ptr#d43 ?T67, 72: ptr#d58 ?T82 }
+       ?T67 :: [>=80, 8, agg]  :> { 64: ptr#d44 ?T68, 72: ptr#d51 ?T75 }
+       ?T68 :: [>=80, 8, agg]  :> { 64: ptr#d45 ?T69, 72: ptr#d48 ?T72 }
+       ?T69 :: [>=80, 8, agg]  :> { 64: ptr#d46 ?T70, 72: ptr#d47 ?T71 }
+       ?T70 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T71 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T72 :: [>=80, 8, agg]  :> { 64: ptr#d49 ?T73, 72: ptr#d50 ?T74 }
+       ?T73 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T74 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T75 :: [>=80, 8, agg]  :> { 64: ptr#d52 ?T76, 72: ptr#d55 ?T79 }
+       ?T76 :: [>=80, 8, agg]  :> { 64: ptr#d53 ?T77, 72: ptr#d54 ?T78 }
+       ?T77 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T78 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T79 :: [>=80, 8, agg]  :> { 64: ptr#d56 ?T80, 72: ptr#d57 ?T81 }
+       ?T80 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T81 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T82 :: [>=80, 8, agg]  :> { 64: ptr#d59 ?T83, 72: ptr#d66 ?T90 }
+       ?T83 :: [>=80, 8, agg]  :> { 64: ptr#d60 ?T84, 72: ptr#d63 ?T87 }
+       ?T84 :: [>=80, 8, agg]  :> { 64: ptr#d61 ?T85, 72: ptr#d62 ?T86 }
+       ?T85 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T86 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T87 :: [>=80, 8, agg]  :> { 64: ptr#d64 ?T88, 72: ptr#d65 ?T89 }
+       ?T88 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T89 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T90 :: [>=80, 8, agg]  :> { 64: ptr#d67 ?T91, 72: ptr#d70 ?T94 }
+       ?T91 :: [>=80, 8, agg]  :> { 64: ptr#d68 ?T92, 72: ptr#d69 ?T93 }
+       ?T92 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T93 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T94 :: [>=80, 8, agg]  :> { 64: ptr#d71 ?T95, 72: ptr#d72 ?T96 }
+       ?T95 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+       ?T96 :: [>=80, 8, agg]  :> { 64: ptr#d10 ?T17, 72: ptr#d10 ?T17 }
+
+fn#c5 sub_401ad1(a0#w114: ptr#d73 Stats, a1#w115: ptr#d74 ?T98) -> ptr#d74 ?T98
+{
+  let v46#w116: ptr#d74 ?T98 = load[8,ptr](a1 + 72);         @401ae0
+  if (v46 == null) {                                         @401aea
+    let v56#w117: ptr#d74 ?T98 = load[8,ptr](a1 + 64);       @401bd0
+    if (v56 == null) {                                       @401bd7
+      store[1](a1 + 56) = 1;                                 @401cf0
+      return a1;                                             @401b2d
+    }
+    let v68#w148: ptr#d74 ?T98 = load[1,ptr](v56 + 56);      @401bdd
+    if ((v68 < 0)) {                                         @401be5
+      v68 = 0;                                               @401be5
+    }
+    store[1](a1 + 56) = (v68 + 1);                           @401beb
+    let v7#w121: ptr#d74 ?T98 = (u32)load[1,ptr](v56 + 56);  @401bee
+    if ((v7 <= 1)) {                                         @401b1c
+      if ((v7 < 0xffffffff)) {                               @401b21
+        let v186#w150: ptr#d74 ?T98 = load[8,ptr](v46 + 72); @401c04
+        if (load[8,ptr](v46 + 64) == null) {                 @401c0b
+          let v30#w151: ptr#d74 ?T98 = 0;                    @401d60
+          if (v186 == null) {                                @401d65
+            a0->c2 = (a0->c2 + 1);                           @401c2a
+          } else {
+            let v34#w151: ptr#d74 ?T98 = (u32)(v30 - (u64)load[1,ptr](v186 + 56)); @401c1f
+            if ((v34 <= 0)) {                                @401c24
+              a0->c2 = (a0->c2 + 1);                         @401c2a
+            } else {
+              let v235#w192: ptr#d74 ?T98 = load[8,ptr](v186 + 64); @401d00
+              a0->c4 = (a0->c4 + 1);                         @401d04
+              let v65#w194: ptr#d74 ?T98 = 0;                @401d08
+              store[8](v46 + 72) = v235;                     @401d0a
+              store[8](v186 + 64) = v46;                     @401d0e
+              if (v235 != null) {                            @401d15
+                v65 = (u64)load[1,ptr](v235 + 56);           @401d17
+              }
+              let v76#w195: ptr#d74 ?T98 = 0;                @401d1f
+              if (load[8,ptr](v46 + 64) != null) {           @401d24
+                v76 = (u64)load[1,?](load[8,ptr](v46 + 64) + 56); @401d26
+              }
+              if (((u8)v76 < (u8)v65)) {                     @401d2c
+                let v75#w197: u8 = (u8)(u32)v65;             @401d2c
+              } else {
+                v75 = (u8)(u32)v76;                          @401d2c
+              }
+              let v83#w202: ptr#d74 ?T98 = 0;                @401d2f
+              let v276#w202: ptr#d74 ?T98 = (u8)((u32)v75 + 1); @401d31
+              store[1](v46 + 56) = v276;                     @401d34
+              if (load[8,ptr](v186 + 72) != null) {          @401d3f
+                v83 = load[1,?](load[8,ptr](v186 + 72) + 56); @401d41
+              }
+              if ((v276 < v83)) {                            @401d47
+              } else {
+                v83 = v276;                                  @401d4a
+              }
+              store[1](v186 + 56) = (v83 + 1);               @401d4d
+              v56 = load[8,ptr](a1 + 64);                    @401d50
+              store[8](a1 + 72) = v186;                      @401d54
+            }
+          }
+        } else {
+          v30 = (u32)load[1,?](load[8,ptr](v46 + 64) + 56);  @401c11
+          v34 = v30;                                         @401c22
+          if (v186 != null) {                                @401c18
+            v34 = (u32)(v30 - (u64)load[1,ptr](v186 + 56));  @401c1f
+          }
+          if ((v34 <= 0)) {                                  @401c24
+            a0->c2 = (a0->c2 + 1);                           @401c2a
+          } else {
+            v235 = load[8,ptr](v186 + 64);                   @401d00
+            a0->c4 = (a0->c4 + 1);                           @401d04
+            v65 = 0;                                         @401d08
+            store[8](v46 + 72) = v235;                       @401d0a
+            store[8](v186 + 64) = v46;                       @401d0e
+            if (v235 != null) {                              @401d15
+              v65 = (u64)load[1,ptr](v235 + 56);             @401d17
+            }
+            v76 = 0;                                         @401d1f
+            if (load[8,ptr](v46 + 64) != null) {             @401d24
+              v76 = (u64)load[1,?](load[8,ptr](v46 + 64) + 56); @401d26
+            }
+            if (((u8)v76 < (u8)v65)) {                       @401d2c
+              v75 = (u8)(u32)v65;                            @401d2c
+            } else {
+              v75 = (u8)(u32)v76;                            @401d2c
+            }
+            v83 = 0;                                         @401d2f
+            v276 = (u8)((u32)v75 + 1);                       @401d31
+            store[1](v46 + 56) = v276;                       @401d34
+            if (load[8,ptr](v186 + 72) != null) {            @401d3f
+              v83 = load[1,?](load[8,ptr](v186 + 72) + 56);  @401d41
+            }
+            if ((v276 < v83)) {                              @401d47
+            } else {
+              v83 = v276;                                    @401d4a
+            }
+            store[1](v186 + 56) = (v83 + 1);                 @401d4d
+            v56 = load[8,ptr](a1 + 64);                      @401d50
+            store[8](a1 + 72) = v186;                        @401d54
+          }
+        }
+        let v322#w157: ptr#d74 ?T98 = load[8,ptr](v56 + 72); @401c31
+        let v67#w158: ptr#d74 ?T98 = 0;                      @401c35
+        store[8](a1 + 64) = v322;                            @401c37
+        store[8](v56 + 72) = a1;                             @401c3b
+        if (load[8,ptr](a1 + 72) != null) {                  @401c46
+          v67 = (u64)load[1,?](load[8,ptr](a1 + 72) + 56);   @401c48
+        }
+        let v82#w160: ptr#d74 ?T98 = 0;                      @401c4c
+        if (v322 != null) {                                  @401c51
+          v82 = (u64)load[1,ptr](v322 + 56);                 @401c53
+        }
+        if (((u8)v67 < (u8)v82)) {                           @401c59
+          let v81#w161: u8 = (u8)(u32)v82;                   @401c59
+        } else {
+          v81 = (u8)(u32)v67;                                @401c59
+        }
+        let v96#w166: ptr#d74 ?T98 = (u8)((u32)v81 + 1);     @401c5c
+        store[1](a1 + 56) = v96;                             @401c5f
+        let v86#w170: ptr#d74 ?T98 = load[8,ptr](v56 + 64);  @401c62
+        if (v86 != null) {                                   @401c69
+          v86 = (u64)load[1,ptr](v86 + 56);                  @401c6b
+        }
+        if (((u8)v86 < v96)) {                               @401c71
+        } else {
+          v96 = (u8)v86;                                     @401c71
+        }
+        store[1](v56 + 56) = (v96 + 1);                      @401c77
+        return v56;                                          @401c7e
+      }
+      return a1;                                             @401b2d
+    }
+    let v176#w126: ptr#d74 ?T98 = load[8,ptr](v56 + 64);     @401b48
+    let v177#w127: ptr#d74 ?T98 = load[8,ptr](v56 + 72);     @401b4c
+    if (v176 == null) {                                      @401b53
+      let v21#w128: ptr#d74 ?T98 = 0;                        @401c80
+      if (v177 == null) {                                    @401c85
+        a0->c1 = (a0->c1 + 1);                               @401b72
+      } else {
+        let v25#w128: ptr#d74 ?T98 = (u32)(v21 - (u64)load[1,ptr](v177 + 56)); @401b67
+        if ((v25 < 0)) {                                     @401b6c
+          let v225#w174: ptr#d74 ?T98 = load[8,ptr](v176 + 72); @401c90
+          a0->c3 = (a0->c3 + 1);                             @401c94
+          let v55#w176: ptr#d74 ?T98 = 0;                    @401c98
+          store[8](v56 + 64) = v225;                         @401c9a
+          store[8](v176 + 72) = v56;                         @401c9e
+          if (load[8,ptr](v56 + 72) != null) {               @401ca9
+            v55 = (u64)load[1,?](load[8,ptr](v56 + 72) + 56); @401cab
+          }
+          let v74#w178: ptr#d74 ?T98 = 0;                    @401caf
+          if (v225 != null) {                                @401cb4
+            v74 = (u64)load[1,ptr](v225 + 56);               @401cb6
+          }
+          if (((u8)v55 < (u8)v74)) {                         @401cbe
+            let v73#w179: u8 = (u8)(u32)v74;                 @401cbe
+          } else {
+            v73 = (u8)(u32)v55;                              @401cbe
+          }
+          let v79#w184: ptr#d74 ?T98 = (u8)((u32)v73 + 1);   @401cc1
+          store[1](v56 + 56) = v79;                          @401cc4
+          let v80#w188: ptr#d74 ?T98 = load[8,ptr](v176 + 64); @401cc8
+          if (v80 != null) {                                 @401ccf
+            v80 = (u64)load[1,ptr](v80 + 56);                @401cd1
+          }
+          if (((u8)v80 < v79)) {                             @401cd8
+          } else {
+            v79 = (u8)v80;                                   @401cd8
+          }
+          store[1](v176 + 56) = (v79 + 1);                   @401cde
+          v46 = load[8,ptr](a1 + 72);                        @401ce1
+          store[8](a1 + 64) = v176;                          @401ce5
+        } else {
+          a0->c1 = (a0->c1 + 1);                             @401b72
+        }
+      }
+    } else {
+      v21 = (u32)load[1,ptr](v176 + 56);                     @401b59
+      v25 = v21;                                             @401b6a
+      if (v177 != null) {                                    @401b60
+        v25 = (u32)(v21 - (u64)load[1,ptr](v177 + 56));      @401b67
+      }
+      if ((v25 < 0)) {                                       @401b6c
+        v225 = load[8,ptr](v176 + 72);                       @401c90
+        a0->c3 = (a0->c3 + 1);                               @401c94
+        v55 = 0;                                             @401c98
+        store[8](v56 + 64) = v225;                           @401c9a
+        store[8](v176 + 72) = v56;                           @401c9e
+        if (load[8,ptr](v56 + 72) != null) {                 @401ca9
+          v55 = (u64)load[1,?](load[8,ptr](v56 + 72) + 56);  @401cab
+        }
+        v74 = 0;                                             @401caf
+        if (v225 != null) {                                  @401cb4
+          v74 = (u64)load[1,ptr](v225 + 56);                 @401cb6
+        }
+        if (((u8)v55 < (u8)v74)) {                           @401cbe
+          v73 = (u8)(u32)v74;                                @401cbe
+        } else {
+          v73 = (u8)(u32)v55;                                @401cbe
+        }
+        v79 = (u8)((u32)v73 + 1);                            @401cc1
+        store[1](v56 + 56) = v79;                            @401cc4
+        v80 = load[8,ptr](v176 + 64);                        @401cc8
+        if (v80 != null) {                                   @401ccf
+          v80 = (u64)load[1,ptr](v80 + 56);                  @401cd1
+        }
+        if (((u8)v80 < v79)) {                               @401cd8
+        } else {
+          v79 = (u8)v80;                                     @401cd8
+        }
+        store[1](v176 + 56) = (v79 + 1);                     @401cde
+        v46 = load[8,ptr](a1 + 72);                          @401ce1
+        store[8](a1 + 64) = v176;                            @401ce5
+      } else {
+        a0->c1 = (a0->c1 + 1);                               @401b72
+      }
+    }
+    let v317#w133: ptr#d74 ?T98 = load[8,ptr](v46 + 64);     @401b76
+    let v66#w134: ptr#d74 ?T98 = 0;                          @401b7a
+    store[8](a1 + 72) = v317;                                @401b7c
+    store[8](v46 + 64) = a1;                                 @401b80
+    if (v317 != null) {                                      @401b87
+      v66 = (u64)load[1,ptr](v317 + 56);                     @401b89
+    }
+    let v78#w135: ptr#d74 ?T98 = 0;                          @401b91
+    if (load[8,ptr](a1 + 64) != null) {                      @401b96
+      v78 = (u64)load[1,?](load[8,ptr](a1 + 64) + 56);       @401b98
+    }
+    if (((u8)v78 < (u8)v66)) {                               @401b9e
+      let v77#w137: u8 = (u8)(u32)v66;                       @401b9e
+    } else {
+      v77 = (u8)(u32)v78;                                    @401b9e
+    }
+    let v353#w142: ptr#d74 ?T98 = (u8)((u32)v77 + 1);        @401ba1
+    store[1](a1 + 56) = v353;                                @401ba4
+    let v95#w142: ptr#d74 ?T98 = 0;                          @401bab
+    if (load[8,ptr](v46 + 72) != null) {                     @401bb0
+      v95 = load[1,?](load[8,ptr](v46 + 72) + 56);           @401bb2
+    }
+    if ((v353 < v95)) {                                      @401bb8
+    } else {
+      v95 = v353;                                            @401bbb
+    }
+    store[1](v46 + 56) = (v95 + 1);                          @401bc1
+    return v46;                                              @401bc5
+  }
+  v56 = load[8,ptr](a1 + 64);                                @401af0
+  let v70#w118: ptr#d74 ?T98 = load[1,ptr](v46 + 56);        @401af4
+  if (v56 == null) {                                         @401afc
+    if ((v70 < 0)) {                                         @401b34
+      v70 = 0;                                               @401b34
+    }
+    store[1](a1 + 56) = (v70 + 1);                           @401b3a
+    let v14#w120: ptr#d74 ?T98 = 0;                          @401b3d
+  } else {
+    let v72#w118: ptr#d74 ?T98 = load[1,ptr](v56 + 56);      @401afe
+    if ((v70 < v72)) {                                       @401b05
+    } else {
+      v72 = v70;                                             @401b08
+    }
+    store[1](a1 + 56) = (v72 + 1);                           @401b0b
+    v14 = (u32)load[1,ptr](v56 + 56);                        @401b0e
+  }
+  v7 = (u32)(v14 - (u64)load[1,ptr](v46 + 56));              @401b17
+  if ((v7 <= 1)) {                                           @401b1c
+    if ((v7 < 0xffffffff)) {                                 @401b21
+      v186 = load[8,ptr](v46 + 72);                          @401c04
+      if (load[8,ptr](v46 + 64) == null) {                   @401c0b
+        v30 = 0;                                             @401d60
+        if (v186 == null) {                                  @401d65
+          a0->c2 = (a0->c2 + 1);                             @401c2a
+        } else {
+          v34 = (u32)(v30 - (u64)load[1,ptr](v186 + 56));    @401c1f
+          if ((v34 <= 0)) {                                  @401c24
+            a0->c2 = (a0->c2 + 1);                           @401c2a
+          } else {
+            v235 = load[8,ptr](v186 + 64);                   @401d00
+            a0->c4 = (a0->c4 + 1);                           @401d04
+            v65 = 0;                                         @401d08
+            store[8](v46 + 72) = v235;                       @401d0a
+            store[8](v186 + 64) = v46;                       @401d0e
+            if (v235 != null) {                              @401d15
+              v65 = (u64)load[1,ptr](v235 + 56);             @401d17
+            }
+            v76 = 0;                                         @401d1f
+            if (load[8,ptr](v46 + 64) != null) {             @401d24
+              v76 = (u64)load[1,?](load[8,ptr](v46 + 64) + 56); @401d26
+            }
+            if (((u8)v76 < (u8)v65)) {                       @401d2c
+              v75 = (u8)(u32)v65;                            @401d2c
+            } else {
+              v75 = (u8)(u32)v76;                            @401d2c
+            }
+            v83 = 0;                                         @401d2f
+            v276 = (u8)((u32)v75 + 1);                       @401d31
+            store[1](v46 + 56) = v276;                       @401d34
+            if (load[8,ptr](v186 + 72) != null) {            @401d3f
+              v83 = load[1,?](load[8,ptr](v186 + 72) + 56);  @401d41
+            }
+            if ((v276 < v83)) {                              @401d47
+            } else {
+              v83 = v276;                                    @401d4a
+            }
+            store[1](v186 + 56) = (v83 + 1);                 @401d4d
+            v56 = load[8,ptr](a1 + 64);                      @401d50
+            store[8](a1 + 72) = v186;                        @401d54
+          }
+        }
+      } else {
+        v30 = (u32)load[1,?](load[8,ptr](v46 + 64) + 56);    @401c11
+        v34 = v30;                                           @401c22
+        if (v186 != null) {                                  @401c18
+          v34 = (u32)(v30 - (u64)load[1,ptr](v186 + 56));    @401c1f
+        }
+        if ((v34 <= 0)) {                                    @401c24
+          a0->c2 = (a0->c2 + 1);                             @401c2a
+        } else {
+          v235 = load[8,ptr](v186 + 64);                     @401d00
+          a0->c4 = (a0->c4 + 1);                             @401d04
+          v65 = 0;                                           @401d08
+          store[8](v46 + 72) = v235;                         @401d0a
+          store[8](v186 + 64) = v46;                         @401d0e
+          if (v235 != null) {                                @401d15
+            v65 = (u64)load[1,ptr](v235 + 56);               @401d17
+          }
+          v76 = 0;                                           @401d1f
+          if (load[8,ptr](v46 + 64) != null) {               @401d24
+            v76 = (u64)load[1,?](load[8,ptr](v46 + 64) + 56); @401d26
+          }
+          if (((u8)v76 < (u8)v65)) {                         @401d2c
+            v75 = (u8)(u32)v65;                              @401d2c
+          } else {
+            v75 = (u8)(u32)v76;                              @401d2c
+          }
+          v83 = 0;                                           @401d2f
+          v276 = (u8)((u32)v75 + 1);                         @401d31
+          store[1](v46 + 56) = v276;                         @401d34
+          if (load[8,ptr](v186 + 72) != null) {              @401d3f
+            v83 = load[1,?](load[8,ptr](v186 + 72) + 56);    @401d41
+          }
+          if ((v276 < v83)) {                                @401d47
+          } else {
+            v83 = v276;                                      @401d4a
+          }
+          store[1](v186 + 56) = (v83 + 1);                   @401d4d
+          v56 = load[8,ptr](a1 + 64);                        @401d50
+          store[8](a1 + 72) = v186;                          @401d54
+        }
+      }
+      v322 = load[8,ptr](v56 + 72);                          @401c31
+      v67 = 0;                                               @401c35
+      store[8](a1 + 64) = v322;                              @401c37
+      store[8](v56 + 72) = a1;                               @401c3b
+      if (load[8,ptr](a1 + 72) != null) {                    @401c46
+        v67 = (u64)load[1,?](load[8,ptr](a1 + 72) + 56);     @401c48
+      }
+      v82 = 0;                                               @401c4c
+      if (v322 != null) {                                    @401c51
+        v82 = (u64)load[1,ptr](v322 + 56);                   @401c53
+      }
+      if (((u8)v67 < (u8)v82)) {                             @401c59
+        v81 = (u8)(u32)v82;                                  @401c59
+      } else {
+        v81 = (u8)(u32)v67;                                  @401c59
+      }
+      v96 = (u8)((u32)v81 + 1);                              @401c5c
+      store[1](a1 + 56) = v96;                               @401c5f
+      v86 = load[8,ptr](v56 + 64);                           @401c62
+      if (v86 != null) {                                     @401c69
+        v86 = (u64)load[1,ptr](v86 + 56);                    @401c6b
+      }
+      if (((u8)v86 < v96)) {                                 @401c71
+      } else {
+        v96 = (u8)v86;                                       @401c71
+      }
+      store[1](v56 + 56) = (v96 + 1);                        @401c77
+      return v56;                                            @401c7e
+    }
+    return a1;                                               @401b2d
+  }
+  v176 = load[8,ptr](v56 + 64);                              @401b48
+  v177 = load[8,ptr](v56 + 72);                              @401b4c
+  if (v176 == null) {                                        @401b53
+    v21 = 0;                                                 @401c80
+    if (v177 == null) {                                      @401c85
+      a0->c1 = (a0->c1 + 1);                                 @401b72
+    } else {
+      v25 = (u32)(v21 - (u64)load[1,ptr](v177 + 56));        @401b67
+      if ((v25 < 0)) {                                       @401b6c
+        v225 = load[8,ptr](v176 + 72);                       @401c90
+        a0->c3 = (a0->c3 + 1);                               @401c94
+        v55 = 0;                                             @401c98
+        store[8](v56 + 64) = v225;                           @401c9a
+        store[8](v176 + 72) = v56;                           @401c9e
+        if (load[8,ptr](v56 + 72) != null) {                 @401ca9
+          v55 = (u64)load[1,?](load[8,ptr](v56 + 72) + 56);  @401cab
+        }
+        v74 = 0;                                             @401caf
+        if (v225 != null) {                                  @401cb4
+          v74 = (u64)load[1,ptr](v225 + 56);                 @401cb6
+        }
+        if (((u8)v55 < (u8)v74)) {                           @401cbe
+          v73 = (u8)(u32)v74;                                @401cbe
+        } else {
+          v73 = (u8)(u32)v55;                                @401cbe
+        }
+        v79 = (u8)((u32)v73 + 1);                            @401cc1
+        store[1](v56 + 56) = v79;                            @401cc4
+        v80 = load[8,ptr](v176 + 64);                        @401cc8
+        if (v80 != null) {                                   @401ccf
+          v80 = (u64)load[1,ptr](v80 + 56);                  @401cd1
+        }
+        if (((u8)v80 < v79)) {                               @401cd8
+        } else {
+          v79 = (u8)v80;                                     @401cd8
+        }
+        store[1](v176 + 56) = (v79 + 1);                     @401cde
+        v46 = load[8,ptr](a1 + 72);                          @401ce1
+        store[8](a1 + 64) = v176;                            @401ce5
+      } else {
+        a0->c1 = (a0->c1 + 1);                               @401b72
+      }
+    }
+  } else {
+    v21 = (u32)load[1,ptr](v176 + 56);                       @401b59
+    v25 = v21;                                               @401b6a
+    if (v177 != null) {                                      @401b60
+      v25 = (u32)(v21 - (u64)load[1,ptr](v177 + 56));        @401b67
+    }
+    if ((v25 < 0)) {                                         @401b6c
+      v225 = load[8,ptr](v176 + 72);                         @401c90
+      a0->c3 = (a0->c3 + 1);                                 @401c94
+      v55 = 0;                                               @401c98
+      store[8](v56 + 64) = v225;                             @401c9a
+      store[8](v176 + 72) = v56;                             @401c9e
+      if (load[8,ptr](v56 + 72) != null) {                   @401ca9
+        v55 = (u64)load[1,?](load[8,ptr](v56 + 72) + 56);    @401cab
+      }
+      v74 = 0;                                               @401caf
+      if (v225 != null) {                                    @401cb4
+        v74 = (u64)load[1,ptr](v225 + 56);                   @401cb6
+      }
+      if (((u8)v55 < (u8)v74)) {                             @401cbe
+        v73 = (u8)(u32)v74;                                  @401cbe
+      } else {
+        v73 = (u8)(u32)v55;                                  @401cbe
+      }
+      v79 = (u8)((u32)v73 + 1);                              @401cc1
+      store[1](v56 + 56) = v79;                              @401cc4
+      v80 = load[8,ptr](v176 + 64);                          @401cc8
+      if (v80 != null) {                                     @401ccf
+        v80 = (u64)load[1,ptr](v80 + 56);                    @401cd1
+      }
+      if (((u8)v80 < v79)) {                                 @401cd8
+      } else {
+        v79 = (u8)v80;                                       @401cd8
+      }
+      store[1](v176 + 56) = (v79 + 1);                       @401cde
+      v46 = load[8,ptr](a1 + 72);                            @401ce1
+      store[8](a1 + 64) = v176;                              @401ce5
+    } else {
+      a0->c1 = (a0->c1 + 1);                                 @401b72
+    }
+  }
+  v317 = load[8,ptr](v46 + 64);                              @401b76
+  v66 = 0;                                                   @401b7a
+  store[8](a1 + 72) = v317;                                  @401b7c
+  store[8](v46 + 64) = a1;                                   @401b80
+  if (v317 != null) {                                        @401b87
+    v66 = (u64)load[1,ptr](v317 + 56);                       @401b89
+  }
+  v78 = 0;                                                   @401b91
+  if (load[8,ptr](a1 + 64) != null) {                        @401b96
+    v78 = (u64)load[1,?](load[8,ptr](a1 + 64) + 56);         @401b98
+  }
+  if (((u8)v78 < (u8)v66)) {                                 @401b9e
+    v77 = (u8)(u32)v66;                                      @401b9e
+  } else {
+    v77 = (u8)(u32)v78;                                      @401b9e
+  }
+  v353 = (u8)((u32)v77 + 1);                                 @401ba1
+  store[1](a1 + 56) = v353;                                  @401ba4
+  v95 = 0;                                                   @401bab
+  if (load[8,ptr](v46 + 72) != null) {                       @401bb0
+    v95 = load[1,?](load[8,ptr](v46 + 72) + 56);             @401bb2
+  }
+  if ((v353 < v95)) {                                        @401bb8
+  } else {
+    v95 = v353;                                              @401bbb
+  }
+  store[1](v46 + 56) = (v95 + 1);                            @401bc1
+  return v46;                                                @401bc5
+}
+holes: ?T98 :: [>=80, 8, agg]  :> { 56: ptr#d74 ?T98, 64: ptr#d74 ?T98, 72: ptr#d74 ?T98 }
+types: struct Stats { 8: count: i64; 16: c1: i32; 20: c2: i32; 24: c3: i32; 28: c4: i32 } size 32
+
+fn#c6 sub_401d70(a0#w208: ptr#d2 Stats, a1#w209: ptr#d1 Node, a2#w210: i32) -> ptr#d1 Node
+{
+ L_401d70:
+  if (a1 == null) goto L_401de0 else goto L_401d80;          @401d7e
+ L_401d80:
+  if ((a1->key == a2)) goto L_401db8 else goto L_401d87;     @401d85
+ L_401d87:
+  let v58#w211: i64 = ((⟨amd64g_calculate_condition(0x2<64>, 0x7<64>, Conv(32->64, Load(addr=vvar_1, size=4, endness=Iend_LE)), Conv(32->64, vvar_2), vvar_51{reg 168})⟩ & 1) + 8); @401d8d
+ L_401d9a:
+  store[8]((a1 + (v58 * 8)) + 0) = sub_401d70(a0, load[8,?]((a1 + (v58 * 8)) + 0), a2); @401da0
+  goto L_401ae0;                                             @401dad
+ L_401db8:
+  let v66#w209: ptr#d1 Node = a1;                            @401dbc
+  store[16](a1 + 8) = load[16,?](v62 + 0);                   @401dbf
+  store[16](a1 + 24) = load[16,?](v62 + 16);                 @401dc8
+  store[16](a1 + 40) = load[16,?](v62 + 32);                 @401dd1
+  goto L_401dd5;                                             @401dd1
+ L_401dd5:
+  let v12#w209: ptr#d1 Node = φ(L_401db8: v66, L_401e0b: v50); @401dd5
+  return v12;                                                @401ddd
+ L_401de0:
+  a0->count = (a0->count + 1);                               @401de0
+  let v50#w209: ptr#d1 Node = calloc(1, 80);                 @401df8
+ L_401dfd:
+  if (v50 == null) goto L_401e2d else goto L_401e0b;         @401e09
+ L_401e0b:
+  let v90#w223: i8[16] = load[16,?](v48 + 0);                @401e0b
+  let v93#w225: i8[16] = load[16,?](v48 + 16);               @401e0f
+  v50->key = a2;                                             @401e14
+  let v96#w226: i8[16] = load[16,?](v48 + 32);               @401e16
+  store[1](v50 + 56) = 1;                                    @401e1b
+  store[16](v50 + 8) = v90;                                  @401e1f
+  store[16](v50 + 24) = v93;                                 @401e23
+  store[16](v50 + 40) = v96;                                 @401e27
+  goto L_401dd5;                                             @401e2b
+ L_401e2d:
+  exit(1);                                                   @401e32
+}
+types: struct Node { 0: key: i32; 8: data: Record; 56: height: v38 of sub_401390; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Stats { 8: count: i64; 16: c1: i32; 20: c2: i32; 24: c3: i32; 28: c4: i32 } size 32
+
+fn#c7 sub_401e40(a0#w227: ptr#d2 Stats, a1#w228: ptr#d3 Node, a2#w229: i32) -> ptr#d3 Node
+{
+ L_401e40:
+  if (a1 == null) goto L_401f20 else goto L_401e4e;          @401e48
+ L_401e4e:
+  if ((a1->key == a2)) goto L_401e58 else goto L_401ed0;     @401e56
+ L_401e58:
+  let v45#w230: ptr#d3 Node = a1->right;                     @401e5c
+  if (a1->left == null) goto L_401f03 else goto L_401e69;    @401e63
+ L_401e69:
+  let v124#w230: ptr#d3 Node = v45;                          @401e74
+  if (v45 == null) goto L_401f00 else goto L_401e78;         @401e6f
+ L_401e78:
+  let v13#w230: ptr#d3 Node = φ(L_401e78: v123, L_401e69: v124); @401e78
+  let v72#w230: ptr#d3 Node = v13;                           @401e78
+  let v73#w230: ptr#d3 Node = v13->left;                     @401e7b
+  let v123#w230: ptr#d3 Node = v73;                          @401e83
+  if (v13->left == null) goto L_401e84 else goto L_401e78;   @401e82
+ L_401e84:
+  let v81#w231: i32 = v72->key;                              @401e89
+  store[16](a1 + 8) = load[16,?](v72 + 8);                   @401e92
+  let v84#w232: i8[16] = load[16,?](v72 + 24);               @401e96
+  a1->key = v81;                                             @401e9b
+  store[16](a1 + 24) = v84;                                  @401e9f
+  store[16](a1 + 40) = load[16,?](v72 + 40);                 @401eab
+ L_401eb4:
+  a1->right = sub_401e40(a0, v45, v81);                      @401eba
+  goto L_401ae0;                                             @401ec3
+ L_401ed0:
+  let v56#w233: i64 = ((⟨amd64g_calculate_condition(0x2<64>, 0x7<64>, Conv(32->64, Load(addr=vvar_1, size=4, endness=Iend_LE)), Conv(32->64, vvar_2), vvar_49{reg 168})⟩ & 1) + 8); @401ed8
+ L_401ee5:
+  store[8]((a1 + (v56 * 8)) + 0) = sub_401e40(a0, load[8,?]((a1 + (v56 * 8)) + 0), a2); @401eeb
+  goto L_401ae0;                                             @401ef5
+ L_401f00:
+  let v77#w230: ptr#d3 Node = a1->left;                      @401f00
+  goto L_401f03;                                             @401f00
+ L_401f03:
+  let v4#w230: ptr#d3 Node = φ(L_401e58: v45, L_401f00: v77); @401f03
+  free(a1);                                                  @401f06
+ L_401f0b:
+  a0->count = (a0->count - 1);                               @401f0b
+  goto L_401f10;                                             @401f0b
+ L_401f10:
+  let v16#w230: ptr#d3 Node = φ(L_401f20: v43, L_401f0b: v4); @401f10
+  return v16;                                                @401f18
+ L_401f20:
+  let v43#w230: ptr#d3 Node = 0;                             @401f20
+  goto L_401f10;                                             @401f23
+}
+types: struct Node { 0: key: i32; 8: data: Record; 56: height: v38 of sub_401390; 64: left: ptr Node; 72: right: ptr Node } size 80
+       struct Stats { 8: count: i64; 16: c1: i32; 20: c2: i32; 24: c3: i32; 28: c4: i32 } size 32

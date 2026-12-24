@@ -1,0 +1,373 @@
+# 11_intrusive_list.stripped re-typed by 11_intrusive_list.stripped-20261219-001009.sqlite
+
+## claims
+a1: declare struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+a2: ?T2 = DNode
+a3: ?T4 = DNode
+a4: ?T6 = DNode
+a5: ?T8 = DNode
+a6: declare struct TaskNode { 0: id: i32; 4: name: u8[16]; 20: state: i32; 24: link_a: DNode; 40: link_b: DNode; 56: prio: i32; 64: elapsed: u64 } size 72
+a7: ?T13 = TaskNode
+a8: type(param 3 of c6) = ptr u8
+a9: declare struct EventNode { 0: deadline: u64; 8: link: DNode; 24: callback: ptr void; 32: name: u8[12] } size 48
+a10: ?T24 = EventNode
+a11 (retracted): type(param 1 of c1) = ptr DNode
+a12 (retracted): type(param 2 of c1) = ptr DNode
+a13 (retracted): type(ret of c1) = ptr DNode
+a14 (retracted): type(param 1 of c3) = ptr DNode
+a15 (retracted): type(param 1 of c4) = ptr DNode
+a16: declare struct Chunk { 0: data: u8[32]; 32: len: i32; 36: id: i32; 40: link: DNode } size 56
+a17: ?T27 = TaskNode
+a18: ?T30 = Chunk
+a19: ?T132 = TaskNode
+a20: type(ret of c4) = i32
+a21: type(ret of c3) = u8
+a22: type(param 2 of c8) = u64
+a23: type(ret of c10) = i32
+a24 (retracted): type(ret of c7) = ptr TaskNode
+a25: ?T32 = i32
+a26: ?T37 = i32
+a27: ?T74 = i32
+a28: ?T115 = i32
+a29: ?T116 = i32
+a30 (retracted): ?T35 = EventNode
+a31 (retracted): ?T49 = i32
+a32 (retracted): ?T52 = i32
+a33 (retracted): ?T57 = i32
+a34 (retracted): ?T64 = i32
+a35 (retracted): ?T79 = i32
+a36 (retracted): ?T84 = i32
+a37 (retracted): ?T98 = i32
+a38 (retracted): ?T105 = i32
+a39 (retracted): ?T52 = ptr DNode
+a40: ?T52 = u8[12]
+a41: ?T57 = ptr DNode
+a42: ?T64 = ptr DNode
+a43: ?T79 = i32
+a44 (retracted): ?T35 = i32
+a45: ?T49 = ptr void
+a46: ?T84 = i32
+a47: ?T98 = ptr DNode
+a48: ?T105 = ptr DNode
+a49 (retracted): ?T131 = TaskNode
+a50: ?T131 = i32
+a51: declare struct Context { 0: head_a: DNode; 16: head_b: DNode; 32: head_c: DNode; 48: head_d: DNode; 64: total: u64; 72: count: i32 } size 80
+a52 (retracted): type(v56 of c7) = ptr TaskNode
+a53: name c1 "list_add_tail"
+a54: name c2 "list_del"
+a55: name c3 "list_empty"
+a56: name c4 "list_size"
+a57: name c5 "context_init"
+a58: name c6 "task_create"
+a59: name c7 "task_pick"
+a60: name c8 "task_step"
+a61: name c9 "context_dump"
+a62: name c10 "main"
+a63: name(param 1 of c1) = "head"
+a64: name(param 2 of c1) = "node"
+a65: name(param 1 of c2) = "node"
+a66: name(param 1 of c3) = "head"
+a67: name(param 1 of c4) = "head"
+a68: name(param 1 of c5) = "ctx"
+a69: name(param 1 of c6) = "ctx"
+a70: name(param 2 of c6) = "id"
+a71: name(param 3 of c6) = "name"
+a72: name(param 4 of c6) = "prio"
+a73: name(param 1 of c7) = "ctx"
+a74: name(param 1 of c8) = "ctx"
+a75: name(param 2 of c8) = "amount"
+a76: name(param 1 of c9) = "ctx"
+
+## nogoods
+n1 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +16..+24 — witness 4012df: mov qword ptr [rax + 0x10], rdx; 4016c0: mov rax, qword ptr [rax + 0x10]
+n2 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +20..+24 — witness 4014cd: mov dword ptr [rax + 0x14], 2; 401618: mov dword ptr [rax + 0x14], 4; 40165b: mov dword ptr [rax + 0x14], 1
+n3 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +24..+32 — witness 4012ef: mov qword ptr [rax + 0x18], rdx
+n4 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +32..+40 — witness 4012ff: mov qword ptr [rax + 0x20], rdx; 401558: mov rax, qword ptr [rax + 0x20]
+n5 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +40..+48 — witness 40130f: mov qword ptr [rax + 0x28], rdx
+n6 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +48..+56 — witness 40131f: mov qword ptr [rax + 0x30], rdx; 401754: mov rax, qword ptr [rax + 0x30]
+n7 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +56..+64 — witness 40132f: mov qword ptr [rax + 0x38], rdx; 40146d: mov edx, dword ptr [rax + 0x38]; 401474: mov eax, dword ptr [rax + 0x38]; 401527: mov edx, dword ptr [rax + 0x38]
+n8 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +64..+72 — witness 401337: mov qword ptr [rax + 0x40], 0x3e8; 4014d8: mov rdx, qword ptr [rax + 0x40]; 4014e7: mov qword ptr [rax + 0x40], rdx; 4014ef: mov rdx, qword ptr [rax + 0x40]
+n9 {a1, a11} [S-Clash] struct DNode has size 16 but the binary accesses +72..+76 — witness 401343: mov dword ptr [rax + 0x48], 0; 401506: mov eax, dword ptr [rax + 0x48]; 401510: mov dword ptr [rax + 0x48], edx
+n10 {a16, a17, a18, a24, a6, a7} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 40138e: mov dword ptr [rax], edx; 4013b3: mov dword ptr [rax + 0x38], edx; 4013ba: mov dword ptr [rax + 0x14], 1; 40146d: mov edx, dword ptr [rax + 0x38]
+n11 {a24, a6, a7} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4013ba: mov dword ptr [rax + 0x14], 1; 4014cd: mov dword ptr [rax + 0x14], 2; 401618: mov dword ptr [rax + 0x14], 4; 40165b: mov dword ptr [rax + 0x14], 1
+n12 {a24, a6} [S-Clash] struct TaskNode: the binary accesses +8, which is inside field name — witness 401196: mov rdx, qword ptr [rax + 8]; 40119e: mov qword ptr [rax + 8], rdx; 4011b1: mov rax, qword ptr [rax + 8]; 4011c4: mov qword ptr [rax + 8], rdx
+n13 {a24, a6} [S-Clash] struct TaskNode: the binary accesses +16, which is inside field name — witness 4012df: mov qword ptr [rax + 0x10], rdx; 4016c0: mov rax, qword ptr [rax + 0x10]
+n14 {a24, a6} [S-Clash] struct TaskNode has size 72 but the binary accesses +72..+76 — witness 401343: mov dword ptr [rax + 0x48], 0; 401506: mov eax, dword ptr [rax + 0x48]; 401510: mov dword ptr [rax + 0x48], edx
+n15 {a16, a17, a18, a25, a27, a28, a52, a6, a7} [S-Clash] ptr is [8,8,ptr] but the binary accesses 4 bytes — witness 40138e: mov dword ptr [rax], edx; 4013b3: mov dword ptr [rax + 0x38], edx; 4013ba: mov dword ptr [rax + 0x14], 1; 40146d: mov edx, dword ptr [rax + 0x38]
+n16 {a25, a27, a28, a52, a6, a7} [S-Clash] ptr is class ptr but the binary uses it as int — witness 4013ba: mov dword ptr [rax + 0x14], 1; 4014cd: mov dword ptr [rax + 0x14], 2; 401618: mov dword ptr [rax + 0x14], 4; 40165b: mov dword ptr [rax + 0x14], 1
+n17 {a52, a6} [S-Clash] struct TaskNode: the binary accesses +8, which is inside field name — witness 401196: mov rdx, qword ptr [rax + 8]; 40119e: mov qword ptr [rax + 8], rdx; 4011b1: mov rax, qword ptr [rax + 8]; 4011c4: mov qword ptr [rax + 8], rdx
+n18 {a52, a6} [S-Clash] struct TaskNode: the binary accesses +16, which is inside field name — witness 4012df: mov qword ptr [rax + 0x10], rdx; 4016c0: mov rax, qword ptr [rax + 0x10]
+n19 {a52, a6} [S-Clash] struct TaskNode has size 72 but the binary accesses +72..+76 — witness 401343: mov dword ptr [rax + 0x48], 0; 401506: mov eax, dword ptr [rax + 0x48]; 401510: mov dword ptr [rax + 0x48], edx
+
+fn#c1 list_add_tail(head#w1: ptr#d1 ?T1, node#w2: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  store[8](node + 8) = load[8,ptr](head + 8);                @40119e
+  store[8](node + 0) = head;                                 @4011aa
+  store[8](load[8,ptr](head + 8) + 0) = node;                @4011b9
+  store[8](head + 8) = node;                                 @4011c4
+  return head;                                               @4011ca
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+
+fn#c2 list_del(node#w4: ptr#d2 DNode) -> void
+{
+  store[8](node->prev + 0) = node->next;                     @4011e2
+  store[8](node->next + 8) = node->prev;                     @4011f4
+  node->next = node;                                         @401200
+  node->prev = node;                                         @40120b
+  return;                                                    @401211
+}
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+
+fn#c3 list_empty(head#w7: ptr#d1 ?T1) -> u8
+{
+  return (u8)(head == load[8,ptr](head + 0));                @40122c
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+
+fn#c4 list_size(head#w8: ptr#d1 ?T1) -> i32
+{
+  let v27#w9: i32 = 0;                                       @401235
+  let v28#w10: ptr#d1 ?T1 = load[8,ptr](head + 0);           @401244
+  while ((v28 != head)) {                                    @401262
+    v27 = (v27 + 1);                                         @40124a
+    v28 = load[8,ptr](v28 + 0);                              @401256
+  }
+  return v27;                                                @401269
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+
+fn#c5 context_init(ctx#w11: ptr#d1 ?T1) -> void
+{
+  store[8](ctx + 0) = ctx;                                   @4012c4
+  store[8](ctx + 8) = ctx;                                   @4012cf
+  store[8](ctx + 16) = (ctx + 16);                           @4012df
+  store[8](ctx + 24) = (ctx + 16);                           @4012ef
+  store[8](ctx + 32) = (ctx + 32);                           @4012ff
+  store[8](ctx + 40) = (ctx + 32);                           @40130f
+  store[8](ctx + 48) = (ctx + 48);                           @40131f
+  store[8](ctx + 56) = (ctx + 48);                           @40132f
+  store[8](ctx + 64) = 1000;                                 @401337
+  store[4](ctx + 72) = 0;                                    @401343
+  return;                                                    @40134c
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+
+fn#c6 task_create(ctx#w18: ptr#d1 ?T1, id#w19: i32, name#w20: ptr#d27 u8, prio#w21: i32) -> void
+{
+  let v79#w22: ptr#d6 TaskNode = calloc(1, 72);              @401372
+  if (v79 == null) {                                         @40137b
+    exit(1);                                                 @401382
+  }
+  v79->id = id;                                              @40138e
+  strncpy(&v79->name, name, 15);                             @4013a7
+  v79->prio = prio;                                          @4013b3
+  v79->state = 1;                                            @4013ba
+  v79->link_a.next = &v79->link_a;                           @4013cd
+  v79->link_a.prev = &v79->link_a;                           @4013dd
+  v79->link_b.next = &v79->link_b;                           @4013ed
+  v79->link_b.prev = &v79->link_b;                           @4013fd
+  list_add_tail((ctx + 16), &v79->link_b, &v79->link_b);     @401417
+  list_add_tail(ctx, &v79->link_a, &v79->link_a);            @40142e
+  return;                                                    @401438
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+       struct TaskNode { 0: id: i32; 4: name: u8[16]; 20: state: i32; 24: link_a: DNode; 40: link_b: DNode; 56: prio: i32; 64: elapsed: u64 } size 72
+
+fn#c7 task_pick(ctx#w34: ptr#d1 ?T1) -> ptr#d1 ?T1
+{
+  let v51#w35: ptr#d1 ?T1 = 0;                               @401441
+  let v49#w36: ptr#d1 ?T1 = load[8,ptr](ctx + 0);            @401450
+  while ((v49 != ctx)) {                                     @401496
+    let v56#w35: ptr#d1 ?T1 = (v49 - 24);                    @40145e
+    if (v51 == null) {                                       @401467
+      v51 = v56;                                             @401483
+    } else {
+      if ((load[4,⊤](v56 + 56) > load[4,⊤](v51 + 56))) {     @401479
+        v51 = v56;                                           @401483
+      }
+    }
+    v49 = load[8,ptr](v49 + 0);                              @40148a
+  }
+  return v51;                                                @40149d
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+
+fn#c8 task_step(ctx#w38: ptr#d1 ?T1, amount#w39: u64) -> void
+{
+  let v27#w40: ptr#d1 ?T1 = task_pick(ctx);                  @4014b5
+  if (v27 != null) {                                         @4014c3
+    store[4](v27 + 20) = 2;                                  @4014cd
+    store[8](v27 + 64) = (load[8,int](v27 + 64) + amount);   @4014e7
+    store[8](ctx + 64) = (load[8,int](ctx + 64) + amount);   @4014fe
+    store[4](ctx + 72) = (load[4,int](ctx + 72) + 1);        @401510
+    printf(0x402038, load[4,ptr](v27 + 0), (v27 + 4), load[4,⊤](v27 + 56), load[8,int](v27 + 64), load[8,int](ctx + 64)); @40154f
+    let v193#w45: ptr#d2 DNode = load[8,ptr](ctx + 32);      @40155c
+    while ((v193 != (ctx + 32))) {                           @401600
+      let v204#w46: ptr#d7 EventNode = (v193 - 8);           @40156d
+      v193 = v193->next;                                     @401578
+      if ((v204->deadline <= load[8,int](ctx + 64))) {       @40158e
+        list_del(&v204->link);                               @40159b
+        if (v204->callback != null) {                        @4015ab
+          call#c? *v204->callback(v204);                     @4015bc
+        }
+        v204->deadline = (load[8,int](ctx + 64) + 40);       @4015ce
+        list_add_tail((ctx + 32), &v204->link, &v204->link); @4015e7
+      }
+    }
+    if ((load[8,int](v27 + 64) <= 59)) {                     @401612
+      store[4](v27 + 20) = 1;                                @40165b
+      list_del((v27 + 24));                                  @40166d
+      let v27#w40: ptr#d1 ?T1 = list_add_tail(ctx, (v27 + 24), (v27 + 24)); @401684
+    } else {
+      store[4](v27 + 20) = 4;                                @401618
+      list_del((v27 + 24));                                  @40162a
+      let v166#w55: i32 = list_size(ctx);                    @401636
+      let v27#w40: ptr#d1 ?T1 = printf(0x402068, load[4,ptr](v27 + 0), v166); @401650
+    }
+  }
+  return;                                                    @40168d
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+       struct EventNode { 0: deadline: u64; 8: link: DNode; 24: callback: ptr void; 32: name: u8[12] } size 48
+
+fn#c9 context_dump(ctx#w59: ptr#d1 ?T1) -> void
+{
+  let v35#w61: i32 = list_size((ctx + 16));                  @4016a5
+  printf(0x40208b, v35);                                     @4016b7
+  let v119#w62: ptr#d2 DNode = load[8,ptr](ctx + 16);        @4016c4
+  while ((v119 != (ctx + 16))) {                             @40172c
+    let v129#w63: ptr#d8 TaskNode = (v119 - 40);             @4016d2
+    printf(0x4020a0, v129->id, &v129->name, v129->state);    @401710
+    v119 = v119->next;                                       @40171c
+  }
+  let v81#w68: i32 = list_size((ctx + 48));                  @401739
+  printf(0x4020cc, v81);                                     @40174b
+  let v122#w69: ptr#d2 DNode = load[8,ptr](ctx + 48);        @401758
+  while ((v122 != (ctx + 48))) {                             @4017aa
+    let v135#w70: ptr#d9 Chunk = (v122 - 40);                @401766
+    printf(0x4020e1, v135->id, v135->len, (u64)v135->data[0]); @40178e
+    v122 = v122->next;                                       @40179a
+  }
+  return;                                                    @4017af
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+types: struct Chunk { 0: data: u8[32]; 32: len: i32; 36: id: i32; 40: link: DNode } size 56
+       struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+       struct TaskNode { 0: id: i32; 4: name: u8[16]; 20: state: i32; 24: link_a: DNode; 40: link_b: DNode; 56: prio: i32; 64: elapsed: u64 } size 72
+
+fn#c10 main() -> i32
+{
+  local local_376: i32;                                      @stack[-376]
+  local local_372: i32;                                      @stack[-372]
+  local local_368: ptr#d2 DNode;                             @stack[-368]
+  local local_360: ptr#d2 DNode;                             @stack[-360]
+  local local_224: ptr#d2 DNode;                             @stack[-224]
+  local local_216: ptr#d2 DNode;                             @stack[-216]
+  local local_208: ptr#d27 void;                             @stack[-208]
+  local local_200: u8[12];                                   @stack[-200]
+  local local_64: i32;                                       @stack[-64]
+ L_4017b0:
+  context_init(&stack[-136]);                                @4017c3
+ L_4017c8:
+  task_create(&stack[-136], 1, 0x4020fe, 1);                 @4017de
+ L_4017e3:
+  task_create(&stack[-136], 7, 0x402103, 5);                 @4017f9
+ L_4017fe:
+  task_create(&stack[-136], 9, 0x40210a, 3);                 @401814
+ L_401819:
+  task_create(&stack[-136], 12, 0x402111, 9);                @40182f
+ L_401834:
+  let v452#w74: i32 = 0;                                     @401834
+  goto L_4019b3;                                             @40183b
+ L_401840:
+  memset(((v435 * 48) + &stack[-232]), 0, 48);               @401867
+ L_40186c:
+  let v111#w79: i32 = ((((v435 * 4) & 0xffffffff) + v435) & 0xffffffff); @401874
+  store[8]((&stack[-232] + (v435 * 48)) + 0) = ((u32)(v111 + ((v111 * 4) & 0xffffffff)) + 1030); @4018a3
+  store[8]((&local_208 + (v435 * 48)) + 0) = 0x40126a;       @4018c3
+  snprintf((&local_200 + (v435 * 48)), 12, 0x402114, v435);  @4018fd
+ L_401902:
+  store[8]((&local_224 + (v435 * 48)) + 0) = (&local_224 + (v435 * 48)); @40193d
+  store[8]((&local_216 + (v435 * 48)) + 0) = (&local_224 + (v435 * 48)); @40197b
+  list_add_tail(&stack[-104], (&local_224 + (v435 * 48)), (&local_224 + (v435 * 48)), &stack[-232]); @4019aa
+ L_4019af:
+  let v456#w74: i32 = (v435 + 1);                            @4019af
+  goto L_4019b3;                                             @4019af
+ L_4019b3:
+  let v435#w74: i32 = φ(L_401834: v452, L_4019af: v456);     @4019b3
+  if ((v435 <= 1)) goto L_401840 else goto L_4019bd;         @4019b7
+ L_4019bd:
+  let v457#w125: i32 = 0;                                    @4019bd
+  goto L_401b5d;                                             @4019c4
+ L_4019c9:
+  memset(((v437 * 56) + &stack[-408]), 0, 56);               @4019f1
+ L_4019f6:
+  store[4]((&local_372 + (v437 * 56)) + 0) = (v437 + 1);     @401a1a
+  store[4]((&local_376 + (v437 * 56)) + 0) = (u32)((v437 + 1) * 8); @401a47
+  memset(((v437 * 56) + &stack[-408]), (v437 + 64), load[4,?]((&local_376 + (v437 * 56)) + 0)); @401a96
+ L_401a9b:
+  store[8]((&local_368 + (v437 * 56)) + 0) = (&local_368 + (v437 * 56)); @401adc
+  store[8]((&local_360 + (v437 * 56)) + 0) = (&local_368 + (v437 * 56)); @401b20
+  list_add_tail(&stack[-88], (&local_368 + (v437 * 56)), (&local_368 + (v437 * 56)), &stack[-408]); @401b54
+ L_401b59:
+  let v461#w125: i32 = (v437 + 1);                           @401b59
+  goto L_401b5d;                                             @401b59
+ L_401b5d:
+  let v437#w125: i32 = φ(L_4019bd: v457, L_401b59: v461);    @401b5d
+  if ((v437 <= 2)) goto L_4019c9 else goto L_401b67;         @401b61
+ L_401b67:
+  let v462#w176: i32 = 0;                                    @401b67
+  goto L_401bad;                                             @401b6e
+ L_401b70:
+  let v334#w176: i32 = v439;                                 @401b70
+  let v344#w177: i32 = (v334 - ((u32)(((((v334 * 0xaaaaaaab) >> 32) & 0xffffffff) & 0xffffffff) >> 1) * 3)); @401b8c
+  task_step(&stack[-136], ((u32)(v344 + ((v344 * 4) & 0xffffffff)) + 15), ((u32)(v344 + ((v344 * 4) & 0xffffffff)) + 15), v334); @401ba4
+ L_401ba9:
+  let v465#w176: i32 = (v439 + 1);                           @401ba9
+  goto L_401bad;                                             @401ba9
+ L_401bad:
+  let v439#w176: i32 = φ(L_401b67: v462, L_401ba9: v465);    @401bad
+  if ((v439 <= 7)) goto L_401bb3 else goto L_401bc3;         @401bb1
+ L_401bb3:
+  let v330#w194: u8 = list_empty(&stack[-136]);              @401bba
+ L_401bbf:
+  if ((v330 == 0)) goto L_401b70 else goto L_401bc3;         @401bc1
+ L_401bc3:
+  context_dump(&stack[-136]);                                @401bca
+ L_401bcf:
+  let v372#w195: i32 = list_size(&stack[-104]);              @401bda
+ L_401bdf:
+  let v377#w196: i32 = list_size(&stack[-136]);              @401be9
+ L_401bee:
+  printf(0x402120, local_64, v377, v372);                    @401c03
+ L_401c08:
+  goto L_401c5f;                                             @401c08
+ L_401c0a:
+  let v471#w198: ptr#d1 ?T1 = load[8,?](&stack[-120] + 0);   @401c0e
+  let v472#w200: ptr#d29 TaskNode = (v471 - 40);             @401c1a
+  list_del(&v472->link_b);                                   @401c29
+ L_401c2e:
+  if ((v472->link_a.next == &v472->link_a)) goto L_401c53 else goto L_401c43; @401c41
+ L_401c43:
+  list_del(&v472->link_a);                                   @401c4e
+ L_401c53:
+  free(v472);                                                @401c5a
+ L_401c5f:
+  let v393#w205: u8 = list_empty(&stack[-120]);              @401c6a
+ L_401c6f:
+  if ((v393 == 0)) goto L_401c0a else goto L_401c73;         @401c71
+ L_401c73:
+  return 0;                                                  @401c7d
+}
+holes: ?T1 :: [>=76, 8, agg]  :> { 0: ptr#d1 ?T1, 8: ptr#d1 ?T1, 16: ptr#d2 DNode, 20: [4,4,int], 24: [8,8,⊤], 32: ptr#d2 DNode, 40: [8,8,⊤], 48: ptr#d2 DNode, 56: [4/8,4/8,⊤], 64: [8,8,int], 72: [4,4,int] }
+       ?T35 :: [?,?,⊤]
+types: struct DNode { 0: next: ptr DNode; 8: prev: ptr DNode } size 16
+       struct TaskNode { 0: id: i32; 4: name: u8[16]; 20: state: i32; 24: link_a: DNode; 40: link_b: DNode; 56: prio: i32; 64: elapsed: u64 } size 72

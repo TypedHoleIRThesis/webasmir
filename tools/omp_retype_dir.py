@@ -91,7 +91,10 @@ def run_omp(binary: Path, run: Path, a: argparse.Namespace) -> tuple[int, float]
     shutil.copy2(binary, target)
     write_mcp_config(run)
     cmd = ["omp", "-p", "--mode", "json", "--model", a.model, "--thinking", a.thinking,
-           "--no-tools", "--no-skills", "--no-rules", "--no-context-files", "--no-extensions",
+           # omp >= 19.8: --no-tools also drops MCP, so turn the built-ins off with an empty
+           # --tools list and keep only the asmwebir server (omp still adds report_issue)
+           "--tools", "", "--only-mcp", "asmwebir", "--no-lsp",
+           "--no-skills", "--no-rules", "--no-context-files", "--no-extensions",
            "--auto-approve", "--max-time", a.max_time,
            "--system-prompt", PROMPT.read_text(),
            f'Recover the types of the binary at {target}. Start with open_binary("{target}").']

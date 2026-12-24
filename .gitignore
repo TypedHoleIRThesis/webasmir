@@ -6,6 +6,7 @@ __pycache__/
 venv/
 env/
 ENV/
+.venv-win/
 
 # Python tooling caches and coverage reports
 .pytest_cache/
@@ -13,6 +14,7 @@ ENV/
 .ruff_cache/
 .pyre/
 .coverage
+pyvex_ffi_parser_cache.*
 .coverage.*
 htmlcov/
 coverage.xml

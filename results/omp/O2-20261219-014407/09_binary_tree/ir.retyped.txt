@@ -1,0 +1,1280 @@
+# 09_binary_tree.stripped re-typed by 09_binary_tree.stripped-20261219-014638.sqlite
+
+## claims
+a1: declare struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64
+a2: ?T2 = Node
+a3: ?T14 = ptr Node
+a4: ?T1 = ptr u8
+a5: type(ret of c1) = i32
+a6: ?T47 = i32
+a7: ?T9 = i32
+a8: ?T13 = i32
+a9: ?T3 = i32
+a10: ?T15 = i32
+a11: ?T5 = i32
+a12: ?T17 = i32
+a13: ?T21 = i32
+a14: ?T20 = u64
+a15: ?T25 = u8
+a16: ?T33 = i32
+a17: ?T45 = i32
+a18: ?T46 = i32
+a19: ?T50 = i32
+a20: ?T53 = i32
+a21: ?T57 = i32
+a22: ?T61 = i32
+a23: ?T65 = i32
+a24: ?T66 = i32
+a25: ?T69 = i32
+a26: ?T72 = i32
+a27: ?T75 = i32
+a28: ?T78 = i32
+a29: ?T79 = i32
+a30: ?T82 = i32
+a31: ?T85 = i32
+a32: ?T87 = i32
+a33: name c1 "main"
+a34: name c2 "print_tree_indented"
+a35: name c3 "print_level_order"
+a36: name c4 "print_inorder"
+a37: name c5 "free_tree"
+a38: name c6 "tree_height"
+a39: name(param 1 of c2) = "root"
+a40: name(param 2 of c2) = "depth"
+a41: name(param 1 of c3) = "root"
+a42: name(param 1 of c4) = "root"
+a43: name(param 1 of c5) = "root"
+a44: name(param 1 of c6) = "root"
+
+## nogoods
+none
+
+fn#c1 main() -> i32
+{
+ L_4010b0:
+  let v202#w1: ptr#d15 u8 = 0x403027;                        @4010ba
+  let v205#w2: ptr#d1 Node = 0;                              @4010c2
+  let v208#w3: i32 = 0;                                      @4010c6
+  let v504#w4: ?T4 = 0;                                      @4010cd
+  let v505#w5: i32 = 0;                                      @4010d6
+  store[16](&stack[-88] + 0) = 0;                            @4010da
+  if (1) goto L_40114a else goto L_4010e8;                   @4010e2
+ L_4010e8:
+  let v493#w4: ?T4 = φ(L_4010b0: v504, L_401139: v480);      @4010e8
+  let v494#w5: i32 = φ(L_4010b0: v505, L_401139: v510);      @4010e8
+  let v496#w7: ?T7 = φ(L_401139: v483);                      @4010e8
+  let v21#w1: ptr#d15 u8 = φ(L_401139: v235, L_4010b0: v202); @4010e8
+  let v22#w2: ptr#d1 Node = φ(L_401139: v86, L_4010b0: v205); @4010e8
+  let v23#w3: i32 = φ(L_401139: v87, L_4010b0: v208);        @4010e8
+  let v33#w8: ?T8 = φ(L_401139: v97);                        @4010e8
+  let v543#w2: ptr#d1 Node = v22;                            @4010f1
+  goto L_401113;                                             @4010f0
+ L_4010f8:
+  let v254#w9: ptr#d1 ptr#d1 Node = &v55->right;             @4010fc
+  if ((v248 < 0)) goto L_401101 else goto L_401102;          @401100
+ L_401101:
+  let v256#w9: ptr#d1 ptr#d1 Node = &v55->left;              @401100
+  goto L_401104;                                             @401100
+ L_401102:
+  goto L_401104;                                             @401100
+ L_401104:
+  let v189#w9: ptr#d1 ptr#d1 Node = φ(L_401101: v256, L_401102: v254); @401104
+  if (*v189 == null) goto L_4012d0 else goto L_401110;       @40110a
+ L_401110:
+  let v264#w2: ptr#d1 Node = *v189;                          @401110
+  let v542#w2: ptr#d1 Node = v264;                           @401112
+  goto L_401113;                                             @401110
+ L_401113:
+  let v52#w4: ?T4 = φ(L_4010e8: v493, L_401110: v244);       @401113
+  let v544#w2: ptr#d1 Node = φ(L_4010e8: v543, L_401110: v542); @401113
+  let v64#w8: ?T8 = φ(L_4010e8: v33, L_401110: v64);         @401113
+  let v55#w2: ptr#d1 Node = v544;                            @401113
+  let v244#w4: ?T4 = (v52 + 1);                              @401113
+  let v511#w4: ?T4 = v244;                                   @40111d
+  let v248#w10: i32 = strcmp(v21, v55);                      @401122
+ L_401127:
+  if ((v248 == 0)) goto L_40112b else goto L_4010f8;         @401129
+ L_40112b:
+  v55->count = (v55->count + 1);                             @40112b
+  goto L_40112f;                                             @40112b
+ L_40112f:
+  let v486#w7: ?T7 = φ(L_40112b: v496, L_401320: v515);      @40112f
+  let v110#w8: ?T8 = φ(L_40112b: v64, L_401320: v64);        @40112f
+  let v289#w3: i32 = (v23 + 1);                              @40112f
+  if ((v289 == 15)) goto L_4011aa else goto L_401139;        @401137
+ L_401139:
+  let v480#w4: ?T4 = φ(L_401175: v465, L_40112f: v511);      @401139
+  let v483#w7: ?T7 = φ(L_401175: v508, L_40112f: v486);      @401139
+  let v86#w2: ptr#d1 Node = φ(L_401175: v222, L_40112f: v22); @401139
+  let v87#w3: i32 = φ(L_401175: v231, L_40112f: v289);       @401139
+  let v97#w8: ?T8 = φ(L_401175: v16, L_40112f: v110);        @401139
+  let v510#w5: i32 = (u32)v87;                               @401139
+  let v235#w1: ptr#d15 u8 = load[8,?]((v87 * 8) + 4206912);  @40113d
+  if (v86 == null) goto L_40114a else goto L_4010e8;         @401148
+ L_40114a:
+  let v465#w4: ?T4 = φ(L_4010b0: v504, L_401139: v480);      @40114a
+  let v468#w7: ?T7 = φ(L_401139: v483);                      @40114a
+  let v4#w1: ptr#d15 u8 = φ(L_4010b0: v202, L_401139: v235); @40114a
+  let v6#w3: i32 = φ(L_4010b0: v208, L_401139: v87);         @40114a
+  let v16#w8: ?T8 = φ(L_401139: v97);                        @40114a
+ L_401159:
+  let v222#w2: ptr#d1 Node = calloc(1, 64);                  @401159
+  if (v222 == null) goto L_4013d8 else goto L_401165;        @40115f
+ L_401165:
+  strncpy(v222, v4, 23);                                     @401170
+ L_401175:
+  v222->word_index = (u32)v6;                                @401175
+  let v231#w3: i32 = (v6 + 1);                               @40117a
+  let v508#w7: ?T7 = (v468 + 1);                             @40117e
+  v222->count = 1;                                           @401184
+  v222->subtree_size = 1;                                    @40118d
+  v222->parent = 0;                                          @401196
+  let v509#w2: ptr#d1 Node = v222;                           @40119f
+  if ((v231 == 15)) goto L_4011aa else goto L_401139;        @4011a8
+ L_4011aa:
+  let v475#w4: ?T4 = φ(L_401175: v465, L_40112f: v511);      @4011aa
+  let v69#w2: ptr#d1 Node = φ(L_401175: v222, L_40112f: v22); @4011aa
+  let v80#w8: ?T8 = φ(L_401175: v16, L_40112f: v110);        @4011aa
+  puts(0x403039);                                            @4011b5
+ L_4011ba:
+  print_tree_indented(v69, 0);                               @4011bf
+ L_4011c4:
+  print_inorder(v69);                                        @4011c7
+ L_4011cc:
+  print_level_order(v69);                                    @4011cf
+ L_4011d4:
+  tree_height(v69, 0x4030c8);                                @4011e1
+ L_4011e6:
+  __printf_chk(1, ⟨rsi<8>⟩);                                 @4011fb
+ L_401200:
+  let v545#w2: ptr#d1 Node = v69;                            @401201
+  let v548#w2: ptr#d1 Node = v69;                            @401201
+  goto L_40121c;                                             @401200
+ L_401208:
+  let v341#w2: ptr#d1 Node = v119->left;                     @401208
+  if ((u1)⟨amd64g_calculate_condition(0x9<64>, 0x13<64>, Conv(32->64, vvar_337{reg 16}), 0x0<64>, vvar_80{reg 168})⟩) goto L_40120d else goto L_40120e; @40120c
+ L_40120d:
+  let v343#w2: ptr#d1 Node = v119->right;                    @40120c
+  goto L_401211;                                             @40120c
+ L_40120e:
+  goto L_401211;                                             @40120c
+ L_401211:
+  let v190#w2: ptr#d1 Node = φ(L_40120d: v343, L_40120e: v341); @401211
+  let v345#w2: ptr#d1 Node = v190;                           @401211
+  if (v190 == null) goto L_40127a else goto L_401219;        @401217
+ L_401219:
+  let v351#w2: ptr#d1 Node = v190;                           @401219
+  let v546#w2: ptr#d1 Node = v351;                           @40121b
+  let v547#w2: ptr#d1 Node = v345;                           @40121b
+  goto L_40121c;                                             @401219
+ L_40121c:
+  let v117#w2: ptr#d1 Node = φ(L_401200: v545, L_401219: v546); @40121c
+  let v118#w4: ?T4 = φ(L_401200: v475, L_401219: v524);      @40121c
+  let v549#w2: ptr#d1 Node = φ(L_401200: v548, L_401219: v547); @40121c
+  let v119#w2: ptr#d1 Node = v549;                           @40121c
+  let v337#w17: i32 = strcmp(0x40304f, v117);                @401228
+ L_40122d:
+  let v524#w4: ?T4 = (v118 + 1);                             @40122d
+  if ((v337 == 0)) goto L_401236 else goto L_401208;         @401234
+ L_401236:
+  let v352#w2: ptr#d1 Node = v119->right;                    @401236
+  let v353#w2: ptr#d1 Node = v119->parent;                   @40123a
+  if (v119->right == null) goto L_401392 else goto L_401250; @401241
+ L_401250:
+  let v537#w2: ptr#d1 Node = φ(L_401250: v538, L_401236: v352); @401250
+  let v148#w2: ptr#d1 Node = v537;                           @401250
+  let v358#w2: ptr#d1 Node = v148->left;                     @401253
+  let v538#w2: ptr#d1 Node = v358;                           @40125b
+  if (v148->left == null) goto L_40125c else goto L_401250;  @40125a
+ L_40125c:
+  if (v353 == null) goto L_401261 else goto L_401266;        @40125f
+ L_401261:
+  let v381#w2: ptr#d1 Node = 0x403032;                       @401261
+  goto L_401266;                                             @401261
+ L_401266:
+  let v161#w2: ptr#d1 Node = φ(L_4013c8: v380, L_4013b5: v353, L_40125c: v353, L_4013bd: v353, L_401261: v381); @401266
+  let v162#w2: ptr#d1 Node = φ(L_4013c8: v379, L_4013b5: v383, L_40125c: v148, L_4013bd: v382, L_401261: v148); @401266
+  __printf_chk(1, 0x4030f8, v119->count, v161, v162);        @401275
+ L_40127a:
+  __printf_chk(1, 0x403053);                                 @401286
+ L_40128b:
+  let v541#w2: ptr#d1 Node = v69;                            @40128f
+  goto L_401290;                                             @40128e
+ L_401290:
+  let v539#w2: ptr#d1 Node = φ(L_40128b: v541, L_401290: v540); @401290
+  let v154#w2: ptr#d1 Node = v539;                           @401290
+  let v403#w2: ptr#d1 Node = v154->left;                     @401293
+  let v540#w2: ptr#d1 Node = v403;                           @40129b
+  if (v154->left == null) goto L_4012a0 else goto L_401290;  @40129a
+ L_4012a0:
+  let v164#w2: ptr#d1 Node = φ(L_40135d: v438, L_401290: v154, L_4012c0: v420); @4012a0
+  __printf_chk(1, 0x403023, v164);                           @4012af
+ L_4012b4:
+  let v416#w2: ptr#d1 Node = v164->right;                    @4012b4
+  if (v164->right == null) goto L_401338 else goto L_4012c0; @4012bb
+ L_4012c0:
+  let v182#w2: ptr#d1 Node = φ(L_4012c0: v536, L_4012b4: v416); @4012c0
+  let v420#w2: ptr#d1 Node = v182;                           @4012c0
+  let v421#w2: ptr#d1 Node = v182->left;                     @4012c3
+  let v536#w2: ptr#d1 Node = v421;                           @4012cb
+  if (v182->left == null) goto L_4012a0 else goto L_4012c0;  @4012ca
+ L_4012d0:
+  let v271#w19: ptr#d4 ptr#d1 Node = calloc(1, 64);          @4012da
+ L_4012df:
+  if (v271 == null) goto L_4013d8 else goto L_4012e8;        @4012e2
+ L_4012e8:
+  let v279#w20: ptr#d1 Node = strncpy(v271, v21, 23);        @4012f3
+ L_4012f8:
+  let v515#w7: ?T7 = (v496 + 1);                             @4012f8
+  v279->count = 1;                                           @4012fe
+  let v283#w20: ptr#d1 Node = v279;                          @401305
+  v283->subtree_size = 1;                                    @40130c
+  v283->word_index = v494;                                   @401313
+  v283->parent = v55;                                        @401316
+  *v189 = v283;                                              @40131a
+  goto L_401320;                                             @40131d
+ L_401320:
+  let v112#w2: ptr#d1 Node = φ(L_4012f8: v55, L_401320: v530); @401320
+  v112->subtree_size = (v112->subtree_size + 1);             @401320
+  let v285#w2: ptr#d1 Node = v112->parent;                   @401324
+  let v530#w2: ptr#d1 Node = v285;                           @40132c
+  if (v112->parent == null) goto L_40112f else goto L_401320; @40132b
+ L_401338:
+  let v425#w2: ptr#d1 Node = v164->parent;                   @401338
+  if (v164->parent == null) goto L_401368 else goto L_401357; @40133f
+ L_401348:
+  let v433#w2: ptr#d1 Node = v176;                           @40134c
+  if (v176->parent == null) goto L_401368 else goto L_401354; @401352
+ L_401354:
+  let v437#w2: ptr#d1 Node = v176->parent;                   @401354
+  goto L_401357;                                             @401354
+ L_401357:
+  let v172#w2: ptr#d1 Node = φ(L_401338: v164, L_401354: v433); @401357
+  let v176#w2: ptr#d1 Node = φ(L_401338: v425, L_401354: v437); @401357
+  if ((v176->right == v172)) goto L_401348 else goto L_40135d; @40135b
+ L_40135d:
+  let v438#w2: ptr#d1 Node = v176;                           @40135d
+  goto L_4012a0;                                             @401360
+ L_401368:
+  putc(10, load[8,?](0x405068 + 0));                         @401374
+ L_401379:
+  free_tree(v69);                                            @40137c
+ L_401381:
+  return 0;                                                  @401391
+ L_401392:
+  let v532#w2: ptr#d1 Node = v119;                           @40139c
+  let v533#w2: ptr#d1 Node = v353;                           @40139c
+  if (v353 == null) goto L_4013c8 else goto L_4013af;        @40139b
+ L_4013a0:
+  let v374#w2: ptr#d1 Node = v143;                           @4013a4
+  if (v143->parent == null) goto L_4013bd else goto L_4013ac; @4013aa
+ L_4013ac:
+  let v378#w2: ptr#d1 Node = v143->parent;                   @4013ac
+  let v531#w2: ptr#d1 Node = v374;                           @4013ae
+  let v534#w2: ptr#d1 Node = v378;                           @4013ae
+  goto L_4013af;                                             @4013ac
+ L_4013af:
+  let v142#w2: ptr#d1 Node = φ(L_401392: v532, L_4013ac: v531); @4013af
+  let v535#w2: ptr#d1 Node = φ(L_401392: v533, L_4013ac: v534); @4013af
+  let v143#w2: ptr#d1 Node = v535;                           @4013af
+  if ((v143->right == v142)) goto L_4013a0 else goto L_4013b5; @4013b3
+ L_4013b5:
+  let v383#w2: ptr#d1 Node = v143;                           @4013b5
+  goto L_401266;                                             @4013b8
+ L_4013bd:
+  let v382#w2: ptr#d1 Node = 0x40302b;                       @4013bd
+  goto L_401266;                                             @4013c3
+ L_4013c8:
+  let v379#w2: ptr#d1 Node = 0x40302b;                       @4013c8
+  let v380#w2: ptr#d1 Node = 0x403032;                       @4013ce
+  goto L_401266;                                             @4013d3
+ L_4013d8:
+  exit(1);                                                   @4013dd
+}
+holes: ?T4 :: [?,?,⊤]
+       ?T6 :: [?,?,⊤]  :> { 0: [16,16,⊤] }
+       ?T7 :: [?,?,⊤]
+       ?T8 :: [?,?,⊤]
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64
+
+fn#c2 print_tree_indented(root#w23: ptr#d1 Node, depth#w24: i32) -> void
+{
+  if (root == null) {                                        @4014e3
+    return;                                                  @401540
+  }
+  let v6#w25: i32 = depth;                                   @4014e6
+  do {
+    v6 = (v6 + 1);                                           @4014f4
+    print_tree_indented(root->left, (v6 & 0xffffffff));      @4014f9
+    let v82#w27: i32 = root->subtree_size;                   @40151b
+    let v83#w28: i32 = root->word_index;                     @40151f
+    __printf_chk(1, 0x4030a0, (((v6 * 2) - 2) & 0xffffffff)); @401522
+    root = root->right;                                      @401527
+  } while (root != null);                                    @401530
+  return;                                                    @401538
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64
+
+fn#c3 print_level_order(root#w31: ptr#d1 Node) -> void
+{
+ L_401550:
+  if (root == null) goto L_401604 else goto L_401564;        @40155e
+ L_401564:
+  let v52#w31: ptr#d1 Node = root;                           @401564
+  __printf_chk(1, 0x403004);                                 @401573
+ L_401578:
+  let v72#w32: u64 = 0;                                      @401578
+  let v73#w33: i32 = 1;                                      @40157b
+  goto L_40158c;                                             @401580
+ L_401588:
+  let v117#w31: ptr#d1 Node = load[8,?]((&stack[-552] + (v113 * 8)) + 0); @401588
+  goto L_40158c;                                             @401588
+ L_40158c:
+  let v15#w32: u64 = φ(L_401578: v72, L_401588: v113);       @40158c
+  let v17#w33: i32 = φ(L_401578: v73, L_401588: v35);        @40158c
+  let v18#w31: ptr#d1 Node = φ(L_401578: v52, L_401588: v117); @40158c
+  __printf_chk(1, 0x40300e, v18, v18->subtree_size);         @40159e
+ L_4015a3:
+  let v85#w38: u8 = (u8)(v17 <= 63);                         @4015aa
+  if (v18->left == null) goto L_4015c8 else goto L_4015b2;   @4015b0
+ L_4015b2:
+  if ((v85 == 0)) goto L_4015c8 else goto L_4015b6;          @4015b4
+ L_4015b6:
+  let v93#w33: i32 = (v17 + 1);                              @4015b6
+  store[8]((&stack[-552] + (v17 * 8)) + 0) = v18->left;      @4015bf
+  let v98#w33: i32 = v93;                                    @4015c3
+  let v99#w38: u8 = (u8)(v93 <= 63);                         @4015c5
+  goto L_4015c8;                                             @4015c5
+ L_4015c8:
+  let v28#w33: i32 = φ(L_4015a3: v17, L_4015b2: v17, L_4015b6: v98); @4015c8
+  let v34#w38: u8 = φ(L_4015a3: v85, L_4015b2: v85, L_4015b6: v99); @4015c8
+  let v141#w33: i32 = v28;                                   @4015d0
+  if (v18->right == null) goto L_4015df else goto L_4015d1;  @4015cf
+ L_4015d1:
+  let v142#w33: i32 = v28;                                   @4015d4
+  if ((v34 == 0)) goto L_4015df else goto L_4015d5;          @4015d3
+ L_4015d5:
+  let v112#w33: i32 = (v28 + 1);                             @4015d8
+  store[8]((&stack[-552] + (v28 * 8)) + 0) = v18->right;     @4015db
+  let v140#w33: i32 = v112;                                  @4015de
+  goto L_4015df;                                             @4015db
+ L_4015df:
+  let v35#w33: i32 = φ(L_4015c8: v141, L_4015d1: v142, L_4015d5: v140); @4015df
+  let v113#w32: u64 = (v15 + 1);                             @4015df
+  if ((v35 <= (u32)v113)) goto L_4015e8 else goto L_401588;  @4015e6
+ L_4015e8:
+ L_401604:
+  __printf_chk(1, 0x403004);                                 @401610
+ L_401615:
+  goto L_4015e8;                                             @401615
+ L_401e15:
+  return;                                                    @4015ff
+}
+holes: ?T23 :: [?,?,⊤]
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64
+
+fn#c4 print_inorder(root#w52: ptr#d1 Node) -> void
+{
+ L_401620:
+  let v43#w53: i32 = 0;                                      @401628
+  let v46#w52: ptr#d1 Node = root;                           @40162b
+  __printf_chk(1, 0x403016);                                 @40163a
+ L_40163f:
+  if (root == null) goto L_401687 else goto L_401648;        @401642
+ L_401648:
+  let v22#w53: i32 = φ(L_40167e: v60, L_401657: v32, L_40163f: v43); @401648
+  let v107#w52: ptr#d1 Node = φ(L_40167e: v72, L_401657: v108, L_40163f: v46); @401648
+  let v26#w52: ptr#d1 Node = v107;                           @401648
+  let v110#w53: i32 = v22;                                   @40164c
+  if ((v22 <= 63)) goto L_40164d else goto L_401657;         @40164b
+ L_40164d:
+  let v83#w53: i32 = (v22 + 1);                              @401650
+  store[8]((&stack[-552] + (v22 * 8)) + 0) = v26;            @401653
+  let v109#w53: i32 = v83;                                   @401656
+  goto L_401657;                                             @401653
+ L_401657:
+  let v32#w53: i32 = φ(L_401648: v110, L_40164d: v109);      @401657
+  let v84#w52: ptr#d1 Node = v26->left;                      @401657
+  let v108#w52: ptr#d1 Node = v84;                           @40165f
+  if (v26->left == null) goto L_401660 else goto L_401648;   @40165e
+ L_401660:
+  let v12#w53: i32 = φ(L_401687: v2, L_401657: v32);         @401660
+  let v60#w53: i32 = (v12 - 1);                              @401660
+  __printf_chk(1, 0x403023, load[8,?]((&stack[-552] + (v60 * 8)) + 0)); @401679
+ L_40167e:
+  let v72#w52: ptr#d1 Node = load[8,?](load[8,?]((&stack[-552] + (v60 * 8)) + 0) + 40); @40167e
+  if (v72 == null) goto L_401687 else goto L_401648;         @401685
+ L_401687:
+  let v2#w53: i32 = φ(L_40163f: v43, L_40167e: v60);         @401687
+  if ((v2 == 0)) goto L_40168b else goto L_401660;           @401689
+ L_40168b:
+ L_401e8b:
+  return;                                                    @4016a0
+}
+holes: ?T35 :: [?,?,⊤]
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64
+
+fn#c5 free_tree(root#w70: ptr#d1 Node) -> void
+{
+  if (root != null) {                                        @4016b3
+    let v349#w71: ptr#d1 Node = root->left;                  @4016ca
+    if (v349 != null) {                                      @4016d1
+      let v355#w72: ptr#d1 Node = v349->left;                @4016d7
+      if (v355 != null) {                                    @4016df
+        let v359#w73: ptr#d1 Node = v355->left;              @4016e5
+        if (v359 != null) {                                  @4016ec
+          let v363#w74: ptr#d1 Node = v359->left;            @4016f2
+          if (v363 != null) {                                @4016f9
+            let v367#w75: ptr#d1 Node = v363->left;          @4016fb
+            if (v367 != null) {                              @401702
+              free_tree(v367->left);                         @401708
+              free_tree(v367->right);                        @401711
+              free(v367);                                    @401719
+            }
+            let v380#w76: ptr#d1 Node = v363->right;         @40171e
+            if (v380 != null) {                              @401725
+              free_tree(v380->left);                         @40172b
+              free_tree(v380->right);                        @401734
+              free(v380);                                    @40173c
+            }
+            free(v363);                                      @401744
+          }
+          let v396#w77: ptr#d1 Node = v359->right;           @401749
+          if (v396 != null) {                                @401750
+            let v400#w78: ptr#d1 Node = v396->left;          @401752
+            if (v400 != null) {                              @401759
+              free_tree(v400->left);                         @40175f
+              free_tree(v400->right);                        @401768
+              free(v400);                                    @401770
+            }
+            let v413#w79: ptr#d1 Node = v396->right;         @401775
+            if (v413 != null) {                              @40177c
+              free_tree(v413->left);                         @401782
+              free_tree(v413->right);                        @40178b
+              free(v413);                                    @401793
+            }
+            free(v396);                                      @40179b
+          }
+          free(v359);                                        @4017a3
+        }
+        let v432#w80: ptr#d1 Node = v355->right;             @4017a8
+        if (v432 != null) {                                  @4017af
+          let v436#w81: ptr#d1 Node = v432->left;            @4017b5
+          if (v436 != null) {                                @4017bc
+            let v440#w82: ptr#d1 Node = v436->left;          @4017be
+            if (v440 != null) {                              @4017c5
+              free_tree(v440->left);                         @4017cb
+              free_tree(v440->right);                        @4017d4
+              free(v440);                                    @4017dc
+            }
+            let v453#w83: ptr#d1 Node = v436->right;         @4017e1
+            if (v453 != null) {                              @4017e8
+              free_tree(v453->left);                         @4017ee
+              free_tree(v453->right);                        @4017f7
+              free(v453);                                    @4017ff
+            }
+            free(v436);                                      @401807
+          }
+          let v469#w84: ptr#d1 Node = v432->right;           @40180c
+          if (v469 != null) {                                @401813
+            let v473#w85: ptr#d1 Node = v469->left;          @401815
+            if (v473 != null) {                              @40181c
+              free_tree(v473->left);                         @401822
+              free_tree(v473->right);                        @40182b
+              free(v473);                                    @401833
+            }
+            let v486#w86: ptr#d1 Node = v469->right;         @401838
+            if (v486 != null) {                              @40183f
+              free_tree(v486->left);                         @401845
+              free_tree(v486->right);                        @40184e
+              free(v486);                                    @401856
+            }
+            free(v469);                                      @40185e
+          }
+          free(v432);                                        @401866
+        }
+        free(v355);                                          @40186e
+      }
+      let v508#w87: ptr#d1 Node = v349->right;               @401873
+      if (v508 != null) {                                    @40187b
+        let v512#w88: ptr#d1 Node = v508->left;              @401881
+        if (v512 != null) {                                  @401888
+          let v516#w89: ptr#d1 Node = v512->left;            @40188e
+          if (v516 != null) {                                @401895
+            let v520#w90: ptr#d1 Node = v516->left;          @401897
+            if (v520 != null) {                              @40189e
+              free_tree(v520->left);                         @4018a4
+              free_tree(v520->right);                        @4018ad
+              free(v520);                                    @4018b5
+            }
+            let v533#w91: ptr#d1 Node = v516->right;         @4018ba
+            if (v533 != null) {                              @4018c1
+              free_tree(v533->left);                         @4018c7
+              free_tree(v533->right);                        @4018d0
+              free(v533);                                    @4018d8
+            }
+            free(v516);                                      @4018e0
+          }
+          let v549#w92: ptr#d1 Node = v512->right;           @4018e5
+          if (v549 != null) {                                @4018ec
+            let v553#w93: ptr#d1 Node = v549->left;          @4018ee
+            if (v553 != null) {                              @4018f5
+              free_tree(v553->left);                         @4018fb
+              free_tree(v553->right);                        @401904
+              free(v553);                                    @40190c
+            }
+            let v566#w94: ptr#d1 Node = v549->right;         @401911
+            if (v566 != null) {                              @401918
+              free_tree(v566->left);                         @40191e
+              free_tree(v566->right);                        @401927
+              free(v566);                                    @40192f
+            }
+            free(v549);                                      @401937
+          }
+          free(v512);                                        @40193f
+        }
+        let v585#w95: ptr#d1 Node = v508->right;             @401944
+        if (v585 != null) {                                  @40194b
+          let v589#w96: ptr#d1 Node = v585->left;            @401951
+          if (v589 != null) {                                @401958
+            let v593#w97: ptr#d1 Node = v589->left;          @40195a
+            if (v593 != null) {                              @401961
+              free_tree(v593->left);                         @401967
+              free_tree(v593->right);                        @401970
+              free(v593);                                    @401978
+            }
+            let v606#w98: ptr#d1 Node = v589->right;         @40197d
+            if (v606 != null) {                              @401984
+              free_tree(v606->left);                         @40198a
+              free_tree(v606->right);                        @401993
+              free(v606);                                    @40199b
+            }
+            free(v589);                                      @4019a3
+          }
+          let v622#w99: ptr#d1 Node = v585->right;           @4019a8
+          if (v622 != null) {                                @4019af
+            let v626#w100: ptr#d1 Node = v622->left;         @4019b1
+            if (v626 != null) {                              @4019b8
+              free_tree(v626->left);                         @4019be
+              free_tree(v626->right);                        @4019c7
+              free(v626);                                    @4019cf
+            }
+            let v639#w101: ptr#d1 Node = v622->right;        @4019d4
+            if (v639 != null) {                              @4019db
+              free_tree(v639->left);                         @4019e1
+              free_tree(v639->right);                        @4019ea
+              free(v639);                                    @4019f2
+            }
+            free(v622);                                      @4019fa
+          }
+          free(v585);                                        @401a02
+        }
+        free(v508);                                          @401a0a
+      }
+      free(v349);                                            @401a12
+    }
+    let v664#w102: ptr#d1 Node = root->right;                @401a17
+    if (v664 != null) {                                      @401a1e
+      let v668#w103: ptr#d1 Node = v664->left;               @401a24
+      if (v668 != null) {                                    @401a2c
+        let v672#w104: ptr#d1 Node = v668->left;             @401a32
+        if (v672 != null) {                                  @401a39
+          let v676#w105: ptr#d1 Node = v672->left;           @401a3f
+          if (v676 != null) {                                @401a46
+            let v680#w106: ptr#d1 Node = v676->left;         @401a48
+            if (v680 != null) {                              @401a4f
+              free_tree(v680->left);                         @401a55
+              free_tree(v680->right);                        @401a5e
+              free(v680);                                    @401a66
+            }
+            let v693#w107: ptr#d1 Node = v676->right;        @401a6b
+            if (v693 != null) {                              @401a72
+              free_tree(v693->left);                         @401a78
+              free_tree(v693->right);                        @401a81
+              free(v693);                                    @401a89
+            }
+            free(v676);                                      @401a91
+          }
+          let v709#w108: ptr#d1 Node = v672->right;          @401a96
+          if (v709 != null) {                                @401a9d
+            let v713#w109: ptr#d1 Node = v709->left;         @401a9f
+            if (v713 != null) {                              @401aa6
+              free_tree(v713->left);                         @401aac
+              free_tree(v713->right);                        @401ab5
+              free(v713);                                    @401abd
+            }
+            let v726#w110: ptr#d1 Node = v709->right;        @401ac2
+            if (v726 != null) {                              @401ac9
+              free_tree(v726->left);                         @401acf
+              free_tree(v726->right);                        @401ad8
+              free(v726);                                    @401ae0
+            }
+            free(v709);                                      @401ae8
+          }
+          free(v672);                                        @401af0
+        }
+        let v745#w111: ptr#d1 Node = v668->right;            @401af5
+        if (v745 != null) {                                  @401afc
+          let v749#w112: ptr#d1 Node = v745->left;           @401b02
+          if (v749 != null) {                                @401b09
+            let v753#w113: ptr#d1 Node = v749->left;         @401b0b
+            if (v753 != null) {                              @401b12
+              free_tree(v753->left);                         @401b18
+              free_tree(v753->right);                        @401b21
+              free(v753);                                    @401b29
+            }
+            let v766#w114: ptr#d1 Node = v749->right;        @401b2e
+            if (v766 != null) {                              @401b35
+              free_tree(v766->left);                         @401b3b
+              free_tree(v766->right);                        @401b44
+              free(v766);                                    @401b4c
+            }
+            free(v749);                                      @401b54
+          }
+          let v782#w115: ptr#d1 Node = v745->right;          @401b59
+          if (v782 != null) {                                @401b60
+            let v786#w116: ptr#d1 Node = v782->left;         @401b62
+            if (v786 != null) {                              @401b69
+              free_tree(v786->left);                         @401b6f
+              free_tree(v786->right);                        @401b78
+              free(v786);                                    @401b80
+            }
+            let v799#w117: ptr#d1 Node = v782->right;        @401b85
+            if (v799 != null) {                              @401b8c
+              free_tree(v799->left);                         @401b92
+              free_tree(v799->right);                        @401b9b
+              free(v799);                                    @401ba3
+            }
+            free(v782);                                      @401bab
+          }
+          free(v745);                                        @401bb3
+        }
+        free(v668);                                          @401bbb
+      }
+      let v821#w118: ptr#d1 Node = v664->right;              @401bc0
+      if (v821 != null) {                                    @401bc8
+        let v825#w119: ptr#d1 Node = v821->left;             @401bce
+        if (v825 != null) {                                  @401bd5
+          let v829#w120: ptr#d1 Node = v825->left;           @401bdb
+          if (v829 != null) {                                @401be2
+            let v833#w121: ptr#d1 Node = v829->left;         @401be4
+            if (v833 != null) {                              @401beb
+              free_tree(v833->left);                         @401bf1
+              free_tree(v833->right);                        @401bfa
+              free(v833);                                    @401c02
+            }
+            let v846#w122: ptr#d1 Node = v829->right;        @401c07
+            if (v846 != null) {                              @401c0e
+              free_tree(v846->left);                         @401c14
+              free_tree(v846->right);                        @401c1d
+              free(v846);                                    @401c25
+            }
+            free(v829);                                      @401c2d
+          }
+          let v862#w123: ptr#d1 Node = v825->right;          @401c32
+          if (v862 != null) {                                @401c39
+            let v866#w124: ptr#d1 Node = v862->left;         @401c3b
+            if (v866 != null) {                              @401c42
+              free_tree(v866->left);                         @401c48
+              free_tree(v866->right);                        @401c51
+              free(v866);                                    @401c59
+            }
+            let v879#w125: ptr#d1 Node = v862->right;        @401c5e
+            if (v879 != null) {                              @401c65
+              free_tree(v879->left);                         @401c6b
+              free_tree(v879->right);                        @401c74
+              free(v879);                                    @401c7c
+            }
+            free(v862);                                      @401c84
+          }
+          free(v825);                                        @401c8c
+        }
+        let v898#w126: ptr#d1 Node = v821->right;            @401c91
+        if (v898 != null) {                                  @401c98
+          let v902#w127: ptr#d1 Node = v898->left;           @401c9e
+          if (v902 != null) {                                @401ca5
+            let v906#w128: ptr#d1 Node = v902->left;         @401ca7
+            if (v906 != null) {                              @401cae
+              free_tree(v906->left);                         @401cb4
+              free_tree(v906->right);                        @401cbd
+              free(v906);                                    @401cc5
+            }
+            let v919#w129: ptr#d1 Node = v902->right;        @401cca
+            if (v919 != null) {                              @401cd1
+              free_tree(v919->left);                         @401cd7
+              free_tree(v919->right);                        @401ce0
+              free(v919);                                    @401ce8
+            }
+            free(v902);                                      @401cf0
+          }
+          let v935#w130: ptr#d1 Node = v898->right;          @401cf5
+          if (v935 != null) {                                @401cfc
+            let v939#w131: ptr#d1 Node = v935->left;         @401cfe
+            if (v939 != null) {                              @401d05
+              free_tree(v939->left);                         @401d0b
+              free_tree(v939->right);                        @401d14
+              free(v939);                                    @401d1c
+            }
+            let v952#w132: ptr#d1 Node = v935->right;        @401d21
+            if (v952 != null) {                              @401d28
+              free_tree(v952->left);                         @401d2e
+              free_tree(v952->right);                        @401d37
+              free(v952);                                    @401d3f
+            }
+            free(v935);                                      @401d47
+          }
+          free(v898);                                        @401d4f
+        }
+        free(v821);                                          @401d57
+      }
+      free(v664);                                            @401d5f
+    }
+    free(root);                                              @401d75
+  }
+  return;                                                    @401d80
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64
+
+fn#c6 tree_height(root#w133: ptr#d1 Node) -> i32
+{
+  if (root == null) {                                        @401d93
+    return 0;                                                @4025a2
+  }
+  let v593#w134: i32 = 0;                                    @401da6
+  let v614#w135: ptr#d1 Node = root->left;                   @401dac
+  if (v614 != null) {                                        @401db3
+    let v624#w136: ptr#d1 Node = v614->left;                 @401db9
+    let v288#w137: i32 = 0;                                  @401dbd
+    if (v624 != null) {                                      @401dc2
+      let v83#w138: ptr#d1 Node = v624->left;                @401dc8
+      if (v83 != null) {                                     @401dcf
+        let v633#w139: ptr#d1 Node = v83->left;              @401dd5
+        if (v633 != null) {                                  @401ddc
+          let v637#w140: ptr#d1 Node = v633->left;           @401dde
+          if (v637 != null) {                                @401de5
+            let v645#w141: i32 = tree_height(v637->left);    @401df9
+            let v483#w141: i32 = tree_height(v637->right);   @401dfb
+            if ((v645 < v483)) {                             @401e07
+            } else {
+              v483 = v645;                                   @401e0a
+            }
+            v593 = (v483 + 1);                               @401e0a
+          }
+          let v662#w144: ptr#d1 Node = v633->right;          @401e0d
+          let v407#w134: i32 = 0;                            @401e11
+          if (v662 != null) {                                @401e16
+            let v671#w145: i32 = tree_height(v662->left);    @401e2a
+            let v542#w145: i32 = tree_height(v662->right);   @401e2c
+            if ((v671 < v542)) {                             @401e38
+            } else {
+              v542 = v671;                                   @401e3b
+            }
+            v407 = (v542 + 1);                               @401e3b
+          }
+          if ((v407 < v593)) {                               @401e40
+          } else {
+            v593 = v407;                                     @401e43
+          }
+          v288 = (v593 + 1);                                 @401e43
+        }
+        let v201#w149: ptr#d1 Node = v83->right;             @401e46
+        let v356#w137: i32 = 0;                              @401e4a
+        if (v201 != null) {                                  @401e4f
+          let v701#w150: ptr#d1 Node = v201->left;           @401e51
+          let v473#w151: i32 = 0;                            @401e55
+          if (v701 != null) {                                @401e5b
+            let v710#w152: i32 = tree_height(v701->left);    @401e6f
+            let v541#w152: i32 = tree_height(v701->right);   @401e72
+            if ((v710 < v541)) {                             @401e7f
+            } else {
+              v541 = v710;                                   @401e83
+            }
+            v473 = (v541 + 1);                               @401e83
+          }
+          let v478#w151: i32 = 0;                            @401e8b
+          if (v1804 != null) {                               @401e90
+            let v1804#w155: ptr#d1 Node = v201->right;       @401e96
+            let v734#w156: i32 = tree_height(v1804->left);   @401ea5
+            let v572#w156: i32 = tree_height(v1804->right);  @401eab
+            if ((v734 < v572)) {                             @401eb2
+            } else {
+              v572 = v734;                                   @401eb5
+            }
+            v478 = (v572 + 1);                               @401eb5
+          }
+          if ((v478 < v473)) {                               @401ebb
+          } else {
+            v473 = v478;                                     @401ebf
+          }
+          v356 = (v473 + 1);                                 @401ebf
+        }
+        if ((v356 < v288)) {                                 @401ec4
+        } else {
+          v288 = v356;                                       @401ec7
+        }
+        v593 = (v288 + 1);                                   @401ec7
+      }
+      let v768#w161: ptr#d1 Node = v624->right;              @401eca
+      let v321#w134: i32 = 0;                                @401ece
+      if (v768 != null) {                                    @401ed3
+        let v192#w162: ptr#d1 Node = v768->left;             @401ed9
+        let v393#w163: i32 = 0;                              @401edd
+        if (v192 != null) {                                  @401ee3
+          let v778#w164: ptr#d1 Node = v192->left;           @401ee5
+          if (v778 != null) {                                @401eec
+            let v786#w165: i32 = tree_height(v778->left);    @401f00
+            let v540#w165: i32 = tree_height(v778->right);   @401f02
+            if ((v786 < v540)) {                             @401f0e
+            } else {
+              v540 = v786;                                   @401f11
+            }
+            v321 = (v540 + 1);                               @401f11
+          }
+          let v468#w134: i32 = 0;                            @401f18
+          if (v1810 != null) {                               @401f1e
+            let v1810#w168: ptr#d1 Node = v192->right;       @401f24
+            let v810#w169: i32 = tree_height(v1810->left);   @401f33
+            let v571#w169: i32 = tree_height(v1810->right);  @401f3a
+            if ((v810 < v571)) {                             @401f42
+            } else {
+              v571 = v810;                                   @401f46
+            }
+            v468 = (v571 + 1);                               @401f46
+          }
+          if ((v468 < v321)) {                               @401f4d
+          } else {
+            v321 = v468;                                     @401f51
+          }
+          v393 = (v321 + 1);                                 @401f51
+        }
+        let v834#w173: ptr#d1 Node = v768->right;            @401f55
+        let v398#w163: i32 = 0;                              @401f59
+        if (v834 != null) {                                  @401f5e
+          let v843#w174: i32 = tree_height(v834->left);      @401f6d
+          let v539#w174: i32 = tree_height(v834->right);     @401f6f
+          if ((v843 < v539)) {                               @401f76
+          } else {
+            v539 = v843;                                     @401f79
+          }
+          v398 = (v539 + 1);                                 @401f79
+        }
+        if ((v398 < v393)) {                                 @401f7f
+        } else {
+          v393 = v398;                                       @401f83
+        }
+        v321 = (v393 + 1);                                   @401f83
+      }
+      if ((v321 < v593)) {                                   @401f88
+      } else {
+        v593 = v321;                                         @401f8b
+      }
+      v288 = (v593 + 1);                                     @401f8b
+    }
+    let v876#w179: ptr#d1 Node = v614->right;                @401f8e
+    let v296#w137: i32 = 0;                                  @401f92
+    if (v876 != null) {                                      @401f97
+      let v881#w180: ptr#d1 Node = v876->left;               @401f9d
+      let v338#w181: i32 = 0;                                @401fa1
+      if (v881 != null) {                                    @401fa7
+        let v183#w182: ptr#d1 Node = v881->left;             @401fad
+        if (v183 != null) {                                  @401fb4
+          let v890#w183: ptr#d1 Node = v183->left;           @401fb6
+          if (v890 != null) {                                @401fbd
+            let v898#w184: i32 = tree_height(v890->left);    @401fd1
+            let v538#w184: i32 = tree_height(v890->right);   @401fd4
+            if ((v898 < v538)) {                             @401fe1
+            } else {
+              v538 = v898;                                   @401fe5
+            }
+            v338 = (v538 + 1);                               @401fe5
+          }
+          let v458#w181: i32 = 0;                            @401fed
+          if (v1818 != null) {                               @401ff2
+            let v1818#w187: ptr#d1 Node = v183->right;       @401ff8
+            let v922#w188: i32 = tree_height(v1818->left);   @402007
+            let v570#w188: i32 = tree_height(v1818->right);  @40200d
+            if ((v922 < v570)) {                             @402014
+            } else {
+              v570 = v922;                                   @402017
+            }
+            v458 = (v570 + 1);                               @402017
+          }
+          if ((v458 < v338)) {                               @40201d
+          } else {
+            v338 = v458;                                     @402021
+          }
+          v296 = (v338 + 1);                                 @402021
+        }
+        let v946#w192: ptr#d1 Node = v881->right;            @402024
+        let v389#w137: i32 = 0;                              @402028
+        if (v946 != null) {                                  @40202e
+          let v955#w193: i32 = tree_height(v946->left);      @40203d
+          let v537#w193: i32 = tree_height(v946->right);     @402040
+          if ((v955 < v537)) {                               @402048
+          } else {
+            v537 = v955;                                     @40204c
+          }
+          v389 = (v537 + 1);                                 @40204c
+        }
+        if ((v389 < v296)) {                                 @402053
+        } else {
+          v296 = v389;                                       @402057
+        }
+        v338 = (v296 + 1);                                   @402057
+      }
+      let v978#w197: ptr#d1 Node = v876->right;              @40205b
+      let v345#w181: i32 = 0;                                @40205f
+      if (v978 != null) {                                    @402064
+        let v245#w198: ptr#d1 Node = v978->left;             @40206a
+        let v444#w199: i32 = 0;                              @40206e
+        if (v245 != null) {                                  @402074
+          let v988#w200: ptr#d1 Node = v245->left;           @402076
+          if (v988 != null) {                                @40207d
+            let v996#w201: i32 = tree_height(v988->left);    @402091
+            let v569#w201: i32 = tree_height(v988->right);   @402093
+            if ((v996 < v569)) {                             @40209f
+            } else {
+              v569 = v996;                                   @4020a2
+            }
+            v345 = (v569 + 1);                               @4020a2
+          }
+          let v532#w181: i32 = 0;                            @4020a9
+          if (v1826 != null) {                               @4020af
+            let v1826#w204: ptr#d1 Node = v245->right;       @4020b5
+            let v1020#w205: i32 = tree_height(v1826->left);  @4020c4
+            let v588#w205: i32 = tree_height(v1826->right);  @4020cb
+            if ((v1020 < v588)) {                            @4020d3
+            } else {
+              v588 = v1020;                                  @4020d7
+            }
+            v532 = (v588 + 1);                               @4020d7
+          }
+          if ((v532 < v345)) {                               @4020de
+          } else {
+            v345 = v532;                                     @4020e2
+          }
+          v444 = (v345 + 1);                                 @4020e2
+        }
+        let v1044#w209: ptr#d1 Node = v978->right;           @4020e6
+        let v449#w199: i32 = 0;                              @4020ea
+        if (v1044 != null) {                                 @4020ef
+          let v1053#w210: i32 = tree_height(v1044->left);    @4020fe
+          let v568#w210: i32 = tree_height(v1044->right);    @402100
+          if ((v1053 < v568)) {                              @402107
+          } else {
+            v568 = v1053;                                    @40210a
+          }
+          v449 = (v568 + 1);                                 @40210a
+        }
+        if ((v449 < v444)) {                                 @402110
+        } else {
+          v444 = v449;                                       @402114
+        }
+        v345 = (v444 + 1);                                   @402114
+      }
+      if ((v345 < v338)) {                                   @40211a
+      } else {
+        v338 = v345;                                         @40211e
+      }
+      v296 = (v338 + 1);                                     @40211e
+    }
+    if ((v296 < v288)) {                                     @402123
+    } else {
+      v288 = v296;                                           @402126
+    }
+    v593 = (v288 + 1);                                       @402126
+  }
+  let v1096#w216: ptr#d1 Node = root->right;                 @402129
+  let v284#w134: i32 = 0;                                    @40212e
+  if (v1096 != null) {                                       @402133
+    let v1101#w217: ptr#d1 Node = v1096->left;               @402139
+    let v301#w218: i32 = 0;                                  @40213e
+    if (v1101 != null) {                                     @402143
+      let v1106#w219: ptr#d1 Node = v1101->left;             @402149
+      let v326#w220: i32 = 0;                                @40214d
+      if (v1106 != null) {                                   @402153
+        let v164#w221: ptr#d1 Node = v1106->left;            @402159
+        if (v164 != null) {                                  @402160
+          let v1115#w222: ptr#d1 Node = v164->left;          @402162
+          if (v1115 != null) {                               @402169
+            let v1123#w223: i32 = tree_height(v1115->left);  @40217d
+            let v526#w223: i32 = tree_height(v1115->right);  @402180
+            if ((v1123 < v526)) {                            @40218d
+            } else {
+              v526 = v1123;                                  @402191
+            }
+            v326 = (v526 + 1);                               @402191
+          }
+          let v439#w220: i32 = 0;                            @402199
+          if (v1834 != null) {                               @40219e
+            let v1834#w226: ptr#d1 Node = v164->right;       @4021a4
+            let v1147#w227: i32 = tree_height(v1834->left);  @4021b3
+            let v567#w227: i32 = tree_height(v1834->right);  @4021b9
+            if ((v1147 < v567)) {                            @4021c0
+            } else {
+              v567 = v1147;                                  @4021c3
+            }
+            v439 = (v567 + 1);                               @4021c3
+          }
+          if ((v439 < v326)) {                               @4021c9
+          } else {
+            v326 = v439;                                     @4021cd
+          }
+          v301 = (v326 + 1);                                 @4021cd
+        }
+        let v236#w231: ptr#d1 Node = v1106->right;           @4021d0
+        let v379#w218: i32 = 0;                              @4021d4
+        if (v236 != null) {                                  @4021da
+          let v1176#w232: ptr#d1 Node = v236->left;          @4021dc
+          let v516#w233: i32 = 0;                            @4021e0
+          if (v1176 != null) {                               @4021e6
+            let v1185#w234: i32 = tree_height(v1176->left);  @4021fa
+            let v566#w234: i32 = tree_height(v1176->right);  @4021fd
+            if ((v1185 < v566)) {                            @40220a
+            } else {
+              v566 = v1185;                                  @40220e
+            }
+            v516 = (v566 + 1);                               @40220e
+          }
+          let v521#w233: i32 = 0;                            @402216
+          if (v1840 != null) {                               @40221c
+            let v1840#w237: ptr#d1 Node = v236->right;       @402222
+            let v1209#w238: i32 = tree_height(v1840->left);  @402231
+            let v587#w238: i32 = tree_height(v1840->right);  @402238
+            if ((v1209 < v587)) {                            @402240
+            } else {
+              v587 = v1209;                                  @402244
+            }
+            v521 = (v587 + 1);                               @402244
+          }
+          if ((v521 < v516)) {                               @40224b
+          } else {
+            v516 = v521;                                     @40224f
+          }
+          v379 = (v516 + 1);                                 @40224f
+        }
+        if ((v379 < v301)) {                                 @402256
+        } else {
+          v301 = v379;                                       @40225a
+        }
+        v326 = (v301 + 1);                                   @40225a
+      }
+      let v1243#w243: ptr#d1 Node = v1101->right;            @40225e
+      let v333#w220: i32 = 0;                                @402262
+      if (v1243 != null) {                                   @402267
+        let v227#w244: ptr#d1 Node = v1243->left;            @40226d
+        let v423#w245: i32 = 0;                              @402271
+        if (v227 != null) {                                  @402277
+          let v1253#w246: ptr#d1 Node = v227->left;          @402279
+          if (v1253 != null) {                               @402280
+            let v1261#w247: i32 = tree_height(v1253->left);  @402294
+            let v565#w247: i32 = tree_height(v1253->right);  @402296
+            if ((v1261 < v565)) {                            @4022a2
+            } else {
+              v565 = v1261;                                  @4022a5
+            }
+            v333 = (v565 + 1);                               @4022a5
+          }
+          let v511#w220: i32 = 0;                            @4022ac
+          if (v1846 != null) {                               @4022b2
+            let v1846#w250: ptr#d1 Node = v227->right;       @4022b8
+            let v1285#w251: i32 = tree_height(v1846->left);  @4022c7
+            let v586#w251: i32 = tree_height(v1846->right);  @4022ce
+            if ((v1285 < v586)) {                            @4022d6
+            } else {
+              v586 = v1285;                                  @4022da
+            }
+            v511 = (v586 + 1);                               @4022da
+          }
+          if ((v511 < v333)) {                               @4022e1
+          } else {
+            v333 = v511;                                     @4022e5
+          }
+          v423 = (v333 + 1);                                 @4022e5
+        }
+        let v263#w255: ptr#d1 Node = v1243->right;           @4022e9
+        let v429#w245: i32 = 0;                              @4022ed
+        if (v263 != null) {                                  @4022f2
+          let v1314#w256: ptr#d1 Node = v263->left;          @4022f4
+          let v555#w257: i32 = 0;                            @4022f8
+          if (v1314 != null) {                               @4022fe
+            let v1323#w258: i32 = tree_height(v1314->left);  @402312
+            let v585#w258: i32 = tree_height(v1314->right);  @402315
+            if ((v1323 < v585)) {                            @402322
+            } else {
+              v585 = v1323;                                  @402326
+            }
+            v555 = (v585 + 1);                               @402326
+          }
+          let v560#w257: i32 = 0;                            @40232e
+          if (v1852 != null) {                               @402333
+            let v1852#w261: ptr#d1 Node = v263->right;       @402339
+            let v1347#w262: i32 = tree_height(v1852->left);  @402348
+            let v591#w262: i32 = tree_height(v1852->right);  @40234e
+            if ((v1347 < v591)) {                            @402355
+            } else {
+              v591 = v1347;                                  @402358
+            }
+            v560 = (v591 + 1);                               @402358
+          }
+          if ((v560 < v555)) {                               @40235e
+          } else {
+            v555 = v560;                                     @402362
+          }
+          v429 = (v555 + 1);                                 @402362
+        }
+        if ((v429 < v423)) {                                 @402368
+        } else {
+          v423 = v429;                                       @40236c
+        }
+        v333 = (v423 + 1);                                   @40236c
+      }
+      if ((v333 < v326)) {                                   @402372
+      } else {
+        v326 = v333;                                         @402376
+      }
+      v301 = (v326 + 1);                                     @402376
+    }
+    let v1391#w268: ptr#d1 Node = v1096->right;              @402379
+    let v310#w218: i32 = 0;                                  @40237e
+    if (v1391 != null) {                                     @402383
+      let v1396#w269: ptr#d1 Node = v1391->left;             @402389
+      let v361#w270: i32 = 0;                                @40238d
+      if (v1396 != null) {                                   @402393
+        let v218#w271: ptr#d1 Node = v1396->left;            @402399
+        let v412#w272: i32 = 0;                              @40239d
+        if (v218 != null) {                                  @4023a3
+          let v1406#w273: ptr#d1 Node = v218->left;          @4023a5
+          if (v1406 != null) {                               @4023ac
+            let v1414#w274: i32 = tree_height(v1406->left);  @4023c2
+            let v554#w274: i32 = tree_height(v1406->right);  @4023c5
+            if ((v1414 < v554)) {                            @4023d2
+            } else {
+              v554 = v1414;                                  @4023d6
+            }
+            v361 = (v554 + 1);                               @4023d6
+          }
+          let v501#w270: i32 = 0;                            @4023de
+          if (v1858 != null) {                               @4023e4
+            let v1858#w277: ptr#d1 Node = v218->right;       @4023ea
+            let v1438#w278: i32 = tree_height(v1858->left);  @4023f9
+            let v584#w278: i32 = tree_height(v1858->right);  @402400
+            if ((v1438 < v584)) {                            @402408
+            } else {
+              v584 = v1438;                                  @40240c
+            }
+            v501 = (v584 + 1);                               @40240c
+          }
+          if ((v501 < v361)) {                               @402413
+          } else {
+            v361 = v501;                                     @402417
+          }
+          v412 = (v361 + 1);                                 @402417
+        }
+        let v254#w282: ptr#d1 Node = v1396->right;           @40241b
+        let v418#w272: i32 = 0;                              @40241f
+        if (v254 != null) {                                  @402425
+          let v1467#w283: ptr#d1 Node = v254->left;          @402427
+          let v544#w284: i32 = 0;                            @40242b
+          if (v1467 != null) {                               @402431
+            let v1476#w285: i32 = tree_height(v1467->left);  @402445
+            let v583#w285: i32 = tree_height(v1467->right);  @402448
+            if ((v1476 < v583)) {                            @402455
+            } else {
+              v583 = v1476;                                  @402459
+            }
+            v544 = (v583 + 1);                               @402459
+          }
+          let v549#w284: i32 = 0;                            @402461
+          if (v1864 != null) {                               @402467
+            let v1864#w288: ptr#d1 Node = v254->right;       @40246d
+            let v1500#w289: i32 = tree_height(v1864->left);  @40247c
+            let v590#w289: i32 = tree_height(v1864->right);  @402483
+            if ((v1500 < v590)) {                            @40248b
+            } else {
+              v590 = v1500;                                  @40248f
+            }
+            v549 = (v590 + 1);                               @40248f
+          }
+          if ((v549 < v544)) {                               @402496
+          } else {
+            v544 = v549;                                     @40249a
+          }
+          v418 = (v544 + 1);                                 @40249a
+        }
+        if ((v418 < v412)) {                                 @4024a1
+        } else {
+          v412 = v418;                                       @4024a5
+        }
+        v361 = (v412 + 1);                                   @4024a5
+      }
+      let v1534#w294: ptr#d1 Node = v1391->right;            @4024a9
+      let v369#w270: i32 = 0;                                @4024ad
+      if (v1534 != null) {                                   @4024b2
+        let v1539#w295: ptr#d1 Node = v1534->left;           @4024b8
+        let v485#w296: i32 = 0;                              @4024bd
+        if (v1539 != null) {                                 @4024c3
+          let v1548#w297: i32 = tree_height(v1539->left);    @4024d2
+          let v543#w297: i32 = tree_height(v1539->right);    @4024d5
+          if ((v1548 < v543)) {                              @4024dd
+          } else {
+            v543 = v1548;                                    @4024e1
+          }
+          v485 = (v543 + 1);                                 @4024e1
+        }
+        let v1561#w300: ptr#d1 Node = v1534->right;          @4024e5
+        let v492#w296: i32 = 0;                              @4024ea
+        if (v1561 != null) {                                 @4024ef
+          let v573#w301: i32 = 0;                            @4024f6
+          if (v1869 != null) {                               @4024fc
+            let v1869#w302: ptr#d1 Node = v1561->left;       @402502
+            let v1575#w303: i32 = tree_height(v1869->left);  @402511
+            let v589#w303: i32 = tree_height(v1869->right);  @402518
+            if ((v1575 < v589)) {                            @402520
+            } else {
+              v589 = v1575;                                  @402524
+            }
+            v573 = (v589 + 1);                               @402524
+          }
+          let v579#w301: i32 = 0;                            @40252d
+          if (v1872 != null) {                               @402532
+            let v1872#w306: ptr#d1 Node = v1561->right;      @402538
+            let v592#w307: i32 = tree_height(v1872->left);   @402547
+            let v1601#w307: i32 = tree_height(v1872->right); @40254e
+            if ((v1601 <= v592)) {                           @402556
+            } else {
+              v592 = v1601;                                  @40255a
+            }
+            v579 = (v592 + 1);                               @40255a
+          }
+          if ((v579 < v573)) {                               @402560
+          } else {
+            v573 = v579;                                     @402564
+          }
+          v492 = (v573 + 1);                                 @402564
+        }
+        if ((v492 < v485)) {                                 @40256a
+        } else {
+          v485 = v492;                                       @40256e
+        }
+        v369 = (v485 + 1);                                   @40256e
+      }
+      if ((v369 < v361)) {                                   @402574
+      } else {
+        v361 = v369;                                         @402578
+      }
+      v310 = (v361 + 1);                                     @402578
+    }
+    if ((v310 < v301)) {                                     @40257d
+    } else {
+      v301 = v310;                                           @402580
+    }
+    v284 = (v301 + 1);                                       @402580
+  }
+  if ((v284 < v593)) {                                       @402585
+  } else {
+    v593 = v284;                                             @402588
+  }
+  return (v593 + 1);                                         @402599
+}
+types: struct Node { 0: name: u8[24]; 24: count: i32; 28: word_index: i32; 32: left: ptr Node; 40: right: ptr Node; 48: parent: ptr Node; 56: subtree_size: i32 } size 64

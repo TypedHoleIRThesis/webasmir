@@ -7,9 +7,14 @@ self-contained `main` exercising one type-recovery feature; together they cover
 the shapes the engine has to recover (structs, unions, recursion, arrays,
 indirection, vtables, bitfields).
 
-`result_only/XX.c` shims in `llm-decompile-test` now `#include` these files
-(`../../webasmir/tests/fixtures/samples/XX.c`), so the benchmark keeps a single
-source of truth; `RESULT_ONLY` still selects the reduced-output presentation.
+The programs contain no floating point. The engine does not lift scalar
+floating-point code, so in December 2026 the 14 programs that used `float` or
+`double` were rewritten in place with integers of the same width (`double` →
+`int64_t`, `float` → `int32_t`, scaled fixed-point where a fraction matters).
+Struct sizes and field offsets are unchanged. `05_anon_union.c` now puns
+through byte arrays overlaid on `int` and `long`. The floating-point originals
+are in git history (before this change) and in `llm-decompile-test`, whose
+copies are no longer the same as these files.
 
 | Program | Target feature |
 |---|---|

@@ -1,0 +1,159 @@
+# 05_anon_union.stripped re-typed by 05_anon_union.stripped-20261219-000502.sqlite
+
+## claims
+a1: type(param 1 of c1) = ptr i8
+a2: type(param 2 of c1) = i32
+a3 (retracted): declare struct State { 0: regs: i32[8]; 32: flags: u8; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+a4 (retracted): ?T3 = State
+a5: type(param 2 of c2) = ptr i8
+a6: type(v50 of c2) = i32
+a7: type(param 2 of c3) = i32
+a8: type(param 3 of c3) = i32
+a9: type(v66 of c3) = i32
+a10: type(param 2 of c4) = i32
+a11: type(v30 of c4) = u16
+a12 (retracted): type(v36 of c5) = u16
+a13: type(v38 of c5) = u16
+a14: type(v269 of c5) = u8
+a15: type(v65 of c5) = u16
+a16: type(v67 of c5) = u16
+a17: type(v74 of c5) = u16
+a18: type(v271 of c5) = u64
+a19 (retracted): type(v175 of c5) = u8
+a20 (retracted): declare struct Flags { 0: word: u32; 0: bytes: u8 } size 4
+a21 (retracted): ?T61 = u32
+a22 (retracted): ?T111 = u32
+a23 (retracted): declare struct State32 { 0: regs: i32[8]; 32: flags: u32; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+a24 (retracted): ?T3 = State32
+a25 (retracted): declare struct State { 0: regs: i32[8]; 32: flags: u8; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+a26 (retracted): ?T3 = State
+a27: ?T63 = u16
+a28: ?T80 = u8
+a29: ?T104 = u8
+a30: ?T105 = u8
+a31: ?T106 = u8
+a32: ?T107 = u8
+a33: ?T108 = u8
+a34: ?T109 = u8
+a35: type(v254 of c5) = i32
+a36: type(v256 of c5) = i32
+a37: type(ret of c5) = i32
+a38: ?T102 = u32
+a39: ?T103 = u32
+a40: ?T69 = u8
+a41: ?T82 = u8
+a42: ?T110 = i32
+a43: ?T112 = u32
+a44: ?T132 = u32
+a45: ?T133 = u32
+a46: ?T79 = u32
+a47: ?T134 = i32
+a48: ?T137 = i32
+a49 (retracted): type(v175 of c5) = u8
+a50: declare struct Flags { 0: bits: u8 } size 4
+a51 (retracted): declare struct State { 0: regs: i32[8]; 32: flags: Flags; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+a52 (retracted): ?T3 = State
+a53 (retracted): ?T111 = Flags
+a54: declare struct State { 0: regs: i32[8]; 32: flags: u8; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+a55: ?T3 = State
+a56 (retracted): ?T111 = u8[4]
+a57 (retracted): ?T61 = u32
+a58 (retracted): ?T111 = u8[4]
+a59: ?T61 = u32
+
+## nogoods
+n1 {a12} [S-Clash] u16 is [2,2,int] but the binary accesses 1 bytes — witness 40137d: movzx eax, byte ptr [rbp - 0x26]
+n2 {a19} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 401562: mov eax, dword ptr [rbp - 0x50]
+n3 {a20} [K-Struct] struct Flags: fields bytes and word overlap — witness 
+n4 {a22} [S-Clash] u32 is [4,4,int] but the binary accesses 1 bytes — witness 401530: movzx eax, byte ptr [rbp - 0x50]; 40153e: movzx eax, byte ptr [rbp - 0x50]; 40154c: movzx eax, byte ptr [rbp - 0x50]; 401558: movzx eax, byte ptr [rbp - 0x50]
+n5 {a23, a24} [S-Clash] u32 is [4,4,int] but the binary accesses 1 bytes — witness 401289: movzx eax, byte ptr [rdx + 0x20]; 401292: mov byte ptr [rdx + 0x20], al; 4012a6: movzx edx, byte ptr [rax + 0x20]; 4012af: mov byte ptr [rax + 0x20], dl
+n6 {a21, a38, a39, a43, a44, a45, a49} [S-Clash] u8 is [1,1,int] but the binary accesses 4 bytes — witness 401366: mov dword ptr [rbp - 0x28], 0xf8eded18; 40138b: mov eax, dword ptr [rbp - 0x28]; 4013af: mov edx, dword ptr [rbp - 0x28]; 4013b2: mov eax, dword ptr [rbp - 0x28]
+n7 {a51, a52} [S-Clash] Flags is class agg but the binary uses it as int — witness 401292: mov byte ptr [rdx + 0x20], al; 4012af: mov byte ptr [rax + 0x20], dl; 4012d2: mov byte ptr [rdx + 0x20], al; 4012e0: mov byte ptr [rax + 0x20], dl
+n8 {a21, a43, a51, a52, a53} [S-Clash] Flags is class agg but the binary uses it as int — witness 401292: mov byte ptr [rdx + 0x20], al; 4012af: mov byte ptr [rax + 0x20], dl; 4012d2: mov byte ptr [rdx + 0x20], al; 4012e0: mov byte ptr [rax + 0x20], dl
+n9 {a21, a43, a56} [S-Clash] u8[4] is class agg but the binary uses it as int — witness 401366: mov dword ptr [rbp - 0x28], 0xf8eded18; 4013cd: call 0x401050; 401584: call 0x401050
+n10 {a58} [S-Clash] u8[4] is class agg but the binary uses it as int — witness 401584: call 0x401050
+
+fn#c1 sub_401156(a0#w1: ptr#d29 i8, a1#w2: i32) -> void
+{
+  return;                                                    @4011bc
+}
+
+fn#c2 sub_4011bd(a0#w3: ptr#d1 State, a1#w4: ptr#d29 i8) -> void
+{
+  memset(a0, 0, 56);                                         @4011de
+  let v50#w5: i32 = 0;                                       @4011e3
+  while ((v50 <= 7)) {                                       @40120a
+    a0->regs[v50] = ((v50 + 1) * 0x11111111);                @4011ff
+    v50 = (v50 + 1);                                         @401202
+  }
+  a0->ip = 0x400500;                                         @401210
+  a0->sp = 0x7ffff000;                                       @40121b
+  return;                                                    @401240
+}
+types: struct State { 0: regs: i32[8]; 32: flags: u8; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+
+fn#c3 sub_401241(a0#w13: ptr#d1 State, a1#w14: i32, a2#w15: i32) -> void
+{
+  let v66#w16: i32 = (a0->regs[a2] + a0->regs[a1]);          @40126a
+  let v67#w26: i32 = v66;                                    @401272
+  a0->flags = (u8)((u32)(a0->flags & 0xfffffffe) | (((u32)(v66 >> 32) & 1) & 1)); @401292
+  a0->flags = (u8)((u32)(a0->flags & 0xfffffffd) | (u32)(((u32)((a0 & 0xffffffffffffff00) | (u64)(v67 == 0)) & 1) * 2)); @4012af
+  a0->flags = (u8)((u32)(a0->flags & 0xfffffffb) | (u32)((((v67 >> 31) & 1) & 1) * 4)); @4012d2
+  a0->flags = (a0->flags & 0xfffffff7);                      @4012e0
+  a0->regs[a1] = v67;                                        @4012ed
+  a0->ip = (a0->ip + 4);                                     @4012fe
+  return;                                                    @401303
+}
+types: struct State { 0: regs: i32[8]; 32: flags: u8; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+
+fn#c4 sub_401304(a0#w58: ptr#d1 State, a1#w59: i32) -> void
+{
+  let v30#w60: u16 = load[2,?](&a0->regs[a1] + 0);           @40131a
+  store[2](&a0->regs[a1] + 0) = load[2,?](&a0->regs[a1] + 2); @401331
+  store[2](&a0->regs[a1] + 2) = v30;                         @401340
+  a0->ip = (a0->ip + 4);                                     @401353
+  return;                                                    @401358
+}
+types: struct State { 0: regs: i32[8]; 32: flags: u8; 36: ip: i32; 40: sp: i32; 44: name: i8[12] } size 56
+
+fn#c5 sub_401359() -> i32
+{
+  store[4](&stack[-48] + 0) = 0xf8eded18;                    @401366
+  let v36#w79: u16 = (u64)load[2,?](&stack[-46] + 0);        @401396
+  let v38#w81: u16 = ((v36 & 0xffffffffffff0000) | (((v36 & 0xffff) >> 7) & 0xffff)); @40139a
+  printf(0x402048, load[4,?](&stack[-48] + 0), load[4,?](&stack[-48] + 0), (u64)(v262 >> 7), ((((v38 & 0xffffffffffff00ff) | (((v38 >> 8) & 255) * 256)) & 0xffffffff) & 0xffffffff), (load[4,?](&stack[-48] + 0) & 0x7fffff), (u64)v261, (u64)load[1,?](&stack[-46] + 0), (u64)load[1,?](&stack[-47] + 0), (u64)load[1,?](&stack[-48] + 0)); @4013cd
+  let v269#w99: u8 = (v268 & 127);                           @4013dd
+  let v65#w102: u16 = (u64)load[2,?](&stack[-46] + 0);       @4013e0
+  let v67#w103: u16 = ((v65 & 0xffffffffffff0000) | (((v65 & 0xffff) >> 7) & 0xffff)); @4013e4
+  let v74#w109: u16 = (u64)load[2,?](&stack[-46] + 0);       @4013f6
+  store[2](&stack[-46] + 0) = (u16)((u32)((v74 & 0xffffffffffff0000) | (u64)((u16)v74 & 0x807f)) | (u32)(((u32)((v67 & 0xffffffffffff00ff) | (((v67 >> 8) & 255) * 256)) + 1) * 128)); @401400
+  printf(0x40208e, load[4,?](&stack[-48] + 0), load[4,?](&stack[-48] + 0)); @401416
+  let v271#w124: u64 = 0xfffee2461895db7d;                   @401425
+  printf(0x4020a8, v271, v271, load[4,?](&stack[-56] + 0), load[4,?](&stack[-52] + 0), (u64)load[1,?](&stack[-49] + 0), (u64)load[1,?](&stack[-50] + 0), (u64)load[1,?](&stack[-51] + 0), (u64)load[1,?](&stack[-52] + 0), (u64)load[1,?](&stack[-53] + 0), (u64)load[1,?](&stack[-54] + 0), (u64)load[1,?](&stack[-55] + 0), (u64)load[1,?](&stack[-56] + 0)); @401497
+  sub_4011bd(&stack[-120], 0x4020f3);                        @4014ac
+  sub_401156(0x4020fd, load[4,?](&stack[-120] + 0));         @4014bb
+  sub_401156(0x402100, load[4,?](&stack[-108] + 0));         @4014ca
+  sub_401241(&stack[-120], 0, 7);                            @4014e0
+  sub_401304(&stack[-120], 3);                               @4014f1
+  sub_401241(&stack[-120], 3, 3);                            @401507
+  sub_401156(0x402103, load[4,?](&stack[-120] + 0));         @401516
+  sub_401156(0x402107, load[4,?](&stack[-108] + 0));         @401525
+  let v175#w135: ?T111 = (u64)load[1,?](&stack[-88] + 0);    @401530
+  let v180#w137: ?T111 = (u64)load[1,?](&stack[-88] + 0);    @40153e
+  let v185#w138: ?T111 = (u64)load[1,?](&stack[-88] + 0);    @40154c
+  printf(0x402110, load[4,?](&stack[-88] + 0), (u64)(load[1,?](&stack[-88] + 0) & 1), ((u32)((v185 & 0xffffffffffffff00) | (((v185 & 255) >> 1) & 255)) & 1), ((u32)((v180 & 0xffffffffffffff00) | (((v180 & 255) >> 2) & 255)) & 1), ((u32)((v175 & 0xffffffffffffff00) | (((v175 & 255) >> 3) & 255)) & 1), load[4,?](&stack[-84] + 0), load[4,?](&stack[-80] + 0), &stack[-76]); @401584
+  let v254#w161: i32 = 0;                                    @40158d
+  while ((v254 <= 7)) {                                      @4015ab
+    store[1]((&stack[-119] + (v254 * 4)) + 0) = (u8)(v254 - 96); @40159f
+    v254 = (v254 + 1);                                       @4015a3
+  }
+  printf(0x402149);                                          @4015b7
+  let v256#w170: i32 = 0;                                    @4015bc
+  while ((v256 <= 7)) {                                      @4015e5
+    printf(0x40215d, load[4,?]((&stack[-120] + (v256 * 4)) + 0)); @4015d8
+    v256 = (v256 + 1);                                       @4015dd
+  }
+  putchar(10);                                               @4015ec
+  return 0;                                                  @401600
+}
+holes: ?T111 :: [1/4,1/4,int]

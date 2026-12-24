@@ -1,0 +1,443 @@
+# 14_array_of_structs.stripped re-typed by 14_array_of_structs.stripped-20261219-001251.sqlite
+
+## claims
+a1: declare struct Elem { 0: f0: i32; 4: f1: i32; 8: f2: i32; 12: f3: i32; 16: f4: i32; 20: f5: i32; 24: f6: i32; 28: f7: i32; 32: f8: i32; 36: f9: i16; 38: f10: i8; 39: f11: i8 } size 40
+a2: declare struct Stats { 0: s0: i64; 8: s1: i64; 16: s2: i64; 24: s3: i64; 32: s4: i64; 40: s5: i64; 48: s6: i64; 56: s7: i64; 64: s8: i64; 72: s9: i64; 80: s10: i64; 88: s11: i64; 96: s12: i64; 104: s13: i64; 112: s14: i64; 120: s15: i64; 128: s16: i64 } size 136
+a3: ?T1 = Elem
+a4: ?T4 = Elem
+a5: ?T196 = Elem
+a6: ?T190 = Stats
+a7: ?T354 = Stats
+a8: ?T2 = i64
+a9: ?T3 = i64
+a10: ?T75 = i64
+a11: ?T77 = i64
+a12: ?T76 = i32[100]
+a13: ?T120 = i32
+a14: ?T121 = i32
+a15: ?T122 = i32
+a16: ?T123 = i32
+a17: ?T141 = i32
+a18: ?T161 = i32
+a19: ?T332 = i64
+a20: ?T333 = ptr i8
+a21: ?T334 = i64
+a22: ?T337 = ptr i8
+a23: ?T355 = ptr i8
+a24: ?T191 = i64
+a25: ?T192 = i64
+a26: ?T195 = i64
+a27: ?T198 = i64
+a28: ?T209 = i32
+a29: ?T210 = u8
+a30: ?T223 = i64
+a31: ?T225 = i64
+a32: ?T230 = i64
+a33: ?T234 = i64
+a34: ?T238 = i64
+a35: ?T242 = i64
+a36: ?T245 = i64
+a37: ?T249 = i64
+a38: ?T252 = i64
+a39: ?T256 = i64
+a40: ?T259 = i64
+a41: ?T264 = i64
+a42: ?T266 = i64
+a43: ?T269 = i64
+a44: ?T272 = i64
+a45: ?T275 = i64
+a46: ?T279 = i64
+a47: ?T301 = i64
+a48: ?T306 = i32
+a49: ?T307 = i64
+a50: ?T318 = i64
+a51 (retracted): ?T358 = i64
+a52 (retracted): ?T193 = i64
+a53: ?T193 = Stats
+a54 (retracted): ?T358 = Stats
+a55: ?T356 = i64
+a56: ?T357 = i64
+a57: ?T359 = i64
+a58: ?T361 = i64
+a59: ?T363 = i64
+a60: ?T365 = i64
+a61: ?T367 = i64
+a62: ?T369 = i64
+a63: ?T371 = i64
+a64: ?T373 = i64
+a65: ?T375 = i64
+a66: ?T377 = i64
+a67: ?T379 = i64
+a68: ?T381 = i64
+a69: ?T383 = i64
+a70: ?T385 = i64
+a71: ?T387 = i64
+a72: ?T389 = i64
+a73: ?T390 = i64
+a74: ?T391 = i64
+a75: ?T392 = i64
+a76: ?T393 = i64
+a77: ?T394 = i64
+a78: ?T395 = i64
+a79: ?T396 = i64
+a80: ?T397 = i64
+a81: ?T398 = i64
+a82: ?T399 = i64
+a83: ?T400 = i64
+a84: ?T401 = i64
+a85: ?T402 = i64
+a86: ?T403 = i64
+a87: ?T404 = i64
+a88: ?T405 = i64
+a89: ?T406 = i32
+a90: ?T408 = i32
+a91: ?T431 = i32
+a92: type(ret of c8) = i32
+a93 (retracted): ?T358 = i64
+a94 (retracted): ?T358 = Stats
+a95: ?T212 = i32
+a96: ?T263 = i64
+a97 (retracted): ?T358 = ptr Stats
+a98: ?T360 = i64
+a99: ?T309 = i64
+a100: ?T303 = i64
+a101: ?T320 = i64
+a102 (retracted): ?T331 = i64
+a103: ?T331 = i8[48]
+a104 (retracted): arity c5 = 2
+a105: ?T280 = i64
+a106: ?T281 = i64
+a107: ?T282 = i64
+a108: ?T283 = i64
+a109: ?T284 = i64
+a110: ?T285 = i64
+a111: ?T286 = i64
+a112: ?T287 = i64
+a113: ?T288 = i64
+a114: ?T289 = i64
+a115: ?T290 = i64
+a116: ?T291 = i64
+a117: ?T292 = i64
+a118: ?T293 = i64
+a119: ?T294 = i64
+a120: ?T295 = i64
+a121: ?T296 = i64
+a122: ?T297 = i64
+a123: ?T298 = i64
+a124: ?T299 = i64
+a125: ?T300 = i64
+a126: ?T265 = i64
+a127: ?T267 = i64
+a128: ?T268 = i64
+a129: ?T270 = i64
+a130: ?T271 = i64
+a131: ?T273 = i64
+a132: ?T274 = i64
+a133: ?T276 = i64
+a134: ?T277 = i64
+a135: ?T278 = i64
+a136 (retracted): ?T407 = i32
+a137 (retracted): ?T407 = i32[100]
+a138: ?T407 = i32
+a139: ?T386 = i64
+a140: ?T429 = Elem[12]
+a141: ?T358 = i64
+a142: ?T362 = i64
+a143: ?T364 = i64
+a144: ?T366 = i64
+a145: ?T368 = i64
+a146: ?T370 = i64
+a147: ?T372 = i64
+a148: ?T374 = i64
+a149: ?T376 = i64
+a150: ?T378 = i64
+a151: ?T380 = i64
+a152: ?T382 = i64
+a153: ?T384 = i64
+a154: ?T388 = i64
+
+## nogoods
+n1 {a104} [S-Clash-Arity] code web of sub_401b19 takes >= 23 parameters (live-in registers) but the claim says 2 — witness 401b19: push rbp
+
+fn#c1 sub_401166(a0#w1: ptr#d1 Elem, a1#w2: i64) -> void
+{
+  let v151#w3: i64 = 0;                                      @401172
+  while ((v151 < a1)) {                                      @40137a
+    let v157#w4: ptr#d2 Elem = &a0[v151];                    @40119b
+    v157->f8 = (u32)((v151 & 0xffffffff) + 500);             @4011ad
+    v157->f0 = ((u32)v151 * 1500);                           @4011be
+    v157->f1 = (((u32)v151 & 3) * 2000);                     @4011d1
+    v157->f2 = ((u32)((v151 * v151) - ((((((v151 * v151) * 3) / 7) + ((v151 * v151) / 7)) >> 2) * 7)) * 1000); @401219
+    v157->f3 = (((u32)(v151 % 3) * 0xfffffc18) + 500);       @401255
+    v157->f4 = ((u32)(v151 % 5) * 250);                      @40128d
+    v157->f5 = ((((u32)v151 & 1) * 1000) - 750);             @4012a7
+    v157->f6 = (((u32)(v151 % 6) * 500) + 1000);             @4012e6
+    if ((((u32)v151 & 1) == 0)) {                            @4012f3
+      let v11#w44: i32 = 0xfffffc18;                         @4012fc
+    } else {
+      v11 = 1000;                                            @4012f5
+    }
+    v157->f7 = v11;                                          @401305
+    v157->f9 = (u16)((((v151 & 0xffffffffffff00ff) | ((u64)((u8)(v151 >> 8) | 1) * 256)) & 0xffffffff) & 0xffffffff); @401315
+    v157->f10 = (u8)((u32)v151 & 3);                         @401326
+    v157->f11 = (u8)(((((v151 - (((((v151 * 3) / 7) + (v151 / 7)) >> 2) * 7)) & 0xffffffffffffff00) | (u64)((v151 - (((((v151 * 3) / 7) + (v151 / 7)) >> 2) * 7)) != 6)) & 0xffffffff) & 0xffffffff); @40136a
+    v151 = (v151 + 1);                                       @40136d
+  }
+  return;                                                    @401383
+}
+types: struct Elem { 0: f0: i32; 4: f1: i32; 8: f2: i32; 12: f3: i32; 16: f4: i32; 20: f5: i32; 24: f6: i32; 28: f7: i32; 32: f8: i32; 36: f9: i16; 38: f10: i8; 39: f11: i8 } size 40
+
+fn#c2 sub_401384(a0#w76: ptr#d1 Elem, a1#w77: i64, a2#w78: ptr#d3 i32[100]) -> void
+{
+ L_401384:
+  memset(a2, 0, 400);                                        @4013a9
+ L_4013ae:
+  let v164#w79: i64 = 0;                                     @4013ae
+  goto L_401576;                                             @4013b6
+ L_4013bb:
+  (*a2)[v158] = a0[v158].f0;                                 @4013e1
+  (*a2)[(v158 + 12)] = a0[v158].f1;                          @40140f
+  (*a2)[(v158 + 24)] = a0[v158].f2;                          @40143d
+  (*a2)[(v158 + 36)] = a0[v158].f3;                          @40146b
+  (*a2)[(v158 + 48)] = a0[v158].f4;                          @401499
+  (*a2)[(v158 + 60)] = a0[v158].f5;                          @4014c7
+  (*a2)[(v158 + 72)] = a0[v158].f6;                          @4014f5
+  goto L_401517;                                             @401514
+ L_401517:
+  (*a2)[(v158 + 84)] = a0[v158].f8;                          @401523
+  store[1]((v158 + a2) + 384) = a0[v158].f10;                @401558
+  (*a2)[99] = ((*a2)[99] + 1);                               @40156b
+  let v165#w79: i64 = (v158 + 1);                            @401571
+  goto L_401576;                                             @401571
+ L_401576:
+  let v158#w79: i64 = φ(L_4013ae: v164, L_401517: v165);     @401576
+  if ((v158 < a1)) goto L_401580 else goto L_40158b;         @40157e
+ L_401580:
+  if ((v158 <= 11)) goto L_4013bb else goto L_40158b;        @401585
+ L_40158b:
+  return;                                                    @40158d
+}
+types: struct Elem { 0: f0: i32; 4: f1: i32; 8: f2: i32; 12: f3: i32; 16: f4: i32; 20: f5: i32; 24: f6: i32; 28: f7: i32; 32: f8: i32; 36: f9: i16; 38: f10: i8; 39: f11: i8 } size 40
+
+fn#c3 sub_40158e(a0#w141: ptr#d3 i32[100], a1#w142: i32) -> void
+{
+ L_40158e:
+  let v110#w143: i32 = 0;                                    @401599
+  goto L_4016b7;                                             @4015a0
+ L_4015a5:
+  let v28#w144: i32 = (a1 * (*a0)[(v106 + 36)]);             @4015bd
+  (*a0)[v106] = (u32)((*a0)[v106] + ((((((((v28 * 0x10624dd3) >> 32) & 0xffffffff) & 0xffffffff) >>s 6) & 0xffffffff) - (v28 >>s 31)) & 0xffffffff)); @4015e4
+  let v48#w166: i32 = (a1 * (*a0)[(v106 + 48)]);             @401603
+  (*a0)[(v106 + 12)] = (u32)((*a0)[(v106 + 12)] + ((((((((v48 * 0x10624dd3) >> 32) & 0xffffffff) & 0xffffffff) >>s 6) & 0xffffffff) - (v48 >>s 31)) & 0xffffffff)); @40162e
+  let v69#w190: i32 = (a1 * (*a0)[(v106 + 60)]);             @40164d
+  (*a0)[(v106 + 24)] = (u32)((*a0)[(v106 + 24)] + ((((((((v69 * 0x10624dd3) >> 32) & 0xffffffff) & 0xffffffff) >>s 6) & 0xffffffff) - (v69 >>s 31)) & 0xffffffff)); @401678
+  (*a0)[(v106 + 48)] = (u32)((*a0)[(v106 + 48)] - (⟨(Conv(64->s32, ((((vvar_1 * 0x2652<32>) >>a 0x1f<8>) CONCAT (vvar_1 * 0x2652<32>)) Mod (signed) Conv(32->64, Load(addr=(vvar_0 + (Conv(32->64, (vvar_106{stack -12} + 0x48<32>)) * 0x4<64>)), size=4, endness=Iend_LE)))) CONCAT Conv(64->s32, ((((vvar_1 * 0x2652<32>) >>a 0x1f<8>) CONCAT (vvar_1 * 0x2652<32>)) Div (signed) Conv(32->64, Load(addr=(vvar_0 + (Conv(32->64, (vvar_106{stack -12} + 0x48<32>)) * 0x4<64>)), size=4, endness=Iend_LE)))))⟩ & 0xffffffff)); @4016b0
+  let v111#w143: i32 = (v106 + 1);                           @4016b3
+  goto L_4016b7;                                             @4016b3
+ L_4016b7:
+  let v106#w143: i32 = φ(L_40158e: v110, L_4015a5: v111);    @4016b7
+  let v17#w226: i32 = (*a0)[99];                             @4016bb
+  if ((v106 < v17)) goto L_4015a5 else goto L_4016ca;        @4016c4
+ L_4016ca:
+  return;                                                    @4016cd
+}
+
+fn#c4 sub_4016ce(a0#w227: ptr#d33 Stats, a1#w228: ptr#d1 Elem, a2#w229: i64) -> void
+{
+  let v269#w230: i64 = 0;                                    @4016ef
+  memset(&stack[-200], 0, 136);                              @40170b
+  let v270#w232: i32 = 0x7fffffff;                           @401710
+  let v271#w233: i32 = 0x80000000;                           @40171a
+  let v283#w234: i64 = 0;                                    @401724
+  while ((v283 < a2)) {                                      @4019e5
+    let v308#w235: ptr#d35 Elem = &a1[v283];                 @401750
+    let v309#w238: i64 = ((v308->f5 * v308->f5) + ((v308->f3 * v308->f3) + (v308->f4 * v308->f4))); @4017a2
+    if ((v308->f11 != 0)) {                                  @4017b0
+      let v272#w250: i32 = (v272 + 1);                       @4017bc
+      let v84#w252: u8 = (u32)(v308->f10 & 3);               @4017ca
+      store[4]((&stack[-196] + ((v84 + 16) * 4)) + 0) = (load[4,?]((&stack[-196] + ((v84 + 16) * 4)) + 0) + 1); @4017e4
+      let v96#w268: i64 = (v309 * v308->f6);                 @401800
+      let v273#w271: i64 = (((u64)(⟨(vvar_96{reg 24} Mull (signed) 0x431bde82d7b634db<64>)⟩ >>s 83) - (v96 >>s 63)) + v273); @401827
+      v269 = (v269 + v308->f6);                              @401837
+      let v294#w278: i64 = ((v308->f6 * v308->f0) + v294);   @40185b
+      let v295#w283: i64 = ((v308->f6 * v308->f1) + v295);   @401883
+      let v296#w288: i64 = ((v308->f6 * v308->f2) + v296);   @4018ab
+      let v145#w293: i64 = (v308->f3 * v308->f6);            @4018cf
+      let v277#w297: i64 = (((u64)(⟨(vvar_145{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v145 >>s 63)) + v277); @4018f7
+      let v164#w302: i64 = (v308->f4 * v308->f6);            @40191b
+      let v278#w306: i64 = (((u64)(⟨(vvar_164{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v164 >>s 63)) + v278); @401943
+      let v186#w311: i64 = (v308->f5 * v308->f6);            @401967
+      let v279#w315: i64 = (((u64)(⟨(vvar_186{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v186 >>s 63)) + v279); @40198f
+      if ((v308->f6 < v270)) {                               @4019a5
+        v270 = v308->f6;                                     @4019ae
+      }
+      if ((v308->f6 > v271)) {                               @4019c3
+        v271 = v308->f6;                                     @4019cc
+      }
+    }
+    v283 = (v283 + 1);                                       @4019d5
+  }
+  if ((v269 > 0)) {                                          @4019f0
+    v294 = (u64)⟨(Conv(128->s64, (((vvar_288{stack -192} >>a 0x3f<8>) CONCAT vvar_288{stack -192}) Mod (signed) Conv(64->s128, vvar_280{stack -32}))) CONCAT Conv(128->s64, (((vvar_288{stack -192} >>a 0x3f<8>) CONCAT vvar_288{stack -192}) Div (signed) Conv(64->s128, vvar_280{stack -32}))))⟩; @4019ff
+    v295 = (u64)⟨(Conv(128->s64, (((vvar_289{stack -184} >>a 0x3f<8>) CONCAT vvar_289{stack -184}) Mod (signed) Conv(64->s128, vvar_280{stack -32}))) CONCAT Conv(128->s64, (((vvar_289{stack -184} >>a 0x3f<8>) CONCAT vvar_289{stack -184}) Div (signed) Conv(64->s128, vvar_280{stack -32}))))⟩; @401a13
+    v296 = (u64)⟨(Conv(128->s64, (((vvar_290{stack -176} >>a 0x3f<8>) CONCAT vvar_290{stack -176}) Mod (signed) Conv(64->s128, vvar_280{stack -32}))) CONCAT Conv(128->s64, (((vvar_290{stack -176} >>a 0x3f<8>) CONCAT vvar_290{stack -176}) Div (signed) Conv(64->s128, vvar_280{stack -32}))))⟩; @401a27
+  }
+  snprintf(&stack[-116], 48, 0x403008, v272, v269, v273);    @401a5e
+  a0->s0 = v273;                                             @401a78
+  a0->s1 = v294;                                             @401a7b
+  a0->s2 = v295;                                             @401a8d
+  a0->s3 = v296;                                             @401a91
+  a0->s4 = v277;                                             @401aa3
+  a0->s5 = v278;                                             @401aa7
+  let v252#w324: i64 = load[8,?](&stack[-144] + 0);          @401ab2
+  a0->s6 = v279;                                             @401ab9
+  a0->s7 = v252;                                             @401abd
+  let v254#w326: i64 = load[8,?](&stack[-128] + 0);          @401ac5
+  a0->s8 = load[8,?](&stack[-136] + 0);                      @401ac9
+  a0->s9 = v254;                                             @401acd
+  let v256#w329: i64 = load[8,?](&stack[-112] + 0);          @401ad5
+  a0->s10 = load[8,?](&stack[-120] + 0);                     @401ad9
+  a0->s11 = v256;                                            @401add
+  let v258#w332: i64 = load[8,?](&stack[-96] + 0);           @401ae5
+  a0->s12 = load[8,?](&stack[-104] + 0);                     @401ae9
+  a0->s13 = v258;                                            @401aed
+  let v260#w335: i64 = load[8,?](&stack[-80] + 0);           @401af5
+  a0->s14 = load[8,?](&stack[-88] + 0);                      @401af9
+  a0->s15 = v260;                                            @401afd
+  a0->s16 = load[8,?](&stack[-72] + 0);                      @401b05
+  return;                                                    @401b18
+}
+types: struct Elem { 0: f0: i32; 4: f1: i32; 8: f2: i32; 12: f3: i32; 16: f4: i32; 20: f5: i32; 24: f6: i32; 28: f7: i32; 32: f8: i32; 36: f9: i16; 38: f10: i8; 39: f11: i8 } size 40
+       struct Stats { 0: s0: i64; 8: s1: i64; 16: s2: i64; 24: s3: i64; 32: s4: i64; 40: s5: i64; 48: s6: i64; 56: s7: i64; 64: s8: i64; 72: s9: i64; 80: s10: i64; 88: s11: i64; 96: s12: i64; 104: s13: i64; 112: s14: i64; 120: s15: i64; 128: s16: i64 } size 136
+
+fn#c5 sub_401b19(a0#w339: ptr#d33 Stats, a1#w340: i64, a2#w341: i64, a3#w342: i64, a4#w343: i64, a5#w344: i64, a6#w345: i64, a7#w346: i64, a8#w347: i64, a9#w348: i64, a10#w349: i64, a11#w350: i64, a12#w351: i64, a13#w352: i64, a14#w353: i64, a15#w354: i64, a16#w355: i64, a17#w356: i64, a18#w357: i64, a19#w358: i64, a20#w359: i64, a21#w360: i64, a22#w361: i64) -> void
+{
+  local stack_8: i64;                                        @stack[8]
+  local stack_16: i64;                                       @stack[16]
+  local stack_92: i8[48];                                    @stack[92]
+  let v134#w362: i64 = ((u64)(⟨((vvar_1 * vvar_6) Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - ((a1 * v6) >>s 63)); @401b57
+  let v129#w368: i32 = 0;                                    @401b5b
+  while ((v129 <= 2)) {                                      @401bf1
+    let v60#w369: i64 = (a1 * load[8,?]((&stack_16 + (v129 * 8)) + 0)); @401b76
+    store[8]((&stack_16 + (v129 * 8)) + 0) = ((u64)(⟨(vvar_60{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v60 >>s 63)); @401b9f
+    let v77#w383: i64 = (a1 * load[8,?]((&stack_8 + ((v129 + 4) * 8)) + 0)); @401bb7
+    store[8]((&stack_8 + ((v129 + 4) * 8)) + 0) = ((u64)(⟨(vvar_77{reg 24} Mull (signed) 0x20c49ba5e353f7cf<64>)⟩ >>s 71) - (v77 >>s 63)); @401be4
+    v129 = (v129 + 1);                                       @401be9
+  }
+  snprintf(&stack_92, 48, 0x403023, a1, v134);               @401c1b
+  a0->s0 = v134;                                             @401c2c
+  a0->s1 = v7;                                               @401c2f
+  a0->s2 = v8;                                               @401c3b
+  a0->s3 = v9;                                               @401c3f
+  a0->s4 = v10;                                              @401c4b
+  a0->s5 = v11;                                              @401c4f
+  a0->s6 = v12;                                              @401c5b
+  a0->s7 = v13;                                              @401c5f
+  a0->s8 = v14;                                              @401c6b
+  a0->s9 = v15;                                              @401c6f
+  a0->s10 = v16;                                             @401c7b
+  a0->s11 = v17;                                             @401c7f
+  a0->s12 = v18;                                             @401c8b
+  a0->s13 = v19;                                             @401c8f
+  a0->s14 = v20;                                             @401ca1
+  a0->s15 = v21;                                             @401ca5
+  a0->s16 = v22;                                             @401cb0
+  return;                                                    @401cc0
+}
+types: struct Stats { 0: s0: i64; 8: s1: i64; 16: s2: i64; 24: s3: i64; 32: s4: i64; 40: s5: i64; 48: s6: i64; 56: s7: i64; 64: s8: i64; 72: s9: i64; 80: s10: i64; 88: s11: i64; 96: s12: i64; 104: s13: i64; 112: s14: i64; 120: s15: i64; 128: s16: i64 } size 136
+
+fn#c6 sub_401d40(a0#w401: ptr#d1 Elem, a1#w402: i64, a2#w403: ptr#d91 i8) -> void
+{
+  puts(a2);                                                  @401d5c
+  let v151#w404: i64 = 0;                                    @401d61
+  while ((v151 < a1)) {                                      @401ecd
+    if ((a0[v151].f11 == 0)) {                               @401d90
+      let v18#w408: ptr#d91 i8 = 0x403039;                   @401d99
+    } else {
+      v18 = 0x403038;                                        @401d92
+    }
+    printf(0x403040, a0[v151].f8, (u64)a0[v151].f10, a0[v151].f6, a0[v151].f7, a0[v151].f0, a0[v151].f1, a0[v151].f2, (u64)a0[v151].f9); @401eb7
+    v151 = (v151 + 1);                                       @401ec0
+  }
+  return;                                                    @401eda
+}
+types: struct Elem { 0: f0: i32; 4: f1: i32; 8: f2: i32; 12: f3: i32; 16: f4: i32; 20: f5: i32; 24: f6: i32; 28: f7: i32; 32: f8: i32; 36: f9: i16; 38: f10: i8; 39: f11: i8 } size 40
+
+fn#c7 sub_401edb(a0#w433: ptr#d66 Stats, a1#w434: ptr#d91 i8) -> void
+{
+  printf(0x403080, a1, a0->s0, a0->s1, a0->s2, a0->s3, a0->s4, a0->s5, a0->s6); @401f3e
+  return;                                                    @401fa4
+}
+types: struct Stats { 0: s0: i64; 8: s1: i64; 16: s2: i64; 24: s3: i64; 32: s4: i64; 40: s5: i64; 48: s6: i64; 56: s7: i64; 64: s8: i64; 72: s9: i64; 80: s10: i64; 88: s11: i64; 96: s12: i64; 104: s13: i64; 112: s14: i64; 120: s15: i64; 128: s16: i64 } size 136
+
+fn#c8 sub_401fa5() -> i32
+{
+  local local_1672: Stats;                                   @stack[-1672]
+  local local_1528: Stats;                                   @stack[-1528]
+  local local_504: Elem;                                     @stack[-504]
+  sub_401166(&local_504, 12);                                @401fbf
+  sub_401d40(&local_504, 12, 0x4030ea);                      @401fd8
+  sub_4016ce(&stack[-1816], &local_504, 12, &local_504);     @401ff6
+  let v219#w437: i64 = load[8,?](&stack[-1816] + 0);         @402009
+  let v220#w438: i64 = load[8,?](&stack[-1808] + 0);         @402010
+  let v221#w440: i64 = load[8,?](&stack[-1800] + 0);         @402025
+  let v222#w442: i64 = load[8,?](&stack[-1792] + 0);         @40202c
+  let v223#w444: i64 = load[8,?](&stack[-1784] + 0);         @402041
+  let v224#w446: i64 = load[8,?](&stack[-1776] + 0);         @402048
+  let v225#w448: i64 = load[8,?](&stack[-1768] + 0);         @40205d
+  let v226#w450: i64 = load[8,?](&stack[-1760] + 0);         @402064
+  let v227#w452: i64 = load[8,?](&stack[-1752] + 0);         @402079
+  let v228#w454: i64 = load[8,?](&stack[-1744] + 0);         @402080
+  let v229#w456: i64 = load[8,?](&stack[-1736] + 0);         @402095
+  let v230#w458: i64 = load[8,?](&stack[-1728] + 0);         @40209c
+  let v231#w460: i64 = load[8,?](&stack[-1720] + 0);         @4020b1
+  let v232#w462: i64 = load[8,?](&stack[-1712] + 0);         @4020b8
+  let v233#w464: i64 = load[8,?](&stack[-1704] + 0);         @4020cd
+  let v234#w466: i64 = load[8,?](&stack[-1696] + 0);         @4020d4
+  let v235#w468: i64 = load[8,?](&stack[-1688] + 0);         @4020e2
+  sub_401edb(&local_1528, 0x4030f7, v234);                   @4020f8
+  sub_401b19(&stack[-1816], 2500);                           @402176
+  let v255#w471: i64 = load[8,?](&stack[-1816] + 0);         @402190
+  let v256#w472: i64 = load[8,?](&stack[-1808] + 0);         @402197
+  let v257#w473: i64 = load[8,?](&stack[-1800] + 0);         @4021ac
+  let v258#w474: i64 = load[8,?](&stack[-1792] + 0);         @4021b3
+  let v259#w475: i64 = load[8,?](&stack[-1784] + 0);         @4021c8
+  let v260#w476: i64 = load[8,?](&stack[-1776] + 0);         @4021cf
+  let v261#w477: i64 = load[8,?](&stack[-1768] + 0);         @4021e4
+  let v262#w478: i64 = load[8,?](&stack[-1760] + 0);         @4021eb
+  let v263#w479: i64 = load[8,?](&stack[-1752] + 0);         @402200
+  let v264#w480: i64 = load[8,?](&stack[-1744] + 0);         @402207
+  let v265#w481: i64 = load[8,?](&stack[-1736] + 0);         @40221c
+  let v266#w482: i64 = load[8,?](&stack[-1728] + 0);         @402223
+  let v267#w483: i64 = load[8,?](&stack[-1720] + 0);         @402238
+  let v268#w484: i64 = load[8,?](&stack[-1712] + 0);         @40223f
+  let v269#w485: i64 = load[8,?](&stack[-1704] + 0);         @402254
+  let v270#w486: i64 = load[8,?](&stack[-1696] + 0);         @40225b
+  let v271#w487: i64 = load[8,?](&stack[-1688] + 0);         @402269
+  sub_401edb(&local_1672, 0x4030fd, v270);                   @40227f
+  sub_401384(&local_504, 12, &stack[-1384]);                 @40229a
+  let v211#w490: i32 = 0;                                    @40229f
+  while ((v211 <= 2)) {                                      @4022c4
+    sub_40158e(&stack[-1384], 100);                          @4022b7
+    v211 = (v211 + 1);                                       @4022bc
+  }
+  printf(0x403108, load[4,?](&stack[-988] + 0));             @4022d8
+  let v214#w493: i32 = 0;                                    @4022dd
+  while ((v214 < load[4,?](&stack[-988] + 0))) {             @402364
+    printf(0x403128, load[4,?]((&stack[-1384] + ((v214 + 84) * 4)) + 0), load[4,?]((&stack[-1384] + (v214 * 4)) + 0), load[4,?]((&stack[-1384] + ((v214 + 12) * 4)) + 0), load[4,?]((&stack[-1384] + ((v214 + 24) * 4)) + 0), load[4,?]((&stack[-1384] + ((v214 + 48) * 4)) + 0), (u64)load[1,?]((&stack[-1000] + v214) + 0)); @40234e
+    v214 = (v214 + 3);                                       @402357
+  }
+  let v20#w523: ptr#d1 Elem = &stack[-984];                  @402366
+  let v19#w525: ptr#d1 Elem = &local_504;                    @40236d
+  let v21#w526: i32 = 60;                                    @402374
+  if ((v21 == 0)) goto L_402382 else goto L_40237f;          @40237f
+  v21 = (v21 - 1);                                           @40237f
+  store[8](v20 + 0) = load[8,?](v19 + 0);                    @40237f
+  v20 = &v20->f2;                                            @40237f
+  v19 = &v19->f2;                                            @40237f
+  qsort(&stack[-984], 12, 40, 0x401cc1);                     @40239b
+  sub_401d40(&stack[-984], 12, 0x403155);                    @4023b4
+  return 0;                                                  @4023bf
+}
+types: struct Elem { 0: f0: i32; 4: f1: i32; 8: f2: i32; 12: f3: i32; 16: f4: i32; 20: f5: i32; 24: f6: i32; 28: f7: i32; 32: f8: i32; 36: f9: i16; 38: f10: i8; 39: f11: i8 } size 40
+       struct Stats { 0: s0: i64; 8: s1: i64; 16: s2: i64; 24: s3: i64; 32: s4: i64; 40: s5: i64; 48: s6: i64; 56: s7: i64; 64: s8: i64; 72: s9: i64; 80: s10: i64; 88: s11: i64; 96: s12: i64; 104: s13: i64; 112: s14: i64; 120: s15: i64; 128: s16: i64 } size 136

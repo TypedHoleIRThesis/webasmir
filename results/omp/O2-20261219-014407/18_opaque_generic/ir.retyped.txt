@@ -1,0 +1,296 @@
+# 18_opaque_generic.stripped re-typed by 18_opaque_generic.stripped-20261219-021310.sqlite
+
+## claims
+a1: ?T4 = u64
+a2: ?T5 = i32
+a3: ?T6 = i32
+a4: ?T8 = u32
+a5: ?T9 = i32
+a6: ?T10 = u16
+a7: ?T12 = u64
+a8: ?T15 = u64
+a9: ?T18 = i32
+a10: ?T19 = u16
+a11: ?T27 = u32
+a12: ?T34 = u32
+a13: ?T37 = u32
+a14: ?T43 = u32
+a15: ?T45 = u8
+a16: ?T55 = u16
+a17: ?T58 = u8
+a18: ?T61 = u8
+a19: ?T64 = i32
+a20: ?T65 = u32
+a21: ?T67 = u64
+a22: ?T75 = u64
+a23: ?T78 = u64
+a24: ?T79 = u64
+a25: ?T83 = u64
+a26: ?T84 = u64
+a27: ?T85 = u64
+a28: ?T89 = u64
+a29: ?T91 = u64
+a30: ?T92 = u64
+a31: ?T98 = ptr u8
+a32: ?T3 = u8
+a33: ?T93 = u8
+a34: ?T7 = u8
+a35: ?T66 = u8
+a36: declare struct Tag4 { 0: code: u16; 3: flags: u8 } size 4
+a37: ?T70 = Tag4
+a38 (retracted): declare struct Small20 { 0: a: u32; 4: b: u32; 16: kind: u8 } size 20
+a39 (retracted): ?T71 = Small20
+a40 (retracted): declare struct Packed8 { 0: a: u16; 2: b: u16 } size 8
+a41 (retracted): ?T72 = Packed8
+a42: declare struct Str16 { 0: chunk: u64; 8: word: u32; 12: term: u8 } size 16
+a43: ?T69 = Str16
+a44 (retracted): declare struct Small20b { 0: raw: u64; 16: kind: u8 } size 20
+a45 (retracted): ?T71 = Small20b
+a46 (retracted): declare struct Packed8b { 0: raw: u64 } size 8
+a47 (retracted): ?T72 = Packed8b
+a48 (retracted): declare struct Small20c { 0: vals: u32[2]; 16: kind: u8 } size 20
+a49 (retracted): ?T71 = Small20c
+a50 (retracted): declare struct Packed8c { 0: vals: u16[4] } size 8
+a51 (retracted): ?T72 = Packed8c
+a52: ?T13 = u64[2]
+a53: ?T14 = u32[4]
+a54 (retracted): declare struct Small20d { 0: raw: u64; 0: a: u32; 4: b: u32; 16: kind: u8 } size 20
+a55 (retracted): ?T71 = Small20d
+a56 (retracted): declare struct Packed8d { 0: raw: u64; 0: a: u16; 2: b: u16 } size 8
+a57 (retracted): ?T72 = Packed8d
+a58: declare struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: cap: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: wraps: u64; 56: cb: u64; 64: ctx: ptr u8 } size 72
+a59: ?T1 = Ring
+a60: declare struct Arena { 0: data: ptr u8; 8: cap: u64; 16: used: u64; 24: high: u64; 32: count: u32 } size 40
+a61: ?T2 = Arena
+a62: type(ret of c1) = i32
+a63 (retracted): declare struct Pair32 { 0: lo: u32; 4: hi: u32 } size 8
+a64 (retracted): declare struct Small20e { 0: pair: Pair32; 16: kind: u8 } size 20
+a65 (retracted): ?T71 = Small20e
+a66 (retracted): declare struct U16Pair { 0: x: u16; 2: y: u16 } size 8
+a67 (retracted): declare struct Packed8e { 0: pair: U16Pair } size 8
+a68 (retracted): ?T72 = Packed8e
+a69 (retracted): declare struct Small20g { 16: kind: u8 } size 20
+a70 (retracted): ?T71 = Small20g
+a71: name c1 "main"
+a72: name c2 "ring_foreach"
+a73: name c3 "arena_alloc"
+a74: name c4 "ring_create"
+a75: name c5 "ring_push"
+
+## nogoods
+n1 {a38, a39} [S-Clash] u32 is [4,4,int] but the binary accesses 8 bytes — witness 4013e1: mov qword ptr [rcx], rdi
+n2 {a40, a41} [S-Clash] u16 is [2,2,int] but the binary accesses 8 bytes — witness 4013f2: mov qword ptr [r8], rdi
+n3 {a44, a45} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 40142e: mov eax, dword ptr [rcx]
+n4 {a44, a45} [S-Clash] struct Small20b: the binary accesses +4, which is inside field raw — witness 40142a: mov eax, dword ptr [rcx + 4]
+n5 {a46, a47} [S-Clash] u64 is [8,8,int] but the binary accesses 2 bytes — witness 401425: movzx eax, word ptr [r8]
+n6 {a46, a47} [S-Clash] struct Packed8b: the binary accesses +2, which is inside field raw — witness 40141f: movzx eax, word ptr [r8 + 2]
+n7 {a48, a49} [S-Clash] u32[2] is class agg but the binary uses it as int — witness 4013e1: mov qword ptr [rcx], rdi
+n8 {a48, a49} [S-Clash] struct Small20c: the binary accesses +4, which is inside field vals — witness 40142a: mov eax, dword ptr [rcx + 4]
+n9 {a50, a51} [S-Clash] u16[4] is class agg but the binary uses it as int — witness 4013f2: mov qword ptr [r8], rdi
+n10 {a50, a51} [S-Clash] struct Packed8c: the binary accesses +2, which is inside field vals — witness 40141f: movzx eax, word ptr [r8 + 2]
+n11 {a54} [K-Struct] struct Small20d: fields a and raw overlap — witness 
+n12 {a54} [K-Struct] struct Small20d: fields raw and b overlap — witness 
+n13 {a1, a11, a12, a13, a14, a20, a4, a42, a43, a54} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4011f4: and eax, 3; 401247: mov dword ptr [rsp + 0x24], edx; 401262: mov dword ptr [rsp + 0x28], ebx; 401277: mov dword ptr [rsp + 0x24], edx
+n14 {a1, a11, a12, a13, a14, a20, a4, a42, a43, a54, a55} [S-Clash] u64 is [8,8,int] but the binary accesses 4 bytes — witness 4011f4: and eax, 3; 401247: mov dword ptr [rsp + 0x24], edx; 401262: mov dword ptr [rsp + 0x28], ebx; 401277: mov dword ptr [rsp + 0x24], edx
+n15 {a56} [K-Struct] struct Packed8d: fields a and raw overlap — witness 
+n16 {a56} [K-Struct] struct Packed8d: fields raw and b overlap — witness 
+n17 {a1, a10, a16, a36, a37, a56} [S-Clash] u64 is [8,8,int] but the binary accesses 2 bytes — witness 40121b: mov word ptr [rsp + 0x20], ax; 4012ab: mov word ptr [rsp + 0x20], ax; 4013d4: mov word ptr [r9], dx; 40141a: movzx r9d, word ptr [r9]
+n18 {a1, a10, a16, a36, a37, a56, a57} [S-Clash] u64 is [8,8,int] but the binary accesses 2 bytes — witness 40121b: mov word ptr [rsp + 0x20], ax; 4012ab: mov word ptr [rsp + 0x20], ax; 4013d4: mov word ptr [r9], dx; 40141a: movzx r9d, word ptr [r9]
+n19 {a64, a65} [S-Clash] Pair32 is class agg but the binary uses it as int — witness 4013e1: mov qword ptr [rcx], rdi
+n20 {a67, a68} [S-Clash] U16Pair is class agg but the binary uses it as int — witness 4013f2: mov qword ptr [r8], rdi
+n21 {a69, a70} [S-Clash] struct Small20g: the binary accesses +0, which is padding (no field) — witness 4013e1: mov qword ptr [rcx], rdi; 40142e: mov eax, dword ptr [rcx]
+n22 {a69, a70} [S-Clash] struct Small20g: the binary accesses +4, which is padding (no field) — witness 40142a: mov eax, dword ptr [rcx + 4]
+
+fn#c1 main() -> i32
+{
+  local local_100: u8;                                       @stack[-100]
+  local local_96: u8;                                        @stack[-96]
+  let v106#w1: ptr#d1 Ring = ring_create(48, 5);             @4010f5
+  let v111#w2: ptr#d1 Ring = ring_create(4, 8);              @401107
+  let v113#w4: ptr#d2 Arena = calloc(1, 40);                 @40110a
+  if (v113 == null) {                                        @401112
+    exit(1);                                                 @40154f
+  } else {
+    let v121#w6: ptr#d3 u8 = calloc(1, 1024);                @401125
+    v113->data = v121;                                       @40112a
+    if (v121 == null) {                                      @401131
+      exit(1);                                               @40154f
+    } else {
+      let v12#w7: u64 = 0;                                   @40113c
+      v113->cap = 1024;                                      @401144
+      let v466#w8: i32 = 0;                                  @40114c
+      let v467#w9: i32 = 10;                                 @401154
+      v106->cb = 0x401800;                                   @40115c
+      v106->ctx = &local_100;                                @401164
+      do {
+        store[16](&stack[-88] + 0) = 0;                      @4011db
+        store[16](&stack[-72] + 0) = 0;                      @4011e8
+        let v469#w19: u64 = ((v12 * 17) + 0x1388);           @4011ed
+        let v147#w11: u32 = ((u32)v12 & 3);                  @4011f4
+        let v470#w24: i32 = 0;                               @4011f7
+        if ((v147 == 1)) {                                   @4011ff
+          let v432#w12: i32 = 2;                             @40125a
+          let v472#w42: u32 = (u32)v12;                      @401262
+          store[4](&stack[-72] + 0) = ((u32)v12 * 30);       @401266
+          let v473#w46: u32 = (u32)(((((v12 & 0xffffffff) - ((v12 * 4) & 0xffffffff)) & 0xffffffff) * 4) + 200); @401277
+          let v474#w53: u32 = -(u32)v12;                     @40127f
+          let v475#w56: u8 = (u8)(((v147 & 0xffffffff) << ((u8)(((v12 & 0xffffffff) - ((((v12 & 0xffffffff) / 3) * 3) & 0xffffffff)) & 0xffffffff) & 31)) & 0xffffffff); @401294
+        } else {
+          if ((v147 == 2)) {                                 @401204
+            v432 = 3;                                        @40120c
+            let v479#w25: u16 = ((u16)((((v12 & 0xffffffff) & 0xffffffff) * 16) & 0xffffffff) + 800); @40121b
+            store[2](&stack[-70] + 0) = (u16)(((v12 * 9) + 600) & 0xffffffff); @401227
+            let v480#w34: u32 = (((u32)((v12 & 0xffffffff) - ((((v12 & 0xffffffff) / 3) * 3) & 0xffffffff)) * 250) + 1000); @401247
+          } else {
+            if ((v147 == 0)) {                               @401172
+              v432 = 1;                                      @4012a3
+              let v484#w67: u16 = (u16)((v12 + 64) & 0xffffffff); @4012ab
+              let v485#w71: u8 = (u8)((u32)v12 & 7);         @4012b5
+              let v486#w75: u8 = (u8)((u32)v12 & 1);         @4012be
+            } else {
+              v432 = 4;                                      @401197
+              __snprintf_chk(&stack[-70], 24, 1, 24, 0x402084, (v12 & 0xffffffff)); @40119f
+              let v488#w15: u64 = strlen(&stack[-70]);       @4011ae
+            }
+          }
+        }
+        v12 = (v12 + 1);                                     @4011bb
+        ring_push(v106, &stack[-88]);                        @4011bf
+      } while ((v12 != 9));                                  @4011c8
+      __printf_chk(1, 0x4020e8, v106->count, v106->pushes, v106->wraps, v466); @4012ed
+      ring_foreach(v106, 0x401820, 0x40208f);                @4012ff
+      if ((v106->count != 0)) {                              @401309
+        do {
+          __memcpy_chk(&stack[-88], ((v106->elem_size * v106->head) + v106->data), v106->elem_size, 48); @4014a2
+          let v254#w96: u64 = v106->head;                    @4014a7
+          v106->count = (v106->count - 1);                   @4014ad
+          v106->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (vvar_254{reg 16} + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_106{reg 56} + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (vvar_254{reg 16} + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_106{reg 56} + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @4014cb
+          __printf_chk(1, 0x402092, v432, v469);             @4014d3
+        } while ((v106->count != 0));                        @4014dd
+      }
+      let v57#w79: i32 = 0;                                  @40130f
+      do {
+        let v283#w79: i32 = (v57 + 1);                       @401325
+        let v494#w81: u32 = (u32)(v57 * (v57 & 0xffffffff)); @401328
+        ring_push(v111, &stack[-92]);                        @40132c
+        v57 = v283;                                          @401318
+      } while ((v283 != 6));                                 @401334
+      ring_foreach(v111, 0x4016f0, &local_96);               @401343
+      __printf_chk(1, 0x4020ae);                             @401354
+      let v77#w85: u64 = v111->count;                        @401359
+      if ((v77 != 0)) {                                      @401361
+        do {
+          let v307#w99: u64 = v111->head;                    @4014ed
+          __memcpy_chk(&stack[-92], ((v307 * v111->elem_size) + v111->data), v111->elem_size, 4); @40150b
+          v111->count = (v77 - 1);                           @401516
+          v111->head = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (vvar_307{reg 128} + 0x1<64>)) % Conv(64->128, Load(addr=(vvar_111{reg 112} + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (vvar_307{reg 128} + 0x1<64>)) / Conv(64->128, Load(addr=(vvar_111{reg 112} + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64); @40152c
+          __printf_chk(1, 0x4020b8, v494);                   @401535
+          v77 = v111->count;                                 @40153a
+        } while ((v77 != 0));                                @401542
+      }
+      putc(10, load[8,?](0x404078 + 0));                     @401373
+      let v344#w87: ptr#d10 Str16 = arena_alloc(v113, 4, 4); @401385
+      let v349#w88: ptr#d10 Str16 = arena_alloc(⟨rdi<8>⟩, 20, 8, ⟨rcx<8>⟩, ⟨r8<8>⟩, v344); @401397
+      let v354#w89: ptr#d10 Str16 = arena_alloc(⟨rdi<8>⟩, 8, 8, v349, ⟨r8<8>⟩, ⟨r9<8>⟩); @4013a9
+      let v359#w90: ptr#d10 Str16 = arena_alloc(⟨rdi<8>⟩, 32, 1, ⟨rcx<8>⟩, v354, ⟨r9<8>⟩); @4013bb
+      v361->flags = 1;                                       @4013c5
+      v361->code = 27;                                       @4013d4
+      store[8](v365 + 0) = 0x160000000b;                     @4013e1
+      store[1](v365 + 16) = 4;                               @4013ee
+      store[8](v367 + 0) = 0x7d004380780;                    @4013f2
+      v359->chunk = 0x747320616e657261;                      @4013ff
+      v359->word = 0x676e6972;                               @401407
+      v359->term = 0;                                        @40140e
+      __printf_chk(1, 0x402130, v113->used, v113->high, v113->count, (u64)v361->code, load[4,int](v365 + 0), load[4,⊤](v365 + 4), (u64)load[2,int](v367 + 0), (u64)load[2,⊤](v367 + 2), v359); @40143a
+      free(v106->data);                                      @401447
+      free(v106);                                            @40144f
+      free(v111->data);                                      @401458
+      free(v111);                                            @401460
+      free(v113->data);                                      @401469
+      free(v113);                                            @401471
+      return 0;                                              @401484
+    }
+  }
+}
+holes: ?T71 :: [>=17, 8, agg]  :> { 0: [4/8,4/8,int], 4: [4,4,⊤], 16: [1,1,int] }
+       ?T72 :: [>=8, 8, agg]  :> { 0: [2/8,2/8,int], 2: [2,2,⊤] }
+types: struct Arena { 0: data: ptr u8; 8: cap: u64; 16: used: u64; 24: high: u64; 32: count: u32 } size 40
+       struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: cap: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: wraps: u64; 56: cb: u64; 64: ctx: ptr u8 } size 72
+       struct Str16 { 0: chunk: u64; 8: word: u32; 12: term: u8 } size 16
+
+fn#c2 ring_foreach(a0#w104: ptr#d1 Ring, a1#w105: u64, a2#w106: ptr#d8 u8) -> void
+{
+  if ((a0->count == 0)) {                                    @401655
+    return;                                                  @4016a5
+  }
+  let v7#w107: u64 = 0;                                      @401659
+  do {
+    let v41#w107: u64 = (v7 + 1);                            @40167f
+    call#c? *a1((a0->data + (a0->elem_size * (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_7{reg 120})) % Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))) CONCAT Conv(128->64, ((0x0<64> CONCAT (Load(addr=(vvar_0 + 0x18<64>), size=8, endness=Iend_LE) + vvar_7{reg 120})) / Conv(64->128, Load(addr=(vvar_0 + 0x10<64>), size=8, endness=Iend_LE)))))⟩ >> 64))), v7, a2); @401692
+    v7 = v41;                                                @401670
+  } while ((a0->count > v41));                               @401698
+  return;                                                    @4016a4
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: cap: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: wraps: u64; 56: cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c3 arena_alloc(a0#w111: ptr#d2 Arena, a1#w112: u64, a2#w113: u64) -> ptr#d10 Str16
+{
+  let v8#w114: u64 = (((a2 + a0->used) - 1) & -a2);          @4016bc
+  let v9#w119: u64 = (a1 + v8);                              @4016bf
+  if ((v9 <= a0->cap)) {                                     @4016c6
+    a0->used = v9;                                           @4016c8
+    let v13#w121: ptr#d10 Str16 = (v8 + a0->data);           @4016cc
+    if ((v9 > a0->high)) {                                   @4016d3
+      a0->high = v9;                                         @4016d5
+    }
+    a0->count = (a0->count + 1);                             @4016d9
+    return v13;                                              @4016dd
+  }
+  return 0;                                                  @4016e0
+}
+types: struct Arena { 0: data: ptr u8; 8: cap: u64; 16: used: u64; 24: high: u64; 32: count: u32 } size 40
+       struct Str16 { 0: chunk: u64; 8: word: u32; 12: term: u8 } size 16
+
+fn#c4 ring_create(a0#w124: u64, a1#w125: u64) -> ptr#d1 Ring
+{
+  let v24#w127: ptr#d1 Ring = calloc(1, 72);                 @401714
+  if (v24 == null) {                                         @40171c
+    exit(1);                                                 @40174c
+  } else {
+    let v32#w129: ptr#d3 u8 = calloc(a1, a0);                @401727
+    v24->data = v32;                                         @40172c
+    if (v32 == null) {                                       @401733
+      exit(1);                                               @40174c
+    } else {
+      v24->elem_size = a0;                                   @401735
+      v24->cap = a1;                                         @40173d
+      return v24;                                            @401746
+    }
+  }
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: cap: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: wraps: u64; 56: cb: u64; 64: ctx: ptr u8 } size 72
+
+fn#c5 ring_push(a0#w130: ptr#d1 Ring, a1#w131: ptr#d6 u64[2]) -> void
+{
+  let v13#w132: u64 = a0->head;                              @40176c
+  let v14#w133: u64 = a0->count;                             @401770
+  let v6#w134: u64 = a0->cap;                                @401774
+  a0->pushes = (a0->pushes + 1);                             @401778
+  if ((v14 == v6)) {                                         @401783
+    if ((a0->cb != 0)) {                                     @4017bf
+      call#c? *a0->cb(((a0->elem_size * v13) + a0->data), a0->ctx); @4017d0
+      v6 = a0->cap;                                          @4017d2
+      v14 = a0->count;                                       @4017d6
+      v13 = a0->head;                                        @4017da
+    }
+    v14 = (v14 - 1);                                         @4017e4
+    a0->wraps = (a0->wraps + 1);                             @4017e8
+    v13 = (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (vvar_13{reg 16} + 0x1<64>)) % Conv(64->128, vvar_15{reg 64}))) CONCAT Conv(128->64, ((0x0<64> CONCAT (vvar_13{reg 16} + 0x1<64>)) / Conv(64->128, vvar_15{reg 64}))))⟩ >> 64); @4017ed
+    a0->count = v14;                                         @4017f0
+    a0->head = v13;                                          @4017f4
+  }
+  let v74#w139: ptr#d3 u8 = memcpy((a0->data + (a0->elem_size * (u64)(⟨(Conv(128->64, ((0x0<64> CONCAT (vvar_5{reg 24} + vvar_7{reg 32})) % Conv(64->128, vvar_6{reg 64}))) CONCAT Conv(128->64, ((0x0<64> CONCAT (vvar_5{reg 24} + vvar_7{reg 32})) / Conv(64->128, vvar_6{reg 64}))))⟩ >> 64))), a1, a0->elem_size); @4017a2
+  a0->count = (a0->count + 1);                               @4017a7
+  return;                                                    @4017b2
+}
+types: struct Ring { 0: data: ptr u8; 8: elem_size: u64; 16: cap: u64; 24: head: u64; 32: count: u64; 40: pushes: u64; 48: wraps: u64; 56: cb: u64; 64: ctx: ptr u8 } size 72
