@@ -57,6 +57,8 @@ class Row:
     name: str
     exit_code: int | None = None
     seconds: float = 0.0
+    model_s: float = 0.0  # time the model spent producing responses
+    tools_s: float = 0.0  # time from each response to its last tool result (MCP server, engine)
     cost_usd: float = 0.0
     tool_calls: int = 0
     tool_errors: int = 0
@@ -148,8 +150,16 @@ class _Tally:
 
 
 def read_events(path: Path, row: Row) -> str:
-    """Fill cost/tool counts into `row`; return the last non-empty assistant text."""
+    """Fill cost/tool counts and model/tool time into `row`; return the last non-empty
+    assistant text. Model time is the sum of the responses' durations. Tool time is, for
+    each response, the span from its end to its last tool result: tools of one response
+    may run concurrently, so their own durations would overcount."""
     answer = ""
+    calls_from = last_result = None  # end of the latest response, time of its latest tool result
+
+    def close_batch() -> None:
+        if calls_from is not None and last_result is not None:
+            row.tools_s += max(0.0, last_result - calls_from) / 1000
     for line in path.open():
         try:
             ev = json.loads(line)
@@ -162,10 +172,19 @@ def read_events(path: Path, row: Row) -> str:
         elif kind == "message_end":
             msg = ev.get("message") or {}
             row.cost_usd += ((msg.get("usage") or {}).get("cost") or {}).get("total", 0.0)
+            if msg.get("role") == "assistant":
+                close_batch()
+                start, end = msg.get("timestamp"), msg.get("completedAt")
+                ms = msg.get("duration") or (end - start if start and end else 0)
+                row.model_s += ms / 1000
+                calls_from, last_result = end, None
+            elif msg.get("role") == "toolResult" and msg.get("timestamp"):
+                last_result = max(last_result or 0, msg["timestamp"])
             if msg.get("role") == "assistant" and isinstance(msg.get("content"), list):
                 text = "".join(p.get("text", "") for p in msg["content"] if isinstance(p, dict) and p.get("type") == "text")
                 if text.strip():
                     answer = text
+    close_batch()
     return answer
 
 
@@ -217,16 +236,19 @@ def replay(binary: Path, db: Path | None, run: Path, row: Row) -> str:
 # -- batch -----------------------------------------------------------------------------
 
 def summary_md(rows: list[Row], a: argparse.Namespace, src: Path) -> str:
-    head = ["binary", "exit", "time s", "cost $", "tool calls (err)", "claims", "retracted", "nogoods",
+    head = ["binary", "exit", "time s", "model s", "tools s", "cost $", "tool calls (err)", "claims", "retracted", "nogoods",
             "fns", "holes before→after", "replay"]
     lines = [f"# Re-typing {src} with {a.model} (thinking {a.thinking})", "",
              "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
         replay_state = r.error or ("ok" if not r.replay_mismatches else f"{len(r.replay_mismatches)} mismatch")
-        lines.append(f"| {r.name} | {r.exit_code} | {r.seconds:.0f} | {r.cost_usd:.4f} | {r.tool_calls} ({r.tool_errors}) | "
+        lines.append(f"| {r.name} | {r.exit_code} | {r.seconds:.0f} | {r.model_s:.0f} | {r.tools_s:.0f} | {r.cost_usd:.4f} | {r.tool_calls} ({r.tool_errors}) | "
                      f"{r.claims} | {r.retractions} | {r.nogoods} | {r.functions} | {r.holes_before}→{r.holes_after} | {replay_state} |")
     total = sum(r.cost_usd for r in rows)
-    lines += ["", f"total cost ${total:.4f}, {sum(r.seconds for r in rows):.0f} s of agent time"]
+    secs, model, tools = (sum(getattr(r, k) for r in rows) for k in ("seconds", "model_s", "tools_s"))
+    lines += ["", f"total cost ${total:.4f}, {secs:.0f} s of agent time: {model:.0f} s model, "
+                  f"{tools:.0f} s tools and engine, {secs - model - tools:.0f} s other "
+                  "(agent start-up, MCP start-up, streaming overhead)"]
     return "\n".join(lines) + "\n"
 
 
